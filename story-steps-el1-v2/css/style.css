@@ -235,7 +235,11 @@ button{font-family:inherit;border:0;cursor:pointer;color:inherit;background:none
 .ribbon.bad{border-color:#f59e9e;background:rgba(255,241,241,.92)}
 .flyer{position:absolute;z-index:16;border-radius:16px;object-fit:cover;transform-origin:0 0;box-shadow:0 10px 22px rgba(94,78,154,.35);pointer-events:none}
 .pcard.used{opacity:.18;pointer-events:none;transform:scale(.9)}
-.bubble.side::after{right:auto;left:-20px;bottom:40px;transform:rotate(135deg) skew(10deg,10deg)}
+.bubble.side::after{right:auto;left:-20px;bottom:auto;top:var(--ty,30px);transform:rotate(135deg) skew(10deg,10deg)}
+.bubble.sideR::after{left:auto;right:-20px;bottom:auto;top:var(--ty,30px);transform:rotate(-45deg) skew(10deg,10deg)}
+.bubble.sideR{transform-origin:100% 70%}
+.bubble.top::after{right:auto;left:var(--tx,46px)}
+.bubble.top{transform-origin:50% 100%}
 .bubble.side{transform-origin:0 70%}
 .row .pcard{transition:transform .3s cubic-bezier(.2,1.4,.4,1),border-color .3s,box-shadow .3s}
 .row .pcard.lit{transform:translateY(-8px) scale(1.08);border-color:#F6C344;box-shadow:0 0 0 5px #F6C344,0 10px 20px rgba(94,78,154,.3)}
@@ -286,3 +290,4 @@ button{font-family:inherit;border:0;cursor:pointer;color:inherit;background:none
 .pcard.qcard img{object-fit:cover}
 
 .gateCredit{margin-top:14px;font-size:11px;color:#8a80a8;opacity:.8}
+.bubble.bot::after{right:auto;left:var(--tx,46px);bottom:auto;top:-22px;transform:rotate(225deg) skew(10deg,10deg)}.bubble.bot{transform-origin:50% 0}
