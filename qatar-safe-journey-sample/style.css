@@ -236,3 +236,7 @@ button:focus-visible{outline:6px solid #14141c;outline-offset:4px}
 #bs{position:absolute;left:560px;top:60px;width:240px;height:240px;filter:drop-shadow(0 12px 22px rgba(20,20,28,.35))}
 #cap.do div{box-shadow:0 0 0 4px rgba(255,255,255,.85),0 10px 34px rgba(20,20,28,.22)}
 #pc img.mid{object-position:50% 50%}
+
+.op:not(.bare)>.rw~.hh.c{right:14px;bottom:4px}
+
+#st,#film,.scr,.sh{overflow:clip}

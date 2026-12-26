@@ -127,14 +127,14 @@ async function s2(){
 async function s3(){
  const b=shot('<div class="l zin2">'+w3('road60','left:0;top:0;width:1600px;height:833px','A desert road with a sign that says 60')+'<i id="sr"></i></div><div class="pop" id="bs">'+sign(60,240)+'</div><div class="card pop" id="spd"><svg width="330" height="250" viewBox="0 0 330 250"><path d="M45 215A128 128 0 11285 215" fill="none" stroke="#e6dfd6" stroke-width="26" stroke-linecap="round"/><path d="M45 215A128 128 0 01218 49" fill="none" stroke="#1b7f4d" stroke-width="26" stroke-linecap="round"/><path d="M218 49A128 128 0 01285 215" fill="none" stroke="#c62828" stroke-width="26" stroke-linecap="round"/><g id="nd"><path d="M165 170V66" stroke="#14141c" stroke-width="10" stroke-linecap="round"/></g><circle cx="165" cy="170" r="16" fill="#14141c"/></svg><b id="nm">80</b></div>');
  await cut(null,b);await wait(300);$('sr').classList.add('on');await say('c1');await show(['bs']);come($('spd'));fx('pop',.3);await wait(300);later(()=>$('spd').classList.add('hi'),1700);await say('c2');
- const k=el(op('bk1',1190,330,330,300,box(IC.brake,'Brake'),'The brake'),b);await show(['bk1']);await say('c3',1);await press([k]);nocap();k.classList.add('dn1');fx('thud',.3);$('spd').classList.add('lo');for(let v=79;v>=60;v--){$('nm').textContent=v;await wait(85)}k.classList.remove('dn1');k.classList.add('yes');$('spd').classList.remove('hi');$('spd').classList.add('ok2');fx('ok',.35);await say('c4');await wait(300);
+ const k=el(op('bk1',1190,330,330,300,box(IC.brake,'Brake'),'The brake'),b);k.dataset.hx=240;await show(['bk1']);await say('c3',1);await press([k]);nocap();k.classList.add('dn1');fx('thud',.3);$('spd').classList.add('lo');for(let v=79;v>=60;v--){$('nm').textContent=v;await wait(85)}k.classList.remove('dn1');k.classList.add('yes');$('spd').classList.remove('hi');$('spd').classList.add('ok2');fx('ok',.35);await say('c4');await wait(300);
  const c=shot(SOFT('soft')+man('om','front',60,30,380));[40,60,80].forEach((n,i)=>el('<div class="pop sgn" id="g'+i+'" style="left:'+(560+i*330)+'px">'+sign(n,270)+'</div>',c));await cut(b,c);await show(['g0','g1','g2'],380);await say('c5');pose($('om'),'img/omar_happy.webp');await say('c6');await wait(300)}
 
 /* 4. NIGHT */
 const NIGHT=a=>w3('nightoff','left:0;top:0;width:1600px;height:833px',a)+'<div id="lon">'+w3('nighton','left:0;top:0;width:1600px;height:833px','')+'</div>';
 async function s4(){
  const b=shot('<div class="l zin">'+NIGHT('A dark road at night')+'</div>');await cut(null,b);await wait(300);await say('d1');await say('d2');
- const k=el(op('sw1',1150,330,350,300,box(IC.lamp,'Lights'),'The switch for the lights'),b);await show(['sw1']);await say('d3',1);await press([k]);nocap();k.classList.add('yes');$('lon').classList.add('on');fx('ok',.35);await say('d4');k.classList.remove('in');await say('d5');
+ const k=el(op('sw1',1150,330,350,300,box(IC.lamp,'Lights'),'The switch for the lights'),b);k.dataset.hx=250;await show(['sw1']);await say('d3',1);await press([k]);nocap();k.classList.add('yes');$('lon').classList.add('on');fx('ok',.35);await say('d4');k.classList.remove('in');await say('d5');
  const c=shot(SOFT('soft')+'<div class="nit2"></div>');el(op('o1',90,140,640,436,pho('near1','A truck very near, in front'),'The left picture'),c);el(op('o2',870,140,640,436,pho('far1','A truck far in front'),'The right picture'),c);
  await cut(b,c);await show(['o1','o2']);await say('d6',1);await quiz([$('o1'),$('o2')],$('o2'),'d6','d8');$('o1').classList.remove('in');await say('d7');await wait(300)}
 
@@ -184,3 +184,4 @@ let turned=()=>{};
 function begin(){if(began)return;began=1;openSound();$('go').textContent='Starting...';const s=()=>{$('uv').className='gone';go(0)};if(!VW.turn)return s();$('uv').className='gone';$('tn').className='on';turned=()=>{clearTimeout(t);turned=()=>{};$('tn').className='';s()};const t=setTimeout(()=>turned(),4200);$('tn').onclick=()=>turned()}
 let began=0;['go','ug'].forEach(i=>{const b=$(i);b.textContent='Press to start';b.className='rd';b.onclick=begin});window.__up=1;if(window.__early)begin();
 
+addEventListener('scroll',e=>{const t=e.target===document?document.scrollingElement:e.target;t.scrollTop=0;t.scrollLeft=0},true); // the page never moves
