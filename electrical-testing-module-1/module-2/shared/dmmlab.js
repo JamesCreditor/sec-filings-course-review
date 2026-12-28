@@ -43,7 +43,7 @@ export function dmmLab(c, job, { quiet, rec, guide } = {}) {
     c.onTap(h => { if (busy || !h) return; if (h.pt === 'link') { if (job.link) { st.link = st.link ? 0 : 1; lift(); upd(); } return; } if (h.pt) return touch(h.pt); if (h.sock && h.sock !== 'COM' && (step === 1 || step === 9)) return plug(h.sock); if (h.pos != null && (step === 0 || step === 9)) return turn(h.pos); }, busy ? [] : keys);
   }
   function upd() {
-    R = readMeter(job.part, st); const a = V0(st.a), b = V0(st.b); S.set({ dial: st.dial, red: st.red, redTip: a && one && b ? a.clone().add({ x: 0.25, y: 0, z: 0 }) : a, blkTip: b && one ? b.clone().add({ x: -0.25, y: 0, z: 0 }) : b, link: st.link }); S.m.disp.show(R.t, R.u, R.on); if (R.beep) beep();
+    R = readMeter(job.part, st); const a = V0(st.a), b = V0(st.b); S.set({ dial: st.dial, red: st.red, redTip: a && one && b ? a.clone().add({ x: 0.02, y: 0, z: 0 }) : a, blkTip: b && one ? b.clone().add({ x: -0.02, y: 0, z: 0 }) : b, link: st.link }); S.m.disp.show(R.t, R.u, R.on); if (R.beep) beep();
     if (R.blow) return blow(R.blow); if (R.short && !quiet) return bad('wshort'); if (R.live && !quiet) return bad('wlive'); draw(); if (guide) next();
   }
   async function bad(id) { busy = true; st.wrong++; c.rings([]); if (id === 'wshort') c.flash(); await c.say(id, 'err'); lift(); busy = false; upd(); }
