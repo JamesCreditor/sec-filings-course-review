@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Measurement Fundamentals, Module 1</title>
+<meta name="claude:search" content="Module 1 of the Electrical Testing and Measurement course, for university students. Safety questions, then three topics: electrical quantities, measurement principles, units and accuracy. Each topic has a 3D film, a 3D picture to explore, a real lab activity on screen, a home lab with a lab report, and a check. A module test of ten questions ends it. Light, calm look with a teal meter on a bench.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="./shared/style.css">
+<script type="importmap">{"imports":{"three":"./shared/lib/three.module.min.js"}}</script>
+</head>
+<body class="cover">
+<div id="app">
+  <header>
+    <div class="ttl"><b>Measurement Fundamentals</b><span></span></div>
+    <ol id="steps"></ol>
+    <button id="snd" aria-pressed="true">Voice on</button>
+  </header>
+  <main>
+    <section id="stage"><canvas id="c" aria-label="3D picture of the lab bench"></canvas><div id="rings"></div></section>
+    <section id="panel"><p id="cap" aria-live="polite">Measurement Fundamentals</p><p id="hint"></p><div id="body"></div></section>
+  </main>
+  <footer><button id="back">Back</button><div id="mid"><span id="tag"></span><span id="count"></span></div><button id="next" class="pri">Next</button></footer>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
