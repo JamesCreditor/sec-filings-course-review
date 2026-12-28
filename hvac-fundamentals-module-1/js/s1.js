@@ -30,7 +30,7 @@
     var m = U.mount(ctx);
     m.g('bg', U.img(0, 0, 1280, 584, A + 'glass.jpg', 0) + R(0, 0, 1280, 584, '#f6f8fb', { r: 0, op: .28 }) + R(56, 96, 540, 330, '#fff', { r: 24, op: .95 }));
     m.g('t', T(92, 126, 470, 'HVAC Fundamentals · Module 1', { z: 15, f: 'i7', c: C.acc }) + T(92, 156, 470, 'The refrigeration cycle, moist air and refrigerants', { z: 32, f: 'j8', lh: 40 }) + T(92, 290, 470, 'Three lab simulations. Your own readings. One lab report.', { z: 18, c: C.mute, lh: 26 }));
-    m.c('go', U.B(92, 354, 180, 50, 'Start', { k: 'pri', z: 18 }));
+    m.c('go', U.B(92, 354, 180, 50, 'Start', { k: 'pri', z: 18, pos: 'side' }));
     ctx.hint('Select Start.');
     m.on('go', 'click', 'button', function () { APP.unlock(); m.c('go', ''); ctx.hint('Listen first.'); ctx.say('w').then(function () { ctx.done(); }); });
   } });
@@ -51,7 +51,7 @@
   K.add({ id: 'safety', g: 'Start', title: 'Safety first', render: function (ctx) {
     var m = U.mount(ctx), found = {}, on = -1, talk = false, D = [
       { n: 'Electricity', c: 'gfci', w: 60, h: 66, dy: 14, t: 'Lock out the supply before you open a cover. Test the safety switch (RCD) every time.', k: C.warn },
-      { n: 'Hot pipe', p: [60, 58], w: 64, h: 64, t: 'The discharge pipe can pass 70 °C. Wear gloves and let it cool.', k: C.hot },
+      { n: 'Hot pipe', p: [64, 58.5], w: 60, h: 84, t: 'The discharge pipe can pass 70 °C. Wear gloves and let it cool.', k: C.hot },
       { n: 'Moving fan', c: 'cond', w: 140, h: 140, t: 'Keep fingers, hair and loose clothes away.', k: C.acc },
       { n: 'High pressure', c: 'hi', w: 92, h: 92, t: 'Escaping refrigerant can freeze skin and eyes. Wear goggles and gloves.', k: C.bad }];
     m.g('rig', rigPic('trainer.jpg')); m.g('ov', TR.needles({ lo: 215, hi: 903 }) + TR.fans(2, 1));

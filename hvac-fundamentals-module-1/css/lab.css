@@ -19,6 +19,7 @@
 .ab.lft{justify-content:flex-start;text-align:left;padding-left:16px}
 .hotb{position:absolute;border:2.5px solid transparent;border-radius:14px;background:transparent;cursor:pointer;padding:0;transition:border-color .25s,background .25s}
 .hotb:hover{border-color:var(--acc);background:rgba(29,78,216,.08)}
+.hotb.quiet:hover{border-color:transparent;background:transparent}
 .hotb.pulse{border-color:rgba(29,78,216,.75);border-style:dashed}
 .hotb.ok{border-color:var(--ok);border-style:solid}
 .hotb.sel{border-color:var(--acc);border-style:solid;box-shadow:0 0 0 4px rgba(29,78,216,.22)}
@@ -36,8 +37,8 @@ model-viewer .ptb{margin:0}
 .ptb:hover{background:#0f172a}
 .arb{left:auto;right:16px;bottom:16px;width:190px;height:46px;font-size:16px}
 .ringp{animation:ringp 1.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes ringp{50%{transform:scale(1.05);opacity:.6}}
-.spin{animation:sp .55s linear infinite}.spin.v1{animation-duration:.8s}.spin.v3{animation-duration:.36s}
+@keyframes ringp{50%{opacity:.45}}
+.spin{transform-origin:0 0;animation:sp .55s linear infinite}.spin.v1{animation-duration:.8s}.spin.v3{animation-duration:.36s}
 @keyframes sp{to{transform:rotate(360deg)}}
 /* layers fade in one after the other */
 .scr .lay>g,.scr .cg{animation:layIn .5s var(--ease) both}
