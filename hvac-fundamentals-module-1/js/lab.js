@@ -120,7 +120,7 @@
           s += R(600, y, 652, 46, on ? C.soft : ok ? C.oks : '#fff', { r: 12, s: on ? C.acc : ok ? C.ok : C.line }) + (ok ? U.tick(622, y + 23, 11) : U.dot(622, y + 23, 11, i + 1, on ? C.acc : '#94a3b8')) + T(642, y + 12, 330, q.n, { z: 16, f: on ? 'i6' : 'i4', c: on || ok ? C.ink : C.dim, max: 1 });
           if (ok) s += T(980, y + 11, 90, f(val[i], q.d), { z: 18, f: 'i7', a: 'end' });
           if (on || ok) s += T(1082, y + 13, 66, q.u, { z: 15, c: C.mute, max: 1 });
-          if (on) c += U.I(976, y + 4, 98, 38, { id: 'ci', aria: q.n }) + U.B(1150, y + 4, 94, 38, 'Check', { k: 'pri', z: 15, pad: 8, id: 'cb', cue: 'check' });
+          if (on) c += U.I(976, y + 4, 98, 38, { id: 'ci', aria: q.n, pos: 'below' }) + U.B(1150, y + 4, 94, 38, 'Check', { k: 'pri', z: 15, pad: 8, id: 'cb', cue: 'check' });
         }
         m.g('rows', s); m.c('rows', c); pg = p;
       }
@@ -165,7 +165,8 @@
       m.g('bg', U.head(o.k, o.head) + U.card(16, 78, 520, 438) + U.card(548, 78, 716, 438) + o.left(D, 16, 78, 520));
       function write() { m.g('r', T(572, 94, 668, o.q, { z: 18, f: 'j7', lh: 25 }) + T(572, 432, 440, 'Use your own numbers. Write two or three sentences.', { z: 15, c: C.mute })); m.c('r', '<textarea class="ta" maxlength="420" data-cue="write" data-cue-pos="in" data-cue-label="Write here" aria-label="Your explanation" style="' + U.box(572, 176, 668, 246) + '"></textarea>' + U.B(1090, 450, 150, 48, 'Save', { k: 'pri', cue: 'save', z: 17 })); m.q('textarea').value = rec[key] || ''; }
       function model() { var s = T(572, 94, 668, 'You wrote', { z: 14, f: 'i7', c: C.acc }) + T(572, 114, 668, rec[key], { z: 15, lh: 20, max: 8 }), y = U.y + 12; s += U.L('M572 ' + y + 'H1240') + T(572, y + 12, 668, 'A strong answer says', { z: 14, f: 'i7', c: C.ok }); y = U.y + 8; o.model.forEach(function (l) { s += U.tick(584, y + 12, 10) + T(604, y, 636, l, { z: 16, lh: 23 }); y = U.y + 8; }); if (y > 512) U.log.push(['model too tall', o.id, y]); m.g('r', s); m.c('r', U.B(1120, 462, 120, 42, 'Edit', { k: 'line', z: 15 })); }
-      write(); m.on('r', 'click', 'button', function (b) { if (b.dataset.l === 'Edit') { write(); ctx.hint('Write your answer, then select Save.'); return; } var t = m.q('textarea').value.replace(/\s+/g, ' ').trim(), n = t.split(' ').filter(Boolean).length; if (n < 10) { ctx.toast('Write a little more. Use at least ten words.'); m.q('textarea').focus(); return; } rec[key] = t; ctx.save(); model(); ctx.done(); });
+      write(); m.on('r', 'click', 'button', function (b) { if (b.dataset.l === 'Edit') { write(); sv = true; ctx.hint('Change your answer, then select Save.'); return; } var t = m.q('textarea').value.replace(/\s+/g, ' ').trim(), n = t.split(' ').filter(Boolean).length; if (n < 10) { ctx.toast('Write a little more. Use at least ten words.'); m.q('textarea').focus(); return; } rec[key] = t; ctx.save(); model(); ctx.done(); });
+      var sv = false; m.el.addEventListener('input', function (e) { if (!e.target.classList.contains('ta')) return; var ok = e.target.value.trim().split(/\s+/).length >= 10; if (ok !== sv) { sv = ok; ctx.hint(ok ? 'Select Save when you are ready.' : 'Write your answer, then select Save.'); } });
       ctx.hint('Listen first.'); ctx.say(o.vo).then(function () { if (ctx.is()) ctx.hint('Write your answer, then select Save.'); });
     } });
   };
