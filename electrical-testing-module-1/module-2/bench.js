@@ -1,0 +1,108 @@
+// Module 2 pictures: the clamp meter and its splitter bench, the field round a wire, a wall panel
+import * as THREE from 'three';
+import { V3, BENCH, FRAMES, BUILD, rb, cyl, tube, at, steel, word } from './shared/stage.js';
+import { Display, Lead, mat } from './shared/meter.js';
+Object.assign(FRAMES, {
+  clamp: { c: [6.7, 0.4, 0], s: [23, 14.6], pitch: 0.02 }, clampnear: { c: [9, 0.4, 0], s: [9.5, 13], yaw: -0.35, pitch: -0.1 }, clampface: { c: [9, -2.9, 1.5], s: [5.5, 6], pitch: -0.35 },
+  field: { c: [0, 0, 0], s: [12, 10.5], yaw: 0.35, pitch: 0.48 }, fieldnear: { c: [0.3, 0, 0], s: [8.4, 7.6], yaw: 0.25, pitch: 0.62 }
+});
+const DARK = '#1c2733', TEAL = '#0b7a75';
+const ringArc = (r, w, d, m, a0, a1) => { const s = new THREE.Shape(); s.absarc(0, 0, r + w, a0, a1, false); s.absarc(0, 0, r, a1, a0, true); const g = new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: true, bevelSize: 0.06, bevelThickness: 0.06, bevelSegments: 2, curveSegments: 28 }); g.translate(0, 0, -d / 2); const o = new THREE.Mesh(g, m); o.castShadow = true; return o; };
+/* the clamp meter. Its origin is the middle of the jaws; the wire goes through there */
+export function clampMeter() {
+  const G = new THREE.Group(), body = mat(TEAL, 0.5), dark = mat('#26313e', 0.6), L = new THREE.Group(), R = new THREE.Group(), P = Math.PI;
+  at(L, -0.28, -1.75, 0); at(R, 0.28, -1.75, 0);
+  const l = at(ringArc(1.12, 0.5, 0.55, dark, P / 2 + 0.02, P * 1.5 - 0.1), 0.28, 1.75, 0), r = at(ringArc(1.12, 0.5, 0.55, dark, -P / 2 + 0.1, P / 2 - 0.02), -0.28, 1.75, 0); L.add(l); R.add(r);
+  for (const [o, s] of [[L, 1], [R, -1]]) o.add(at(rb(0.05, 0.5, 0.56, 0.02, steel()), s * 0.28 - s * 0.03, 1.75 + 1.37, 0));
+  G.add(L, R, at(rb(3.0, 1.0, 1.1, 0.3, dark), 0, -2.15, 0), at(rb(2.7, 6.6, 1.05, 0.35, body), 0, -5.5, 0), at(rb(0.55, 1.5, 0.7, 0.2, mat('#f5b52e', 0.5)), -1.5, -3.3, 0));
+  const disp = new Display(); G.add(at(rb(2.4, 1.35, 0.12, 0.1, dark), 0, -7.3, 0.54), at(new THREE.Mesh(new THREE.PlaneGeometry(2.24, 1.1), new THREE.MeshStandardMaterial({ map: disp.t, roughness: 0.4 })), 0, -7.3, 0.62));
+  const knob = new THREE.Group(); at(knob, 0, -4.75, 0.58); knob.add(cyl(0.62, 0.3, dark, 'z'), at(rb(0.12, 0.5, 0.06, 0.02, mat('#ffffff', 0.5)), 0, 0.32, 0.17)); G.add(knob);
+  const tag = (t, x, y) => { const p = word(t, 3, 1.4, '#ffffff', 90); p.scale.setScalar(0.32); return at(p, x, y, 0.55); }; G.add(tag('OFF', 0, -3.82), tag('A ~', 1.0, -4.45), tag('A ⎓', 1.0, -5.25));
+  const s = { open: 0, dial: 1 }, t = { open: 0, dial: 1 };
+  return { g: G, disp, t, tick(k) { s.open += (t.open - s.open) * k; s.dial += (t.dial - s.dial) * k; L.rotation.z = s.open * 0.36; R.rotation.z = -s.open * 0.36; knob.rotation.z = -(s.dial <= 1 ? s.dial * 1.1 : 1.1 + (s.dial - 1) * 0.95); } };
+}
+const LOADS = {
+  kettle(g) { const s = mat('#dfe5ea', 0.25, 0.35), d = mat(DARK, 0.5); const b = at(new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.45, 3, 36), s), 0, 0.2, 0); b.castShadow = true; g.add(b, at(cyl(1.5, 0.45, d), 0, -1.5, 0), at(cyl(0.95, 0.2, d), 0, 1.8, 0), at(new THREE.Mesh(new THREE.SphereGeometry(0.24, 18, 12), d), 0, 2.0, 0), at((() => { const t = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.17, 12, 30, 2.6), d); t.rotation.z = -1.3; return t; })(), 0.95, 0.35, 0), tube([[-1.0, 0.2, 0], [-1.6, 0.9, 0], [-1.7, 1.35, 0]], 0.22, s)); },
+  lamp(g) { const d = mat('#c98a3a', 0.4, 0.4); g.add(at(cyl(1.1, 0.25, d), 0, -1.6, 0), at(cyl(0.12, 2.4, d), 0, -0.4, 0), at(new THREE.Mesh(new THREE.CylinderGeometry(0.75, 1.5, 1.6, 36, 1, true), new THREE.MeshStandardMaterial({ color: '#fff3cf', emissive: '#ffd875', emissiveIntensity: 0.55, side: THREE.DoubleSide, roughness: 0.8 })), 0, 1.2, 0)); },
+  pump(g) { const b = mat('#1f5fbf', 0.5); g.add(at(cyl(1.05, 2.2, b, 'x'), 0.1, 0, 0), at(cyl(1.35, 0.7, mat('#8b97a5', 0.4, 0.4), 'x'), -1.2, 0, 0), at(cyl(0.38, 1.3, steel()), -1.2, 1.7, 0), at(rb(2.6, 0.3, 1.5, 0.08, mat(DARK, 0.6)), 0, -1.35, 0)); for (let i = 0; i < 5; i++) g.add(at(cyl(1.13, 0.09, b, 'x'), -0.5 + i * 0.35, 0, 0)); },
+  heater(g) { g.add(at(rb(3.1, 3.1, 1.0, 0.25, mat('#eceff2', 0.5)), 0, 0.1, 0)); for (let i = 0; i < 4; i++) g.add(at(cyl(0.12, 2.4, new THREE.MeshStandardMaterial({ color: '#ff7a3a', emissive: '#ff4a10', emissiveIntensity: 0.9 }), 'x'), 0, 1.0 - i * 0.55, 0.52)); g.add(at(rb(2.6, 0.25, 1.4, 0.08, mat(DARK, 0.6)), 0, -1.6, 0)); },
+  drill(g) { const y = mat('#f5b52e', 0.5), d = mat(DARK, 0.5); const h = at(rb(0.8, 2.2, 0.9, 0.2, d), 0.75, -0.9, 0); h.rotation.z = 0.18; g.add(at(cyl(0.68, 2.2, y, 'x'), 0.3, 0.7, 0), at(cyl(0.42, 0.7, d, 'x'), -1.1, 0.7, 0), at(cyl(0.09, 0.9, steel(), 'x'), -1.8, 0.7, 0), h); },
+  fan(g, st) { const d = mat('#5a6b7f', 0.5), hub = new THREE.Group(); for (let i = 0; i < 4; i++) { const b = at(rb(0.55, 1.15, 0.06, 0.03, mat('#8fd0cc', 0.5)), 0, 0.72, 0), p = new THREE.Group(); b.rotation.y = 0.35; p.add(b); p.rotation.z = i * Math.PI / 2; hub.add(p); } hub.add(cyl(0.24, 0.3, d, 'z')); at(hub, 0, 0.6, 0.2); const c = new THREE.Mesh(new THREE.TorusGeometry(1.5, 0.08, 10, 40), d); g.add(hub, at(c, 0, 0.6, 0.2), at(cyl(0.14, 1.4, d), 0, -1, 0), at(cyl(0.95, 0.25, d), 0, -1.65, 0)); st.hub = hub; }
+};
+const NAMES = { kettle: 'KETTLE', lamp: 'LAMP', pump: 'WATER PUMP', heater: 'HEATER', drill: 'DRILL', fan: 'FAN' };
+export const WAYS = { cab: 5.5, l: 9, n: 12.2, x10: 15.6 }; const WY = 3.1;
+BUILD.clamp = (G, st) => {
+  G.add(at(rb(13.6, 12.2, 0.3, 0.3, mat('#dbe5ee', 0.75)), 10.6, 0.3, BENCH + 0.17)); const rail = mat('#2b3645', 0.6); for (const y of [5.75, -5.2]) G.add(at(rb(13.4, 1.15, 2.3, 0.2, rail), 10.6, y, -0.75));
+  const names = { cab: 'CABLE', l: 'LIVE', n: 'NEUTRAL', x10: 'LIVE × 10' }; for (const k in WAYS) { const p = word(names[k], 6, 1.4, '#ffffff', 92); p.scale.setScalar(0.52); G.add(at(p, WAYS[k], 5.75, 0.42)); }
+  const strand = (x, r, c) => { const a = cyl(r, 10.4, mat(c, 0.5)); G.add(at(a, x, 0.3, 0)); return a; }; strand(WAYS.cab, 0.42, '#8f9baa'); strand(WAYS.l, 0.24, DARK); strand(WAYS.n, 0.24, '#fbfbf7');
+  const blk = mat(DARK, 0.5); for (let i = 0; i < 10; i++) { const x = WAYS.x10 - 0.9 + i * 0.2, y0 = 0.9 - (i % 2) * 0.05; G.add(tube([[x, 5.2, 0], [x, WY, 0], [x, y0, 0], [x, y0 - 0.55, -0.75], [x, y0, -1.5], [x, 5.2, -1.5]], 0.075, i % 2 ? mat('#3f6190', 0.5) : blk)); }
+  G.add(at(rb(2.2, 0.3, 0.3, 0.08, mat('#f5b52e', 0.6)), WAYS.x10, 1.6, -1.45));
+  G.add(tube([[-2.3, -2.2, -1.6], [-1.6, -4.6, -1.7], [1.2, -5.3, -1.6], [4.2, -5.2, -1.2]], 0.24, mat('#8f9baa', 0.5)));
+  st.loads = {}; for (const k in LOADS) { const g = new THREE.Group(); LOADS[k](g, st); at(g, -2.3, 0.6, -0.55); const n = word(NAMES[k], 6, 1.2, '#14264a', 74); n.scale.setScalar(0.6); g.add(at(n, 0, 3.1, 0)); g.visible = false; G.add(g); st.loads[k] = g; }
+  const cm = clampMeter(); cm.g.rotation.x = -Math.PI / 6; cm.g.scale.setScalar(0.92); G.add(cm.g); st.cm = cm; st.place = null; const pos = V3(2.2, WY - 0.6, 0.6); cm.g.position.copy(pos); let last = null, wait = 0;
+  st.load = k => { for (const q in st.loads) st.loads[q].visible = q === k; }; st.put = p => { st.place = p; };
+  st.tick = (dt) => { const k = 1 - Math.exp(-6 * dt), to = st.place ? V3(WAYS[st.place], WY, 0) : V3(2.2, WY - 0.6, 0.6); if (last !== st.place) { last = st.place; wait = 0; } const d = Math.hypot(to.x - cm.g.position.x, to.y - cm.g.position.y); cm.g.position.x += (to.x - cm.g.position.x) * k; cm.g.position.y += (to.y - cm.g.position.y) * k; cm.g.position.z += (to.z + Math.min(3.2, d * 1.5) - cm.g.position.z) * (1 - Math.exp(-9 * dt)); const keep = cm.t.open; if (d > 0.5) cm.t.open = 1; cm.tick(k); cm.t.open = keep; if (st.hub) st.hub.rotation.z += dt * 9; };
+  st.home = () => { const to = st.place ? V3(WAYS[st.place], WY, 0) : V3(2.2, WY - 0.6, 0.6); cm.g.position.copy(to); cm.tick(1); };
+  const p = {}; for (const k in WAYS) p[k] = V3(WAYS[k], 1.4, 0.3); for (const k in WAYS) { const h = new THREE.Mesh(new THREE.BoxGeometry(2.9, 9.5, 1), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })); h.userData.pt = k; G.add(at(h, WAYS[k], 0.3, 0)); } return p;
+};
+/* ---- the field round a wire, and the iron ring that collects it ---- */
+BUILD.field = (G, st) => {
+  const cu = mat('#c98a3a', 0.35, 0.4), v = st.v = { field: 1, amp: 1, ring: 0, two: 0, turns: 0, gap: 0 }, s = { ...v }; const w1 = cyl(0.26, 11, cu), w2 = cyl(0.26, 11, mat('#9aa6b4', 0.4, 0.4)); G.add(w1, w2);
+  const loops = []; for (const [i, r] of [0.95, 1.65, 2.35, 3.05].entries()) { const m = new THREE.MeshBasicMaterial({ color: '#1f6fd0', transparent: true, opacity: 0.8 }), t = new THREE.Mesh(new THREE.TorusGeometry(r, 0.035, 8, 72), m); t.rotation.x = Math.PI / 2; G.add(t); const cones = []; for (let j = 0; j < 4; j++) { const c = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.36, 14), m); G.add(c); cones.push(c); } loops.push({ t, m, cones, r, i }); }
+  const iron = new THREE.Group(), im = mat('#5c6875', 0.45, 0.35); const L = ringArc(2.1, 0.6, 0.8, im, Math.PI / 2 + 0.01, Math.PI * 1.5 - 0.01), R = ringArc(2.1, 0.6, 0.8, im, -Math.PI / 2 + 0.01, Math.PI / 2 - 0.01); iron.add(L, R); for (let i = 0; i < 11; i++) { const a = Math.PI + (i - 5) * 0.115, t = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.075, 8, 24), cu); t.position.set(Math.cos(a) * 2.4, Math.sin(a) * 2.4, 0); t.lookAt(new THREE.Vector3(Math.cos(a) * 2.4 - Math.sin(a), Math.sin(a) * 2.4 + Math.cos(a), 0)); iron.add(t); } iron.rotation.x = Math.PI / 2; G.add(iron);
+  const pts = []; for (let i = 0; i <= 260; i++) { const u = i / 260 * 10, a = u * 2 * Math.PI, x = 1.75 + 1.75 * Math.cos(a + Math.PI), y = -1.75 * Math.sin(a + Math.PI) * 0.9; pts.push([x - 0.0, y, -0.9 + u * 0.19]); } const coil = tube(pts, 0.075, cu); coil.geometry.dispose(); coil.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => V3(...p))), 520, 0.075, 8); const cg = new THREE.Group(); cg.add(coil, tube([[0, -5.5, -0.9], [0, -2, -0.9], [0, 0, -0.9]], 0.075, cu), tube([[0, 0, 1.0], [0, 2, 1.0], [0, 5.5, 1.0]], 0.075, cu)); G.add(cg);
+  const qs = [1, -1].map(d => Array.from({ length: 9 }, (_, i) => { const q = new THREE.Mesh(new THREE.SphereGeometry(0.15, 12, 10), new THREE.MeshBasicMaterial({ color: '#f5b52e' })); G.add(q); return { q, i, d }; })).flat();
+  st.tick = (dt, clock) => { const k = 1 - Math.exp(-3 * dt); for (const q in v) s[q] += (v[q] - s[q]) * k; const off = s.two * 0.55; w1.position.x = -off; w2.position.x = off; w2.visible = s.two > 0.05; w2.scale.set(Math.max(0.01, s.two), 1, Math.max(0.01, s.two)); w1.visible = s.turns < 0.5; cg.visible = s.turns >= 0.5;
+    const f = Math.max(0, s.field * (1 - s.two)); for (const o of loops) { const a = Math.max(0, Math.min(1, f * s.amp * 1.25 - o.i * 0.16)); o.m.opacity = a * 0.85; o.t.visible = a > 0.03; o.cones.forEach((c, j) => { c.visible = a > 0.03; const an = j * Math.PI / 2 + clock * 0.5 * (1.4 - o.i * 0.2); c.position.set(Math.cos(an) * o.r, 0, -Math.sin(an) * o.r); c.rotation.set(Math.PI / 2, 0, 0); c.lookAt(c.position.x - Math.sin(an) * 5, 0, c.position.z - Math.cos(an) * 5); c.rotateX(Math.PI / 2); }); }
+    iron.visible = s.ring > 0.02; iron.position.y = (1 - s.ring) * 5; L.position.x = -s.gap * 0.55; R.position.x = s.gap * 0.55; for (const { q, i, d } of qs) { const on = s.turns < 0.5 && (d > 0 || s.two > 0.3); q.visible = on; const y = ((i / 9 + clock * 0.13 * d) % 1 + 1) % 1; q.position.set(d > 0 ? -off : off, -5.3 + y * 10.6, 0.27); } };
+  return {};
+};
+/* ---- a wall panel in a building, to walk up to ---- */
+BUILD.panel = (G, st) => {
+  const P = new THREE.Group(); P.rotation.x = Math.PI / 2; P.scale.setScalar(1.35); at(P, 11, 6, BENCH + 4); G.add(P); const tag = (t, x, y, z, k = 0.2, col = '#14264a') => { const p = word(t, 6, 1.2, col, 84); p.scale.setScalar(k); P.add(at(p, x, y, z)); };
+  G.add(at(rb(70, 0.4, 14, 0.05, mat('#e9eef3', 0.9)), 11, 6.9, BENCH + 7));
+  P.add(at(rb(3.3, 4.1, 0.5, 0.08, mat('#8b97a5', 0.5, 0.2)), 0, 0.1, -0.25), at(rb(3.0, 3.8, 0.1, 0.04, mat('#dde4ea', 0.7)), 0, 0.1, 0.03)); const door = at(rb(3.3, 4.1, 0.12, 0.05, mat('#a9b4c0', 0.5, 0.2)), -3.0, 0.1, 0.5); door.rotation.y = 0.55; P.add(door);
+  const blk = mat('#141b26', 0.5), wht = mat('#fbfbf7', 0.5), grn = mat('#2c7a33', 0.5), gry = mat('#6f7c8b', 0.55), hit = (k, pts, r = 0.17) => { const t = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => V3(...p)), false, 'centripetal'), 40, r, 8), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })); t.userData.pt = k; P.add(t); };
+  const spot = (k, x, y, z) => { st.spots[k] = V3(11 + x * 1.35, 6 - z * 1.35, BENCH + 4 + y * 1.35); }; st.spots = {};
+  [['LIGHTS', 'll', 1.05], ['PUMP', 'pl', 0.3], ['HEATER', 'hl', -0.45]].forEach(([t, k, y], i) => { P.add(at(rb(0.95, 0.5, 0.3, 0.05, blk), -0.45, y, 0.22), at(rb(0.2, 0.26, 0.14, 0.04, mat('#f4f5f7', 0.5)), -0.3, y, 0.42)); tag(t, -1.18, y, 0.1, 0.13); const x = 0.55 + i * 0.22, pts = [[0.05, y, 0.25], [x - 0.12, y, 0.3], [x, y - 0.14, 0.3], [x, -1.5, 0.25], [x - 0.1, -2.1, 0.1]]; P.add(tube(pts, 0.055, blk)); hit(k, pts.slice(0, 4), 0.1); spot(k, (0.05 + x) / 2 + 0.05, y, 0.32); });
+  tag('NEUTRAL', -0.75, -1.12, 0.1, 0.13); P.add(at(rb(1.3, 0.16, 0.16, 0.03, steel()), -0.7, -0.92, 0.16)); const wn = [[-0.25, -0.92, 0.22], [-0.05, -1.05, 0.3], [0.0, -1.5, 0.25], [0.1, -2.1, 0.1]]; P.add(tube(wn, 0.055, wht)); hit('n', wn, 0.13); spot('n', 0, -1.35, 0.3);
+  tag('GROUND', -0.75, -1.62, 0.1, 0.13); P.add(at(rb(1.3, 0.16, 0.16, 0.03, steel()), -0.7, -1.42, 0.16)); const wg = [[-0.25, -1.42, 0.22], [-0.22, -1.7, 0.28], [-0.15, -2.1, 0.1]]; P.add(tube(wg, 0.055, grn)); hit('g', wg, 0.13); spot('g', -0.22, -1.7, 0.3);
+  const cab = [[0.75, -1.95, 0.1], [0.8, -2.4, 0.2], [1.6, -2.75, 0.3], [2.6, -2.8, 0.4], [3.3, -2.75, 0.45]]; P.add(tube(cab, 0.13, gry)); hit('cab', cab, 0.24); spot('cab', 1.6, -2.7, 0.55); tag('PUMP CABLE', 1.7, -2.35, 0.35, 0.16);
+  const pu = new THREE.Group(); LOADS.pump(pu); pu.scale.setScalar(0.42); at(pu, 4.0, -2.75, 0.5); P.add(pu); tag('DANGER', 0, 1.85, 0.12, 0.2, '#b3261e'); return {};
+};
+/* ---- the cable bench: two testers, one pair of leads, one cable ---- */
+Object.assign(FRAMES, { cables: { c: [5.0, -0.3, 0], s: [20.4, 17.4], yaw: 0.02, pitch: 0.04 }, testers: { c: [-0.6, -0.3, 0], s: [9.5, 17.4], yaw: 0.1, pitch: 0.04 }, cut: { c: [0, 0, 0], s: [13.5, 7.5], yaw: 0.22, pitch: 0.3 }, cutnear: { c: [1.4, 0, 0], s: [7, 5.4], yaw: 0.15, pitch: 0.22 } });
+function tester(name, col, sock) {
+  const G = new THREE.Group(), dark = mat('#26313e', 0.6), d = new Display(), n = word(name, 7, 1.1, '#ffffff', 84); n.scale.setScalar(0.72);
+  G.add(at(rb(7.2, 7.6, 1.6, 0.5, mat(col, 0.5)), 0, 0, 0), at(n, 0, 3.05, 0.82), at(rb(6.2, 2.7, 0.14, 0.12, dark), 0, 1.15, 0.8), at(new THREE.Mesh(new THREE.PlaneGeometry(5.4, 2.36), new THREE.MeshStandardMaterial({ map: d.t, roughness: 0.4 })), 0, 1.15, 0.89));
+  for (const s of [-1, 1]) G.add(at(cyl(0.55, 0.2, dark, 'z'), 2.7, -1.9 + s * 0.72, 0.8), at(cyl(0.3, 0.22, mat(s > 0 ? '#c62f26' : '#0f151c', 0.5), 'z'), 2.7, -1.9 + s * 0.72, 0.81));
+  return { g: G, disp: d };
+}
+BUILD.cable = (G, st) => {
+  const T = st.T = { c: tester('CONTINUITY', '#2563a8'), i: tester('INSULATION', '#a63c1f') }; at(T.c.g, -0.7, 4.15, -1.2); at(T.i.g, -0.7, -4.35, -1.2); G.add(T.c.g, T.i.g);
+  T.c.g.add(at(rb(1.9, 0.95, 0.35, 0.15, mat('#f4f5f7', 0.5)), -2.1, -1.9, 0.85), at((() => { const w = word('ZERO', 3, 1.2, '#14264a', 90); w.scale.setScalar(0.55); return w; })(), -2.1, -1.9, 1.04));
+  const btn = at(cyl(0.72, 0.4, new THREE.MeshStandardMaterial({ color: '#e03a2c', emissive: '#ff2a10', emissiveIntensity: 0, roughness: 0.5 }), 'z'), -2.2, -2.5, 0.85); T.i.g.add(btn, at((() => { const w = word('TEST', 3, 1.2, '#ffffff', 90); w.scale.setScalar(0.42); return w; })(), -2.2, -1.45, 0.83)); const kn = new THREE.Group(); kn.add(cyl(0.6, 0.3, mat('#26313e', 0.6), 'z'), at(rb(0.12, 0.5, 0.08, 0.02, mat('#fff', 0.5)), 0, 0.3, 0.17)); at(kn, -0.35, -2.2, 0.85); T.i.g.add(kn);
+  for (const [k, y] of [['tc', 4.15], ['ti', -4.35]]) { const h = at(new THREE.Mesh(new THREE.BoxGeometry(7.2, 7.6, 1.8), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })), -0.7, y, -1.1); h.userData.pt = k; G.add(h); } st.spots = { tc: V3(-0.7, 4.15, -0.2), ti: V3(-0.7, -4.35, -0.2) };
+  const gry = mat('#8f9baa', 0.5), blk = mat(DARK, 0.5), wht = mat('#fbfbf7', 0.5), X = 11.4, Y = -0.3; G.add(at(rb(8.2, 16.6, 0.3, 0.3, mat('#dbe5ee', 0.75)), X, Y, BENCH + 0.17));
+  for (let i = 0; i < 5; i++) { const t = at(new THREE.Mesh(new THREE.TorusGeometry(2.5 + (i % 3) * 0.16, 0.26, 12, 60), gry), X, Y, BENCH + 0.55 + i * 0.24); t.castShadow = true; G.add(t); }
+  for (const s of [1, -1]) { G.add(tube([[X + s * 2.5, Y, -0.9], [X + s * 2.1, Y + s * 2.2, -0.8], [X, Y + s * 3.3, -0.8], [X, Y + s * 4.2, -0.8]], 0.3, gry)); [[-1, blk], [1, wht]].forEach(([q, m]) => { G.add(tube([[X + q * 0.12, Y + s * 4.1, -0.8], [X + q * 0.6, Y + s * 4.8, -0.8], [X + q * 1.5, Y + s * 5.4, -0.8], [X + q * 1.5, Y + s * 6.1, -0.8]], 0.17, m), at(cyl(0.09, 1, mat('#c98a3a', 0.35, 0.5)), X + q * 1.5, Y + s * 6.5, -0.8)); }); }
+  st.names = {}; for (const k of ['A', 'B', 'C', 'New']) { const w = word(k === 'New' ? 'NEW' : k, 3, 1.6, '#14264a', k === 'New' ? 90 : 130); G.add(at(w, X, Y, BENCH + 0.4)); w.visible = false; st.names[k] = w; } st.cable = k => { for (const q in st.names) st.names[q].visible = q === k; };
+  const p = {}; for (const [k, q, s] of [['L1', -1, 1], ['N1', 1, 1], ['L2', -1, -1], ['N2', 1, -1]]) p[k] = V3(X + q * 1.5, Y + s * 6.85, -0.75);
+  const TH = { L1: -1.42, N1: -0.72, L2: -1.72, N2: -2.42 }, lead = [new Lead('#c62f26', 'red'), new Lead('#26313e', 'black')], cur = [V3(6, 1.5, 0.4), V3(6.6, -1.2, 0.4)]; lead.forEach(l => { l.probe.scale.set(0.66, 0.52, 0.66); l.plug.rotation.z = Math.PI / 2; l.plug.scale.setScalar(0.8); G.add(l.g); });
+  const wire = (l, i) => { const p = l.plug.position, a = l.probe.position.clone().add(V3(0, -8.1 * 0.52, 0).applyAxisAngle(V3(0, 0, 1), l.probe.rotation.z)), b = l.probe.position.clone().add(V3(0, -9.6 * 0.52, 0).applyAxisAngle(V3(0, 0, 1), l.probe.rotation.z)), key = [p.y, a.x, a.y, b.y].map(n => n.toFixed(2)).join(); if (key === l.key) return; l.key = key; const s = V3(p.x + 1.15, p.y, p.z + 1.2), s2 = V3(p.x + 1.9, p.y, p.z + 0.9 + i * 0.3), m = V3(Math.max(s2.x + 0.5, (s2.x + b.x) / 2), (s2.y + b.y) / 2, 0.2 + i * 0.35); l.cable.geometry.dispose(); l.cable.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([s, s2, m, b, a], false, 'centripetal'), 48, 0.15, 10); };
+  Object.assign(st, { tool: 'c', a: null, b: null, short: false, hv: 0, volt: 1 }); let snap = false; st.home = () => { snap = true; };
+  st.tick = dt => {
+    const k = snap ? 1 : 1 - Math.exp(-5.5 * dt); snap = false; const o = st.tool === 'c' ? 4.15 : -4.35; kn.rotation.z = [0.8, 0, -0.8][st.volt]; btn.material.emissiveIntensity += ((st.hv ? 1.4 : 0) - btn.material.emissiveIntensity) * k;
+    lead.forEach((l, i) => { const s = i ? -1 : 1, q = i ? st.b : st.a; l.plug.position.lerp(V3(2.0, o - 1.9 + s * 0.72, -0.35), k); const to = st.short ? V3(6.6, -0.3, 0.6) : q ? p[q] : i ? V3(6.5, -2.6, 0.4) : V3(5.4, -2.2, 0.4), z = st.short ? (i ? -0.45 : -2.7) : q ? TH[q] : -3.0; cur[i].lerp(to, k); l.probe.position.copy(cur[i]); l.probe.rotation.z += (z - l.probe.rotation.z) * k; l.probe.rotation.x += (0 - l.probe.rotation.x) * k; wire(l, i); });
+  }; return p;
+};
+/* ---- inside a cable: copper, cover, a break and a crack ---- */
+BUILD.cutaway = (G, st) => {
+  const cu = mat('#c98a3a', 0.35, 0.45), v = st.v = { brk: 0, crack: 0, leak: 0, run: 1 }, s = { ...v }, glass = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.25, transparent: true, opacity: 0.34, side: THREE.DoubleSide, depthWrite: false }), Y = 1.1;
+  const h1 = at(cyl(0.42, 8.4, cu, 'x'), -2.8, Y, 0), h2 = at(cyl(0.42, 5.6, cu, 'x'), 4.2, Y, 0); G.add(h1, h2, at(cyl(0.42, 14, cu, 'x'), 0, -Y, 0)); for (const [y, c] of [[Y, '#2b3645'], [-Y, '#8fa9c4']]) { const t = new THREE.Mesh(new THREE.CylinderGeometry(0.88, 0.88, 12, 40, 1, true), glass(c)); t.rotation.z = Math.PI / 2; G.add(at(t, 0, y, 0)); }
+  const burn = new THREE.Group(), bm = mat('#5b2410', 0.9); for (let i = 0; i < 9; i++) { const b = new THREE.Mesh(new THREE.IcosahedronGeometry(0.16 + (i % 3) * 0.05, 0), bm); b.position.set(1.4 + Math.sin(i * 2.4) * 0.32, -0.42 + i * 0.105, 0.55 + Math.cos(i * 1.7) * 0.18); burn.add(b); } G.add(burn);
+  const Q = (c, r) => new THREE.Mesh(new THREE.SphereGeometry(r, 12, 10), new THREE.MeshBasicMaterial({ color: c })), run = Array.from({ length: 12 }, () => Q('#f5b52e', 0.17)), back = Array.from({ length: 12 }, () => Q('#f5b52e', 0.17)), leak = Array.from({ length: 6 }, () => Q('#ff4a1a', 0.15)); G.add(...run, ...back, ...leak);
+  st.tick = (dt, t) => { const k = 1 - Math.exp(-3.5 * dt); for (const q in v) s[q] += (v[q] - s[q]) * k; h1.position.x = -2.8 - s.brk * 0.35; h2.position.x = 4.2 + s.brk * 0.35; burn.scale.setScalar(Math.max(0.01, s.crack)); burn.visible = s.crack > 0.05; burn.position.set(1.4 * (1 - Math.max(0.01, s.crack)), 0, 0);
+    run.forEach((q, i) => { q.visible = s.run > 0.5; const u = (i / 12 + (s.brk > 0.4 ? 0 : t * 0.09)) % 1; q.position.set(-6.8 + u * (s.brk > 0.4 ? 7.6 : 13.6), Y, 0.5); }); back.forEach((q, i) => { q.visible = s.run > 0.5 && s.brk < 0.4; const u = (i / 12 + t * 0.09) % 1; q.position.set(6.8 - u * 13.6, -Y, 0.5); }); leak.forEach((q, i) => { q.visible = s.leak > 0.06 && i < 1 + s.leak * 5; const u = (i / 6 + t * (0.25 + s.leak * 0.5)) % 1; q.position.set(1.4 + Math.sin(u * 9 + i) * 0.14, 0.7 - u * 1.4, 0.78); }); };
+  return {};
+};

@@ -1,0 +1,3 @@
+// The beeper of a tester: one short tone, and the word on screen for people who learn without sound.
+let ac = null;
+export function beep(on = true, ms = 420) { if (!on) return; try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume?.(); const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime; o.frequency.value = 2100; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.12, t + 0.02); g.gain.setValueAtTime(0.12, t + ms / 1000 - 0.03); g.gain.linearRampToValueAtTime(0, t + ms / 1000); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + ms / 1000); } catch { /* no sound here: the screen shows it */ } }
