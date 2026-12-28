@@ -33,12 +33,12 @@
       m.g('side', s);
     }
     function spots() { var ks = FA.filter(function (x) { return ph === 1 || x.k !== 'stat'; }).map(function (x) { return x.k; }), dn = ph === 1 ? Object.keys(seen) : Object.keys(set).filter(function (k) { return set[k]; }); if (api) { api.show(ks, dn); api.say('PMV ' + (p() > 0 ? '+' : '') + f(p(), 1) + ', ' + feel(p())); } else if (flat) still(ks, dn); }
-    function hint() { if (won) return; if (ph === 1) { var x = FA.filter(function (q) { return seen[q.k] === undefined; })[0]; ctx.hint('Look around. Tap ' + x.n.toLowerCase() + '.'); if (api) api.look(x.k); } else ctx.hint('Change the room until PMV is near zero.'); }
+    function hint() { if (won) return; if (ph === 1) { var x = FA.filter(function (q) { return seen[q.k] === undefined; })[0]; ctx.hint('Look around. Tap ' + x.n.toLowerCase() + '.'); if (api) api.look(x.k); } else ctx.hint('Tap the blue labels until PMV is near zero.'); }
     function pick(k) {
       if (APP.voLocked() || won) return; var x = FA.filter(function (q) { return q.k === k; })[0];
       if (ph === 1) {
         set = {}; var b = p(); set[k] = 1; cur = k; var d = p() - b; seen[k] = d; var all = Object.keys(seen).length === 6;
-        side([d > 0 ? 'warn' : 'ok', x.on, all ? 'Now use all six together.' : (d > 0 ? 'More activity makes the body warmer. ' : '') + 'PMV went from ' + f(b, 2) + ' to ' + f(p(), 2) + '.']); spots();
+        side([d > 0 ? 'warn' : 'ok', x.on, all ? 'Now use them together.' : (d > 0 ? 'More activity makes the body warmer. ' : '') + 'PMV went from ' + f(b, 2) + ' to ' + f(p(), 2) + '.']); spots();
         if (all) { m.c('go', U.B(962, 464, 282, 40, 'Make it comfortable', { k: 'pri', z: 16, cue: 'make it comfortable' })); m.g('side2', ''); ctx.hint('Select Make it comfortable.'); } else hint(); return;
       }
       set[k] = !set[k]; var v = p();

@@ -75,12 +75,26 @@
     }
     placeCue();
   }
+  /* put the cue where it covers no words and no other button */
+  function freeSide(r, st, k) {
+    var w = (cueEl.offsetWidth || 120) + 4, h = (cueEl.offsetHeight || 32) + 2, L = (r.left - st.left) / k, X = (r.right - st.left) / k, t = (r.top - st.top) / k, b = (r.bottom - st.top) / k, cx = Math.max(70, Math.min(1210, (L + X) / 2)), cy = (t + b) / 2;
+    var P = { above: [cx - w / 2, t - h - 12], below: [cx - w / 2, b + 12], side: [X + 16, cy - h / 2], left: [L - 12 - w, cy - h / 2] }, box = [];
+    Array.prototype.forEach.call(cueTarget.closest('.scene,#content').querySelectorAll('text,button,input,textarea,.tag3d'), function (e) { if (e === cueTarget || cueTarget.contains(e) || e.closest('.sr-only,[hidden]')) return; var q = e.getBoundingClientRect(); if (q.width) box.push([(q.left - st.left) / k, (q.top - st.top) / k, (q.right - st.left) / k, (q.bottom - st.top) / k]); });
+    var best = 'above', bs = 1e9, now = cueTarget._cp;
+    ['above', 'below', 'side', 'left'].forEach(function (n) {
+      var p = P[n], z = n === now ? 0 : 30; if (p[1] < 62 || p[1] + h > 642 || p[0] < 4 || p[0] + w > (n === 'side' ? 1240 : 1276)) z += 5000;
+      box.forEach(function (q) { var ox = Math.min(p[0] + w, q[2]) - Math.max(p[0], q[0]), oy = Math.min(p[1] + h, q[3]) - Math.max(p[1], q[1]); if (ox > 0 && oy > 0) z += ox * oy; });
+      if (z < bs) { bs = z; best = n; }
+    });
+    return (cueTarget._cp = best);
+  }
   function placeCue() {
     if (!cueEl) { cueEl = document.createElement('div'); cueEl.id = 'tap-cue'; cueEl.setAttribute('aria-hidden', 'true'); cueEl.hidden = true; cueEl.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M9 11.24V7.5a2.5 2.5 0 0 1 5 0v3.74a4.5 4.5 0 0 0 5.5 4.38l.5-.12V18a4 4 0 0 1-4 4h-3.6a4 4 0 0 1-3.2-1.6L5 15.9l1.2-1.2a1.6 1.6 0 0 1 2.2 0L9 15.3z"/></svg><span></span>'; $('stage').appendChild(cueEl); }
     if (!cueTarget || voLocked || !cueVisible(cueTarget) || ($('menu') && !$('menu').hidden) || ($('resume') && !$('resume').hidden)) { cueEl.hidden = true; return; }
     var st = $('stage').getBoundingClientRect(), r = cueTarget.getBoundingClientRect(), k = window.STAGE_SCALE || 1;
     var x = (r.left + r.width / 2 - st.left) / k, top = (r.top - st.top) / k, pos = cueTarget.dataset.cuePos, rgt = (r.right - st.left) / k;
-    var side = pos === 'side' && rgt + 190 <= 1275, left = pos === 'left', inn = pos === 'in', below = !side && !left && !inn && (pos === 'below' || top < 120 || cueTarget.type === 'range');
+    if (!pos && cueTarget !== $('b-next') && cueTarget.type !== 'range' && !cueTarget.classList.contains('cue-anchor')) pos = freeSide(r, st, k);
+    var side = pos === 'side' && rgt + 190 <= 1275, left = pos === 'left', inn = pos === 'in', below = !side && !left && !inn && (pos === 'below' || (pos !== 'above' && top < 120) || cueTarget.type === 'range');
     cueEl.querySelector('span').textContent = cueTarget.dataset.cueLabel || (cueTarget === $('b-next') ? 'Click ' + ($('b-next').textContent.replace(/[^A-Za-z ]/g,'').trim() || 'Next') : cueTarget.type === 'range' ? 'Drag the dot' : 'Click here');
     cueEl.classList.toggle('below', below); cueEl.classList.toggle('side', side); cueEl.classList.toggle('left', left); cueEl.classList.toggle('in', inn);
     cueEl.style.left = (side ? rgt : left ? (r.left - st.left) / k : Math.max(70, Math.min(1210, x))) + 'px';
