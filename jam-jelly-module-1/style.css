@@ -117,3 +117,4 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .sm .map{padding:0 8px}.sm .cov{width:430px;padding:14px 22px}.sm .cov h1{font-size:27px;margin:2px 0 5px}.sm .cov p{margin-bottom:8px}.sm .cov .rv{margin:0 0 10px}
 .bv .bn .btn{white-space:nowrap;margin:0 5px}.port .bv .bn span{min-width:66px;font-size:15px}.port .bv .bn .btn{margin:0 3px;padding:0 11px}
 .sm .cov{width:470px}
+.mc{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}.mc img{flex:none}.port .mc{flex-direction:row}
