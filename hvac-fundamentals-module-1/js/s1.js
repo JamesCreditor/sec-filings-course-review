@@ -191,7 +191,7 @@
       m.g('tab', U.card(788, 208, 480, 152) + K.table(796, 214, cw, 30, hd, [0, 1, 2].map(function (r) { var q = rows[r]; return [FN[r + 1]].concat(IN.map(function (i, j) { var v = q ? q[j] : r === sp ? cur[i.k] : null; return v === null || v === undefined ? '' : f(v, i.lcd === 1 ? 1 : 0); })); }), { hh: 8, hz: 12, z: 13, hi: sp }));
     }
     function trend() { m.g('tr', U.card(788, 366, 480, 74) + [['Low gauge', 'lo', 100, 620, C.lo], ['High gauge', 'hi', 500, 1100, C.hi], ['Air out', 'aout', 12, 28, COLD]].map(function (a, i) { var x = 798 + i * 156; return T(x, 370, 148, a[0], { z: 12, f: 'i6', c: C.mute }) + K.trend(x, 388, 148, 46, H[a[1]], a[2], a[3], a[4], 120); }).join('')); }
-    function note() { var q = msg || (sel ? ['tip', 'Read and type', sel.dial ? 'Each small mark is ' + sel.dial[2] + ' kPa. Read between the marks.' : 'Type the number you see.'] : ['tip', 'Fan speed: ' + FN[sp + 1], 'Wait until all three trend lines are flat.']); m.g('msg', K.note(788, 446, 476, 70, q[0], q[1], q[2])); }
+    function note() { var q = msg || (sel ? ['tip', 'Read and type', sel.dial ? 'Each small mark is ' + sel.dial[2] + ' kPa. Read between the marks.' : 'Type the number you see.'] : rows.every(Boolean) ? ['ok', 'Readings complete', 'The next screen uses these numbers.'] : ['tip', 'Fan speed: ' + FN[sp + 1], 'Wait until all three trend lines are flat.']); m.g('msg', K.note(788, 446, 476, 70, q[0], q[1], q[2])); }
     function zoomLive() {
       if (!sel) { m.g('zoom', ''); return; }
       if (sel.dial) m.g('zoom', U.needle(890, 104, 84, s[sel.k], sel.dial[0])); else m.g('zoom', U.lcd(890, 104, 164, 76, f(s[sel.k], sel.lcd), 40));
