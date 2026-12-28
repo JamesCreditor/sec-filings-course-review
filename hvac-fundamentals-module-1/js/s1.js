@@ -94,7 +94,7 @@
       if (k > nx || APP.voLocked()) return; cur = k; if (api) { api.select(k); } var first = k === nx; if (first) { nx++; if (api) { api.upTo(Math.min(nx, 3)); } } if (api && api.setNext) api.setNext(nx < 4 ? nx : -1); side(); if (!api) flat();
       ctx.hint('Listen first.'); ctx.say('w3d_' + (k + 1)).then(function () { if (!ctx.is()) return; if (nx < 4) ctx.hint('Tap stop ' + (nx + 1) + ', the ' + ST[nx][0].toLowerCase() + '.'); else { tools(); ctx.done(); } });
     }
-    function flat() { m.g('flat', U.img(16, 6, 906, 510, A + 'glass.jpg', 14) + (cur >= 0 ? (function () { var a = [[50, 80], [78.4, 41], [50, 16], [21.6, 41]][cur], x = 16 + 9.06 * a[0], y = 6 + (612 * a[1] / 100 - 51); return '<circle cx="' + x + '" cy="' + y + '" r="66" fill="none" stroke="#fff" stroke-width="9"/><circle class="ringp" cx="' + x + '" cy="' + y + '" r="66" fill="none" stroke="' + ST[cur][1] + '" stroke-width="5"/>'; })() : '')); }
+    function flat() { var g = R(16, 6, 906, 510, C.soft, { r: 14 }) + U.img(91, 6, 756, 510, A + 'trainer.jpg', 0); if (cur >= 0) { var a = [[50, 80], [78.4, 41], [50, 16], [21.6, 41]][cur], x = 91 + 7.56 * a[0], y = 6 + 5.1 * a[1]; g += '<circle cx="' + x + '" cy="' + y + '" r="60" fill="none" stroke="#fff" stroke-width="9"/><circle class="ringp" cx="' + x + '" cy="' + y + '" r="60" fill="none" stroke="' + ST[cur][1] + '" stroke-width="5"/>'; } g += R(159, 478, 620, 32, '#fff', { r: 16 }) + T(469, 484, 600, 'This device cannot show 3D. The lab trainer has the same four parts.', { z: 15, f: 'i6', c: C.mute, a: 'middle', max: 1 }); m.g('flat', g); }
     function tools() { if (!api) return; m.c('tl', U.B(30, 458, 120, 44, 'X-ray', { k: 'white', id: 'tx', z: 15 }) + U.B(158, 458, 130, 44, 'Reset view', { k: 'white', id: 'th', z: 15 }) + '<span id="vrs"></span>'); api.xrSupported().then(function (ok) { if (ok && ctx.is()) { m.q('#vrs').innerHTML = U.B(296, 458, 120, 44, 'Enter VR', { k: 'pri', id: 'tv', z: 15 }); } }).catch(function () {}); }
     m.c('st', ''); m.c('tl', ''); side(); m.on('st', 'click', 'button', function (b) { pick(+b.dataset.v); });
     var xr = false; m.on('tl', 'click', 'button', function (b) { if (b.id === 'tx') { xr = !xr; api.setXray(xr); b.classList.toggle('on', xr); } if (b.id === 'th') api.home(); if (b.id === 'tv') { if (api.inVR()) api.exitVR(); else api.enterVR().catch(function () { ctx.toast('VR could not start on this device. The 3D view works here.'); }); } });
@@ -113,26 +113,26 @@
   /* ---------- AR screen shared by 1.1 and 1.3: find the part ---------- */
   K.ar = function (o) {
     K.add({ id: o.id, g: o.g, title: o.title, render: function (ctx) {
-      var m = U.mount(ctx), k = 0, flat = false, last = null, ready = false;
+      var m = U.mount(ctx), k = 0, flat = false, gl = false; try { var cv = document.createElement('canvas'); gl = !!(cv.getContext('webgl2') || cv.getContext('webgl')); } catch (e) {}
       m.g('bg', U.card(12, 2, 876, 518)); m.m('<div class="mvb" style="' + U.box(16, 6, 868, 510) + '"></div>'); var box = m.q('.mvb');
       function side(msg) {
         var s = U.card(900, 2, 368, 518) + T(922, 18, 324, 'EXPLORE IT IN AR', { z: 13, f: 'i7', c: C.acc }) + T(922, 38, 324, o.head, { z: 21, f: 'j8', lh: 27 });
         if (k < o.qs.length) s += R(914, 104, 340, 176, C.soft, { r: 14, s: C.acc }) + T(934, 118, 300, 'Question ' + (k + 1) + ' of ' + o.qs.length, { z: 14, f: 'i7', c: C.acc }) + T(934, 142, 300, o.qs[k].q, { z: 19, f: 'j7', lh: 27, max: 5 });
         else s += U.tick(1084, 160, 34) + T(922, 210, 324, 'You found every part', { z: 20, f: 'j7', a: 'middle' });
         if (msg) s += K.note(914, 292, 340, 128, msg[0], msg[1], msg[2]);
-        s += T(922, 436, 324, 'On a phone, select View on my table. On a computer, drag to turn the model.', { z: 15, c: C.mute, lh: 21 }); m.g('side', s);
+        s += T(922, 436, 324, flat && !gl ? 'This device shows a picture. A phone or a newer computer shows the model in 3D.' : 'On a phone, select View on my table. On a computer, drag to turn the model.', { z: 15, c: C.mute, lh: 21 }); m.g('side', s);
       }
       function tap(i) { if (APP.voLocked() || k >= o.qs.length) return; var q = o.qs[k]; if (q.a === i) { k++; side(['ok', 'Yes, the ' + o.parts[i].n.toLowerCase(), q.y]); if (k < o.qs.length) ctx.hint('Answer question ' + (k + 1) + '. Tap a part.'); else ctx.done(); } else side(['bad', 'That is the ' + o.parts[i].n.toLowerCase(), o.parts[i].d]); paint(); }
-      function hot(i, st) { return '<button type="button" class="ptb" data-v="' + i + '" data-cue="tap a part" data-cue-label="Tap a part" ' + st + ' aria-label="Part ' + String.fromCharCode(65 + i) + '">' + String.fromCharCode(65 + i) + '</button>'; }
+      function hot(i, st) { return '<button type="button" class="ptb" data-v="' + i + '" ' + st + ' aria-label="Part ' + String.fromCharCode(65 + i) + '">' + String.fromCharCode(65 + i) + '</button>'; }
+      var CUE = '<span class="cue-anchor" style="top:44px" data-cue="tap a part" data-cue-label="Tap a part" data-cue-pos="in"></span>';
       function paint() {}
-      function still() { flat = true; box.innerHTML = '<img alt="' + U.esc(o.alt) + '" src="' + A + o.img + '" style="width:868px;height:510px;object-fit:cover;border-radius:14px">' + o.parts.map(function (p, i) { return hot(i, 'style="position:absolute;left:' + p.xy[0] + '%;top:' + p.xy[1] + '%"'); }).join(''); }
+      function still() { flat = true; box.innerHTML = '<img alt="' + U.esc(o.alt) + '" src="' + A + o.img + '" style="width:868px;height:510px;object-fit:cover;border-radius:14px">' + o.parts.map(function (p, i) { return hot(i, 'style="position:absolute;left:' + p.xy[0] + '%;top:' + p.xy[1] + '%"'); }).join('') + CUE; }
       box.addEventListener('click', function (e) { var b = e.target.closest('.ptb'); if (b) { e.stopPropagation(); tap(+b.dataset.v); } });
-      side(); still(); ctx.hint('Listen first.');
-      var ok = false; try { var cv = document.createElement('canvas'); ok = !!(cv.getContext('webgl2') || cv.getContext('webgl')); } catch (e) {}
-      if (ok) import(new URL('vendor/model-viewer.min.js', document.baseURI).href).then(function () { return customElements.whenDefined('model-viewer'); }).then(function () {
+      still(); side(); ctx.hint('Listen first.');
+      if (gl) import(new URL('vendor/model-viewer.min.js', document.baseURI).href).then(function () { return customElements.whenDefined('model-viewer'); }).then(function () {
         if (!ctx.is()) return; var mv = document.createElement('div');
         mv.innerHTML = '<model-viewer src="' + A + o.glb + '" poster="' + A + o.img + '" alt="' + U.esc(o.alt) + '" camera-controls touch-action="none" ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" shadow-intensity="0.8" exposure="1" environment-image="neutral" camera-orbit="' + o.orbit + '" min-camera-orbit="-80deg 40deg auto" max-camera-orbit="80deg 100deg auto" style="width:868px;height:510px;border-radius:14px;background:#e8eef6">' + o.parts.map(function (p, i) { return hot(i, 'slot="hotspot-' + (i + 1) + '" data-position="' + p.p.join(' ') + '" data-normal="0 0 1"'); }).join('') + '<button slot="ar-button" class="ab pri arb">View on my table</button></model-viewer>';
-        var v = mv.firstChild; v.addEventListener('load', function () { if (!ctx.is()) return; }); v.addEventListener('error', function () { if (ctx.is()) still(); }); box.innerHTML = ''; box.appendChild(v); flat = false;
+        var v = mv.firstChild; v.addEventListener('load', function () { if (!ctx.is()) return; }); v.addEventListener('error', function () { if (ctx.is()) still(); }); box.innerHTML = CUE; box.appendChild(v); flat = false;
         setTimeout(function () { if (v.canActivateAR === false) { var b = v.querySelector('.arb'); if (b) b.hidden = true; } }, 1500);
       }).catch(function () {});
       ctx.say(o.vo).then(function () { if (ctx.is()) ctx.hint('Answer question 1. Tap a part.'); });
@@ -197,14 +197,14 @@
       if (sel.dial) m.g('zoom', U.needle(890, 104, 84, s[sel.k], sel.dial[0])); else m.g('zoom', U.lcd(890, 104, 164, 76, f(s[sel.k], sel.lcd), 40));
     }
     function zoom() {
-      m.g('zb', U.card(788, 2, 480, 200) + (!sel ? T(812, 84, 432, 'Tap an instrument on the picture to look at it closely.', { z: 18, f: 'j7', a: 'middle', c: C.mute, lh: 26 }) : (sel.dial ? U.dial(890, 104, 84, null, sel.dial[0], sel.dial[1], sel.dial[2], sel.dial[3], sel.dial[4]) : R(800, 56, 180, 96, '#5c6b7c', { r: 12 })) + T(996, 24, 256, sel.n, { z: 19, f: 'j7', lh: 25, max: 2 }) + T(1124, 110, 120, sel.u, { z: 16, c: C.mute })));
+      m.g('zb', U.card(788, 2, 480, 200) + (!sel ? T(812, 84, 432, rows.every(Boolean) ? 'All three rows are complete.' : rows[sp] ? 'Turn the fan knob on the picture.' : 'Tap an instrument on the picture to look at it closely.', { z: 18, f: 'j7', a: 'middle', c: C.mute, lh: 26 }) : (sel.dial ? U.dial(890, 104, 84, null, sel.dial[0], sel.dial[1], sel.dial[2], sel.dial[3], sel.dial[4]) : R(800, 56, 180, 96, '#5c6b7c', { r: 12 })) + T(996, 24, 256, sel.n, { z: 19, f: 'j7', lh: 25, max: 2 }) + T(1124, 110, 120, sel.u, { z: 16, c: C.mute })));
       m.c('zi', sel ? U.I(996, 98, 118, 44, { id: 'ri', aria: sel.n }) + U.B(996, 148, 118, 42, 'Record', { k: 'pri', id: 'rb', z: 16, cue: 'record' }) : ''); zoomLive(); var i = m.q('#ri'); if (i && !APP.voLocked()) i.focus();
     }
     function hint() {
       if (rows.every(Boolean)) return ctx.done('Select Next to calculate.');
       if (rows[sp]) return ctx.hint('Turn the fan knob to ' + FN[(sp + 1) % 3 + 1] + '.');
       if (sel) return ctx.hint('Type the reading, then select Record.');
-      var nd = need(); ctx.hint('When the lines are flat, read the ' + nd[0].n.split(',')[0].toLowerCase() + '.');
+      var nd = need(); ctx.hint('When the lines are flat, read the ' + nd[0].n.split(',')[0].replace(/^[A-Z](?=[a-z])/, function (c) { return c.toLowerCase(); }) + '.');
     }
     function all() { hots(); table(); zoom(); note(); hint(); }
     function record() {
