@@ -427,3 +427,7 @@ input[type=range].tap-here{border-radius:999px}
 
 #tap-cue.in{transform:translate(-50%,-50%);animation:none}
 #tap-cue.in::after{display:none}
+
+/* upright phone: the picture is small, so ask for the wide way in the empty space under it */
+.turn-phone{position:absolute;left:60px;right:60px;top:800px;margin:0;text-align:center;font-size:46px;line-height:1.3;font-weight:700;color:#1d4ed8;pointer-events:none}
+.turn-phone[hidden]{display:none}

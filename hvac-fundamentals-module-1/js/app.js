@@ -115,6 +115,7 @@
     var H = Math.min(Math.max(720, Math.floor(h / k)), 1280);
     window.STAGE_SCALE = k;
     el.style.height = H + 'px';
+    $('turn-phone').hidden = !(H >= 1100 && w < 700);
     el.style.transform = 'scale(' + k + ')';
     el.style.left = Math.max(0, (w - 1280 * k) / 2) + 'px';
     el.style.top = Math.max(0, (h - H * k) / 2) + 'px';
