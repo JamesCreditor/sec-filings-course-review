@@ -1,5 +1,6 @@
 // The 3D bench: camera, light, meter, leads, the things you measure. Everything moves by easing towards a target.
 import * as THREE from 'three';
+import { FlatRenderer } from './flat.js';
 import { RoundedBoxGeometry } from './lib/RoundedBoxGeometry.js';
 import { buildMeter, Lead, Display, POS, SOCK, SOCK_Y, DIAL_Y, LABEL_R, FACE_Z, angleOf, mat } from './meter.js';
 
@@ -97,7 +98,7 @@ function series(G, thing) {
 /* ---------- the stage ---------- */
 export class Stage {
   constructor(canvas) {
-    this.canvas = canvas; const r = this.r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    this.canvas = canvas; let r; try { r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch { r = new FlatRenderer(canvas); } this.r = r;
     r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); r.setClearColor(0, 0);
     this.scene = new THREE.Scene(); this.cam = new THREE.PerspectiveCamera(26, 1, 1, 200);
     this.scene.add(new THREE.HemisphereLight('#ffffff', '#c3cedb', 2.1));
