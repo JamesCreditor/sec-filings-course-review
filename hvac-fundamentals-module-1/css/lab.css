@@ -14,8 +14,10 @@
 .ab.line{border-color:var(--acc);color:var(--acc)}
 .ab.tab.seen,.ab.step.seen{background:var(--ok-soft);border-color:var(--ok)}
 .ab.on,.ab.tab.on,.ab.step.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.ab.on:hover:not(:disabled){background:#1e40af;border-color:#1e40af}
 .ab.good{background:var(--ok-soft);border-color:var(--ok)}
 .ab.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.ab.good:disabled,.ab.wrong:disabled{opacity:1}
 .ab.lft{justify-content:flex-start;text-align:left;padding-left:16px}
 .hotb{position:absolute;border:2.5px solid transparent;border-radius:14px;background:transparent;cursor:pointer;padding:0;transition:border-color .25s,background .25s}
 .hotb:hover{border-color:var(--acc);background:rgba(29,78,216,.08)}

@@ -5,14 +5,14 @@
   var KL = 'LAB 3 · RUNNING AIR CONDITIONER', LO = MD.lab3.loads, SETS = LO.map(function (t) { return t + ' °C'; });
 
   K.film({ id: 't3_see', g: G, gt: GT, title: 'See it: the refrigerant boils', k: 'SEE IT', head: 'Inside the evaporator pipe', vo: 't3_see', src: A + 'boil', alt: 'View through a clear evaporator pipe. Blue liquid enters on the left, boils with many bubbles, and is all vapour on the right.', h: 72,
-    steps: [{ s: 0, t: 'A clear pipe', d: 'We look inside the evaporator.', c: C.acc }, { s: 1, t: 'Liquid in', d: 'Cold liquid comes in here.', c: COLD, at: [7, 47, 118, 210] }, { s: 2, t: 'It boils', d: 'Room heat makes bubbles.', c: C.warm, at: [40, 48, 420, 210] }, { s: 3, t: 'Same temperature', d: 'It stays almost the same while it boils.', c: C.acc, at: [40, 48, 420, 210] }, { s: 4, t: 'Last drop', d: 'All the liquid is gone.', c: C.hot, at: [88, 58, 130, 120] }, { s: 5, t: 'Superheat', d: 'Only now does the vapour warm up.', c: C.hot, at: [95, 46, 86, 210] }] });
+    steps: [{ s: 0, t: 'A clear pipe', d: 'We look inside the evaporator.', c: C.acc }, { s: 1, t: 'Liquid in', d: 'Cold liquid comes in here.', c: COLD, at: [7, 47, 118, 210] }, { s: 2, t: 'It boils', d: 'Room heat makes bubbles.', c: C.warm, at: [40, 48, 420, 210] }, { s: 3, t: 'Same temperature', d: 'It hardly changes during boiling.', c: C.acc, at: [40, 48, 420, 210] }, { s: 4, t: 'Last drop', d: 'All the liquid is gone.', c: C.hot, at: [88, 58, 130, 120] }, { s: 5, t: 'Superheat', d: 'Only now does the vapour warm up.', c: C.hot, at: [95, 46, 86, 210] }] });
 
   /* ---------- Explore: five refrigerants side by side ---------- */
   var RF = window.REFS = [
     { n: 'R-22', s: 'A1', g: 1810, p: 1534, c: '#64748b', t: 'It cools well, but it harms the ozone layer. New equipment does not use it.' },
     { n: 'R-410A', s: 'A1', g: 2088, p: 2419, c: '#db2777', t: 'It does not burn, but it warms the climate more than the other four. Many split units use it.' },
     { n: 'R-32', s: 'A2L', g: 675, p: 2478, c: '#2563eb', t: 'About one third of the climate effect of R-410A. It is hard to light, but it can burn.' },
-    { n: 'R-454B', s: 'A2L', g: 490, p: 2313, c: '#0891b2', t: 'A blend that contains R-32. It is made for new units in place of R-410A.' },
+    { n: 'R-454B', s: 'A2L', g: 465, p: 2313, c: '#0891b2', t: 'A blend that contains R-32. It is made for new units in place of R-410A.' },
     { n: 'R-290', s: 'A3', g: 3, p: 1369, c: '#15803d', t: 'This is propane. Almost no climate effect, but it burns easily. The charge must be small.' }];
   K.add({ id: 't3_ref', g: G, title: 'Explore it: compare five refrigerants', render: function (ctx) {
     var m = U.mount(ctx), seen = {}, cur = -1, an = 0, tm = null, ORD = [];
@@ -53,7 +53,7 @@
     all: function (s, o) {
       o = o || {}; var a = K.px(SP.lo), b = K.px(SP.hi), q = U.needle(a[0], a[1], gr * .95, Math.min(1800, s.lo), 1800) + U.needle(b[0], b[1], gr * .95, s.hi, 5000), L = function (k, w, h, t, z) { var p = K.px(SP[k]); q += U.lcd(p[0], p[1], w, h, t, z); };
       L('ts', 68, 21, f(s.ts, 1), 15); L('tl', 68, 21, f(s.tl, 1), 15); L('odb', 96, 36, f(s.odb, 1), 21); L('iwb', 96, 36, f(s.iwb, 1), 21);
-      var p = K.px([13.97, 0])[0], r = K.px([30.24, 0])[0], t = K.px([47.65, 0])[0]; q += tag(p, 129, 'Outdoor air, °C') + tag(r, 129, 'Indoor wet bulb, °C') + tag(t, 106, 'Suction pipe, °C') + tag(t, 208, 'Liquid pipe, °C');
+      var p = K.px([13.97, 0])[0], r = K.px([30.24, 0])[0], t = K.px([47.65, 0])[0]; q += tag(p, 33, 'Outdoor air, °C') + tag(r, 33, 'Indoor wet bulb, °C') + tag(t, 106, 'Suction pipe, °C') + tag(t, 208, 'Liquid pipe, °C');
       var u = K.px([42.2, 53]); q += T(u[0] - 32, u[1], 64, 'R-410A', { z: 13, f: 'i7', a: 'middle', lh: 17 }) + T(u[0] - 32, u[1] + 20, 64, 'Fixed', { z: 12, a: 'middle', lh: 15, c: C.mute }) + T(u[0] - 32, u[1] + 35, 64, 'orifice', { z: 12, a: 'middle', lh: 15, c: C.mute });
       if (o.fan) { var F = K.px(SP.fan); q += K.fans([[F[0], F[1], 94, 'v2']]); }
       if (o.cover) { var c = K.px(SP.cs); q += R(c[0] - 14, c[1] - 26, 32, 52, '#334155', { r: 8, s: '#94a3b8', sw: 1.5 }) + U.L('M' + (c[0] - 14) + ' ' + (c[1] - 10) + 'h32M' + (c[0] - 14) + ' ' + (c[1] + 10) + 'h32', '#94a3b8', 2); }

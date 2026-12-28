@@ -34,12 +34,12 @@
     function start() { Q = mix(bank()); i = 0; res = []; show(); }
     function show() {
       var q = Q[i]; pick = -1; shown = false; m.g('pic', photo(q.v)); m.g('ov', q.v.ov);
-      m.g('q', U.card(788, 2, 480, 518) + T(806, 14, 300, 'QUESTION ' + (i + 1) + ' OF 10', { z: 13, f: 'i7', c: C.acc }) + (q.s ? R(1142, 12, 108, 22, C.bads, { r: 11 }) + T(1142, 14, 108, 'Safety', { z: 13, f: 'i7', c: C.bad, a: 'middle', lh: 18 }) : '') + T(806, 42, 438, q.q, { z: 18, f: 'j7', lh: 25, max: 5 }) + bar());
+      m.g('q', U.card(788, 2, 480, 518) + T(806, 14, 300, 'QUESTION ' + (i + 1) + ' OF 10', { z: 13, f: 'i7', c: C.acc }) + (q.s ? R(1142, 12, 108, 22, C.bads, { r: 11 }) + T(1142, 14, 108, 'Safety', { z: 13, f: 'i7', c: C.bad, a: 'middle', lh: 18 }) : '') + T(806, 45, 438, q.q, { z: 18, f: 'j7', lh: 25, max: 5 })); m.g('bar', bar());
       if (U.h > 128) U.log.push(['question too long', q.q]);
       ord = q.o ? mix(q.o.map(function (x, k) { return k; })) : null; ans(); go();
       ctx.hint(q.o ? 'Choose an answer, then select Submit.' : 'Type your answer, then select Submit.');
     }
-    function bar() { var s = ''; for (var k = 0; k < 10; k++) s += R(806 + k * 45, 508, 40, 5, k < res.length ? (res[k] ? C.ok : C.bad) : k === i ? C.acc : C.line, { r: 2.5 }); return s; }
+    function bar() { var s = ''; for (var k = 0; k < 10; k++) s += R(806 + k * 45, 34, 40, 4, k < res.length ? (res[k] ? C.ok : C.bad) : k === i ? C.acc : C.line, { r: 2 }); return s; }
     function ans() {
       var q = Q[i];
       if (q.o) m.c('a', ord.map(function (k, n) { return U.B(804, 178 + n * 54, 448, 50, q.o[k], { v: k, z: 16, k: 'lft' + (shown ? (k === 0 ? ' good' : k === pick ? ' wrong' : '') : k === pick ? ' on' : ''), off: shown, cue: 'choose an answer', cl: 'Choose one', pos: 'side', pad: 12 }); }).join(''));
@@ -83,12 +83,12 @@
   function E(s) { return String(s === undefined || s === null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   var FN = ['Low', 'Medium', 'High'];
   function parts() {
-    var a = L1.rows(), b = L2.rows(), bn = L2.an(b), c = L3.rows(), cn = L3.an(c), st = APP.state(), c3 = C3.room(), e = function (k) { return K.lab(k).x || ''; };
+    var a = L1.rows(), b = L2.rows(), bn = L2.an(b), c = L3.rows(), cn = L3.an(c), st = APP.state(), c3 = C3.room(), e = function (k) { return K.lab(k).n || ''; };
     return [
       { k: 'Lab 1', t: 'Refrigeration trainer, R-134a', aim: 'How air flow over the evaporator changes the cooling and the COP.', h: ['Fan', 'Air flow, L/s', 'Air in, °C', 'Air out, °C', 'Low, kPa', 'High, kPa', 'Power, W', 'Cooling, W', 'COP'], r: a.map(function (r, i) { var q = L1.q(r); return [FN[i], f(r[0]), f(r[1], 1), f(r[2], 1), f(r[3]), f(r[4]), f(r[8]), f(q), f(q / r[8], 2)]; }), n: 7, x: e('l1'), ch: function () { return chart(PHchart(), 'l1'); }, cap: 'Your cycle at Medium speed' },
       { k: 'Lab 2', t: 'Cooling coil in a duct', aim: 'How humid air splits the load on the coil into sensible and latent parts.', h: ['Air', 'Dry in, °C', 'Wet in, °C', 'Dry out, °C', 'Wet out, °C', 'Water, mL', 'Total, kW', 'Sensible, kW', 'Latent, kW', 'SHR'], r: b.map(function (r, i) { var q = bn[i]; return [['Drier', 'Humid'][i], f(r[0], 1), f(r[1], 1), f(r[3], 1), f(r[4], 1), f(r[5]), f(q.q, 2), f(q.s, 2), f(q.l, 2), f(q.shr, 2)]; }), n: 6, x: e('l2'), ch: function () { return chart(PSYchart(), 'l2'); }, cap: 'Your air on the psychrometric chart' },
       { k: 'Lab 3', t: 'Running air conditioner, R-410A', aim: 'How superheat and subcooling change with the indoor load.', h: ['Wet bulb, °C', 'Low, kPa', 'High, kPa', 'Suction, °C', 'Liquid, °C', 'Boils, °C', 'Condenses, °C', 'Superheat, K', 'Subcooling, K'], r: c.map(function (r, i) { var q = cn[i]; return [q.w, f(r[0]), f(r[1]), f(r[2], 1), f(r[3], 1), f(q.te, 1), f(q.tc, 1), f(q.sh, 1), f(q.sc, 1)]; }), n: 5, x: e('l3'), ch: function () { return chart(SHchart(), 'l3'); }, cap: 'Your superheat against load' },
-      { k: 'Classroom', t: 'Choice of unit, ' + c3.a + ' m² classroom', aim: 'Your choice: ' + (c3.p === undefined ? 'none yet' : C3.ch[c3.p].n) + '.', h: ['Unit', 'Safety group', 'Charge, kg', 'Largest charge, kg', 'Climate effect, kg CO2'], r: C3.ch.map(function (r) { return [r.n, r.s, r.kg, r.l ? f(C3.big(r.l, c3.a), 2) : '–', th(r.kg * r.g)]; }), n: 3, x: c3.n || '', ch: null, cap: 'Module test: ' + (st.quiz ? st.quiz.s + ' of 10' : 'not taken') }];
+      { k: 'Classroom', t: 'Choice of unit, ' + c3.a + ' m² classroom', aim: 'Your choice: ' + (c3.p === undefined ? 'none yet' : C3.ch[c3.p].n) + '.', h: ['Unit', 'Safety group', 'Charge, kg', 'Largest charge, kg', 'Climate effect, kg CO2'], r: C3.ch.map(function (r) { return [r.n, r.s, r.kg, r.l ? f(C3.big(r.l, c3.a), 2) : '–', th(r.kg * r.g)]; }), n: 3, x: c3.n || '', ch: null, cap: 'Module test: ' + (st.quiz ? st.quiz.s + ' of 10, ' + (st.quiz.p ? 'passed' : 'not passed yet') : 'not taken'), cc: st.quiz && st.quiz.p ? C.ok : C.warn }];
   }
   function chart(ch, k) {
     var P = [], s = ch.svg, a;
@@ -100,7 +100,7 @@
   function sheet(name) {
     var P = parts(), css = 'body{font:14px/1.5 Arial,sans-serif;color:#0f172a;margin:28px}h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:26px 0 4px;color:#1d4ed8}table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border:1px solid #cbd5e1;padding:5px 6px;text-align:center;font-size:12.5px}th{background:#eef4ff}.x{border-left:4px solid #1d4ed8;padding:4px 12px;margin:8px 0;white-space:pre-wrap}.s{break-inside:avoid}.w{border:1px solid #94a3b8;height:120px;margin:6px 0}svg{width:100%;max-width:640px;height:auto;display:block}small{color:#475569}';
     return '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>HVAC Module 1 lab report</title><style>' + css + '</style></head><body><h1>HVAC Fundamentals, Module 1: lab report</h1><p>Name: <b>' + (E(name) || '______________________________') + '</b> &nbsp; Date: ' + new Date().toLocaleDateString('en-GB') + '</p><small>The readings in Labs 1 to 3 come from simulations. They are your own readings, as you typed them.</small>' +
-      P.map(function (p) { return '<div class="s"><h2>' + E(p.k + ': ' + p.t) + '</h2><p>' + E(p.aim) + '</p><table><tr>' + p.h.map(function (h) { return '<th>' + E(h) + '</th>'; }).join('') + '</tr>' + p.r.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + E(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>' + (p.ch ? '<svg viewBox="0 0 880 520">' + p.ch() + '</svg><small>' + E(p.cap) + '</small>' : '') + '<p><b>My explanation</b></p><div class="x">' + (E(p.x) || 'Not written yet.') + '</div></div>'; }).join('') +
+      P.map(function (p) { return '<div class="s"><h2>' + E(p.k + ': ' + p.t) + '</h2><p>' + E(p.aim) + '</p><table><tr>' + p.h.map(function (h) { return '<th>' + E(h) + '</th>'; }).join('') + '</tr>' + p.r.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + E(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>' + (p.ch ? '<svg viewBox="0 0 880 520">' + p.ch() + '</svg><small>' + E(p.cap) + '</small>' : '<p><b>' + E(p.cap) + '</b></p>') + '<p><b>My explanation</b></p><div class="x">' + (E(p.x) || 'Not written yet.') + '</div></div>'; }).join('') +
       '<div class="s"><h2>Real labs</h2><p>Home activities: add your tables from topics 1.1, 1.2 and 1.3.</p><div class="w"></div><p>Supervised labs: add your real readings, with date and unit.</p><div class="w"></div></div></body></html>';
   }
   window.REPORT = { parts: parts, sheet: sheet };
@@ -112,7 +112,7 @@
       var p = P[cur], w = 1216, n = p.h.length, fw = p.h.map(function (h) { return Math.max(U.tw(h.split(', ')[0], 13, 'i6') + 16, 60); }), k = (w - 0) / fw.reduce(function (a, b) { return a + b; }, 0), cw = fw.map(function (q) { return q * k; }), RH = 27;
       var s = U.card(16, 130, 1248, 386) + T(34, 142, 1200, p.t, { z: 18, f: 'j7' }) + K.table(32, 172, cw, RH, p.h.map(function (h) { return h.replace(', ', '\n'); }), p.r, { z: 15, hz: 13, hh: 6 }), y = 172 + 46 + p.r.length * RH + 10;
       if (p.ch) { var H = 506 - y, W = H / 520 * 880; s += '<svg x="32" y="' + y + '" width="' + W.toFixed(1) + '" height="' + H + '" viewBox="0 0 880 520">' + p.ch() + '</svg>'; var X = 32 + W + 24; s += T(X, y + 4, 1240 - X, 'Your explanation', { z: 14, f: 'i7', c: C.acc }) + T(X, y + 28, 1240 - X, p.x || 'Not written yet.', { z: 16, lh: 23, max: 7 }); }
-      else s += T(34, y + 14, 1200, p.aim, { z: 17, f: 'j7' }) + T(34, y + 46, 1200, p.x || 'Not written yet.', { z: 16, lh: 24, max: 4 }) + T(34, 476, 1200, p.cap, { z: 17, f: 'i7', c: C.ok });
+      else s += T(34, y + 14, 1200, p.aim, { z: 17, f: 'j7' }) + T(34, y + 46, 1200, p.x || 'Not written yet.', { z: 16, lh: 24, max: 4 }) + T(34, 476, 1200, p.cap, { z: 17, f: 'i7', c: p.cc });
       m.g('b', s);
     }
     m.c('p', U.B(1034, 78, 230, 44, 'Print or save', { k: 'pri', z: 17, cue: 'print or save', cl: 'Click here' }));
@@ -131,7 +131,7 @@
     var m = U.mount(ctx), st = APP.state(), a = L1.rows(), c = L3.an(L3.rows()), b = L2.an(L2.rows());
     m.g('bg', U.img(0, 0, 1280, 584, A + 'split.jpg', 0) + R(0, 0, 1280, 584, '#f6f8fb', { r: 0, op: .5 }) + R(56, 40, 700, 400, '#fff', { r: 24, op: .97 }) + T(92, 66, 600, 'Module 1 complete', { z: 32, f: 'j8' }) + T(92, 116, 620, 'What you proved with your own readings', { z: 18, c: C.mute }));
     m.g('l', [['More air over the coil raised the COP from ' + f(L1.q(a[0]) / a[0][8], 2) + ' to ' + f(L1.q(a[2]) / a[2][8], 2) + '.'], ['Humid air moved the sensible heat ratio from ' + f(b[0].shr, 2) + ' to ' + f(b[1].shr, 2) + '.'], ['More load raised the superheat from ' + f(c[0].sh, 1) + ' to ' + f(c[4].sh, 1) + ' K.'], ['You scored ' + (st.quiz ? st.quiz.s : 0) + ' of 10 in the module test.']].map(function (t, i) { var y = 160 + i * 56; return U.tick(110, y + 18, 15) + T(138, y + 5, 590, t[0], { z: 19, f: 'i6' }); }).join('') + T(92, 396, 620, 'Next: Module 2, HVAC components', { z: 18, f: 'j7', c: C.acc }));
-    m.g('c', R(56, 458, 1168, 58, '#fff', { r: 14, op: .95 }) + T(76, 466, 1130, 'Voice: Kyutai Pocket TTS (CC BY 4.0), with a speaker from the VCTK Corpus (CC BY 4.0). Refrigerant properties: CoolProp. GWP values: ACEEE 2024. Labs are simulations for teaching. Follow local law and the maker’s manual on real equipment.', { z: 14, c: C.mute, lh: 20 }));
+    m.g('c', R(56, 458, 1168, 58, '#fff', { r: 14, op: .95 }) + T(76, 466, 1130, 'Voice: Kyutai Pocket TTS (CC BY 4.0), with a speaker from the VCTK Corpus (CC BY 4.0). Refrigerant properties: CoolProp. GWP values: ACEEE 2024 and US EPA. Labs are simulations for teaching. Follow local law and the maker’s manual on real equipment.', { z: 14, c: C.mute, lh: 20 }));
     ctx.hint('Listen first.'); ctx.say('end').then(function () { if (ctx.is()) ctx.done(); });
   } });
 })();

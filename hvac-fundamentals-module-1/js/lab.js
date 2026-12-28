@@ -63,7 +63,7 @@
       }
       function side(k) {
         var s = U.card(sx, 6, sw, 510) + T(sx + 22, 22, sw - 44, o.k, { z: 13, f: 'i7', c: C.acc }) + T(sx + 22, 42, sw - 44, o.head, { z: 22, f: 'j8', lh: 28 }), y = U.y + 14, h = Math.min(o.h || 92, (512 - y) / o.steps.length);
-        o.steps.forEach(function (st, i) { var on = i === k; s += R(sx + 14, y, sw - 28, h - 8, on ? C.soft : '#fff', { r: 12, s: on ? C.acc : C.line }) + U.dot(sx + 36, y + (h - 8) / 2, 13, i + 1, st.c || C.acc) + T(sx + 60, y + (h - 8) / 2 - 27, sw - 84, st.t, { z: 16, f: 'i7', max: 1 }) + T(sx + 60, y + (h - 8) / 2 - 5, sw - 84, st.d, { z: 14, c: C.mute, lh: 18, max: 2 }); y += h; });
+        o.steps.forEach(function (st, i) { var on = i === k, up = U.tw(st.d, 14) > sw - 84 ? 9 : 0; s += R(sx + 14, y, sw - 28, h - 8, on ? C.soft : '#fff', { r: 12, s: on ? C.acc : C.line }) + U.dot(sx + 36, y + (h - 8) / 2, 13, i + 1, st.c || C.acc) + T(sx + 60, y + (h - 8) / 2 - 21 - up, sw - 84, st.t, { z: 16, f: 'i7', max: 1 }) + T(sx + 60, y + (h - 8) / 2 + 1 - up, sw - 84, st.d, { z: 14, c: C.mute, lh: 18, max: 2 }); y += h; });
         m.g('side', s);
         var c = k >= 0 && o.steps[k].at, a = c && [vx + vw * c[0] / 100, vy + vh * c[1] / 100];
         m.g('ring', c ? '<rect x="' + (a[0] - c[2] / 2) + '" y="' + (a[1] - c[3] / 2) + '" width="' + c[2] + '" height="' + c[3] + '" rx="18" fill="none" stroke="#fff" stroke-width="8" opacity=".85"/><rect class="ringp" x="' + (a[0] - c[2] / 2) + '" y="' + (a[1] - c[3] / 2) + '" width="' + c[2] + '" height="' + c[3] + '" rx="18" fill="none" stroke="' + (o.steps[k].c || C.acc) + '" stroke-width="4"/>' : '');
