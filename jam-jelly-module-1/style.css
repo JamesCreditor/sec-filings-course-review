@@ -118,3 +118,4 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .bv .bn .btn{white-space:nowrap;margin:0 5px}.port .bv .bn span{min-width:66px;font-size:15px}.port .bv .bn .btn{margin:0 3px;padding:0 11px}
 .sm .cov{width:470px}
 .mc{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}.mc img{flex:none}.port .mc{flex-direction:row}
+header b{text-overflow:ellipsis;min-width:0}.port header b{margin-right:8px}
