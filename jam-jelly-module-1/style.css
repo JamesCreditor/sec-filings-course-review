@@ -119,3 +119,4 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .sm .cov{width:470px}
 .mc{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}.mc img{flex:none}.port .mc{flex-direction:row}
 header b{text-overflow:ellipsis;min-width:0}.port header b{margin-right:8px}
+#steps button i{display:none;font-style:normal}.port #steps button i{display:inline}

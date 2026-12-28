@@ -61,7 +61,7 @@ async function film(id){Main.className='full film';const f=D.films[id];lock();
 const T={safe:{t:'Safety start',s:[['Start',()=>safety()]]},
  '1.1':{t:'Jam versus jelly characteristics',n:'1.1'},'1.2':{t:'Fruit selection and preparation',n:'1.2'},'1.3':{t:'Pectin and gel formation',n:'1.3'}},SN=['See it','Explore it','Practise it','Do it','Show it'];
 const isD=(t,i)=>!!(S.done[t]||[])[i],mark=(t,i)=>{(S.done[t]=S.done[t]||[])[i]=1;save()},all=t=>t==='safe'?isD('safe',0):[0,1,2,3,4].every(i=>isD(t,i));
-function rail(t,i){Steps.innerHTML='';if(!t)return;SN.forEach((n,j)=>{const b=el('button',(j===i?'on':'')+(isD(t,j)?' dn':''),`${mode?j+1:''}<span>${n}</span>`,Steps);b.setAttribute('aria-label',n);b.onclick=()=>go(step,t,j)})}
+function rail(t,i){Steps.innerHTML='';if(!t)return;SN.forEach((n,j)=>{const b=el('button',(j===i?'on':'')+(isD(t,j)?' dn':''),`<i>${j+1}</i><span>${n}</span>`,Steps);b.setAttribute('aria-label',n);b.onclick=()=>go(step,t,j)})}
 async function step(t,i){S.at=[t,i];save();Ttl.textContent=`${t}  ${T[t].t}`;rail(t,i);await[()=>film(t),()=>XR[t](),()=>lab(t),()=>home(t),()=>check(t)][i]();mark(t,i);if(i<4)go(step,t,i+1);else go(map)}
 function recd(){if(!all('safe'))return'safe';for(const t of['1.1','1.2','1.3'])if(!all(t))return t;return S.pass?'m2':'test'}
 async function map(){Main.className='full';Ttl.textContent='Module 1: Product Fundamentals';rail();Nx.classList.add('hid');const g=recd(),L=layer('');L.style.opacity=1;const m=el('div','map','',L),first=t=>{const i=[0,1,2,3,4].findIndex(i=>!isD(t,i));return i<0?0:i};
