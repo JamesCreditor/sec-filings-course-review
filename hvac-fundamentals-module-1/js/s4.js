@@ -34,7 +34,7 @@
     function start() { Q = mix(bank()); i = 0; res = []; show(); }
     function show() {
       var q = Q[i]; pick = -1; shown = false; m.g('pic', photo(q.v)); m.g('ov', q.v.ov);
-      m.g('q', U.card(788, 2, 480, 518) + T(806, 14, 300, 'QUESTION ' + (i + 1) + ' OF 10', { z: 13, f: 'i7', c: C.acc }) + (q.s ? R(1142, 12, 108, 22, C.bads, { r: 11 }) + T(1142, 14, 108, 'Safety', { z: 13, f: 'i7', c: C.bad, a: 'middle', lh: 18 }) : '') + T(806, 45, 438, q.q, { z: 18, f: 'j7', lh: 25, max: 5 })); m.g('bar', bar());
+      m.g('q', U.card(788, 2, 480, 518) + T(806, 14, 300, 'QUESTION ' + (i + 1) + ' OF 10', { z: 13, f: 'i7', c: C.acc }) + (q.s ? R(1142, 7, 108, 22, C.bads, { r: 11 }) + T(1142, 9, 108, 'Safety', { z: 13, f: 'i7', c: C.bad, a: 'middle', lh: 18 }) : '') + T(806, 45, 438, q.q, { z: 18, f: 'j7', lh: 25, max: 5 })); m.g('bar', bar());
       if (U.h > 128) U.log.push(['question too long', q.q]);
       ord = q.o ? mix(q.o.map(function (x, k) { return k; })) : null; ans(); go();
       ctx.hint(q.o ? 'Choose an answer, then select Submit.' : 'Type your answer, then select Submit.');
