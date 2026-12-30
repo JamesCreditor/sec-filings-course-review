@@ -22,8 +22,9 @@ function supply(c, fit) {
   document.querySelectorAll('#body .labc').forEach(n => n.remove());
   const box = el('div', 'labc'); box.append(row, sw); c.add(box);
   const max = fit === 'lamp' ? 7 : 12;
+  const amps = () => fit && PSU[fit] ? PSU[fit](S.v) : 0;
   const upd = () => {
-    st.v = S.v; st.on = S.on; st.i = PSU[fit](S.v);
+    st.fit = fit; st.v = S.v; st.on = S.on; st.i = amps();
     st.burn = S.on && fit === 'r100' && S.v * st.i > 0.5 ? 1 : 0;
     dv.textContent = S.v.toFixed(1) + ' V';
     sw.textContent = S.on ? 'Switch off' : 'Switch on';
@@ -35,8 +36,9 @@ function supply(c, fit) {
   upd();
   return {
     S,
-    current: () => +(PSU[fit](S.v) * 1000).toFixed(1),
-    power: () => S.on ? S.v * PSU[fit](S.v) : 0
+    fit(next) { fit = next; upd(); },
+    current: () => +(amps() * 1000).toFixed(1),
+    power: () => S.on ? S.v * amps() : 0
   };
 }
 
@@ -47,7 +49,7 @@ async function waitUntil(c, fn) {
 export async function lab11(c) {
   c.clearRec('1.1'); c.recTag('1.1'); c.layout('lab');
   c.show('psu'); c.set({ meter: false, leads: false, frame: 'psu' });
-  Object.assign(c.st(), { fit: 'r100', on: false, v: 0, i: 0, burn: 0 });
+  Object.assign(c.st(), { fit: null, on: false, v: 0, i: 0, burn: 0 });
   const bench = practice(c, {
     title: 'Lab 1.1 Bench supply',
     job: 'Set the supply, stay inside the resistor rating, and log current against voltage.',
@@ -56,10 +58,11 @@ export async function lab11(c) {
     note: 'The supply and the part are live on the bench. Current is calculated from the fitted part.'
   });
   await bench.safety('Before power: supply off, voltage at zero, and the 100 Ω resistor ready.');
-  let p = supply(c, 'r100');
+  let p = supply(c, null);
   await waitUntil(c, () => !p.S.on && p.S.v === 0);
   bench.mark(0); bench.log('Supply start', 'Off, 0.0 V');
   await c.press('Fit the 100 Ω resistor');
+  p.fit('r100');
   bench.mark(1);
   await waitUntil(c, () => p.S.on && Math.abs(p.S.v - 2) < 0.01);
   if (p.power() > 0.5) bench.fail('That voltage puts more than 0.5 W in the resistor. Turn it down.');
