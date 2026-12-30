@@ -11,7 +11,7 @@ const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 /* size */
 let mode='';
 function fit(){const w=innerWidth,h=innerHeight;let k;App.classList.remove('port','sm');if(w<h*.85){k=Math.min(w/400,h/720);mode='port'}else if(h<520){k=Math.min(w/760,h/372);mode='sm'}else{k=Math.min(w/1280,h/700);mode=''}if(mode)App.classList.add(mode);App.style.width=w/k+'px';App.style.height=h/k+'px';App.style.transform=`scale(${k})`}
-addEventListener('resize',fit);fit();
+addEventListener('resize',fit);if(window.visualViewport)visualViewport.addEventListener('resize',fit);fit();
 /* one screen at a time: a new screen drops everything the old one was waiting for */
 let tok=0;const P=f=>{const t=tok;return new Promise(r=>f(v=>{if(t===tok)r(v)}))},wait=ms=>P(r=>setTimeout(r,ms));
 const A=new Audio();let stopA=null;
@@ -22,8 +22,9 @@ function say(id){hush();const t=D.l[id];cap(t);lock();return P(r=>{let ok=0,tm;c
 const lock=()=>{Nx.disabled=true};
 const next=(l='Next')=>P(r=>{Nx.textContent=l;Nx.classList.remove('hid');Nx.disabled=false;Nx.onclick=()=>{Nx.disabled=true;Nx.onclick=null;r()}});
 $('#snd').onclick=()=>{S.snd=S.snd?0:1;save();sndI();if(!S.snd){const e=A.onended;try{A.pause()}catch(x){}if(e)setTimeout(e,1200)}};const sndI=()=>$('#snd').classList.toggle('off',!S.snd);sndI();
-$('#home').onclick=()=>go(S.done.safe?map:safety);
-function go(f,...a){tok++;hush();Nx.onclick=null;lock();Nx.textContent='Next';Nx.classList.remove('hid');Main.className='';Pan.innerHTML='';const t=tok;Promise.resolve().then(()=>{if(t===tok)return f(...a)}).catch(e=>{console.error(e)})}
+const REVIEW=new URLSearchParams(location.search).get('review')==='1';
+$('#home').onclick=()=>go(map);
+function go(f,...a){tok++;hush();if(window.Lab3D)Lab3D.close();Nx.onclick=null;lock();Nx.textContent='Next';Nx.classList.remove('hid');Main.className='';Pan.innerHTML='';const t=tok;Promise.resolve().then(()=>{if(t===tok)return f(...a)}).catch(e=>{console.error(e)})}
 /* pictures and clips */
 let Lay=null;
 function layer(h='',c=''){const o=Lay;Lay=el('div','lay '+c,h,Pic);const n=Lay;requestAnimationFrame(()=>requestAnimationFrame(()=>n.classList.add('on')));if(o){o.classList.add('old');setTimeout(()=>o.remove(),750)}return n}
@@ -61,17 +62,35 @@ async function film(id){Main.className='full film';const f=D.films[id];lock();
 const T={safe:{t:'Safety start',s:[['Start',()=>safety()]]},
  '1.1':{t:'Jam versus jelly characteristics',n:'1.1'},'1.2':{t:'Fruit selection and preparation',n:'1.2'},'1.3':{t:'Pectin and gel formation',n:'1.3'}},SN=['See it','Explore it','Practise it','Do it','Show it'];
 const isD=(t,i)=>!!(S.done[t]||[])[i],mark=(t,i)=>{(S.done[t]=S.done[t]||[])[i]=1;save()},all=t=>t==='safe'?isD('safe',0):[0,1,2,3,4].every(i=>isD(t,i));
-function rail(t,i){Steps.innerHTML='';if(!t)return;SN.forEach((n,j)=>{const b=el('button',(j===i?'on':'')+(isD(t,j)?' dn':''),`<i>${j+1}</i><span>${n}</span>`,Steps);b.setAttribute('aria-label',n);b.onclick=()=>go(step,t,j)})}
-async function step(t,i){S.at=[t,i];save();Ttl.textContent=`${t}  ${T[t].t}`;rail(t,i);await[()=>film(t),()=>XR[t](),()=>lab(t),()=>home(t),()=>check(t)][i]();mark(t,i);if(i<4)go(step,t,i+1);else go(map)}
+function topicOpen(t){if(REVIEW)return true;if(t==='1.1')return all('safe');if(t==='1.2')return all('1.1');if(t==='1.3')return all('1.2');return false}
+function testOpen(){return REVIEW||(all('1.1')&&all('1.2')&&all('1.3'))}
+function stepOpen(t,i){if(REVIEW)return true;if(!topicOpen(t))return false;return i===0||isD(t,i)||isD(t,i-1)}
+function lockWhy(t){if(t==='1.1')return 'Finish Safety start before Topic 1.1.';if(t==='1.2')return 'Finish Topic 1.1 before Topic 1.2.';if(t==='1.3')return 'Finish Topic 1.2 before Topic 1.3.';if(t==='test')return 'Finish Topics 1.1, 1.2 and 1.3 before the module test.';return 'Finish Safety start before you open this.'}
+function rail(t,i){Steps.innerHTML='';if(!t)return;SN.forEach((n,j)=>{const open=stepOpen(t,j),b=el('button',(j===i?'on':'')+(isD(t,j)?' dn':'')+(open?'':' lk'),`<i>${j+1}</i><span>${n}</span>`,Steps);b.setAttribute('aria-label',open?n:n+', locked');b.onclick=()=>{if(!stepOpen(t,j)){cap('Finish the step before this one first.');return}go(step,t,j)}})}
+async function step(t,i){if(!stepOpen(t,i)){go(map);return}S.at=[t,i];save();Ttl.textContent=`${t}  ${T[t].t}`;rail(t,i);await[()=>film(t),()=>XR[t](),()=>lab(t),()=>home(t),()=>check(t)][i]();mark(t,i);if(i<4)go(step,t,i+1);else go(map)}
 function recd(){if(!all('safe'))return'safe';for(const t of['1.1','1.2','1.3'])if(!all(t))return t;return S.pass?'m2':'test'}
-async function map(){Main.className='full';Ttl.textContent='Module 1: Product Fundamentals';rail();Nx.classList.add('hid');const g=recd(),L=layer('');L.style.opacity=1;const m=el('div','map','',L),first=t=>{const i=[0,1,2,3,4].findIndex(i=>!isD(t,i));return i<0?0:i};
- const card=(t,p)=>{const b=el('button','mc'+(g===t?' go':''),`<img alt="" src="${im(p)}"><div><small>Topic ${t}</small><b>${T[t].t}</b></div><em>${[0,1,2,3,4].map(i=>`<i class="${isD(t,i)?'d':''}"></i>`).join('')}</em>`,m);b.onclick=()=>go(step,t,first(t));return b},small=(t,a,b,f,lk)=>{const e=el('button','ms'+(g===t?' go':'')+(lk?' lk':''),`<small>${a}</small><b>${b}</b>`,m);if(lk)e.disabled=true;else e.onclick=f;return e};
- const B=[card('1.1','f11_hero_b'),card('1.2','f12_ripen_b'),card('1.3','f13_net_b'),small('safe','Before you start','Safety start',()=>go(safety)),small('rep','Your readings','Lab report',()=>go(report)),small('test',S.pass?'Passed':'Ten questions','Module test',()=>go(test)),small('pdf','Read and fill in','Interactive PDF',()=>go(book,0)),small('man','Actual lab','Lab manual',()=>go(book,1))];
- const live=B;live.forEach(b=>b.disabled=true);await say(g==='m2'?'map3':S.ms?'map2':'map');S.ms=1;save();live.forEach(b=>b.disabled=false)}
-async function cover(){Main.className='full';Ttl.textContent='Agro-Processing & Food 2.6';rail();Nx.classList.add('hid');pic('f11_hero_b');const c=el('div','cov','<small>Module 1: Product Fundamentals</small><h1>Jam & Jelly Processing</h1><p>Films, AR and VR, lab work and a test, for university students in Guyana.</p><p class="rv">For review. A food technologist has not checked this content yet.</p>',Lay),b=el('button','btn','Start',c);b.onclick=()=>{A.muted=false;go(S.done.safe?map:safety)}}
+async function map(){Main.className='full';Ttl.textContent='Jam & Jelly Processing';rail();Nx.classList.add('hid');const g=recd(),L=layer('','cmap');L.style.opacity=1;const m=el('div','course','',L);
+ const first=t=>{const i=[0,1,2,3,4].findIndex(i=>!isD(t,i));return i<0?0:i};
+ const tell=msg=>{const old=$('.lockmsg',m);if(old)old.remove();el('p','lockmsg',msg,m);cap(msg)};
+ el('div','intro','<small>Course map</small><h2>Jam &amp; Jelly Processing</h2><p>Five modules take a batch from the fruit to a costed jar. Module 1 is open. Modules 2 to 5 are planned.</p><p>By the end of Module 1 you can tell jam from jelly, choose and prepare fruit, and explain how pectin, acid and sugar make a gel. You also work safely with hot sugar and glass.</p><p class="rv">For review. A food technologist has not checked this content yet.</p>',m);
+ const mods=[['1','Product Fundamentals','Weeks 1–2','Ready'],['2','Formulation','Weeks 3–4','Planned'],['3','Processing','Weeks 5–7','Planned'],['4','Packaging and Quality','Weeks 8–9','Planned'],['5','Costing and Small-scale Production','Weeks 10–11','Planned']];
+ const row=el('div','mods','',m);mods.forEach(([n,name,wk,st])=>{const b=el('button','mod'+(n==='1'?' on':''),`<small>Module ${n} · ${wk}</small><b>${name}</b><em>${st}</em>`,row);if(n!=='1')b.onclick=()=>tell('Module '+n+' is planned. Module 1 is the module you can open now.')});
+ const objs=el('ol','objs','',m);[['1.1','Tell jam from jelly by the fruit, the clarity and the spread.'],['1.2','Take a fair sample, reject damaged fruit, and work out the usable yield.'],['1.3','Show that a high methoxyl gel needs acid, sugar and pectin.']].forEach(([n,t])=>el('li','',`<b>${n}</b> ${t}`,objs));
+ const grid=el('div','map','',m);
+ const card=(t,p)=>{const open=topicOpen(t),b=el('button','mc'+(g===t?' go':'')+(open?'':' lk'),`<img alt="" src="${im(p)}"><div><small>Topic ${t}${open?'':' · Locked'}</small><b>${T[t].t}</b></div><em>${[0,1,2,3,4].map(i=>`<i class="${isD(t,i)?'d':''}"></i>`).join('')}</em>`,grid);b.onclick=()=>{if(!topicOpen(t)){tell(lockWhy(t));return}go(step,t,first(t))};return b};
+ const small=(id,a,b,f,lk)=>{const e=el('button','ms'+(g===id?' go':'')+(lk?' lk':''),`<small>${a}</small><b>${b}</b>`,grid);e.onclick=()=>{if(lk){tell(lockWhy(id==='test'?'test':id));return}f()};return e};
+ card('1.1','f11_hero_b');card('1.2','f12_ripen_b');card('1.3','f13_net_b');
+ small('safe','Before you start','Safety start',()=>go(safety),false);
+ small('rep','Your readings','Lab report',()=>go(report),!REVIEW&&!all('safe'));
+ small('test',S.pass?'Passed':'Ten questions','Module test',()=>go(test),!testOpen());
+ small('pdf','Read and fill in','Interactive PDF',()=>go(book,0),!REVIEW&&!all('safe'));
+ small('man','Actual lab','Lab manual',()=>go(book,1),!REVIEW&&!all('safe'));
+ const path=el('p','path','',m);path.innerHTML='<a href="pathway/">Watch the course pathway</a>';
+ await say(g==='m2'?'map3':S.ms?'map2':'map');S.ms=1;save()}
+async function cover(){Main.className='full';Ttl.textContent='Agro-Processing & Food 2.6';rail();Nx.classList.add('hid');pic('f11_hero_b');const c=el('div','cov','<small>Module 1: Product Fundamentals</small><h1>Jam & Jelly Processing</h1><p>Films, AR and VR, lab work and a test.</p><p class="rv">For review. A food technologist has not checked this content yet.</p>',Lay),b=el('button','btn','Start',c);b.onclick=()=>{A.muted=false;go(map)}}
 /* safety start */
-async function safety(){Ttl.textContent='Safety start';rail();Main.className='full';pic('s_tools');await say('s1');await next();clip('l3_boil',{loop:1});await say('s2');await next();pic('s_bench',` style="transform-origin:${D.spots.s_bench.crack[0]}% ${D.spots.s_bench.crack[1]}%;transform:scale(2.6)"`);await say('s3');await next();pic('s_mould');await say('s4');await next();
+async function safety(){Ttl.textContent='Safety start';rail();Main.className='full';pic('s_tools');await say('s1');await next();clip('l3_boil',{loop:1});await say('s2');await next();pic('s_crack');await say('s3');await next();pic('s_mould');await say('s4');await next();
  Main.className='';panel('Find six hazards');const H=[['pan','Hot pan','Turn the handle in, so nobody can knock it.'],['cloth','Cloth by the heat','Keep cloths and paper away from the hot plate.'],['crack','Cracked jar','Throw it away. Hot jam can break it.'],['mould','Mould','Throw the whole jar away.'],['knife','Knife at the edge','Put it flat, away from the edge.'],['spill','Water on the bench','Wipe it now, so nobody slips.']],q=D.spots.s_bench;pic('s_bench');const l=Lay,c=el('div','cnt','0 of 6',l);await say('s5');
  await P(r=>{let n=0;H.forEach(([k,a,b])=>{const e=el('button','hot sm','',l);e.style.left=Math.min(95,q[k][0])+'%';e.style.top=q[k][1]+'%';e.setAttribute('aria-label','Part of the bench');e.onclick=()=>{e.remove();const t=el('i','tick','✓',l);t.style.left=Math.min(95,q[k][0])+'%';t.style.top=q[k][1]+'%';c.textContent=++n+' of 6';note(`<b>${a}.</b> ${b}`,1);if(n===6)setTimeout(r,1400)}})});await say('s6');await next();mark('safe',0);go(map)}
 /* quick safety question before every lab */
-async function quick(k){const q=D.safety[k];Main.className='';pic(q.p);Pan.innerHTML='';W=el('div','','',Pan);await mcq({s:'q0',t:q.q,o:q.o,a:0});await next()}
+async function quick(k){const q=D.safety[k];Main.className='';pic(q.p);Pan.innerHTML='';W=el('div','','',Pan);await mcq({s:'q0',t:q.q,o:q.o,a:q.a==null?0:q.a});await next()}

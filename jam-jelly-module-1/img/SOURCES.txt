@@ -1,0 +1,15 @@
+Image sources for Jam & Jelly Processing, Module 1
+
+Generated for this review, then saved at 2560 by 1440:
+- img/f11_hero_b.jpg — jam and jelly jars for the cover and topic card
+- img/s_crack.jpg — close view of a cracked jar, used on Safety start instead of a 2.6× zoom
+- img/bal_bare.jpg — empty bench scale for the yield lab
+- pathway/cover.jpg — pathway poster with no audience line
+
+Re-rendered from the course PDF after the wording change, at 1600 px wide (interactive PDF) and 1200 px wide (lab manual):
+- img/m1q_1.webp to img/m1q_40.webp
+- img/m1u_1.webp to img/m1u_16.webp
+
+Existing course stills that were under 1600 px wide were enlarged with Lanczos resampling and a light sharpen, to 1920 px wide. That includes the film stills, lab stills and scale photos. The enlargement does not add new detail. Film clips in v/ are still 960 by 540.
+
+img/s_bench.jpg was 1280 by 720 and is now 2560 by 1440 by the same enlargement. Safety start no longer zooms it.
