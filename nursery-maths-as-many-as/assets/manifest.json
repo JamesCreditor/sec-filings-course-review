@@ -1,0 +1,587 @@
+{
+  "lesson": "Nursery Maths - As many as - Pip, Pop and Puddle: The Lily Pad Picnic",
+  "brand": {
+    "logo": "art/brand/classofone_logo_transparent.png",
+    "coral": "#DA4E4F",
+    "near_black": "#050706",
+    "blush_bg": "#FEF8F8",
+    "font": "Poppins",
+    "logo_size": [
+      443,
+      288
+    ]
+  },
+  "sprites": [
+    {
+      "file": "art/sprites/cupcake.webp",
+      "width": 613,
+      "height": 876,
+      "transparent": true,
+      "use": "Draggable item in game (Tiko's Lily Pad Hop / picnic)"
+    },
+    {
+      "file": "art/sprites/lily_pad.webp",
+      "width": 845,
+      "height": 496,
+      "transparent": true,
+      "use": "Drop target in explore + guided practice (drag-to-match) + check"
+    },
+    {
+      "file": "art/sprites/pip_happy.webp",
+      "width": 719,
+      "height": 866,
+      "transparent": true,
+      "use": "Pip (red bow): drag-to-match, game, check"
+    },
+    {
+      "file": "art/sprites/pip_idle.webp",
+      "width": 509,
+      "height": 928,
+      "transparent": true,
+      "use": "Pip (red bow): drag-to-match, game, check"
+    },
+    {
+      "file": "art/sprites/pip_sad.webp",
+      "width": 494,
+      "height": 906,
+      "transparent": true,
+      "use": "Pip (red bow): drag-to-match, game, check"
+    },
+    {
+      "file": "art/sprites/pop_happy.webp",
+      "width": 646,
+      "height": 888,
+      "transparent": true,
+      "use": "Pop (blue scarf): drag-to-match, game, check"
+    },
+    {
+      "file": "art/sprites/pop_idle.webp",
+      "width": 531,
+      "height": 881,
+      "transparent": true,
+      "use": "Pop (blue scarf): drag-to-match, game, check"
+    },
+    {
+      "file": "art/sprites/pop_sad.webp",
+      "width": 524,
+      "height": 914,
+      "transparent": true,
+      "use": "Pop (blue scarf): drag-to-match, game, check"
+    },
+    {
+      "file": "art/sprites/puddle_happy.webp",
+      "width": 645,
+      "height": 785,
+      "transparent": true,
+      "use": "Puddle (smallest, curly tuft): drag-to-match, game, check; display at ~85% of Pip/Pop height"
+    },
+    {
+      "file": "art/sprites/puddle_idle.webp",
+      "width": 523,
+      "height": 916,
+      "transparent": true,
+      "use": "Puddle (smallest, curly tuft): drag-to-match, game, check; display at ~85% of Pip/Pop height"
+    },
+    {
+      "file": "art/sprites/puddle_sad.webp",
+      "width": 517,
+      "height": 900,
+      "transparent": true,
+      "use": "Puddle (smallest, curly tuft): drag-to-match, game, check; display at ~85% of Pip/Pop height"
+    },
+    {
+      "file": "art/sprites/reed_clump.webp",
+      "width": 562,
+      "height": 960,
+      "transparent": true,
+      "use": "Foreground/edge decoration; tap target \"find one more\" in practice round 3"
+    },
+    {
+      "file": "art/sprites/star.webp",
+      "width": 783,
+      "height": 768,
+      "transparent": true,
+      "use": "Reward: star jar in game, celebration sticker"
+    },
+    {
+      "file": "art/sprites/tiko_cheering.webp",
+      "width": 894,
+      "height": 816,
+      "transparent": true,
+      "use": "Tiko the frog: guide/peek in activities, cheering on success and celebration"
+    },
+    {
+      "file": "art/sprites/tiko_idle.webp",
+      "width": 792,
+      "height": 811,
+      "transparent": true,
+      "use": "Tiko the frog: guide/peek in activities, cheering on success and celebration"
+    }
+  ],
+  "backgrounds": [
+    {
+      "file": "art/backgrounds/bg_celebration_1920x1080.jpg",
+      "width": 1920,
+      "height": 1080,
+      "note": "generated at 1280x720, Lanczos-upscaled to 1920x1080",
+      "use": "Celebration screen: open centre for reward card",
+      "format": "JPEG q88"
+    },
+    {
+      "file": "art/backgrounds/bg_cupcake_picnic_1920x1080.jpg",
+      "width": 1920,
+      "height": 1080,
+      "note": "generated at 1280x720, Lanczos-upscaled to 1920x1080",
+      "use": "Game (cupcake picnic): blanket area for ducklings + cupcakes",
+      "format": "JPEG q88"
+    },
+    {
+      "file": "art/backgrounds/bg_practice_pond_1920x1080.jpg",
+      "width": 1920,
+      "height": 1080,
+      "note": "generated at 1280x720, Lanczos-upscaled to 1920x1080",
+      "use": "Explore + guided practice + check: bank lower-left for ducklings, open water right for 3 pads",
+      "format": "JPEG q88"
+    }
+  ],
+  "scenes": [
+    {
+      "scene": 1,
+      "title": "Morning at the pond",
+      "duration_s": 16.08,
+      "narrator_line": "Good morning, pond! Here come Pip, Pop and little Puddle. Tiko the frog says, 'Come and play! Sit on a lily pad!'",
+      "caption": "Good morning, pond!",
+      "maths_moment": "3 ducklings, 2 pads (set-up)",
+      "source_playlist": [
+        "films/scene1_a_1080p.mp4",
+        "films/scene1_b_1080p.mp4"
+      ]
+    },
+    {
+      "scene": 2,
+      "title": "One pad each",
+      "duration_s": 16.08,
+      "narrator_line": "Pip hops on a lily pad. Pop hops on a lily pad. One duckling… one pad.",
+      "caption": "One duckling, one pad.",
+      "maths_moment": "one-to-one: 2 ducklings on 2 pads, Puddle on shore",
+      "source_playlist": [
+        "films/scene2_a_1080p.mp4",
+        "films/scene2_b_1080p.mp4"
+      ]
+    },
+    {
+      "scene": 3,
+      "title": "Uh-oh, Puddle!",
+      "duration_s": 18.09,
+      "narrator_line": "Puddle looks… and looks. Oh no! Puddle has no lily pad. Are there as many pads as ducklings? No! One duckling is left over.",
+      "caption": "Oh no! Puddle has no lily pad.",
+      "maths_moment": "not as many: 3 ducklings, 2 pads, one left over",
+      "source_playlist": [
+        "films/scene3_a_1080p.mp4",
+        "films/scene3_b_1080p.mp4"
+      ]
+    },
+    {
+      "scene": 4,
+      "title": "Let's find one more!",
+      "duration_s": 24.12,
+      "narrator_line": "Tiko has an idea. 'Let's find one more!' Tip-toe, tip-toe… Look! One more lily pad!",
+      "caption": "One more lily pad!",
+      "maths_moment": "adding one more to make as many",
+      "source_playlist": [
+        "films/scene4_a_1080p.mp4",
+        "films/scene4_b_1080p.mp4",
+        "films/scene4_c_1080p.mp4"
+      ]
+    },
+    {
+      "scene": 5,
+      "title": "As many as!",
+      "duration_s": 18.09,
+      "narrator_line": "Puddle hops on! Pip has a pad. Pop has a pad. Puddle has a pad. Now there are as many pads as ducklings!",
+      "caption": "As many as!",
+      "maths_moment": "3 ducklings on 3 pads: as many as",
+      "source_playlist": [
+        "films/scene5_a_1080p.mp4",
+        "films/scene5_b_1080p.mp4"
+      ]
+    },
+    {
+      "scene": 6,
+      "title": "The lily pad picnic",
+      "duration_s": 24.12,
+      "narrator_line": "Picnic time! One cupcake for Pip, one for Pop, one for Puddle. Everyone has one. Now, can you help the ducklings?",
+      "caption": "Everyone has one!",
+      "maths_moment": "one cupcake for each duckling",
+      "source_playlist": [
+        "films/scene6_a_1080p.mp4",
+        "films/scene6_b_1080p.mp4",
+        "films/scene6_c_1080p.mp4"
+      ]
+    }
+  ],
+  "source_clips": [
+    {
+      "file": "films/scene1_a_1080p.mp4",
+      "scene": 1,
+      "part": "a",
+      "order": 1,
+      "description": "Pip, Pop and Puddle arrive at the sunny pond",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 8.04,
+      "start_in_story_s": 0.0,
+      "has_audio": true,
+      "audio_note": "faint AI-generated ambient track (~-40 dB mean); mute/replace under narration",
+      "narrator_part": "Good morning, pond! Here come Pip, Pop and little Puddle.",
+      "caption": "Good morning, pond!",
+      "screen": "Story player, scene 1"
+    },
+    {
+      "file": "films/scene1_b_1080p.mp4",
+      "scene": 1,
+      "part": "b",
+      "order": 2,
+      "description": "Tiko invites them to play on the lily pads",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 8.04,
+      "start_in_story_s": 8.04,
+      "has_audio": true,
+      "audio_note": "faint AI-generated ambient track (~-40 dB mean); mute/replace under narration",
+      "narrator_part": "Tiko the frog says, 'Come and play! Sit on a lily pad!'",
+      "caption": "Good morning, pond!",
+      "screen": "Story player, scene 1"
+    },
+    {
+      "file": "films/scene2_a_1080p.mp4",
+      "scene": 2,
+      "part": "a",
+      "order": 3,
+      "description": "Pip and Pop hop onto a lily pad each",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 8.04,
+      "start_in_story_s": 16.08,
+      "has_audio": true,
+      "audio_note": "faint AI-generated ambient track (~-40 dB mean); mute/replace under narration",
+      "narrator_part": "Pip hops on a lily pad. Pop hops on a lily pad.",
+      "caption": "One duckling, one pad.",
+      "screen": "Story player, scene 2"
+    },
+    {
+      "file": "films/scene2_b_1080p.mp4",
+      "scene": 2,
+      "part": "b",
+      "order": 4,
+      "description": "Pip and Pop settle on their pads; Puddle waits on the bank",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 8.04,
+      "start_in_story_s": 24.12,
+      "has_audio": true,
+      "audio_note": "faint AI-generated ambient track (~-40 dB mean); mute/replace under narration",
+      "narrator_part": "One duckling… one pad.",
+      "caption": "One duckling, one pad.",
+      "screen": "Story player, scene 2"
+    },
+    {
+      "file": "films/scene3_a_1080p.mp4",
+      "scene": 3,
+      "part": "a",
+      "order": 5,
+      "description": "Wide: Puddle looks at the two occupied pads and becomes sad (3 ducklings, 2 pads visible)",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 10.05,
+      "start_in_story_s": 32.16,
+      "has_audio": true,
+      "audio_note": "faint AI-generated ambient track (~-40 dB mean); mute/replace under narration",
+      "narrator_part": "Puddle looks… and looks. Oh no! Puddle has no lily pad.",
+      "caption": "Oh no! Puddle has no lily pad.",
+      "screen": "Story player, scene 3"
+    },
+    {
+      "file": "films/scene3_b_1080p.mp4",
+      "scene": 3,
+      "part": "b",
+      "order": 6,
+      "description": "Slow push-in on sad Puddle",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 8.04,
+      "start_in_story_s": 42.21,
+      "has_audio": true,
+      "audio_note": "faint AI-generated ambient track (~-40 dB mean); mute/replace under narration",
+      "narrator_part": "Are there as many pads as ducklings? No! One duckling is left over.",
+      "caption": "Oh no! Puddle has no lily pad.",
+      "screen": "Story player, scene 3"
+    },
+    {
+      "file": "films/scene4_a_1080p.mp4",
+      "scene": 4,
+      "part": "a",
+      "order": 7,
+      "description": "Tiko parts the reeds to reveal a hidden lily pad in a sunbeam; Puddle gasps",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 8.04,
+      "start_in_story_s": 50.25,
+      "has_audio": true,
+      "audio_note": "faint AI-generated ambient track (~-40 dB mean); mute/replace under narration",
+      "narrator_part": "Tiko has an idea. 'Let's find one more!' Tip-toe, tip-toe…",
+      "caption": "One more lily pad!",
+      "screen": "Story player, scene 4"
+    },
+    {
+      "file": "films/scene4_b_1080p.mp4",
+      "scene": 4,
+      "part": "b",
+      "order": 8,
+      "description": "Tiko slides the pad out; Puddle is delighted",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 8.04,
+      "start_in_story_s": 58.29,
+      "has_audio": true,
+      "audio_note": "faint AI-generated ambient track (~-40 dB mean); mute/replace under narration",
+      "narrator_part": "Look! One more lily pad!",
+      "caption": "One more lily pad!",
+      "screen": "Story player, scene 4"
+    },
+    {
+      "file": "films/scene4_c_1080p.mp4",
+      "scene": 4,
+      "part": "c",
+      "order": 9,
+      "description": "Tiko pushes the pad out to the open pond; Puddle paddles alongside",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 8.04,
+      "start_in_story_s": 66.33,
+      "has_audio": true,
+      "audio_note": "faint AI-generated ambient track (~-40 dB mean); mute/replace under narration",
+      "narrator_part": "",
+      "caption": "One more lily pad!",
+      "screen": "Story player, scene 4",
+      "narrator_note": "no narration: visual beat, pond ambience/music only"
+    },
+    {
+      "file": "films/scene5_a_1080p.mp4",
+      "scene": 5,
+      "part": "a",
+      "order": 10,
+      "description": "Puddle hops onto the third pad with a splash; ends 3 ducklings on 3 pads",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 10.05,
+      "start_in_story_s": 74.37,
+      "has_audio": true,
+      "audio_note": "faint AI-generated ambient track (~-40 dB mean); mute/replace under narration",
+      "narrator_part": "Puddle hops on!",
+      "caption": "As many as!",
+      "screen": "Story player, scene 5"
+    },
+    {
+      "file": "films/scene5_b_1080p.mp4",
+      "scene": 5,
+      "part": "b",
+      "order": 11,
+      "description": "Everyone cheers, one duckling on each pad",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 8.04,
+      "start_in_story_s": 84.42,
+      "has_audio": true,
+      "audio_note": "faint AI-generated ambient track (~-40 dB mean); mute/replace under narration",
+      "narrator_part": "Pip has a pad. Pop has a pad. Puddle has a pad. Now there are as many pads as ducklings!",
+      "caption": "As many as!",
+      "screen": "Story player, scene 5"
+    },
+    {
+      "file": "films/scene6_a_1080p.mp4",
+      "scene": 6,
+      "part": "a",
+      "order": 12,
+      "description": "Sunset picnic, one cupcake each",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 8.04,
+      "start_in_story_s": 92.46,
+      "has_audio": true,
+      "audio_note": "faint AI-generated ambient track (~-40 dB mean); mute/replace under narration",
+      "narrator_part": "Picnic time! One cupcake for Pip, one for Pop, one for Puddle.",
+      "caption": "Everyone has one!",
+      "screen": "Story player, scene 6"
+    },
+    {
+      "file": "films/scene6_b_1080p.mp4",
+      "scene": 6,
+      "part": "b",
+      "order": 13,
+      "description": "Wider view: the ducklings nibble their cupcakes, fireflies",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 8.04,
+      "start_in_story_s": 100.5,
+      "has_audio": true,
+      "audio_note": "faint AI-generated ambient track (~-40 dB mean); mute/replace under narration",
+      "narrator_part": "Everyone has one.",
+      "caption": "Everyone has one!",
+      "screen": "Story player, scene 6"
+    },
+    {
+      "file": "films/scene6_c_1080p.mp4",
+      "scene": 6,
+      "part": "c",
+      "order": 14,
+      "description": "Everyone turns to camera and waves (lead-in to the activity)",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 8.04,
+      "start_in_story_s": 108.54,
+      "has_audio": true,
+      "audio_note": "faint AI-generated ambient track (~-40 dB mean); mute/replace under narration",
+      "narrator_part": "Now, can you help the ducklings?",
+      "caption": "Everyone has one!",
+      "screen": "Story player, scene 6"
+    }
+  ],
+  "source_clips_note": "Raw 8-10 s generated clips used to build the final films. NOT included in the handoff; play the final_films instead.",
+  "final_films": [
+    {
+      "scene": 1,
+      "title": "Morning at the pond",
+      "file": "films/scene1_morning_pond_1080p.mp4",
+      "captions_vtt": "films/scene1_morning_pond.vtt",
+      "narration_mp3": "audio/narration/scene1_morning_pond_narration.mp3",
+      "narration_vtt": "audio/narration/scene1_morning_pond.vtt",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 15.68,
+      "codec": "H.264 CRF 27 + AAC 128k, faststart",
+      "narration_starts_s": [
+        0.3,
+        7.79
+      ],
+      "speed_factor": 1.0,
+      "last_frame_hold_s": 0.0,
+      "pack": "pack_films_1_scene1.zip"
+    },
+    {
+      "scene": 2,
+      "title": "One pad each",
+      "file": "films/scene2_one_pad_each_1080p.mp4",
+      "captions_vtt": "films/scene2_one_pad_each.vtt",
+      "narration_mp3": "audio/narration/scene2_one_pad_each_narration.mp3",
+      "narration_vtt": "audio/narration/scene2_one_pad_each.vtt",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 15.68,
+      "codec": "H.264 CRF 27 + AAC 128k, faststart",
+      "narration_starts_s": [
+        0.3,
+        7.4
+      ],
+      "speed_factor": 1.0,
+      "last_frame_hold_s": 0.0,
+      "pack": "pack_films_2_scene2.zip"
+    },
+    {
+      "scene": 3,
+      "title": "Uh-oh, Puddle!",
+      "file": "films/scene3_uh_oh_puddle_1080p.mp4",
+      "captions_vtt": "films/scene3_uh_oh_puddle.vtt",
+      "narration_mp3": "audio/narration/scene3_uh_oh_puddle_narration.mp3",
+      "narration_vtt": "audio/narration/scene3_uh_oh_puddle.vtt",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 19.08,
+      "codec": "H.264 CRF 27 + AAC 128k, faststart",
+      "narration_starts_s": [
+        0.3,
+        9.18
+      ],
+      "speed_factor": 1.0,
+      "last_frame_hold_s": 1.38,
+      "pack": "pack_films_3_scene3_4.zip"
+    },
+    {
+      "scene": 4,
+      "title": "Let's find one more!",
+      "file": "films/scene4_find_one_more_1080p.mp4",
+      "captions_vtt": "films/scene4_find_one_more.vtt",
+      "narration_mp3": "audio/narration/scene4_find_one_more_narration.mp3",
+      "narration_vtt": "audio/narration/scene4_find_one_more.vtt",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 23.33,
+      "codec": "H.264 CRF 27 + AAC 128k, faststart",
+      "narration_starts_s": [
+        0.3,
+        9.12
+      ],
+      "speed_factor": 1.0,
+      "last_frame_hold_s": 0.0,
+      "pack": "pack_films_3_scene3_4.zip"
+    },
+    {
+      "scene": 5,
+      "title": "As many as!",
+      "file": "films/scene5_as_many_as_1080p.mp4",
+      "captions_vtt": "films/scene5_as_many_as.vtt",
+      "narration_mp3": "audio/narration/scene5_as_many_as_narration.mp3",
+      "narration_vtt": "audio/narration/scene5_as_many_as.vtt",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 19.6,
+      "codec": "H.264 CRF 27 + AAC 128k, faststart",
+      "narration_starts_s": [
+        0.3,
+        6.89
+      ],
+      "speed_factor": 1.025,
+      "last_frame_hold_s": 1.47,
+      "pack": "pack_films_4_scene5.zip"
+    },
+    {
+      "scene": 6,
+      "title": "The lily pad picnic",
+      "file": "films/scene6_lily_pad_picnic_1080p.mp4",
+      "captions_vtt": "films/scene6_lily_pad_picnic.vtt",
+      "narration_mp3": "audio/narration/scene6_lily_pad_picnic_narration.mp3",
+      "narration_vtt": "audio/narration/scene6_lily_pad_picnic.vtt",
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 23.33,
+      "codec": "H.264 CRF 27 + AAC 128k, faststart",
+      "narration_starts_s": [
+        0.3,
+        8.51,
+        13.78
+      ],
+      "speed_factor": 1.0,
+      "last_frame_hold_s": 0.0,
+      "pack": "pack_films_5_scene6.zip"
+    }
+  ],
+  "story_total_s": 116.7,
+  "playback": "Play final_films 1-6 in order (narration is already mixed in; AI ambient muted). Show the VTT as CC (on by default), never burned in. After scene 6 go to the activities.",
+  "activity_audio": {
+    "map": "audio/prompts.json",
+    "count": 34,
+    "pack": "pack_audio.zip"
+  },
+  "handoff": {
+    "files": {
+      "pack_art.zip": 1.96,
+      "pack_audio.zip": 5.02,
+      "pack_films_1_scene1.zip": 12.34,
+      "pack_films_2_scene2.zip": 12.53,
+      "pack_films_3_scene3_4.zip": 23.84,
+      "pack_films_4_scene5.zip": 13.54,
+      "pack_films_5_scene6.zip": 13.95
+    },
+    "note": "sizes in MB (10^6 bytes). Unzip all packs into one folder; paths in this manifest are relative to it."
+  }
+}

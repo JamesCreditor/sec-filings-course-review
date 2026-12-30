@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<manifest identifier="nursery-as-many-as-L1" version="1.2"
+<manifest identifier="nursery_maths_as_many_as_l1" version="1.0"
   xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
   xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd
-                      http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+  xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
   <metadata>
     <schema>ADL SCORM</schema>
     <schemaversion>1.2</schemaversion>
@@ -12,15 +11,120 @@
   <organizations default="ORG-1">
     <organization identifier="ORG-1">
       <title>Nursery Maths: As many as</title>
-      <item identifier="ITEM-1" identifierref="RES-1">
-        <title>As many as</title>
+      <item identifier="ITEM-1" identifierref="RES-1" isvisible="true">
+        <title>Pip, Pop and Puddle: The Lily Pad Picnic</title>
         <adlcp:masteryscore>2</adlcp:masteryscore>
       </item>
     </organization>
   </organizations>
   <resources>
     <resource identifier="RES-1" type="webcontent" adlcp:scormtype="sco" href="index.html">
+      <file href="assets/art/backgrounds/bg_celebration_1920x1080.jpg"/>
+      <file href="assets/art/backgrounds/bg_cupcake_picnic_1920x1080.jpg"/>
+      <file href="assets/art/backgrounds/bg_practice_pond_1920x1080.jpg"/>
+      <file href="assets/art/brand/classofone_logo_transparent.png"/>
+      <file href="assets/art/sprites/cupcake.webp"/>
+      <file href="assets/art/sprites/lily_pad.webp"/>
+      <file href="assets/art/sprites/pip_happy.webp"/>
+      <file href="assets/art/sprites/pip_idle.webp"/>
+      <file href="assets/art/sprites/pip_sad.webp"/>
+      <file href="assets/art/sprites/pop_happy.webp"/>
+      <file href="assets/art/sprites/pop_idle.webp"/>
+      <file href="assets/art/sprites/pop_sad.webp"/>
+      <file href="assets/art/sprites/puddle_happy.webp"/>
+      <file href="assets/art/sprites/puddle_idle.webp"/>
+      <file href="assets/art/sprites/puddle_sad.webp"/>
+      <file href="assets/art/sprites/reed_clump.webp"/>
+      <file href="assets/art/sprites/star.webp"/>
+      <file href="assets/art/sprites/tiko_cheering.webp"/>
+      <file href="assets/art/sprites/tiko_idle.webp"/>
+      <file href="assets/audio/narration/scene1_morning_pond.vtt"/>
+      <file href="assets/audio/narration/scene1_morning_pond_narration.mp3"/>
+      <file href="assets/audio/narration/scene2_one_pad_each.vtt"/>
+      <file href="assets/audio/narration/scene2_one_pad_each_narration.mp3"/>
+      <file href="assets/audio/narration/scene3_uh_oh_puddle.vtt"/>
+      <file href="assets/audio/narration/scene3_uh_oh_puddle_narration.mp3"/>
+      <file href="assets/audio/narration/scene4_find_one_more.vtt"/>
+      <file href="assets/audio/narration/scene4_find_one_more_narration.mp3"/>
+      <file href="assets/audio/narration/scene5_as_many_as.vtt"/>
+      <file href="assets/audio/narration/scene5_as_many_as_narration.mp3"/>
+      <file href="assets/audio/narration/scene6_lily_pad_picnic.vtt"/>
+      <file href="assets/audio/narration/scene6_lily_pad_picnic_narration.mp3"/>
+      <file href="assets/audio/prompts/celebration.mp3"/>
+      <file href="assets/audio/prompts/celebration_buttons.mp3"/>
+      <file href="assets/audio/prompts/check_intro.mp3"/>
+      <file href="assets/audio/prompts/check_q1.mp3"/>
+      <file href="assets/audio/prompts/check_q2.mp3"/>
+      <file href="assets/audio/prompts/check_q3.mp3"/>
+      <file href="assets/audio/prompts/drag_done.mp3"/>
+      <file href="assets/audio/prompts/drag_intro.mp3"/>
+      <file href="assets/audio/prompts/drag_r1.mp3"/>
+      <file href="assets/audio/prompts/drag_r1_hint.mp3"/>
+      <file href="assets/audio/prompts/drag_r2.mp3"/>
+      <file href="assets/audio/prompts/drag_r3.mp3"/>
+      <file href="assets/audio/prompts/drag_r3_find_one_more.mp3"/>
+      <file href="assets/audio/prompts/drag_r3_found.mp3"/>
+      <file href="assets/audio/prompts/drag_r3_leftover.mp3"/>
+      <file href="assets/audio/prompts/explore_intro.mp3"/>
+      <file href="assets/audio/prompts/explore_line.mp3"/>
+      <file href="assets/audio/prompts/explore_tap_pad.mp3"/>
+      <file href="assets/audio/prompts/game_end.mp3"/>
+      <file href="assets/audio/prompts/game_intro.mp3"/>
+      <file href="assets/audio/prompts/game_set4_found.mp3"/>
+      <file href="assets/audio/prompts/game_set4_missing.mp3"/>
+      <file href="assets/audio/prompts/game_set_next.mp3"/>
+      <file href="assets/audio/prompts/game_star.mp3"/>
+      <file href="assets/audio/prompts/idle_reprompt.mp3"/>
+      <file href="assets/audio/prompts/praise_1.mp3"/>
+      <file href="assets/audio/prompts/praise_2.mp3"/>
+      <file href="assets/audio/prompts/praise_3.mp3"/>
+      <file href="assets/audio/prompts/praise_4.mp3"/>
+      <file href="assets/audio/prompts/praise_5.mp3"/>
+      <file href="assets/audio/prompts/retry_1.mp3"/>
+      <file href="assets/audio/prompts/retry_2.mp3"/>
+      <file href="assets/audio/prompts/retry_3.mp3"/>
+      <file href="assets/audio/prompts/start_welcome.mp3"/>
+      <file href="assets/audio/prompts.json"/>
+      <file href="assets/films/scene1_morning_pond.vtt"/>
+      <file href="assets/films/scene1_morning_pond_1080p.mp4"/>
+      <file href="assets/films/scene2_one_pad_each.vtt"/>
+      <file href="assets/films/scene2_one_pad_each_1080p.mp4"/>
+      <file href="assets/films/scene3_uh_oh_puddle.vtt"/>
+      <file href="assets/films/scene3_uh_oh_puddle_1080p.mp4"/>
+      <file href="assets/films/scene4_find_one_more.vtt"/>
+      <file href="assets/films/scene4_find_one_more_1080p.mp4"/>
+      <file href="assets/films/scene5_as_many_as.vtt"/>
+      <file href="assets/films/scene5_as_many_as_1080p.mp4"/>
+      <file href="assets/films/scene6_lily_pad_picnic.vtt"/>
+      <file href="assets/films/scene6_lily_pad_picnic_1080p.mp4"/>
+      <file href="assets/manifest.json"/>
+      <file href="assets/sfx/quack.mp3"/>
+      <file href="assets/sfx/sparkle.mp3"/>
+      <file href="assets/sfx/splash.mp3"/>
+      <file href="assets/story_script.md"/>
+      <file href="css/style.css"/>
+      <file href="fonts/inter-latin-400-normal.woff2"/>
+      <file href="fonts/inter-latin-600-normal.woff2"/>
+      <file href="fonts/inter-latin-700-normal.woff2"/>
+      <file href="fonts/poppins-latin-500-normal.woff2"/>
+      <file href="fonts/poppins-latin-600-normal.woff2"/>
+      <file href="fonts/poppins-latin-700-normal.woff2"/>
+      <file href="fonts/poppins-latin-800-normal.woff2"/>
       <file href="index.html"/>
+      <file href="js/app.js"/>
+      <file href="js/scorm.js"/>
+      <file href="teacher/day-wise-schedule.html"/>
+      <file href="teacher/day-wise-schedule.pdf"/>
+      <file href="teacher/index.html"/>
+      <file href="teacher/lesson-plan.html"/>
+      <file href="teacher/lesson-plan.pdf"/>
+      <file href="teacher/observation-checklist.html"/>
+      <file href="teacher/observation-checklist.pdf"/>
+      <file href="teacher/picture-rubric.html"/>
+      <file href="teacher/picture-rubric.pdf"/>
+      <file href="teacher/print.css"/>
+      <file href="teacher/take-home.html"/>
+      <file href="teacher/take-home.pdf"/>
     </resource>
   </resources>
 </manifest>

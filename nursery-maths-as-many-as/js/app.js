@@ -1,520 +1,817 @@
-import { createPond } from "./pond3d.js";
+(function () {
+  const FILMS = [
+    { file: "assets/films/scene1_morning_pond_1080p.mp4", vtt: "assets/films/scene1_morning_pond.vtt", title: "Morning at the pond" },
+    { file: "assets/films/scene2_one_pad_each_1080p.mp4", vtt: "assets/films/scene2_one_pad_each.vtt", title: "One pad each" },
+    { file: "assets/films/scene3_uh_oh_puddle_1080p.mp4", vtt: "assets/films/scene3_uh_oh_puddle.vtt", title: "Uh-oh, Puddle!" },
+    { file: "assets/films/scene4_find_one_more_1080p.mp4", vtt: "assets/films/scene4_find_one_more.vtt", title: "Let's find one more!" },
+    { file: "assets/films/scene5_as_many_as_1080p.mp4", vtt: "assets/films/scene5_as_many_as.vtt", title: "As many as!" },
+    { file: "assets/films/scene6_lily_pad_picnic_1080p.mp4", vtt: "assets/films/scene6_lily_pad_picnic.vtt", title: "The lily pad picnic" }
+  ];
+  const STONES = ["story", "explore", "practice", "game", "check", "end"];
+  const DUCKS = ["pip", "pop", "puddle"];
+  const ART = "assets/art/sprites/";
 
-const stage = document.getElementById("stage");
-const dotsEl = document.getElementById("dots");
-const soundBtn = document.getElementById("soundBtn");
-const ccBtn = document.getElementById("ccBtn");
-const replayBtn = document.getElementById("replayBtn");
+  const stage = document.getElementById("stage");
+  const stonesEl = document.getElementById("stones");
+  const soundBtn = document.getElementById("soundBtn");
+  const ccBtn = document.getElementById("ccBtn");
+  const replayBtn = document.getElementById("replayBtn");
+  const params = new URLSearchParams(location.search);
+  const classMode = params.get("class") === "1";
+  if (classMode) document.body.classList.add("class-mode");
 
-const SCREENS = ["start", "intro", "story", "contrast", "explore", "practice", "game", "check", "end"];
-const state = {
-  screen: "start", muted: false, cc: false, lastKey: "start",
-  practice: 0, stars: 0, check: 0, answers: [null, null, null]
-};
+  const state = {
+    screen: "start",
+    scene: 0,
+    muted: false,
+    cc: true,
+    practice: 0,
+    gameSet: 0,
+    stars: 0,
+    check: 0,
+    answers: [null, null, null],
+    tries: [0, 0, 0],
+    unlocked: false
+  };
 
-let LINES = {};
-let pond = null;
-let raf = 0;
-let clock = 0;
-let lastTs = 0;
-const audio = new Audio();
-let speakWait = null;
+  let prompts = {};
+  let promptText = "";
+  let cues = [];
+  const voice = new Audio();
+  let idleTimer = 0;
+  let hintEl = null;
 
-const PRACTICE = [
-  { ducks: 2, pads: 2 },
-  { ducks: 3, pads: 3 },
-  { ducks: 4, pads: 4 }
-];
+  function sprite(name) { return ART + name + ".webp"; }
+  function duckImg(who, mood) { return sprite(who + "_" + (mood || "idle")); }
 
-function stopSpeak() {
-  audio.pause();
-  if (speakWait) { speakWait(); speakWait = null; }
-}
-function caption(text) {
-  const cap = document.getElementById("caption");
-  if (!cap) return;
-  cap.hidden = !state.cc || !text;
-  cap.textContent = text || "";
-}
-function speak(key) {
-  state.lastKey = key;
-  const text = LINES[key] || "";
-  caption(text);
-  stopSpeak();
-  if (state.muted || !text) return Promise.resolve();
-  audio.src = "audio/" + key + ".mp3";
-  return new Promise((resolve) => {
-    speakWait = resolve;
-    audio.onended = () => { speakWait = null; resolve(); };
-    audio.onerror = () => { speakWait = null; resolve(); };
-    audio.play().catch(() => { speakWait = null; resolve(); });
-  });
-}
-function sfx(name) {
-  if (state.muted) return;
-  const a = new Audio("audio/" + name + ".mp3");
-  a.volume = 0.7;
-  a.play().catch(() => {});
-}
-function quack() {
-  sfx("sfx_quack");
-  sfx("sfx_splash");
-}
-
-function save() {
-  const data = JSON.stringify({ screen: state.screen, practice: state.practice, stars: state.stars, check: state.check, answers: state.answers });
-  try { localStorage.setItem("nursery-as-many-as-l1", data); } catch (e) {}
-  if (window.Scorm && Scorm.active()) {
-    Scorm.set("cmi.suspend_data", data);
-    Scorm.set("cmi.core.lesson_location", state.screen);
-    Scorm.commit();
+  function caption(text) {
+    const cap = document.getElementById("caption");
+    if (!cap) return;
+    cap.hidden = !state.cc || !text;
+    cap.textContent = text || "";
   }
-}
-function loadSave() {
-  let raw = "";
-  if (window.Scorm && Scorm.active()) raw = Scorm.get("cmi.suspend_data");
-  if (!raw) { try { raw = localStorage.getItem("nursery-as-many-as-l1") || ""; } catch (e) {} }
-  if (!raw) return;
-  try {
-    const d = JSON.parse(raw);
-    if (d && d.screen && d.screen !== "start") Object.assign(state, d);
-  } catch (e) {}
-}
+  function stopVoice() { voice.pause(); voice.currentTime = 0; }
+  function speak(id) {
+    const item = prompts[id];
+    promptText = item ? item.text : "";
+    caption(promptText);
+    stopVoice();
+    bumpIdle();
+    if (state.muted || !item) return Promise.resolve();
+    voice.src = item.file;
+    return voice.play().catch(function () {});
+  }
+  function sfx(name) {
+    if (state.muted) return;
+    const a = new Audio("assets/sfx/" + name + ".mp3");
+    a.volume = 0.55;
+    a.play().catch(function () {});
+  }
+  function praise() {
+    const ids = ["praise_1", "praise_2", "praise_3", "praise_4", "praise_5"];
+    return speak(ids[Math.floor(Math.random() * ids.length)]);
+  }
+  function retryLine() {
+    const ids = ["retry_1", "retry_2", "retry_3"];
+    return speak(ids[Math.floor(Math.random() * ids.length)]);
+  }
 
-function stopPond() {
-  if (raf) cancelAnimationFrame(raf);
-  raf = 0;
-  pond = null;
-}
-function startPond(canvas, sunset, framing) {
-  stopPond();
-  pond = createPond(canvas, { sunset: !!sunset, pixelRatio: 1.5, framing: framing || "play" });
-  requestAnimationFrame(() => pond && pond.resize());
-  lastTs = performance.now();
-  const loop = (ts) => {
-    const dt = Math.min(0.05, (ts - lastTs) / 1000);
-    lastTs = ts;
-    clock += dt;
-    if (pond) pond.update(clock, dt);
-    raf = requestAnimationFrame(loop);
-  };
-  raf = requestAnimationFrame(loop);
-  const ro = new ResizeObserver(() => pond && pond.resize());
-  ro.observe(canvas);
-}
-
-function shell(html) {
-  stopPond();
-  stage.innerHTML = html + '<div class="caption" id="caption" hidden></div>';
-  caption(LINES[state.lastKey] || "");
-}
-function go(screen) {
-  state.screen = screen;
-  save();
-  render();
-}
-function renderDots() {
-  const i = SCREENS.indexOf(state.screen);
-  dotsEl.innerHTML = SCREENS.map((name, idx) => {
-    const cls = idx < i ? "done" : idx === i ? "on" : "";
-    return `<button class="dot ${cls}" type="button" data-screen="${name}" aria-label="Step ${idx + 1}"></button>`;
-  }).join("");
-  dotsEl.querySelectorAll(".dot").forEach((btn) => {
-    btn.onclick = () => go(btn.getAttribute("data-screen"));
-  });
-}
-
-function placeHits(kind) {
-  if (!pond) return;
-  const layer = stage.querySelector(".overlay-ui");
-  if (!layer) return;
-  pond.ducks.forEach((duck, i) => {
-    const hit = layer.querySelector(`[data-duck="${i}"]`);
-    if (!hit || duck.userData.held) return;
-    const p = pond.project(duck);
-    hit.style.left = p.x + "px";
-    hit.style.top = p.y + "px";
-  });
-  pond.pads.forEach((pad, i) => {
-    const hit = layer.querySelector(`[data-pad="${i}"]`);
-    if (!hit) return;
-    const p = pond.project(pad);
-    hit.style.left = p.x + "px";
-    hit.style.top = (p.y + 18) + "px";
-  });
-  requestAnimationFrame(() => placeHits(kind));
-}
-
-function renderStart() {
-  shell(`<section class="screen gate">
-    <img class="logo logo-title" src="assets/brand/classofone_logo.png" alt="">
-    <div class="hero"><canvas class="pond-canvas" id="hero"></canvas></div>
-    <h1>As many as</h1>
-    <p>Tap, drag, and match.</p>
-    <button class="bigbtn" id="startBtn" type="button">Start</button>
-  </section>`);
-  const canvas = document.getElementById("hero");
-  startPond(canvas, false);
-  pond.setCounts(3, 3);
-  pond.ducks.forEach((d, i) => { d.position.set(pond.pads[i].position.x, 0.08, pond.pads[i].position.z); });
-  document.getElementById("startBtn").onclick = () => { sfx("sfx_whoosh"); go("intro"); };
-  speak("start");
-}
-
-function renderFilm(screen, src, key, next) {
-  shell(`<section class="screen">
-    <video class="film" id="film" src="${src}" playsinline muted>
-      <track kind="captions" srclang="en" label="English" src="${src.replace(".mp4", ".vtt")}">
-    </video>
-    <div class="actions"><button class="bigbtn" id="filmNext" type="button">Next</button></div>
-  </section>`);
-  const film = document.getElementById("film");
-  film.muted = true;
-  film.play().catch(() => {});
-  speak(key);
-  const advance = () => go(next);
-  film.onended = advance;
-  document.getElementById("filmNext").onclick = advance;
-}
-
-function idleDucks(n) {
-  const slots = pond.row(n, 1.55, 5.6);
-  pond.ducks.forEach((duck, i) => {
-    duck.position.set(slots[i][0], 0, slots[i][1]);
-    duck.userData.homeX = slots[i][0];
-    duck.userData.homeZ = slots[i][1];
-    duck.userData.placed = false;
-    duck.userData.face = 0.05;
-  });
-}
-
-function renderExplore() {
-  shell(`<section class="screen">
-    <canvas class="pond-canvas" id="pond"></canvas>
-    <div class="overlay-ui">
-      <div class="banner">Tap a duck</div>
-      ${[0,1,2].map((i) => `<button class="hit" data-duck="${i}" type="button" aria-label="Duck ${i+1}"></button>`).join("")}
-      <div class="actions"><button class="bigbtn" id="exploreNext" type="button" hidden>Next</button></div>
-    </div>
-  </section>`);
-  startPond(document.getElementById("pond"), false);
-  pond.setCounts(3, 3);
-  idleDucks(3);
-  let counted = 0;
-  stage.querySelectorAll("[data-duck]").forEach((btn) => {
-    btn.onclick = () => {
-      const i = Number(btn.dataset.duck);
-      const duck = pond.ducks[i];
-      if (duck.userData.placed) return;
-      duck.userData.placed = true;
-      const pad = pond.pads[counted];
-      counted += 1;
-      const sx = duck.position.x, sz = duck.position.z;
-      const t0 = clock;
-      duck.userData.lockedY = true;
-      const hop = () => {
-        const u = Math.min(1, (clock - t0) / 0.7);
-        duck.position.x = sx + (pad.position.x - sx) * u;
-        duck.position.z = sz + (pad.position.z - sz) * u;
-        duck.position.y = Math.sin(u * Math.PI) * 0.55;
-        if (u < 1) requestAnimationFrame(hop);
-        else {
-          duck.userData.lockedY = false;
-          duck.position.y = 0.08;
-          pond.splash(pad.position.x, pad.position.z);
-          quack();
-        }
-      };
-      hop();
-      speak("n" + counted);
-      if (counted === 3) document.getElementById("exploreNext").hidden = false;
-    };
-  });
-  document.getElementById("exploreNext").onclick = () => go("practice");
-  placeHits();
-  speak("explore");
-}
-
-function bindDrag(onMatch) {
-  const layer = stage.querySelector(".overlay-ui");
-  layer.querySelectorAll("[data-duck]").forEach((btn) => {
-    btn.addEventListener("pointerdown", (e) => {
-      const i = Number(btn.dataset.duck);
-      const duck = pond.ducks[i];
-      if (duck.userData.placed) return;
-      duck.userData.held = true;
-      btn.setPointerCapture(e.pointerId);
-      sfx("sfx_tap");
-      const move = (ev) => {
-        const rect = pond.renderer.domElement.getBoundingClientRect();
-        btn.style.left = (ev.clientX - rect.left) + "px";
-        btn.style.top = (ev.clientY - rect.top) + "px";
-        const hit = pond.screenToWater(ev.clientX, ev.clientY);
-        if (hit) {
-          duck.position.x = hit.x;
-          duck.position.z = hit.z;
-          duck.position.y = 0.42;
-          duck.userData.lockedY = true;
-        }
-      };
-      const up = (ev) => {
-        btn.removeEventListener("pointermove", move);
-        btn.removeEventListener("pointerup", up);
-        duck.userData.held = false;
-        duck.userData.lockedY = false;
-        const rect = pond.renderer.domElement.getBoundingClientRect();
-        const x = ev.clientX - rect.left;
-        const y = ev.clientY - rect.top;
-        const snap = window.innerWidth <= 700 ? 96 : 118;
-        let landed = -1;
-        let best = snap;
-        pond.pads.forEach((pad, pi) => {
-          if (pad.userData.full) return;
-          const p = pond.project(pad);
-          const dist = Math.hypot(x - p.x, y - p.y);
-          if (dist < best) { best = dist; landed = pi; }
-        });
-        if (landed >= 0) {
-          duck.userData.placed = true;
-          pond.pads[landed].userData.full = true;
-          duck.position.set(pond.pads[landed].position.x, 0.08, pond.pads[landed].position.z);
-          pond.splash(duck.position.x, duck.position.z);
-          quack();
-          onMatch(landed, btn);
-        } else {
-          duck.userData.wobble = 0.8;
-          duck.position.set(duck.userData.homeX, 0, duck.userData.homeZ);
-          sfx("sfx_tap");
-        }
-      };
-      btn.addEventListener("pointermove", move);
-      btn.addEventListener("pointerup", up);
+  function save() {
+    const data = JSON.stringify({
+      screen: state.screen, scene: state.scene, practice: state.practice,
+      gameSet: state.gameSet, stars: state.stars, check: state.check,
+      answers: state.answers, tries: state.tries
     });
-  });
-}
-
-function renderPractice() {
-  const round = PRACTICE[Math.min(state.practice, PRACTICE.length - 1)];
-  shell(`<section class="screen">
-    <canvas class="pond-canvas" id="pond"></canvas>
-    <div class="overlay-ui">
-      <div class="banner">Drag each duck to a pad</div>
-      ${Array.from({length: round.ducks}, (_, i) => `<button class="hit" data-duck="${i}" type="button" aria-label="Duck"></button>`).join("")}
-      ${Array.from({length: round.pads}, (_, i) => `<span class="hit pad" data-pad="${i}"></span>`).join("")}
-      <div class="actions"><button class="bigbtn" id="practiceNext" type="button" hidden>Next</button></div>
-    </div>
-  </section>`);
-  startPond(document.getElementById("pond"), false);
-  pond.setCounts(round.ducks, round.pads);
-  idleDucks(round.ducks);
-  let matched = 0;
-  bindDrag(() => {
-    matched += 1;
-    speak("matchok");
-    if (matched === round.ducks) document.getElementById("practiceNext").hidden = false;
-  });
-  document.getElementById("practiceNext").onclick = () => {
-    if (state.practice < PRACTICE.length - 1) { state.practice += 1; save(); renderPractice(); renderDots(); }
-    else { state.practice = 0; go("game"); }
-  };
-  placeHits();
-  speak("practice");
-}
-
-function starSVG(on) {
-  return `<svg class="star ${on ? "on" : ""}" viewBox="0 0 48 48"><path d="M24 4 l6 13 14 1.6-10.4 9.4 3 13.8L24 35.2 11.4 41.8l3-13.8L4 18.6 18 17z" fill="#F6C945" stroke="#DA4E4F" stroke-width="1.6"/></svg>`;
-}
-
-function renderGame() {
-  shell(`<section class="screen">
-    <canvas class="pond-canvas" id="pond"></canvas>
-    <div class="overlay-ui">
-      <div class="stars" id="stars">${starSVG(state.stars>0)}${starSVG(state.stars>1)}${starSVG(state.stars>2)}</div>
-      <div class="timer"><i id="bar"></i></div>
-      <div class="banner" style="top:136px">Matching race with stars</div>
-      ${[0,1,2].map((i) => `<button class="hit" data-duck="${i}" type="button" aria-label="Duck"></button>`).join("")}
-      <div class="actions"><button class="bigbtn" id="gameNext" type="button" hidden>Next</button></div>
-    </div>
-  </section>`);
-  startPond(document.getElementById("pond"), true);
-  pond.setCounts(3, 3);
-  const homes = pond.row(3, 1.55, 5.6);
-  pond.ducks.forEach((duck, i) => {
-    duck.position.set(-4.6, 0, 1.55);
-    duck.userData.homeX = homes[i][0];
-    duck.userData.homeZ = homes[i][1];
-    duck.userData.face = -0.6;
-    const started = performance.now() + i * 280;
-    const swim = (now) => {
-      if (!pond || duck.userData.held || duck.userData.placed) return;
-      const u = Math.min(1, Math.max(0, (now - started) / 1100));
-      duck.position.x = -4.6 + u * (homes[i][0] + 4.6);
-      duck.position.z = 1.55;
-      if (u < 1) requestAnimationFrame(swim);
-    };
-    requestAnimationFrame(swim);
-  });
-  let matched = 0;
-  let left = 1;
-  const bar = document.getElementById("bar");
-  const tick = setInterval(() => {
-    left -= 0.012;
-    if (bar) bar.style.transform = "scaleX(" + Math.max(0.06, left) + ")";
-    if (left <= 0) clearInterval(tick);
-  }, 180);
-  bindDrag((padIndex, btn) => {
-    matched += 1;
-    state.stars = matched;
-    const stars = document.querySelectorAll("#stars .star");
-    if (stars[matched - 1]) stars[matched - 1].classList.add("on");
-    const fly = document.createElement("div");
-    fly.className = "flystar";
-    fly.innerHTML = starSVG(true);
-    fly.style.left = btn.style.left;
-    fly.style.top = btn.style.top;
-    const tray = document.getElementById("stars").getBoundingClientRect();
-    const stageBox = stage.getBoundingClientRect();
-    fly.style.setProperty("--dx", (tray.left + tray.width / 2 - stageBox.left - parseFloat(btn.style.left)) + "px");
-    fly.style.setProperty("--dy", (tray.top + tray.height / 2 - stageBox.top - parseFloat(btn.style.top)) + "px");
-    stage.querySelector(".overlay-ui").appendChild(fly);
-    sfx("sfx_star");
-    speak("star");
-    if (matched === 3) {
-      clearInterval(tick);
-      speak("racewon");
-      document.getElementById("gameNext").hidden = false;
+    try { localStorage.setItem("nursery-lily-picnic", data); } catch (e) {}
+    if (window.Scorm && Scorm.active()) {
+      Scorm.set("cmi.suspend_data", data);
+      Scorm.set("cmi.core.lesson_location", state.screen);
+      Scorm.commit();
     }
-  });
-  document.getElementById("gameNext").onclick = () => go("check");
-  placeHits();
-  speak("game");
-}
+  }
+  function loadSave() {
+    let raw = "";
+    if (window.Scorm && Scorm.active()) raw = Scorm.get("cmi.suspend_data");
+    if (!raw) { try { raw = localStorage.getItem("nursery-lily-picnic") || ""; } catch (e) {} }
+    if (!raw) return;
+    try {
+      const d = JSON.parse(raw);
+      if (d && d.screen && d.screen !== "start") Object.assign(state, d);
+    } catch (e) {}
+  }
 
-function cupIcon() {
-  return '<span class="mini"><svg viewBox="0 0 64 64"><path d="M16 18 h28 l-4 28 h-20 z" fill="#DA4E4F"/><ellipse cx="30" cy="18" rx="14" ry="5" fill="#7EC8E3"/></svg></span>';
-}
-function saucerIcon() {
-  return '<span class="mini"><svg viewBox="0 0 64 48"><ellipse cx="32" cy="26" rx="26" ry="10" fill="#FBE4E4"/><ellipse cx="32" cy="24" rx="16" ry="6" fill="#DA4E4F"/></svg></span>';
-}
+  function renderStones() {
+    const idx = STONES.indexOf(state.screen === "start" ? "" : state.screen);
+    stonesEl.innerHTML = STONES.map(function (_, i) {
+      const cls = i < idx ? "done" : i === idx ? "on" : "";
+      return '<span class="stone ' + cls + '"></span>';
+    }).join("") + '<img class="tiko-hop" alt="" src="' + sprite("tiko_idle") + '">';
+    const hop = stonesEl.querySelector(".tiko-hop");
+    const stones = stonesEl.querySelectorAll(".stone");
+    const target = stones[Math.max(0, idx)];
+    if (hop && target) {
+      const box = stonesEl.getBoundingClientRect();
+      const t = target.getBoundingClientRect();
+      hop.style.left = (t.left - box.left + t.width / 2 - 14) + "px";
+    }
+  }
 
-const CHECKS = [
-  { key: "check1", prompt: 3, a: 3, b: 2, answer: "a", kind: "same" },
-  { key: "check2", prompt: 2, a: 2, b: 1, answer: "b", kind: "not" },
-  { key: "check3", prompt: 4, a: 3, b: 4, answer: "b", kind: "same" }
-];
+  function shell(html) {
+    clearIdle();
+    hintEl = null;
+    stage.innerHTML = html + '<div class="caption" id="caption" hidden></div>';
+    caption(promptText);
+  }
+  function go(screen) {
+    state.screen = screen;
+    save();
+    render();
+  }
 
-function padIcon() {
-  return '<span class="mini"><svg viewBox="0 0 72 48"><ellipse cx="36" cy="26" rx="30" ry="16" fill="#F0A3A4"/><path d="M36 26 L58 16 A30 16 0 0 1 58 36 Z" fill="#FEF8F8"/><circle cx="30" cy="22" r="5" fill="#DA4E4F"/></svg></span>';
-}
+  function bumpIdle() {
+    clearIdle();
+    if (["explore", "practice", "game", "check"].indexOf(state.screen) < 0) return;
+    idleTimer = setTimeout(function () {
+      speak("idle_reprompt");
+      showHint();
+    }, 6000);
+  }
+  function clearIdle() { if (idleTimer) clearTimeout(idleTimer); idleTimer = 0; }
+  function showHint() {
+    const target = stage.querySelector("[data-hint]");
+    if (!target) return;
+    if (hintEl) hintEl.remove();
+    hintEl = document.createElement("div");
+    hintEl.className = "hand";
+    hintEl.innerHTML = '<svg viewBox="0 0 64 64"><path d="M28 8c0-3 5-3 5 0v20h2V14c0-3 5-3 5 0v16h2V18c0-3 5-3 5 0v20c0 12-8 18-16 18-9 0-15-7-15-16V28c0-3 5-3 5 0v8h2V8z" fill="#fff" stroke="#DA4E4F" stroke-width="2"/></svg>';
+    const box = target.getBoundingClientRect();
+    const host = stage.getBoundingClientRect();
+    hintEl.style.left = (box.left - host.left + box.width * 0.55) + "px";
+    hintEl.style.top = (box.top - host.top + box.height * 0.35) + "px";
+    stage.appendChild(hintEl);
+  }
 
-function renderCheck() {
-  let idx = state.answers.findIndex((x) => x === null);
-  if (idx < 0) idx = 2;
-  state.check = idx;
-  const q = CHECKS[idx];
-  const label = q.kind === "not" ? "Tap the group that does not have as many" : "Tap the group that has as many as";
-  shell(`<section class="screen">
-    <canvas class="pond-canvas" id="pond"></canvas>
-    <div class="overlay-ui">
-      <div class="banner">${label}</div>
-      <div class="check-wrap">
-        <div class="choice-row">
-          <button class="choice" data-pick="a" type="button" aria-label="Group A">${Array.from({length:q.a}, padIcon).join("")}</button>
-          <button class="choice" data-pick="b" type="button" aria-label="Group B">${Array.from({length:q.b}, padIcon).join("")}</button>
-        </div>
-      </div>
-    </div>
-  </section>`);
-  startPond(document.getElementById("pond"), false, "check");
-  pond.setCounts(q.prompt, q.prompt);
-  pond.pads.forEach((pad) => { pad.position.z = -0.85; });
-  pond.ducks.forEach((d, i) => d.position.set(pond.pads[i].position.x, 0.08, pond.pads[i].position.z));
-  stage.querySelectorAll(".choice").forEach((btn) => {
-    btn.onclick = () => {
-      const ok = btn.dataset.pick === q.answer;
-      if (state.answers[idx] === null) {
-        state.answers[idx] = ok;
-        save();
-      }
-      if (ok) {
-        btn.classList.add("ok");
-        sfx("sfx_ok");
-        speak("right").then(() => {
-          if (idx < 2) renderCheck();
-          else go("end");
-        });
-      } else {
-        speak("again");
-      }
+  function splashAt(el) {
+    const host = stage.getBoundingClientRect();
+    const box = el.getBoundingClientRect();
+    for (let i = 0; i < 6; i++) {
+      const s = document.createElement("i");
+      s.className = "splash";
+      s.style.left = (box.left - host.left + box.width / 2) + "px";
+      s.style.top = (box.top - host.top + box.height * 0.45) + "px";
+      s.style.setProperty("--dx", ((i - 2.5) * 14) + "px");
+      s.style.setProperty("--dy", (-18 - (i % 3) * 10) + "px");
+      stage.appendChild(s);
+      setTimeout(function () { s.remove(); }, 520);
+    }
+  }
+  function sparkleAt(el) {
+    const host = stage.getBoundingClientRect();
+    const box = el.getBoundingClientRect();
+    for (let i = 0; i < 8; i++) {
+      const s = document.createElement("i");
+      s.className = "spark";
+      s.style.left = (box.left - host.left + box.width / 2) + "px";
+      s.style.top = (box.top - host.top + box.height / 2) + "px";
+      s.style.setProperty("--dx", (Math.cos(i) * 46) + "px");
+      s.style.setProperty("--dy", (Math.sin(i * 1.7) * 36) + "px");
+      stage.appendChild(s);
+      setTimeout(function () { s.remove(); }, 650);
+    }
+  }
+
+  function place(el, xPct, yPct, widthPx) {
+    el.style.left = xPct + "%";
+    el.style.top = yPct + "%";
+    el.style.width = widthPx + "px";
+  }
+  function duckWidth(who) {
+    const mobile = window.innerWidth <= 700;
+    const base = mobile ? Math.max(98, window.innerWidth * 0.25) : 132;
+    return who === "puddle" ? Math.round(base * 0.85) : base;
+  }
+  function padWidth() {
+    return window.innerWidth <= 700 ? Math.max(118, window.innerWidth * 0.30) : 168;
+  }
+
+  function makeDuck(who, mood) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "sprite bob";
+    btn.dataset.who = who;
+    btn.setAttribute("aria-label", who);
+    btn.innerHTML = '<img alt="" src="' + duckImg(who, mood) + '">';
+    btn.style.width = duckWidth(who) + "px";
+    return btn;
+  }
+  function makePad() {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "sprite pad";
+    btn.setAttribute("aria-label", "Lily pad");
+    btn.innerHTML = '<img alt="" src="' + sprite("lily_pad") + '">';
+    btn.style.width = padWidth() + "px";
+    return btn;
+  }
+
+  function layoutRow(count, y, kind) {
+    const mobile = window.innerWidth <= 700;
+    const xs = [];
+    if (mobile && count > 2) {
+      const span = 64;
+      const start = 50 - span / 2;
+      return Array.from({ length: count }, function (_, i) {
+        return [start + (span * i) / (count - 1), y];
+      });
+    }
+    const span = mobile ? 56 : 62;
+    const start = 50 - span / 2;
+    for (let i = 0; i < count; i++) xs.push([count === 1 ? 50 : start + (span * i) / (count - 1), y]);
+    return xs;
+  }
+
+  function renderStart() {
+    shell('<section class="screen start-card">' +
+      '<img class="plate" alt="" src="assets/art/backgrounds/bg_practice_pond_1920x1080.jpg">' +
+      '<div class="hero-row pads">' +
+      '<span class="hero-duck"><img alt="" src="' + sprite("lily_pad") + '"><img alt="" src="' + duckImg("pip") + '"></span>' +
+      '<span class="hero-duck"><img alt="" src="' + sprite("lily_pad") + '"><img alt="" src="' + duckImg("pop") + '"></span>' +
+      '<span class="hero-duck puddle"><img alt="" src="' + sprite("lily_pad") + '"><img alt="" src="' + duckImg("puddle") + '"></span>' +
+      '<img class="tiko-hero" alt="" src="' + sprite("tiko_idle") + '">' +
+      "</div><h1>As many as</h1><p>Pip, Pop and Puddle</p>" +
+      '<button class="playbtn" id="playBtn" type="button" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>' +
+      "</section>");
+    document.getElementById("playBtn").onclick = function () {
+      state.unlocked = true;
+      state.scene = 0;
+      go("story");
     };
-  });
-  speak(q.key);
-}
+    caption(prompts.start_welcome ? prompts.start_welcome.text : "Tap play!");
+    promptText = prompts.start_welcome ? prompts.start_welcome.text : "";
+  }
 
-function renderEnd() {
-  const score = state.answers.filter(Boolean).length;
-  shell(`<section class="screen bye">
-    <img class="logo logo-title" src="assets/brand/classofone_logo.png" alt="">
-    <div class="sticker"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#DA4E4F"/><circle cx="60" cy="60" r="40" fill="#7EC8E3"/><path d="M60 28 l8 16 18 2-13 12 4 18-17-9-17 9 4-18-13-12 18-2z" fill="#F6C945"/></svg></div>
-    <h1>You did it!</h1>
-    <p>As many as sticker</p>
-    <div class="hero"><canvas class="pond-canvas" id="hero"></canvas></div>
-    <button class="bigbtn ghost" id="againBtn" type="button">Play again</button>
-  </section>`);
-  startPond(document.getElementById("hero"), false);
-  pond.setCounts(3, 3);
-  pond.ducks.forEach((d, i) => { d.position.set(pond.pads[i].position.x, 0.08, pond.pads[i].position.z); d.userData.wobble = 0; });
-  sfx("sfx_cheer");
-  speak("bye").then(() => {
+  function parseVtt(text) {
+    const out = [];
+    const blocks = text.replace(/\r/g, "").split("\n\n");
+    blocks.forEach(function (block) {
+      const lines = block.split("\n").filter(Boolean);
+      const time = lines.find(function (l) { return l.indexOf("-->") >= 0; });
+      if (!time) return;
+      const parts = time.split("-->");
+      const body = lines.slice(lines.indexOf(time) + 1).join(" ");
+      out.push({ start: vttTime(parts[0]), end: vttTime(parts[1]), text: body });
+    });
+    return out;
+  }
+  function vttTime(s) {
+    const p = s.trim().split(":");
+    if (p.length === 3) return (+p[0]) * 3600 + (+p[1]) * 60 + parseFloat(p[2]);
+    return (+p[0]) * 60 + parseFloat(p[1]);
+  }
+
+  function renderStory() {
+    const film = FILMS[state.scene] || FILMS[0];
+    shell('<section class="screen story-screen">' +
+      '<video class="film" id="film" playsinline webkit-playsinline preload="auto" src="' + film.file + '"></video>' +
+      '<div class="player">' +
+      '<button class="roundbtn light" id="storyReplay" type="button" aria-label="Replay"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg></button>' +
+      '<button class="roundbtn" id="storyPause" type="button" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 6v12M16 6v12"/></svg></button>' +
+      '<button class="roundbtn" id="storyNext" type="button" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>' +
+      "</div></section>");
+    const video = document.getElementById("film");
+    video.muted = state.muted || !state.unlocked;
+    video.playsInline = true;
+    fetch(film.vtt).then(function (r) { return r.text(); }).then(function (t) { cues = parseVtt(t); });
+    video.ontimeupdate = function () {
+      if (state.screen !== "story" || !video.isConnected) return;
+      const cue = cues.find(function (c) { return video.currentTime >= c.start && video.currentTime <= c.end; });
+      promptText = cue ? cue.text : "";
+      caption(promptText);
+    };
+    const advance = function () {
+      if (state.screen !== "story" || !video.isConnected) return;
+      video.ontimeupdate = null;
+      video.onended = null;
+      if (state.scene < FILMS.length - 1) { state.scene += 1; save(); renderStory(); renderStones(); }
+      else go("explore");
+    };
+    video.onended = advance;
+    video.play().catch(function () {});
+    document.getElementById("storyReplay").onclick = function () { video.currentTime = 0; video.play().catch(function () {}); };
+    document.getElementById("storyPause").onclick = function () {
+      if (video.paused) video.play().catch(function () {});
+      else video.pause();
+    };
+    document.getElementById("storyNext").onclick = advance;
+    const nextFilm = FILMS[state.scene + 1];
+    if (nextFilm) { const pre = document.createElement("link"); pre.rel = "preload"; pre.as = "video"; pre.href = nextFilm.file; document.head.appendChild(pre); }
+  }
+
+  function pondWorld(bg) {
+    return '<section class="screen"><img class="plate" alt="" src="' + bg + '"><div class="world" id="world"></div></section>';
+  }
+
+  function renderExplore() {
+    shell(pondWorld("assets/art/backgrounds/bg_practice_pond_1920x1080.jpg") +
+      '<button class="nextbtn" id="exploreNext" type="button" hidden>Next</button>');
+    const world = document.getElementById("world");
+    const pads = layoutRow(3, window.innerWidth <= 700 ? 62 : 70, "pad");
+    const ducks = layoutRow(3, window.innerWidth <= 700 ? 70 : 78, "duck");
+    let tappedDuck = false;
+    let tappedPad = false;
+    pads.forEach(function (pos, i) {
+      const pad = makePad();
+      place(pad, pos[0], pos[1], padWidth());
+      pad.onclick = function () {
+        pad.classList.add("wobble", "glow");
+        sfx("splash");
+        speak("explore_tap_pad");
+        tappedPad = true;
+        if (tappedDuck) document.getElementById("exploreNext").hidden = false;
+        bumpIdle();
+      };
+      world.appendChild(pad);
+      const duck = makeDuck(DUCKS[i], "happy");
+      duck.dataset.hint = i === 0 ? "1" : "";
+      place(duck, ducks[i][0], ducks[i][1], duckWidth(DUCKS[i]));
+      duck.onclick = function () {
+        duck.classList.add("wiggle", "happy");
+        duck.querySelector("img").src = duckImg(DUCKS[i], "happy");
+        sfx("quack");
+        speak(tappedDuck ? "explore_line" : "explore_intro");
+        tappedDuck = true;
+        if (tappedPad) document.getElementById("exploreNext").hidden = false;
+        bumpIdle();
+      };
+      world.appendChild(duck);
+    });
+    const tiko = document.createElement("img");
+    tiko.src = sprite("tiko_idle");
+    tiko.alt = "";
+    tiko.style.cssText = "position:absolute;right:4%;bottom:8%;width:" + (window.innerWidth <= 700 ? 92 : 130) + "px";
+    world.appendChild(tiko);
+    document.getElementById("exploreNext").onclick = function () { go("practice"); };
+    speak("explore_intro").then(function () { bumpIdle(); });
+  }
+
+  function bindDrag(item, onDrop) {
+    item.addEventListener("pointerdown", function (e) {
+      if (item.dataset.placed === "1") return;
+      item.setPointerCapture(e.pointerId);
+      item.classList.remove("bob");
+      const move = function (ev) {
+        const host = stage.getBoundingClientRect();
+        item.style.left = ((ev.clientX - host.left) / host.width) * 100 + "%";
+        item.style.top = ((ev.clientY - host.top) / host.height) * 100 + "%";
+      };
+      const up = function (ev) {
+        item.removeEventListener("pointermove", move);
+        item.removeEventListener("pointerup", up);
+        onDrop(item, ev.clientX, ev.clientY);
+        bumpIdle();
+      };
+      item.addEventListener("pointermove", move);
+      item.addEventListener("pointerup", up);
+    });
+  }
+
+  function nearest(nodes, x, y, radius) {
+    let best = null;
+    let bestD = radius;
+    nodes.forEach(function (node) {
+      if (node.dataset.full === "1") return;
+      const b = node.getBoundingClientRect();
+      const d = Math.hypot(x - (b.left + b.width / 2), y - (b.top + b.height / 2));
+      if (d < bestD) { bestD = d; best = node; }
+    });
+    return best;
+  }
+
+  function renderPractice() {
+    const round = state.practice;
+    const duckCount = round === 0 ? 2 : 3;
+    const padCount = round === 2 ? 2 : duckCount;
+    const names = DUCKS.slice(0, duckCount);
+    shell(pondWorld("assets/art/backgrounds/bg_practice_pond_1920x1080.jpg") +
+      (round === 2 ? '<button class="sprite" id="reeds" type="button" aria-label="Reeds" style="' + (window.innerWidth <= 700 ? "left:4%;top:18%;width:" + Math.max(96, window.innerWidth * 0.25) + "px;transform:none" : "right:2%;bottom:6%;width:150px;left:auto;top:auto;transform:none") + '"><img alt="" src="' + sprite("reed_clump") + '"></button>' : "") +
+      '<button class="nextbtn" id="practiceNext" type="button" hidden>Next</button>');
+    const world = document.getElementById("world");
+    const mobile = window.innerWidth <= 700;
+    const padPos = mobile
+      ? layoutRow(3, 42, "pad")
+      : [[62, 46], [78, 62], [62, 76]];
+    const duckPos = mobile
+      ? layoutRow(duckCount, 78, "duck")
+      : names.map(function (_, i) { return [16 + i * 14, 78]; });
+    const pads = [];
+    for (let i = 0; i < padCount; i++) {
+      const pad = makePad();
+      place(pad, padPos[i][0], padPos[i][1], padWidth());
+      world.appendChild(pad);
+      pads.push(pad);
+    }
+    let matched = 0;
+    let tries = 0;
+    let waitingReeds = false;
+    const home = [];
+    names.forEach(function (who, i) {
+      const duck = makeDuck(who, "idle");
+      if (i === 0) duck.dataset.hint = "1";
+      place(duck, duckPos[i][0], duckPos[i][1], duckWidth(who));
+      home.push([duckPos[i][0], duckPos[i][1]]);
+      world.appendChild(duck);
+      bindDrag(duck, function (item, x, y) {
+        if (waitingReeds && item.dataset.who === "puddle") {
+          place(item, home[i][0], home[i][1], duckWidth(who));
+          item.classList.add("bob");
+          return;
+        }
+        const snap = Math.max(padWidth() * 1.15, window.innerWidth <= 700 ? window.innerWidth * 0.32 : 160);
+        const pad = nearest(pads, x, y, snap);
+        if (pad) {
+          item.dataset.placed = "1";
+          pad.dataset.full = "1";
+          const pb = pad.getBoundingClientRect();
+          const host = stage.getBoundingClientRect();
+          item.style.left = ((pb.left + pb.width / 2 - host.left) / host.width) * 100 + "%";
+          item.style.top = ((pb.top + pb.height * 0.35 - host.top) / host.height) * 100 + "%";
+          item.querySelector("img").src = duckImg(who, "happy");
+          item.classList.add("happy", "hop");
+          pad.classList.add("glow");
+          sfx("splash"); sfx("quack"); sparkleAt(item); splashAt(pad);
+          matched += 1;
+          if (round === 2 && matched === 2 && pads.length === 2) {
+            waitingReeds = true;
+            const puddle = world.querySelector('[data-who="puddle"]');
+            if (puddle) puddle.querySelector("img").src = duckImg("puddle", "sad");
+            const reedBtn = document.getElementById("reeds");
+            if (reedBtn) reedBtn.dataset.hint = "1";
+            speak("drag_r3_leftover").then(function () { speak("drag_r3_find_one_more"); });
+          } else if (matched === names.length) {
+            speak("drag_done");
+            document.getElementById("practiceNext").hidden = false;
+          } else praise();
+        } else {
+          tries += 1;
+          place(item, home[i][0], home[i][1], duckWidth(who));
+          item.classList.add("bob", "wiggle");
+          retryLine();
+          if (tries >= 2) showHint();
+        }
+      });
+    });
+    const reeds = document.getElementById("reeds");
+    if (reeds) {
+      reeds.onclick = function () {
+        if (!waitingReeds || pads.length > 2) return;
+        const pad = makePad();
+        place(pad, padPos[2][0], padPos[2][1], padWidth());
+        pad.classList.add("glow");
+        world.appendChild(pad);
+        pads.push(pad);
+        waitingReeds = false;
+        speak("drag_r3_found");
+        const puddle = world.querySelector('[data-who="puddle"]');
+        if (puddle) puddle.dataset.hint = "1";
+      };
+    }
+    document.getElementById("practiceNext").onclick = function () {
+      if (state.practice < 2) { state.practice += 1; save(); renderPractice(); }
+      else { state.practice = 0; go("game"); }
+    };
+    const intro = round === 0 ? "drag_r1" : round === 1 ? "drag_r2" : "drag_r3";
+    speak(round === 0 ? "drag_intro" : intro).then(function () {
+      if (round === 0) { speak("drag_r1_hint"); showHint(); }
+      bumpIdle();
+    });
+  }
+
+  function renderGame() {
+    shell(pondWorld("assets/art/backgrounds/bg_cupcake_picnic_1920x1080.jpg") +
+      '<div class="jar" id="jar"></div>' +
+      '<button class="sprite" id="basket" type="button" aria-label="Basket" hidden style="left:12%;top:86%;width:' + (window.innerWidth <= 700 ? Math.max(96, window.innerWidth * 0.25) : 110) + 'px"><svg viewBox="0 0 96 72"><path d="M14 28h68l-8 34H22z" fill="#DA4E4F"/><path d="M28 28c0-14 40-14 40 0" fill="none" stroke="#050706" stroke-width="4"/></svg></button>' +
+      '<button class="nextbtn" id="gameNext" type="button" hidden>Next</button>');
+    const world = document.getElementById("world");
+    const jar = document.getElementById("jar");
+    for (let i = 0; i < state.stars; i++) jar.insertAdjacentHTML("beforeend", '<img alt="" src="' + sprite("star") + '">');
+    const duckPos = layoutRow(3, window.innerWidth <= 700 ? 70 : 72, "duck");
+    const ducks = DUCKS.map(function (who, i) {
+      const duck = makeDuck(who, "idle");
+      place(duck, duckPos[i][0], duckPos[i][1], duckWidth(who));
+      duck.dataset.full = "0";
+      world.appendChild(duck);
+      return duck;
+    });
+    const set = state.gameSet;
+    const cakeCount = set === 3 ? 2 : 3;
+    let given = 0;
+    const cakes = [];
+    for (let i = 0; i < cakeCount; i++) {
+      const cake = document.createElement("button");
+      cake.type = "button";
+      cake.className = "sprite item bob";
+      cake.dataset.hint = i === 0 ? "1" : "";
+      cake.setAttribute("aria-label", "Cupcake");
+      cake.innerHTML = '<img alt="" src="' + sprite("cupcake") + '">';
+      const x = (window.innerWidth <= 700 ? 15 : 28) + i * (window.innerWidth <= 700 ? 26 : 22);
+      place(cake, x, 28, window.innerWidth <= 700 ? Math.max(98, window.innerWidth * 0.25) : 96);
+      cake.style.top = "8%";
+      cake.style.transform = "translate(-50%, 0)";
+      world.appendChild(cake);
+      cakes.push(cake);
+      bindDrag(cake, function (item, x, y) {
+        const snap = window.innerWidth <= 700 ? window.innerWidth * 0.34 : 190;
+        const duck = nearest(ducks, x, y, snap);
+        if (duck) {
+          item.dataset.placed = "1";
+          duck.dataset.full = "1";
+          item.remove();
+          duck.querySelector("img").src = duckImg(duck.dataset.who, "happy");
+          sfx("sparkle"); sparkleAt(duck);
+          given += 1;
+          if (given === 3) finishSet();
+          else if (set === 3 && given === 2) {
+            speak("game_set4_missing");
+            document.getElementById("basket").hidden = false;
+            document.getElementById("basket").dataset.hint = "1";
+          }
+        } else {
+          item.style.left = ((window.innerWidth <= 700 ? 15 : 28) + cakes.indexOf(item) * (window.innerWidth <= 700 ? 26 : 22)) + "%";
+          item.style.top = "8%";
+          retryLine();
+        }
+      });
+    }
+    function finishSet() {
+      state.stars = Math.max(state.stars, set + 1);
+      jar.insertAdjacentHTML("beforeend", '<img alt="" src="' + sprite("star") + '">');
+      sfx("sparkle");
+      speak("game_star").then(function () {
+        if (set < 3) {
+          state.gameSet = set + 1;
+          save();
+          speak("game_set_next").then(renderGame);
+        } else {
+          speak("game_end");
+          document.getElementById("gameNext").hidden = false;
+        }
+      });
+    }
+    document.getElementById("basket").onclick = function () {
+      if (cakes.length >= 3) return;
+      const cake = document.createElement("button");
+      cake.type = "button";
+      cake.className = "sprite item bob";
+      cake.setAttribute("aria-label", "Cupcake");
+      cake.innerHTML = '<img alt="" src="' + sprite("cupcake") + '">';
+      place(cake, 72, 28, window.innerWidth <= 700 ? Math.max(98, window.innerWidth * 0.25) : 96);
+      cake.style.top = "8%";
+      cake.style.transform = "translate(-50%, 0)";
+      world.appendChild(cake);
+      cakes.push(cake);
+      document.getElementById("basket").hidden = true;
+      speak("game_set4_found");
+      bindDrag(cake, function (item, x, y) {
+        const duck = nearest(ducks, x, y, window.innerWidth <= 700 ? window.innerWidth * 0.34 : 190);
+        if (duck) {
+          item.remove();
+          duck.dataset.full = "1";
+          duck.querySelector("img").src = duckImg(duck.dataset.who, "happy");
+          given += 1;
+          sfx("sparkle");
+          if (given === 3) finishSet();
+        }
+      });
+    };
+    document.getElementById("gameNext").onclick = function () { state.gameSet = 0; go("check"); };
+    speak(set === 0 ? "game_intro" : "game_set_next").then(bumpIdle);
+  }
+
+  function miniPond(matched) {
+    const ducks = matched ? ["pip", "pop"] : ["pip", "pop", "puddle"];
+    const pads = matched ? 2 : 2;
+    return '<span class="mini-ducks">' + ducks.map(function (who) {
+      return '<img alt="" src="' + duckImg(who, matched ? "happy" : "sad") + '">';
+    }).join("") + '</span><span class="mini-pads">' + Array.from({ length: pads }, function () {
+      return '<img alt="" src="' + sprite("lily_pad") + '">';
+    }).join("") + "</span>";
+  }
+
+  function renderCheck() {
+    let idx = state.answers.findIndex(function (x) { return x === null; });
+    if (idx < 0) idx = Math.min(state.check, 2);
+    state.check = idx;
+    if (idx === 0) {
+      shell(pondWorld("assets/art/backgrounds/bg_practice_pond_1920x1080.jpg") +
+        '<div class="check-row">' +
+        '<button class="pondpick" data-pick="yes" data-hint="1" type="button" aria-label="Every duckling has a pad">' + miniPond(true) + "</button>" +
+        '<button class="pondpick" data-pick="no" type="button" aria-label="A duckling has no pad">' + miniPond(false) + "</button>" +
+        "</div>");
+    } else if (idx === 1) {
+      shell(pondWorld("assets/art/backgrounds/bg_practice_pond_1920x1080.jpg") +
+        '<div class="hatfrog">' +
+        '<img alt="" src="' + sprite("tiko_idle") + '"><img alt="" src="' + sprite("tiko_idle") + '">' +
+        hatSvg() + hatSvg() + hatSvg() +
+        "</div>" +
+        '<div class="check-row">' +
+        '<button class="facebtn" data-pick="yes" type="button" aria-label="Happy face, yes">😊</button>' +
+        '<button class="facebtn" data-pick="no" data-hint="1" type="button" aria-label="Thinking face, no">🤔</button>' +
+        "</div>");
+    } else {
+      shell(pondWorld("assets/art/backgrounds/bg_practice_pond_1920x1080.jpg"));
+      const world = document.getElementById("world");
+      const duckPos = layoutRow(3, 70, "duck");
+      DUCKS.forEach(function (who, i) {
+        const duck = makeDuck(who, "idle");
+        duck.dataset.full = "0";
+        place(duck, duckPos[i][0], duckPos[i][1], duckWidth(who));
+        world.appendChild(duck);
+      });
+      for (let i = 0; i < 3; i++) {
+        const worm = document.createElement("button");
+        worm.type = "button";
+        worm.className = "sprite item bob";
+        worm.dataset.hint = i === 0 ? "1" : "";
+        worm.setAttribute("aria-label", "Worm");
+        worm.innerHTML = '<svg viewBox="0 0 80 36"><path d="M8 22c10-16 18 10 28-4 8-12 16 8 28-2" fill="none" stroke="#DA4E4F" stroke-width="8" stroke-linecap="round"/></svg>';
+        place(worm, 26 + i * 24, 28, window.innerWidth <= 700 ? Math.max(96, window.innerWidth * 0.25) : 110);
+        worm.style.transform = "translate(-50%, 0)";
+        world.appendChild(worm);
+        bindDrag(worm, function (item, x, y) {
+          const ducks = Array.from(world.querySelectorAll(".sprite")).filter(function (n) { return n.dataset.who; });
+          const duck = nearest(ducks, x, y, window.innerWidth <= 700 ? window.innerWidth * 0.34 : 190);
+          if (duck) {
+            item.remove();
+            duck.dataset.full = "1";
+            duck.querySelector("img").src = duckImg(duck.dataset.who, "happy");
+            sfx("sparkle");
+            const got = ducks.filter(function (d) { return d.dataset.full === "1"; }).length;
+            if (got === 3) finishCheck(true);
+          } else {
+            state.tries[2] += 1;
+            retryLine();
+            if (state.tries[2] >= 2) showHint();
+          }
+        });
+      }
+    }
+    stage.querySelectorAll("[data-pick]").forEach(function (btn) {
+      btn.onclick = function () {
+        const expect = idx === 0 ? "yes" : "no";
+        const ok = btn.dataset.pick === expect;
+        answerCheck(ok);
+      };
+    });
+    const key = idx === 0 ? "check_q1" : idx === 1 ? "check_q2" : "check_q3";
+    const first = idx === 0 && state.answers[0] === null && state.tries[0] === 0;
+    (first ? speak("check_intro").then(function () { return speak(key); }) : speak(key)).then(bumpIdle);
+  }
+  function hatSvg() {
+    return '<svg class="hat" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 L56 46 H8 Z" fill="#DA4E4F"/><circle cx="32" cy="8" r="5" fill="#FEF8F8"/><ellipse cx="32" cy="50" rx="28" ry="7" fill="#C93E40"/></svg>';
+  }
+  function answerCheck(ok) {
+    const idx = state.check;
+    if (ok) finishCheck(true);
+    else {
+      state.tries[idx] += 1;
+      retryLine();
+      if (state.tries[idx] >= 2) {
+        showHint();
+        state.answers[idx] = false;
+        save();
+        setTimeout(function () {
+          if (idx < 2) { state.check = idx + 1; renderCheck(); }
+          else go("end");
+        }, 1600);
+      }
+    }
+  }
+  function finishCheck(ok) {
+    const idx = state.check;
+    if (state.answers[idx] === null) state.answers[idx] = !!ok;
+    save();
+    praise().then(function () {
+      if (idx < 2) { state.check = idx + 1; renderCheck(); }
+      else go("end");
+    });
+  }
+
+  function renderEnd() {
+    const score = state.answers.filter(Boolean).length;
+    shell('<section class="screen">' +
+      '<img class="plate" alt="" src="assets/art/backgrounds/bg_celebration_1920x1080.jpg">' +
+      '<div class="confetti" id="confetti"></div>' +
+      '<div class="end-card">' +
+      '<div class="hero-row">' +
+      '<img alt="" src="' + duckImg("pip", "happy") + '">' +
+      '<img alt="" src="' + duckImg("pop", "happy") + '">' +
+      '<img class="puddle" alt="" src="' + duckImg("puddle", "happy") + '">' +
+      '<img alt="" src="' + sprite("tiko_cheering") + '">' +
+      "</div>" +
+      '<img class="sticker" alt="" src="' + sprite("star") + '">' +
+      "<h1>As many as!</h1><p>Golden star sticker</p>" +
+      '<div class="end-actions">' +
+      '<button id="againBtn" type="button" aria-label="Play again"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg></button>' +
+      '<button id="homeBtn" type="button" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg></button>' +
+      "</div></div></section>");
+    const box = document.getElementById("confetti");
+    for (let i = 0; i < 24; i++) {
+      const bit = document.createElement("i");
+      bit.style.left = (i * 4.1) + "%";
+      bit.style.background = i % 2 ? "#DA4E4F" : "#F6C945";
+      bit.style.animationDelay = (i * 0.08) + "s";
+      box.appendChild(bit);
+    }
+    speak("celebration").then(function () { return speak("celebration_buttons"); });
     if (window.Scorm) Scorm.finish(score, 3);
-  });
-  document.getElementById("againBtn").onclick = () => {
-    state.answers = [null, null, null];
-    state.stars = 0;
-    state.practice = 0;
-    try { localStorage.removeItem("nursery-as-many-as-l1"); } catch (e) {}
-    go("start");
+    document.getElementById("againBtn").onclick = function () {
+      state.answers = [null, null, null];
+      state.tries = [0, 0, 0];
+      state.stars = 0;
+      state.practice = 0;
+      state.gameSet = 0;
+      state.scene = 0;
+      try { localStorage.removeItem("nursery-lily-picnic"); } catch (e) {}
+      go("story");
+    };
+    document.getElementById("homeBtn").onclick = function () { go("start"); };
+  }
+
+  function render() {
+    renderStones();
+    if (state.screen === "start") renderStart();
+    else if (state.screen === "story") renderStory();
+    else if (state.screen === "explore") renderExplore();
+    else if (state.screen === "practice") renderPractice();
+    else if (state.screen === "game") renderGame();
+    else if (state.screen === "check") renderCheck();
+    else renderEnd();
+  }
+
+  soundBtn.onclick = function () {
+    state.muted = !state.muted;
+    soundBtn.setAttribute("aria-pressed", state.muted ? "false" : "true");
+    const film = document.getElementById("film");
+    if (film) film.muted = state.muted;
+    if (state.muted) stopVoice();
+    else if (state.screen !== "story") speak(Object.keys(prompts).find(function (k) { return prompts[k].text === promptText; }) || "start_welcome");
   };
-}
+  ccBtn.onclick = function () {
+    state.cc = !state.cc;
+    ccBtn.setAttribute("aria-pressed", state.cc ? "true" : "false");
+    caption(promptText);
+  };
+  replayBtn.onclick = function () {
+    const film = document.getElementById("film");
+    if (film) { film.currentTime = 0; film.play().catch(function () {}); }
+    else {
+      const id = Object.keys(prompts).find(function (k) { return prompts[k].text === promptText; });
+      if (id) speak(id);
+    }
+  };
 
-function render() {
-  renderDots();
-  if (state.screen === "start") renderStart();
-  else if (state.screen === "intro") renderFilm("intro", "video/intro.mp4", "intro", "story");
-  else if (state.screen === "story") renderFilm("story", "video/story.mp4", "story", "contrast");
-  else if (state.screen === "contrast") renderFilm("contrast", "video/contrast.mp4", "contrast", "explore");
-  else if (state.screen === "explore") renderExplore();
-  else if (state.screen === "practice") renderPractice();
-  else if (state.screen === "game") renderGame();
-  else if (state.screen === "check") renderCheck();
-  else renderEnd();
-}
+  function preload() {
+    const files = [];
+    ["pip", "pop", "puddle"].forEach(function (who) {
+      ["idle", "happy", "sad"].forEach(function (mood) { files.push(duckImg(who, mood)); });
+    });
+    ["tiko_idle", "tiko_cheering", "lily_pad", "cupcake", "star", "reed_clump"].forEach(function (n) { files.push(sprite(n)); });
+    files.push("assets/art/backgrounds/bg_practice_pond_1920x1080.jpg");
+    files.push("assets/art/backgrounds/bg_cupcake_picnic_1920x1080.jpg");
+    files.push("assets/art/backgrounds/bg_celebration_1920x1080.jpg");
+    Object.keys(prompts).forEach(function (k) { files.push(prompts[k].file); });
+    FILMS.forEach(function (film) { files.push(film.file); files.push(film.vtt); });
+    let done = 0;
+    const fill = document.getElementById("loadFill");
+    return Promise.all(files.map(function (src) {
+      return fetch(src).then(function (r) { return r.blob(); }).catch(function () {}).then(function () {
+        done += 1;
+        fill.style.width = Math.round((done / files.length) * 100) + "%";
+      });
+    }));
+  }
 
-soundBtn.onclick = () => {
-  state.muted = !state.muted;
-  soundBtn.setAttribute("aria-pressed", state.muted ? "false" : "true");
-  if (state.muted) stopSpeak();
-  else speak(state.lastKey);
-};
-ccBtn.onclick = () => {
-  state.cc = !state.cc;
-  ccBtn.setAttribute("aria-pressed", state.cc ? "true" : "false");
-  caption(LINES[state.lastKey] || "");
-};
-replayBtn.onclick = () => {
-  const film = document.getElementById("film");
-  if (film) { film.currentTime = 0; film.play().catch(() => {}); }
-  speak(state.lastKey);
-};
+  const wanted = params.get("screen");
+  fetch("assets/audio/prompts.json").then(function (r) { return r.json(); }).then(function (j) {
+    (j.prompts || []).forEach(function (p) {
+      prompts[p.id] = Object.assign({}, p, { file: p.file.indexOf("assets/") === 0 ? p.file : "assets/" + p.file });
+    });
+    return preload();
+  }).then(function () {
+    document.getElementById("loader").hidden = true;
+    document.getElementById("app").hidden = false;
+    if (window.Scorm) Scorm.init();
+    if (wanted && ["start", "story", "explore", "practice", "game", "check", "end"].indexOf(wanted) >= 0) {
+      state.screen = wanted;
+      state.unlocked = true;
+      if (params.get("scene")) state.scene = Math.max(0, Math.min(5, Number(params.get("scene")) - 1));
+    } else loadSave();
+    render();
+  }).catch(function () {
+    document.getElementById("loader").hidden = true;
+    document.getElementById("app").hidden = false;
+    render();
+  });
 
-const wanted = new URLSearchParams(location.search).get("screen");
-if (SCREENS.includes(wanted)) state.screen = wanted;
-
-fetch("audio/lines.json").then((r) => r.json()).then((j) => {
-  LINES = j;
-  if (window.Scorm) Scorm.init();
-  if (!wanted) loadSave();
-  render();
-}).catch(() => render());
-
-window.Lesson = { go, state };
+  window.Lesson = { go: go, state: state, films: FILMS };
+})();
