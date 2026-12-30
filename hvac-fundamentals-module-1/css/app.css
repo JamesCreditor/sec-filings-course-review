@@ -107,12 +107,12 @@ p{margin:0}
 .menu .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);font-size:13px;font-weight:700;flex:none}
 .menu .done .n{background:var(--ok);color:#fff}
 .menu-note{margin-top:14px;font-size:13px;color:var(--dim)}
-.dialog{position:absolute;inset:0;display:grid;place-items:center;background:rgba(15,23,42,.35);z-index:30;padding:16px}
+.dialog{position:fixed;inset:0;display:grid;place-items:center;background:rgba(15,23,42,.35);z-index:30;padding:16px}
 .dialog-card{background:#fff;border-radius:20px;padding:28px;max-width:440px;box-shadow:var(--sh2);animation:pop .4s var(--ease)}
 .dialog-card h2{font-size:22px;margin-bottom:8px}
 .dialog-card p{color:var(--mute)}
 .dialog-card .row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
-.toast{position:absolute;left:50%;bottom:96px;transform:translateX(-50%) translateY(8px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:40;max-width:720px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(8px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:40;max-width:min(720px,92vw)}
 .toast.show{opacity:1;transform:translateX(-50%)}
 
 /* ---------- Carlos, the guide ---------- */
@@ -428,6 +428,36 @@ input[type=range].tap-here{border-radius:999px}
 #tap-cue.in{transform:translate(-50%,-50%);animation:none}
 #tap-cue.in::after{display:none}
 
-/* upright phone: the picture is small, so ask for the wide way in the empty space under it */
-.turn-phone{position:absolute;left:60px;right:60px;top:800px;margin:0;text-align:center;font-size:46px;line-height:1.3;font-weight:700;color:#1d4ed8;pointer-events:none}
+/* upright phone: a readable prompt in viewport pixels, not inside the scaled stage */
+.turn-phone{position:fixed;left:16px;right:16px;bottom:16px;z-index:50;margin:0;padding:16px 18px;border-radius:16px;background:#fff;box-shadow:var(--sh2);text-align:center;pointer-events:auto}
+.turn-phone p{margin:0 0 12px;font:700 18px/1.35 var(--h);color:var(--ink)}
 .turn-phone[hidden]{display:none}
+body.portrait-ok .turn-phone{display:none}
+
+/* course map */
+.map-layer{position:fixed;inset:0;z-index:70;background:rgba(15,23,42,.45);display:grid;place-items:center;padding:16px;overflow:auto}
+.map-layer[hidden]{display:none}
+.map-card{width:min(980px,100%);max-height:min(92vh,900px);overflow:auto;background:#fff;border-radius:22px;padding:22px 22px 18px;box-shadow:var(--sh2)}
+.map-card h2{font-size:28px;margin:4px 0 8px}
+.map-card .lead{color:var(--mute);margin-bottom:14px}
+.map-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.map-mod{border:1px solid var(--line);border-radius:16px;padding:14px;background:#f8fafc}
+.map-mod h3{font-size:18px;margin-bottom:6px}
+.map-mod.soon{opacity:.72}
+.map-topic{display:flex;justify-content:space-between;gap:8px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;margin-top:8px;cursor:pointer;font-weight:650}
+.map-topic:disabled{opacity:.55;cursor:not-allowed}
+.map-topic .st{font-size:12px;font-weight:800;color:var(--acc)}
+.map-topic.done .st{color:var(--ok)}
+.map-topic.lock .st{color:var(--warn)}
+.map-objs{margin:8px 0 0;padding-left:18px;color:var(--ink)}
+.map-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+@media (max-width:720px){
+  .map-grid{grid-template-columns:1fr}
+  .top{flex-wrap:wrap;height:auto;min-height:60px;padding:8px 12px;gap:8px}
+  .ttl h1{font-size:16px;white-space:normal}
+  .prog{display:none}
+  .bottom{flex-wrap:wrap;height:auto;min-height:76px;padding:8px 12px;gap:8px}
+  .turn p{font-size:15px}
+  .dialog{position:fixed;inset:0;padding:16px}
+  .dialog-card{width:min(440px,100%);max-height:90vh;overflow:auto}
+}

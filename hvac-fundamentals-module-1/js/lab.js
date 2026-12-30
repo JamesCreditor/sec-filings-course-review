@@ -69,7 +69,10 @@
         m.g('ring', c ? '<rect x="' + (a[0] - c[2] / 2) + '" y="' + (a[1] - c[3] / 2) + '" width="' + c[2] + '" height="' + c[3] + '" rx="18" fill="none" stroke="#fff" stroke-width="8" opacity=".85"/><rect class="ringp" x="' + (a[0] - c[2] / 2) + '" y="' + (a[1] - c[3] / 2) + '" width="' + c[2] + '" height="' + c[3] + '" rx="18" fill="none" stroke="' + (o.steps[k].c || C.acc) + '" stroke-width="4"/>' : '');
       }
       side(-1); var mk = {}; o.steps.forEach(function (st, i) { mk['s' + st.s] = function () { if (ctx.is()) side(i); }; });
-      function run() { ctx.hint('Watch and listen.'); m.c('again', ''); ctx.say(o.vo, mk).then(function () { if (!ctx.is()) return; side(-1); m.c('again', U.B(vx + 14, vy + vh - 58, 148, 44, 'Watch again', { k: 'white', z: 15 })); ctx.done(); }); }
+      var seen = {}, at = 0;
+      function run() { ctx.hint('Watch and listen.'); m.c('again', ''); m.c('steps', ''); ctx.say(o.vo, mk).then(function () { if (!ctx.is()) return; side(-1); at = 0; m.c('again', U.B(vx + 14, vy + vh - 58, 148, 44, 'Watch again', { k: 'white', z: 15 })); m.c('steps', U.B(sx + 14, 468, sw - 28, 36, 'Show step 1', { v: 0, z: 14 })); ctx.hint('Show each step to check what you saw.'); }); }
+      m.c('steps', '');
+      m.on('steps', 'click', 'button', function () { seen[at] = 1; side(at); at += 1; if (at >= o.steps.length) ctx.done('You checked every step. Select Next.'); else { m.c('steps', U.B(sx + 14, 468, sw - 28, 36, 'Show step ' + (at + 1), { v: at, z: 14 })); ctx.hint('Show step ' + (at + 1) + '.'); } });
       m.c('again', ''); m.on('again', 'click', 'button', run); run();
       ctx.onLeave(function () { try { if (v) v.pause(); } catch (e) {} });
     } });

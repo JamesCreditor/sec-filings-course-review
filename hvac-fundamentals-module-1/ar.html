@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HVAC Fundamentals AR</title>
+<meta name="description" content="Place the HVAC model in your room and tap the parts in order.">
+<link rel="stylesheet" href="css/app.css?v=m1fix3">
+<style>
+  body{overflow:auto;background:#e8edf4}
+  main{max-width:920px;margin:0 auto;padding:16px}
+  model-viewer{width:100%;height:min(70vh,560px);background:#e8eef6;border-radius:16px}
+  .task{background:#fff;border-radius:16px;padding:14px 16px;margin-top:12px}
+  button{margin:6px 6px 0 0}
+</style>
+</head>
+<body>
+<main>
+  <p><a href="./">Back to Module 1</a></p>
+  <h1 id="title">AR activity</h1>
+  <p id="lead">On a phone, place the model on a table. Then tap the parts in the order shown.</p>
+  <div id="stage"></div>
+  <div class="task">
+    <p id="ask">Loading the model.</p>
+    <p id="status"></p>
+    <button type="button" class="btn ghost" id="fallback">Show the picture instead</button>
+  </div>
+</main>
+<script type="module" src="vendor/model-viewer.min.js"></script>
+<script>
+const TOPICS = {
+  '1.1': { title: 'Topic 1.1 AR: the refrigeration trainer', glb: 'assets/trainer.glb', usdz: 'assets/trainer.usdz', poster: 'assets/trainer.jpg', steps: ['Compressor', 'Condenser', 'Expansion valve', 'Evaporator'] },
+  '1.2': { title: 'Topic 1.2 AR: the cooling coil in a duct', glb: 'assets/duct-coil.glb', usdz: 'assets/duct-coil.usdz', poster: 'assets/duct.jpg', steps: ['Duct', 'Cooling coil', 'Drain jug'] },
+  '1.3': { title: 'Topic 1.3 AR: the gauge set', glb: 'assets/gauges.glb', usdz: 'assets/gauges.usdz', poster: 'assets/gauges.jpg', steps: ['Low side gauge', 'High side gauge'] }
+};
+const topic = new URLSearchParams(location.search).get('topic') || '1.1';
+const T = TOPICS[topic] || TOPICS['1.1'];
+document.getElementById('title').textContent = T.title;
+let step = 0;
+function ask() {
+  document.getElementById('ask').textContent = step < T.steps.length ? 'Tap: ' + T.steps[step] : 'You followed the sequence.';
+}
+ask();
+const stage = document.getElementById('stage');
+stage.innerHTML = '<model-viewer src="' + T.glb + '" ios-src="' + T.usdz + '" poster="' + T.poster + '" alt="' + T.title + '" camera-controls touch-action="pan-y" ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" shadow-intensity="0.8"><button slot="ar-button" class="btn primary">View in your room</button></model-viewer>';
+stage.querySelector('model-viewer').addEventListener('click', function () {
+  if (step >= T.steps.length) return;
+  step += 1;
+  document.getElementById('status').textContent = 'Noted: ' + T.steps[step - 1];
+  ask();
+});
+document.getElementById('fallback').onclick = function () {
+  stage.innerHTML = '<img src="' + T.poster + '" alt="' + T.title + '" style="width:100%;border-radius:16px">';
+};
+</script>
+</body>
+</html>

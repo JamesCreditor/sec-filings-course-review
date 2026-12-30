@@ -110,15 +110,22 @@
   }
   /* scale the 1280x720 stage to fit the player frame, centred, never scrolling */
   function fit() {
-    var w = window.innerWidth, h = window.innerHeight, k = Math.min(w / 1280, h / 720), el = $('stage');
-    /* a frame taller than 16:9 grows the stage down, so the header and footer meet the frame edges (no empty bands) */
-    var H = Math.min(Math.max(720, Math.floor(h / k)), 1280);
+    var w = window.innerWidth, h = window.innerHeight, el = $('stage');
+    var portrait = w < 700 && h > w;
+    /* Portrait phones keep a readable scale and scroll. Landscape and desktop still fit the frame. */
+    var k = portrait ? (w / 1280) : Math.min(w / 1280, h / 720);
+    var H = portrait ? Math.max(720, Math.ceil(h / k)) : Math.min(Math.max(720, Math.floor(h / k)), 1280);
     window.STAGE_SCALE = k;
+    document.body.classList.toggle('portrait', portrait);
+    document.documentElement.style.overflow = portrait ? 'auto' : 'hidden';
+    document.body.style.overflow = portrait ? 'auto' : 'hidden';
     el.style.height = H + 'px';
-    $('turn-phone').hidden = !(H >= 1100 && w < 700);
+    var prompt = $('turn-phone');
+    if (prompt) prompt.hidden = !(portrait && !document.body.classList.contains('portrait-ok'));
     el.style.transform = 'scale(' + k + ')';
     el.style.left = Math.max(0, (w - 1280 * k) / 2) + 'px';
-    el.style.top = Math.max(0, (h - H * k) / 2) + 'px';
+    el.style.top = portrait ? '0px' : Math.max(0, (h - H * k) / 2) + 'px';
+    if (portrait) document.body.style.minHeight = Math.ceil(H * k) + 'px';
     /* inside the LMS, its Athena Ask button sits over the frame's bottom-right corner, so Next moves left to stay clear of it */
     var fr = false; try { fr = window.self !== window.top; } catch (e) { fr = true; }
     var bt = document.querySelector('.bottom'); if (bt) bt.style.paddingRight = fr ? Math.round(22 + 100 / k) + 'px' : '';
@@ -235,6 +242,14 @@
   /* ---------- slides ---------- */
   function go(i, opts) {
     var S = window.SLIDES; if (i < 0 || i >= S.length) return;
+    var slide = S[i];
+    if (window.HVAC && slide) {
+      var lockGrp = HVAC.groupOf(slide);
+      if (lockGrp !== 'start' && !HVAC.unlocked(lockGrp)) {
+        toast(HVAC.lockMessage(lockGrp) || 'This topic is locked.');
+        return;
+      }
+    }
     var back = cur && i < cur.i;
     if (cur) {
       var old = cur, oldEl = cur.el; old.alive = false;
@@ -260,7 +275,7 @@
       say: function (id, m, r) { return ctx.alive ? say(id, m, r) : Promise.resolve(); },
       hint: function (t) { if (ctx.alive) hint(t); },
       toast: toast, live: live,
-      done: function (msg) { if (!ctx.alive) return; st.done[s.id] = 1; save(); setNext(); renderMenu(); hint(msg || (i < S.length - 1 ? 'Select Next to continue.' : 'Select Finish to complete the module.')); },
+      done: function (msg) { if (!ctx.alive) return; st.done[s.id] = 1; if (window.HVAC) HVAC.syncFromSlides(S, st.done); if (s.id === 'test' && st.quiz && st.quiz.p && window.HVAC) HVAC.mark('m1test'); save(); setNext(); renderMenu(); hint(msg || (i < S.length - 1 ? 'Select Next to continue.' : 'Select Finish to complete the module.')); },
       onLeave: function (f) { ctx.cleanup.push(f); },
       store: st,
       save: save
@@ -292,10 +307,12 @@
   function renderMenu() {
     var S = window.SLIDES;
     $('menu-list').innerHTML = S.map(function (s, k) {
-      var open = k <= st.max || (k === st.max + 1 && st.done[S[st.max].id]);
-      return (!k || S[k - 1].g !== s.g ? '<li class="grp">' + s.g + (s.gt ? ' · ' + s.gt : '') + '</li>' : '') + '<li class="' + (st.done[s.id] ? 'done' : '') + '"><button type="button" data-k="' + k + '"' + (k === st.i ? ' aria-current="step"' : '') + (open ? '' : ' disabled') + '><span class="n">' + (st.done[s.id] ? '✓' : k + 1) + '</span><span>' + s.title + (open ? '' : '<span class="sr-only"> (not yet available)</span>') + '</span></button></li>';
+      var grp = window.HVAC ? HVAC.groupOf(s) : 'start';
+      var locked = window.HVAC && grp !== 'start' && !HVAC.unlocked(grp);
+      var open = !locked && (window.HVAC && HVAC.review() || k <= st.max || (k === st.max + 1 && S[st.max] && st.done[S[st.max].id]));
+      return (!k || S[k - 1].g !== s.g ? '<li class="grp">' + s.g + (s.gt ? ' · ' + s.gt : '') + '</li>' : '') + '<li class="' + (st.done[s.id] ? 'done' : '') + '"><button type="button" data-k="' + k + '"' + (k === st.i ? ' aria-current="step"' : '') + (open ? '' : ' disabled') + '><span class="n">' + (st.done[s.id] ? '✓' : k + 1) + '</span><span>' + s.title + (open ? '' : '<span class="sr-only"> (locked)</span>') + '</span></button></li>';
     }).join('');
-    $('menu-note').textContent = 'Screens open as you finish the one before. Your place is saved on this device' + (SCORM.available ? ' and in your LMS.' : '.');
+    $('menu-note').textContent = (window.HVAC && HVAC.review() ? 'Reviewer mode: every screen is open. ' : 'Topics open in order. A later topic stays locked until the one before it is finished. ') + 'Your place is saved on this device' + (SCORM.available ? ' and in your LMS.' : '.');
   }
   function menu(open) {
     $('menu').hidden = !open; $('scrim').hidden = !open; if (cueEl) placeCue();
@@ -322,6 +339,8 @@
     audio.addEventListener('timeupdate', updateTime);
     document.addEventListener('pointerdown', function () { unlocked = true; }, { once: true, capture: true });
     $('b-menu').addEventListener('click', function () { menu(true); });
+    if ($('b-map')) $('b-map').addEventListener('click', function () { if (window.HVACMAP) HVACMAP.open(); });
+    if ($('turn-go')) $('turn-go').addEventListener('click', function () { document.body.classList.add('portrait-ok'); $('turn-phone').hidden = true; });
     $('menu-close').addEventListener('click', function () { menu(false); });
     $('scrim').addEventListener('click', function () { menu(false); });
     $('menu-list').addEventListener('click', function (e) { var b = e.target.closest('button[data-k]'); if (!b || b.disabled) return; menu(false); go(+b.dataset.k); });
