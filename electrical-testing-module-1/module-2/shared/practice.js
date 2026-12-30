@@ -28,8 +28,10 @@ export function practice(c, spec) {
   mute.setAttribute('aria-pressed', 'true');
   tools.append(hint, mute);
   const log = el('table', 'prac-log');
+  log.hidden = true;
   log.innerHTML = '<tr><th>Step</th><th>Reading</th></tr>';
   const chart = el('canvas', 'prac-chart');
+  chart.hidden = true;
   chart.width = 320; chart.height = 120;
   chart.setAttribute('role', 'img');
   chart.setAttribute('aria-label', 'Live chart of logged readings');
@@ -87,11 +89,12 @@ export function practice(c, spec) {
       note.className = 'note err';
     },
     log(name, value, y) {
+      log.hidden = false;
       state.rows.push([name, value]);
       const tr = el('tr');
       tr.innerHTML = `<td>${name}</td><td>${value}</td>`;
       log.append(tr);
-      if (Number.isFinite(y)) state.series.push({ y });
+      if (Number.isFinite(y)) { chart.hidden = false; state.series.push({ y }); }
       draw();
       if (!state.mute) tone(true);
       note.className = 'note';
