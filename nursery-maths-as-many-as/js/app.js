@@ -102,18 +102,12 @@
 
   function renderStones() {
     const idx = STONES.indexOf(state.screen === "start" ? "" : state.screen);
+    const active = Math.max(0, idx);
     stonesEl.innerHTML = STONES.map(function (_, i) {
       const cls = i < idx ? "done" : i === idx ? "on" : "";
-      return '<span class="stone ' + cls + '"></span>';
-    }).join("") + '<img class="tiko-hop" alt="" src="' + sprite("tiko_idle") + '">';
-    const hop = stonesEl.querySelector(".tiko-hop");
-    const stones = stonesEl.querySelectorAll(".stone");
-    const target = stones[Math.max(0, idx)];
-    if (hop && target) {
-      const box = stonesEl.getBoundingClientRect();
-      const t = target.getBoundingClientRect();
-      hop.style.left = (t.left - box.left + t.width / 2 - 14) + "px";
-    }
+      const frog = i === active ? '<img class="tiko-hop" alt="" src="' + sprite("tiko_idle") + '">' : "";
+      return '<span class="stone-slot">' + frog + '<span class="stone ' + cls + '"></span></span>';
+    }).join("");
   }
 
   function shell(html) {
@@ -272,12 +266,14 @@
   function renderStory() {
     const film = FILMS[state.scene] || FILMS[0];
     shell('<section class="screen story-screen">' +
+      '<div class="film-frame">' +
       '<video class="film" id="film" playsinline webkit-playsinline preload="auto" src="' + film.file + '"></video>' +
       '<div class="player">' +
       '<button class="roundbtn light" id="storyReplay" type="button" aria-label="Replay"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg></button>' +
       '<button class="roundbtn" id="storyPause" type="button" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 6v12M16 6v12"/></svg></button>' +
       '<button class="roundbtn" id="storyNext" type="button" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>' +
-      "</div></section>");
+      "</div></div></section>");
+    placeStoryChrome();
     const video = document.getElementById("film");
     video.muted = state.muted || !state.unlocked;
     video.playsInline = true;
@@ -737,6 +733,28 @@
     document.getElementById("homeBtn").onclick = function () { go("start"); };
   }
 
+  function placeStoryChrome() {
+    const screen = stage.querySelector(".story-screen");
+    const frame = stage.querySelector(".film-frame");
+    const player = stage.querySelector(".player");
+    const cap = document.getElementById("caption");
+    if (state.screen !== "story" || window.innerWidth <= 700) {
+      stage.style.width = "";
+      stage.style.alignSelf = "";
+    } else {
+      stage.style.width = "";
+      const h = stage.getBoundingClientRect().height;
+      const maxW = document.getElementById("app").clientWidth - (classMode ? 0 : 24);
+      stage.style.width = Math.min(maxW, h * 16 / 9) + "px";
+      stage.style.alignSelf = "center";
+    }
+    if (!screen || !frame) return;
+    if (cap) frame.appendChild(cap);
+    if (!player) return;
+    if (window.innerWidth <= 700) screen.appendChild(player);
+    else frame.appendChild(player);
+  }
+
   function render() {
     renderStones();
     if (state.screen === "start") renderStart();
@@ -746,6 +764,7 @@
     else if (state.screen === "game") renderGame();
     else if (state.screen === "check") renderCheck();
     else renderEnd();
+    if (state.screen !== "story") placeStoryChrome();
   }
 
   soundBtn.onclick = function () {
@@ -811,6 +830,10 @@
     document.getElementById("loader").hidden = true;
     document.getElementById("app").hidden = false;
     render();
+  });
+
+  window.addEventListener("resize", function () {
+    if (state.screen === "story") placeStoryChrome();
   });
 
   window.Lesson = { go: go, state: state, films: FILMS };
