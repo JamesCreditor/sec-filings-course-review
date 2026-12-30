@@ -1,7 +1,7 @@
 @font-face { font-family: Poppins; src: url("../fonts/poppins-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
 body { margin: 0; font-family: Poppins, sans-serif; color: #050706; background: #FEF8F8; }
 main { max-width: 800px; margin: 0 auto; padding: 28px; }
-.logo { width: 150px; }
+.logo { width: 150px; height: auto; background: transparent; }
 .kicker { color: #DA4E4F; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: 13px; }
 h1 { margin: 6px 0 12px; }
 h2 { color: #DA4E4F; }
