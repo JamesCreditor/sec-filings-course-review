@@ -66,7 +66,7 @@ export async function catLab(c) {
     ['The service entrance, where the supply enters', 'CAT IV'],
     ['A battery pack on the bench, under 30 V', 'The meter voltage rating is enough']
   ];
-  c.body(el('p', 'note', 'The meter face is marked CAT III 600 V. Match each job to the lowest category that is still safe. For review: a subject expert has not checked this lesson.'));
+  c.body(el('p', 'note', 'The meter face is marked CAT III 600 V. Match each job to the lowest category that is still safe. GS38 asks for insulated leads, finger barriers on the probes, and an exposed metal tip of 4 mm or less. With a multimeter, the leads should also be fused. For review: a subject expert has not checked this lesson.'));
   for (const [job, ans] of spots) {
     c.add(c.f(`<b>${job}</b>`));
     await c.choose(['CAT II', 'CAT III', 'CAT IV', 'The meter voltage rating is enough'], ans, 'no1', 'ok2');

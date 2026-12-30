@@ -6,7 +6,7 @@ let m1 = {}; try { m1 = JSON.parse(localStorage.getItem('etm-m1') || '{}'); } ca
 if (!REVIEW && !m1.done?.mt?.mt0) {
   document.body.className = 'sheet home';
   document.querySelector('#cap').textContent = 'Module 2 is locked';
-  document.querySelector('#body').innerHTML = '<p>Finish Module 1 and pass its module test first. Reviewers can add ?review=1 to the address.</p><p><a class="mod" href="../">Open Module 1</a></p>';
+  document.querySelector('#body').innerHTML = '<p>Finish Module 1 and pass its module test first.</p><p><a class="mod" href="../">Open Module 1</a></p>';
 } else {
 
 let stage; try { stage = new Stage(document.querySelector('#c')); } catch (e) { console.warn(e); }
