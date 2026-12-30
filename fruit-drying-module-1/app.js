@@ -7,10 +7,10 @@ const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charC
 const I={lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',tick:'<svg viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>'};
 let cur=null,lockWhy='';
 const box=$('#fit');let ph=false,ls=false,VW=0,VH=0,hp=0,kind='pic',vw=null,capn=0,after=[];
-const HP={cover:.43,goals:.5,path:.46,mod:.33,topic:.5,gate:.30,task:.33,about:.52,les:.42,l2:.42,l3:.38,ws:.36,test:.32,map:.2,locked:.28};
+const HP={cover:.43,goals:.5,path:.46,mod:.33,topic:.5,gate:.30,task:.33,about:.52,les:.46,l2:.42,l3:.46,ws:.46,test:.32,map:.2,locked:.28,anim:.46,ar:.46,vr:.46};
 const capPx=()=>{const w=(ls?VW*.42-48:VW-40);return capn?Math.ceil(capn*8/w)*21:0};
 const lay=()=>{if(!ph)return;const c=capPx();st.style.setProperty('--hp',hp+'px');st.style.setProperty('--cap',c+'px');st.style.setProperty('--fb',(kind==='cover'?16:ls?70:76+(c?c+10:0))+'px');vw&&vw();after.forEach(f=>f())};
-const fitp=()=>{if(!ph||ls||(kind!=='pic'&&kind!=='cover'))return;const e=[...ui.children].find(x=>x.classList.contains('pan')&&!x.classList.contains('out'));if(!e)return;const o=e.scrollHeight-e.clientHeight;if(o>0&&hp>72){hp=Math.max(72,hp-o);lay()}};
+const fitp=()=>{if(!ph||ls||(kind!=='pic'&&kind!=='cover'))return;const e=[...ui.children].find(x=>x.classList.contains('pan')&&!x.classList.contains('out'));if(!e)return;const o=e.scrollHeight-e.clientHeight;const floor=document.querySelector('.pc.bench')?260:72;if(o>0&&hp>floor){hp=Math.max(floor,hp-o);lay()}};
 const mode=(k,nm)=>{if(!ph)return;kind=k;st.dataset.k=k;hp=Math.round(VH*(HP[nm]||.36));lay()};
 const fit=()=>{const w=box.clientWidth||innerWidth,h=box.clientHeight||innerHeight;if(!w||!h){setTimeout(fit,120);return}
  const p=(w<h&&w<900)||w<700||h<450,was=ph;VW=w;VH=h;ph=p;const l=p&&w>h,wl=ls;ls=l;document.body.classList.toggle('ph',p);document.body.classList.toggle('ls',l);document.body.classList.toggle('short',p&&h<600);
@@ -36,7 +36,7 @@ const pre={};const load=s=>pre[s]||(pre[s]=new Promise(r=>{const i=new Image;i.o
 const close=async k=>{if(!k){cl.classList.remove('on');return}const s=`img/c${k}.webp`;await Promise.race([load(s),new Promise(r=>setTimeout(r,2500))]);cw^=1;ci[cw].src=s;ci[cw].classList.add('on');ci[1-cw].classList.remove('on');cl.classList.add('on')};
 const au=new Audio;au.preload='auto';let run=0,snd=true;
 const wait=(ms,r)=>new Promise((ok,no)=>setTimeout(()=>r===run?ok():no('x'),ms));
-const VV='10',AB={};
+const VV='14',AB={};
 const get=k=>AB[k]||(AB[k]=fetch(`a/${k}.mp3?v=${VV}`).then(q=>{if(!q.ok)throw 0;return q.blob()}).then(b=>URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}))).catch(e=>{delete AB[k];throw e}));
 const unlockAudio=()=>{removeEventListener('click',unlockAudio,true);removeEventListener('keydown',unlockAudio,true);if(au.src)return;au.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';const p=au.play();p&&p.catch(()=>{})};
 addEventListener('click',unlockAudio,true);addEventListener('keydown',unlockAudio,true);
@@ -56,8 +56,8 @@ const afterTopics=()=>REVIEW||prog.t3;
 function gateFor(id){
  if(REVIEW||!id)return '';
  const [k,a,b]=id.split('.');
- if((k==='topic'&&+a===1&&+b===2)||k==='l2')return prog.t1?'':'Topic 2 opens after you finish Topic 1.';
- if((k==='topic'&&+a===1&&+b===3)||k==='l3')return prog.t2?'':'Topic 3 opens after you finish Topic 2.';
+ if((k==='topic'&&+a===1&&+b===2)||k==='l2'||((k==='anim'||k==='ar'||k==='vr')&&+a===2))return prog.t1?'':'Topic 2 opens after you finish Topic 1.';
+ if((k==='topic'&&+a===1&&+b===3)||k==='l3'||((k==='anim'||k==='ar'||k==='vr')&&+a===3))return prog.t2?'':'Topic 3 opens after you finish Topic 2.';
  if(k==='ws'||k==='steps')return prog.t3?'':'The workbook, simulation and lab open after all three topics.';
  if(k==='test'||k==='gate')return prog.t3?'':'The module test opens after all three topics are finished.';
  if(k==='mod'&&+a>1)return 'This module is not open yet. Finish Module 1 first.';
@@ -80,18 +80,20 @@ function nav(id){
   case'cover':return[null,null];case'about':return['cover','goals'];case'goals':return['about','path','The path'];case'path':return['goals','map','Course map'];
   case'mod':return['map',n===1?'topic.1.1':'map',n===1?'Topic 1':'Course map'];
   case'topic':return[`mod.${n}`,n===1&&t===1?'les.1':n===1&&t===2?'l2.1':'l3.1',`Start Topic ${t}`];
+  case'anim':case'ar':case'vr':return[`topic.1.${n}`,`topic.1.${n}`,'Back to topic'];
   case'steps':return['l3.5','ws.1','Workbook'];
   case'gate':return['test.1','map','Course map'];case'task':return['map',null];case'end':return['map',null];case'map':return[null,null];
   default:return['map',null]}
 }
 const HOLD=new Set(['les.2','les.3','les.5','l2.2','l2.3','l2.4','l3.2','l3.3','l3.4','ws.2','ws.3','test.1']);
+let drop=null;
 async function show(id){
- after=[];capn=0;hush();const r=run;const why=gateFor(id);lockWhy=why;if(why)id='locked';
+ after=[];capn=0;hush();if(drop){try{drop()}catch(e){}drop=null}const r=run;const why=gateFor(id);lockWhy=why;if(why)id='locked';
  cur=id;clear();const flow=nav(id);nx.disabled=HOLD.has(id);nx.style.visibility=flow[1]?'':'hidden';bk.style.visibility=flow[0]?'':'hidden';next(flow[2]||'Next');
  const cover=id==='cover';$('#bar').style.opacity=cover?0:1;$('#bar').style.pointerEvents=cover?'none':'';$('#foot').style.opacity=cover?0:1;$('#foot').style.pointerEvents=cover?'none':'';
  if(!['goals','topic'].includes(id.split('.')[0]))close(null);st.querySelectorAll('video').forEach(v=>{try{v.pause()}catch(e){}});
  st.dataset.s=id;mode({map:'list',steps:'list',end:'list',cover:'cover',locked:'list'}[id.split('.')[0]]||'pic',id.split('.')[0]);
- try{await (S[id.split('.')[0]]||S.locked)(r,+id.split('.')[1],+id.split('.')[2]);}catch(e){if(e!=='x')console.error(e)}
+ try{const ret=await (S[id.split('.')[0]]||S.locked)(r,+id.split('.')[1],+id.split('.')[2]);if(typeof ret==='function')drop=ret}catch(e){if(e!=='x')console.error(e)}
 }
 nx.onclick=()=>{const f=nav(cur);f[1]&&show(f[1])};bk.onclick=()=>{const f=nav(cur);f[0]&&show(f[0])};$('#home').onclick=()=>show('map');
 const sheet=(u,t)=>{const o=mk('shv',`<div class="shb"><b>${t}</b><button class="big" id="shx">Close</button></div><iframe src="${u}" title="${t}"></iframe>`);document.body.append(o);o.querySelector('#shx').onclick=()=>o.remove();return o};
@@ -152,21 +154,24 @@ S.goals=async r=>{crumb('What you will be able to do');world({hide:1});
 S.path=async r=>{show('map')};
 S.map=async r=>{crumb('Course map');world({hide:1});close(null);
  const pct=Math.round((['t1','t2','t3','wb','sim','lab','test'].filter(k=>prog[k]).length/7)*100);
- const topic=(n,name,go)=>{const open=topicOpen(n),done=prog['t'+n];return `<button class="maprow ${open?'':'lock'}" data-go="${go}" ${open?'':'disabled'}><b>1.${n}</b><span>${name}<small>${done?'Finished':open?'Open':'Locked'}</small></span>${open?'':I.lock}</button>`};
+ const topic=(n,name,go,img,mins)=>{const open=topicOpen(n),done=prog['t'+n];return `<button class="mapcard ${open?'':'lock'}" data-go="${go}" ${open?'':'disabled'}><img src="${img}" alt=""><span><b>Topic ${n}</b>${name}<small>${mins} · ${done?'Finished':open?'Open':'Locked'}</small><i class="badges"><em>3D</em><em>VR</em></i></span></button>`};
  const assess=(label,go,need,done)=>`<button class="maprow ${need?'':'lock'}" data-go="${go}" ${need?'':'disabled'}><span>${label}<small>${done?'Finished':need?'Open':'Locked'}</small></span>${need?'':I.lock}</button>`;
  const e=add('mapv le',`<em>Module 1 · Fundamentals of Fruit Dehydration</em><h2>Course map</h2>
  <p class="intro">This course shows how to dry fruit so it keeps. Module 1 has three topics, a mango tray simulation, a fruit lab and a module test. Topics open in order.</p>
  <div class="prog" role="img" aria-label="Module progress ${pct} percent"><i style="width:${pct}%"></i></div><p class="sm">${pct}% of Module 1 finished.</p>
  <h3>Learning objectives</h3><ul class="obj"><li>Calculate moisture content and use a drying curve to decide when a batch is ready.</li><li>Predict which fruit will dry faster, and say why.</li><li>Choose the heat, air and slice size for a tray.</li></ul>
- <h3>Topics</h3>${topic(1,M[0].topics[0].name,'topic.1.1')}${topic(2,M[0].topics[1].name,'topic.1.2')}${topic(3,M[0].topics[2].name,'topic.1.3')}
+ <h3>Topics</h3><div class="mapcards">${topic(1,M[0].topics[0].name,'topic.1.1','img/pc1.webp','About 25 min')}${topic(2,M[0].topics[1].name,'topic.1.2','img/tt0.webp','About 20 min')}${topic(3,M[0].topics[2].name,'topic.1.3','img/pc3.webp','About 20 min')}</div>
  <h3>Assessments and practice</h3>${assess('Workbook','ws.1',afterTopics(),prog.wb)}${assess('Mango tray simulation','ws.2',afterTopics(),prog.sim)}${assess('Fruit lab','ws.3',afterTopics(),prog.lab)}${assess('Module test','test.1',afterTopics(),prog.test)}
+ ${prog.test?'<p class="badge">Module 1 completion badge earned</p>':''}
  <h3>Resources</h3><div class="btns"><button class="big alt" id="gd">Course guide</button><a class="big alt pdf" href="Module_1_Workbook.pdf" target="_blank" rel="noopener">Workbook PDF</a><a class="big alt pdf" href="Topic_1_Lab_Sheet.html" target="_blank" rel="noopener">Lab sheet</a></div>
- <p class="note">Reviewer bypass: add <code>?review=1</code> to the course address to open every topic. Learners do not use this.</p>
- <p class="note">For review: a subject expert has not checked the water-activity estimate, the slice-thickness timing, or the typical fruit figures.</p>
+ ${REVIEW?'<p class="note">Reviewer bypass is on. Learners open topics in order.</p><p class="note">For review: a subject expert has not checked the water-activity estimate, the slice-thickness timing, or the typical fruit figures.</p>':''}
  <p class="note">Photos: Pexels. Farm photo: InOldNews, Jessica Callender, CC BY 2.0.</p>`);
  e.querySelector('#gd').onclick=guide;
  e.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
  if(REVIEW){const msg='Reviewer mode is on. Every topic is open.';cap.innerHTML=`<span>${msg}</span>`;capn=msg.length;if(ph)lay()}};
+S.anim=async(r,n)=>{world({hide:1});crumb('Module 1','Topic '+n,'3D');if(window.FDTopic)return FDTopic.anim(labCtx(r),n)};
+S.ar=async(r,n)=>{world({hide:1});crumb('Module 1','Topic '+n,'3D');if(window.FDTopic)return FDTopic.anim(labCtx(r),n)};
+S.vr=async(r,n)=>{world({hide:1});crumb('Module 1','Topic '+n,'VR');if(window.FDTopic)return FDTopic.vr(labCtx(r),n)};
 S.locked=async r=>{crumb('Locked');world({hide:1});
  add('lockv le',`<em>Locked</em><h2>This step is not open yet</h2><p class="sm">${lockWhy||'Finish the step before this one.'}</p><div class="btns"><button class="big" id="tomap">Open the course map</button></div>`);
  $('#tomap')&&($('#tomap').onclick=()=>show('map'));
@@ -176,8 +181,9 @@ S.mod=async(r,n)=>{if(n!==1){lockWhy='This module is not open yet. Finish Module
  const e=add('le',`<em>Module 1</em><h2>${M[0].name}</h2><p class="sm">${M[0].learn}</p><div class="goals">${M[0].topics.map((t,i)=>`<button class="goal" data-go="${i===0?'topic.1.1':i===1?'topic.1.2':'topic.1.3'}" ${topicOpen(i+1)?'':'disabled'}><b>${i+1}</b><span>${t.name}<small>${prog['t'+(i+1)]?'Finished':topicOpen(i+1)?'Open':'Locked'}</small></span></button>`).join('')}</div>`);
  e.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));await say('m1',r)};
 S.topic=async(r,n,t)=>{const q=M[0].topics[t-1];crumb('Module 1',`Topic ${t}`);world({hide:1});close('1'+t);
- const e=add('le',`<em>${q.name}</em><h2>${q.q}</h2><p class="can"><span>You will be able to</span>${q.out}</p><p class="sm">Tap the question, then start the topic. You will watch, practise and show what you know.</p><div class="btns"><button class="big" id="st">Start Topic ${t}</button></div>`);
+ const e=add('le',`<em>${q.name}</em><h2>${q.q}</h2><p class="can"><span>You will be able to</span>${q.out}</p><p class="sm">Watch the film, or open the 3D and VR views of the same idea. Then practise and show what you know.</p><div class="xrnav"><button class="big alt" data-go="anim.${t}">3D animation</button><button class="big alt" data-go="vr.${t}">VR</button></div><div class="btns"><button class="big" id="st">Start Topic ${t}</button></div>`);
  e.querySelector('#st').onclick=()=>show(t===1?'les.1':t===2?'l2.1':'l3.1');
+ e.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
  e.querySelector('h2').onclick=()=>{e.querySelector('.sm').textContent=q.do};};
 S.steps=async r=>{crumb('Module 1','All steps');world({hide:1});
  const rows=[['Topics',prog.t1&&prog.t2&&prog.t3],['Workbook',prog.wb],['Simulation',prog.sim],['Lab',prog.lab],['Test',prog.test]];
@@ -204,7 +210,8 @@ const lcr=(n,tp,L)=>{$('#crumb').innerHTML=`<b>Topic ${tp}: ${L[n-1]||''}</b>`};
 S.les=async(r,n)=>{world({hide:1});lcr(n,1,LN);await[, 
  async r=>{await playFilm(r,'t1',D.les,'les.1')},
  measureLab, drySim, applyQs, homePrep, done1][n](r)};
-async function measureLab(r){
+const labCtx=r=>({r,add,pic,say,mark,nx,Xat,SOL,aw,calc});
+async function measureLab(r){if(window.FDLabs)return FDLabs.moisture(labCtx(r));
  const g=bench('measure');g.setMass('0.00 g');
  const e=add('le',`<em>Lab · moisture</em><h2>Weigh, dry, calculate</h2><p class="sm">Do each step on the bench. The balance shows a live reading.</p><div class="rds"><div><span>Dish</span><b id="r0">?</b></div><div><span>Dish + fresh</span><b id="r1">?</b></div><div><span>Dish + dry</span><b id="r2">?</b></div></div><div class="btns"><button class="big" id="b1">Place the dish</button></div><p class="fb" id="fb"></p>`);
  const fb=e.querySelector('#fb');
@@ -219,7 +226,7 @@ async function measureLab(r){
  await say('w4',r);
  await new Promise(ok=>{e.querySelector('#ck').onclick=()=>{const v=calc(e.querySelector('#nu').value);if(Math.abs(v-71)<=0.6){fb.className='fb good';fb.textContent='71%. Water was 7.10 g and fresh fruit was 10.00 g. A typical banana is about 75% water; this sample measured 71%.';ok()}else{fb.className='fb bad';fb.textContent='Hint: water = 30.00 − 22.90. Fresh fruit = 30.00 − 20.00.'}}});
  mark('measure');nx.disabled=false}
-async function drySim(r){
+async function drySim(r){if(window.FDLabs)return FDLabs.dryer(labCtx(r));
  const g=bench('dry');let mm=6,temp=60,h=0,pts=[[0,500]];
  const e=add('le',`<em>Simulation</em><h2>Set the dryer and weigh the tray</h2>
   <label class="moist">Slice thickness <input id="mm" type="range" min="4" max="8" step="2" value="6"> <b id="mmv">6 mm</b></label>
@@ -241,7 +248,7 @@ async function drySim(r){
 async function applyQs(r){pic('tr','<img src="img/pine.webp" alt="Pineapple, whole and sliced" class="on">');
  for(let i=0;i<D.les.q.length;i++){const e=await ask(r,D.les.q[i],`Question ${i+1} of ${D.les.q.length}`);e.remove()}
  nx.disabled=false}
-async function homePrep(r){await fruitLab(r,'topic')}
+async function homePrep(r){if(window.FDLabs)return FDLabs.fruit(labCtx(r),{credit:'topic'});await fruitLab(r,'topic')}
 async function done1(r){mark('t1');add('le',`<h2>Topic 1 done</h2><p class="big1">You measured moisture, dried a tray and decided when to stop.</p><p class="badge">Badge: Moisture reader</p>`);await say('z4',r)}
 S.l2=async(r,n)=>{world({hide:1});lcr(n,2,['Watch','Compare','Order','Show','Done']);
  if(n===1)return playFilm(r,'t2',D.l2,'l2.1');
@@ -273,7 +280,7 @@ S.l3=async(r,n)=>{world({hide:1});lcr(n,3,['Watch','Find the fault','Fix the tra
 async function faults(r){
  for(let i=0;i<D.l3.p.length;i++){const p=D.l3.p[i];pic('tr',`<img src="img/${p.i}.webp" alt="A slow drying tray" class="on">`);
   const e=await ask(r,{q:'Why is this tray slow?',o:D.l3.o,k:p.k,y:p.y,h:'Read the heat, the air and the slice size.'},`Tray ${i+1} of 3`);e.remove()}nx.disabled=false}
-async function fixTray(r){
+async function fixTray(r){if(window.FDLabs)return FDLabs.fix(labCtx(r));
  const g=bench('fix');let heat=40,air='covered',mm=15,hours=28;
  const e=add('le',`<h2>Fix the slow tray</h2><p class="sm">Change the controls. The tray and the time update at once. Goal: dry in 10 hours or less, without a hard crust.</p>
  <label class="moist">Heat <input id="ht" type="range" min="40" max="80" step="1" value="40"> <b id="hv">40 °C</b></label>
@@ -295,7 +302,7 @@ async function workbook(r){
  e.querySelector('#sv').onclick=()=>{try{localStorage.setItem('fd-note',e.querySelector('#note').value)}catch(err){}e.querySelector('#fb').textContent='Note saved.';if(e.querySelector('#note').value.trim())mark('wb')};
  e.querySelector('a.pdf').onclick=()=>mark('wb');
  await say('pd1',r)}
-async function mangoLab(r){
+async function mangoLab(r){if(window.FDLabs)return FDLabs.mango(labCtx(r));
  const g=bench('mango');let peel=false,mm=8,air=0,temp=50,h=0,mass=500,wet=0.83;
  const e=add('le',`<em>Mango tray</em><h2>Prepare and dry the mango</h2>
  <div class="btns"><button class="big alt" id="peel">Peel and slice</button></div>
@@ -312,7 +319,7 @@ async function mangoLab(r){
    if(temp>72)e.querySelector('#fb').textContent='The surface is drying too fast. A hard crust can trap water inside.';
    else e.querySelector('#fb').textContent=`Hour ${h}: ${mass} g, ${Math.round(wet*100)}% water.`};
   e.querySelector('#stop').onclick=()=>{const fb=e.querySelector('#fb');if(wet>0.22){fb.className='fb bad';fb.textContent='Still too wet to store. Keep drying.';return}if(temp>72){fb.className='fb bad';fb.textContent='Case hardening: hard outside, wetter inside. Lower the heat and dry a fresh tray.';h=0;wet=0.83;mass=500;return}fb.className='fb good';fb.textContent=`Mango stopped at ${mass} g and ${Math.round(wet*100)}% water.`;mark('sim');nx.disabled=false;ok()}})}
-async function fruitLab(r){
+async function fruitLab(r){if(window.FDLabs)return FDLabs.fruit(labCtx(r),{credit:'lab'});
  const g=bench('home');const rec={washed:0,mm:6,fresh:0,dry:0,hours:0,temp:60,notes:[]};
  const e=add('le',`<em>Fruit lab</em><h2>Dry a tray yourself</h2><p class="sm">Wash, slice, weigh, dry and weigh again. The report uses your readings.</p>
  <div class="btns"><button class="big" id="wash">Wash hands and fruit</button></div>

@@ -203,7 +203,7 @@ body:not(.ph) .le .op{margin-top:16px;gap:10px}body:not(.ph) .le .op button{min-
 .skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;z-index:20}.skip:focus{left:8px}
 .moist{display:block;margin-top:12px;font:650 16px G;color:var(--ink)}.moist input{width:100%;margin-top:6px}
 .keep,.note,.badge{margin-top:10px;font-size:16px;line-height:1.35;color:var(--ink2)}.badge{display:inline-block;background:#fff1d6;color:var(--ink);font-weight:700;border-radius:999px;padding:6px 12px}
-.mapv{left:48px;top:84px;width:1180px;height:540px;overflow:auto;padding-right:12px}
+.mapv{left:48px;top:84px;width:1180px;height:600px;overflow:auto;padding-right:12px}
 .mapv h2{font-size:40px}.mapv h3{margin-top:16px;font-size:18px}.mapv .intro{font-size:18px;line-height:1.4;margin-top:8px;max-width:70ch}
 .prog{height:10px;background:#e1e8e3;border-radius:99px;margin-top:12px;overflow:hidden}.prog i{display:block;height:100%;background:var(--mango)}
 .obj{margin:8px 0 0 18px}.obj li{margin-top:4px;font-size:17px}
@@ -217,7 +217,7 @@ body:not(.ph) .le .op{margin-top:16px;gap:10px}body:not(.ph) .le .op button{min-
 body:not(.ph) #ui>.le{max-height:548px;overflow:auto;padding-right:8px}
 body:not(.ph) .le .btns{flex-wrap:wrap}
 body:not(.ph) .le .btns .big{height:auto;min-height:52px;padding:10px 16px;white-space:normal;line-height:1.2}
-body:not(.ph) .mapv{height:548px}
+body:not(.ph) .mapv{height:600px}
 .ph #ui>.le,.ph #ui>.mapv{overflow:auto;padding-bottom:12px}
 .ph .nu{grid-template-columns:1fr}
 .ph .nu .big{width:100%}
@@ -231,3 +231,71 @@ body:not(.ph) .mapv{height:548px}
 .sg button{display:flex;align-items:center;gap:16px;width:100%;border:0;background:transparent;padding:0 22px;border-bottom:1px solid var(--line);font:650 24px/1.15 B;color:#89948e;cursor:pointer;text-align:left}
 .sg button.on{color:var(--ink)}.sg button.now{background:#fff1d6}
 video::cue{background:#10261f;color:#fff}
+.labscene,.lab2d{position:absolute;inset:0;background:#e7eee8}
+.labscene canvas,.lab2d img{width:100%;height:100%;object-fit:cover;display:block}
+.lab2d{position:relative}
+.lab2d .sp{position:absolute;border:0;background:none;padding:0;width:22%;cursor:grab}
+.lab2d .sp img{width:100%;height:auto;object-fit:contain}
+.lab2d .banana{left:18%;top:42%}
+.lab2d .tray{left:58%;top:48%;width:28%}
+.lcd2,.tmp2{position:absolute;background:#10201a;color:#d7ffe8;font:650 14px G;padding:4px 8px;border-radius:4px}
+.lcd2{right:8%;bottom:18%}
+.tmp2{right:10%;top:18%}
+.hint2{position:absolute;left:8px;bottom:8px;background:#fff;padding:4px 8px;font-size:13px}
+.chk{list-style:none;padding:0;margin:8px 0}
+.chk li{display:flex;gap:8px;align-items:center;padding:4px 0;color:var(--ink2);font-size:15px}
+.chk li b{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#e6eee8;font-size:12px}
+.chk li.now{color:var(--ink);font-weight:700}
+.chk li.on{color:var(--green)}
+.livegrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px}
+.livegrid div{background:#fff;border-radius:6px;padding:6px 8px}
+.livegrid span{display:block;font-size:12px;color:var(--ink2)}
+.livegrid b{font-size:18px}
+.log{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;background:#fff}
+.log th,.log td{border-top:1px solid var(--line);padding:4px 6px;text-align:left}
+.keys{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.keys button{border:1px solid #9fb3a8;background:#fff;border-radius:6px;padding:6px 8px;font:650 13px G;cursor:pointer}
+.ph .chk{margin:4px 0}
+.ph .chk li{font-size:13px;padding:2px 0}
+.ph .le:has(.chk) h2{font-size:22px}
+.ph .le:has(.chk) .nt{display:none}
+body:not(.ph) .le:has(.chk) h2{font-size:28px;line-height:1.1}
+body:not(.ph) .le:has(.chk){top:84px}
+.lab2d .sp.tray img{background:transparent}
+.lab2d .benchphoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lab2d .hs{position:absolute;border:0;background:transparent;padding:0}
+.lab2d .fruit{left:16%;top:46%;width:18%}
+.lab2d .fruit img{mix-blend-mode:multiply}
+.lab2d .tray{width:24%}
+.lab2d .dial2{position:absolute;left:8px;top:8px;background:#fffffff2;padding:6px 8px;border-radius:6px;font:650 13px G;display:flex;gap:6px;align-items:center}
+.lab2d .dial2 input{width:90px}
+.pc.bench canvas{width:100%;height:100%;display:block;touch-action:none}
+.le:has(.chk) .fb{margin-top:8px}
+.ph .lab2d .dial2{font-size:12px}
+.mapcards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:8px}
+.mapcard{display:flex;flex-direction:column;text-align:left;border:0;background:#fff;border-radius:10px;overflow:hidden;padding:0;box-shadow:inset 0 0 0 1.5px #d5ddd7;cursor:pointer;color:var(--ink);font:650 16px G}
+.mapcard img{width:100%;height:78px;object-fit:cover;display:block}
+.mapcard span{padding:8px 10px 10px}
+.mapcard small{display:block;font-weight:500;color:var(--ink2);margin-top:2px}
+.mapcard.lock{opacity:.72;cursor:not-allowed}
+.badges{display:flex;gap:4px;margin-top:6px;font-style:normal}
+.badges em{font-style:normal;background:#e6eee8;color:var(--green);border-radius:99px;padding:2px 7px;font-size:12px}
+.xrnav{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.xrnav .big{height:44px;font-size:16px;padding:0 14px}
+.xrfall{padding:24px;font-size:18px;line-height:1.4}
+.xrfall li{margin-top:8px}
+.gaze{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border:2px solid #f2a51f;border-radius:50%;pointer-events:none}
+.qrbox{display:flex;gap:12px;align-items:center;margin-top:10px}
+.qrbox svg{width:112px;height:112px;background:#fff}
+.pc.bench model-viewer{width:100%;height:100%}
+.ph .mapcards{grid-template-columns:1fr}
+.ph .mapcard img{height:72px}
+.ph .xrnav{flex-direction:column}
+.ph .le .nt{padding-bottom:8px}
+.ph #ui>.le:has(.chk),.ph #ui>.le:has(#scrub){padding-bottom:28px}
+.ph .le:has(.chk) .chk{margin-top:16px}
+.ph #ui>.le:has(#scrub) .nt{display:none}
+.mapcard img{object-position:center 70%}
+.big[hidden]{display:none}
+body:not(.ph) .le:has(.chk){top:76px;max-height:556px}
+body:not(.ph) .le:has(.chk) h2{font-size:26px}
