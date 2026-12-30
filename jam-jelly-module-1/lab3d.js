@@ -411,15 +411,16 @@ Bench.prototype.makeKit=function(){
   const steel=this.mat('#d5dee4', 0.22, 0.88);
   const rubber=this.mat('#1b242c', 0.62, 0.08);
   const cook=kit.includes('pan');
+  const show=kit.includes('jars')&&kit.includes('refract')&&!kit.includes('fruit')&&!cook;
   const Z=(id,x,y,z,px,py)=>{ this.zones[id]={id,x,y,z,px,py}; };
   Z('bench', 0.15, 0.2, 0.75, 50, 68);
   Z('scale', cook?-1.55:-1.85, 0.28, 0.45, 22, 62);
   Z('board', 0.05, 0.16, 0.85, 48, 64);
-  Z('prism', cook?0.08:0.78, 0.36, cook?1.05:0.22, 52, 62);
+  Z('prism', cook?0.08:show?-0.72:0.78, 0.36, cook?1.05:show?0.12:0.22, 52, 62);
   Z('phcup', cook?2.15:2.15, 0.3, cook?0.7:1.15, 78, 64);
   Z('pan', -0.35, 0.38, -0.15, 46, 48);
-  Z('plate', -1.85, 0.14, cook?1.05:-0.85, 24, cook?68:40);
-  Z('jar', cook?2.05:1.55, 0.28, -1.2, 74, 36);
+  Z('plate', show?-1.15:-1.85, 0.14, cook?1.05:show?0.95:-0.85, 24, cook?68:40);
+  Z('jar', cook?2.05:show?1.35:1.55, 0.28, show?0.05:-1.2, 74, 36);
   Z('reject', -2.75, 0.22, -1.15, 14, 36);
   Z('sink', 2.55, 0.22, -1.05, 82, 36);
 
@@ -461,7 +462,7 @@ Bench.prototype.makeKit=function(){
     });
   }
   if(kit.includes('refract')){
-    const rf=grp(cook?0.85:1.55, 0.18, cook?1.05:0.22);
+    const rf=grp(cook?0.85:show?0.08:1.55, 0.18, cook?1.05:show?0.12:0.22);
     rf.scale.setScalar(1.28);
     const body=part(rf, new T.CylinderGeometry(0.115, 0.13, 1.05, 28), rubber, 0, 0, 0, 0, 0, Math.PI/2);
     part(rf, new T.CylinderGeometry(0.122, 0.122, 0.08, 24), steel, 0.18, 0, 0, 0, 0, Math.PI/2);
@@ -484,9 +485,10 @@ Bench.prototype.makeKit=function(){
     housing.userData.prism=true;
   }
   if(kit.includes('dropper')){
-    const d=grp(cook?0.85:2.05, 0.38, cook?1.15:0.9);
-    part(d, new T.CylinderGeometry(0.032, 0.046, 0.52, 14), this.glass('#f7fcff'), 0, 0, 0);
-    part(d, new T.SphereGeometry(0.065, 14, 12), this.mat('#b42332', 0.4), 0, 0.3, 0);
+    const d=grp(cook?0.85:show?0.62:2.05, 0.38, cook?1.15:show?0.95:0.9);
+    part(d, new T.CylinderGeometry(0.034, 0.048, 0.5, 16), this.glass('#f7fcff'), 0, 0, 0);
+    part(d, new T.CylinderGeometry(0.05, 0.05, 0.04, 14), this.mat('#8e1b2b', 0.4), 0, 0.26, 0);
+    part(d, new T.SphereGeometry(0.078, 16, 12), this.mat('#b42332', 0.38), 0, 0.34, 0);
     part(d, new T.CylinderGeometry(0.012, 0.02, 0.08, 10), this.glass('#f7fcff'), 0, -0.28, 0);
     add('dropper', d, 'bench');
   }
@@ -547,7 +549,7 @@ Bench.prototype.makeKit=function(){
   }
   if(kit.includes('jars')){
     for(let i=0;i<2;i++){
-      const g=grp((cook?1.35:0.7)+i*0.62, 0.28, -1.25);
+      const g=grp(show?(i?-1.28:1.22):(cook?1.35:0.7)+i*0.62, 0.28, show?0.02:-1.25);
       const pts=[new T.Vector2(0.01, -0.26), new T.Vector2(0.17, -0.26), new T.Vector2(0.19, -0.22), new T.Vector2(0.2, 0.08), new T.Vector2(0.16, 0.16), new T.Vector2(0.13, 0.2), new T.Vector2(0.135, 0.26)];
       part(g, new T.LatheGeometry(pts, 28), this.glass('#f7fcff'), 0, 0, 0);
       part(g, new T.CylinderGeometry(0.155, 0.15, 0.28, 22), this.mat(i?'#f0b27a':'#c9444c', 0.28), 0, -0.06, 0);
@@ -562,15 +564,17 @@ Bench.prototype.makeKit=function(){
     }
   }
   if(kit.includes('ring')){
-    const r=this.mesh(new T.TorusGeometry(0.28, 0.028, 12, 36), this.mat('#8e1b2b', 0.28, 0.4), cook?-2.15:-1.85, 0.1, cook?0.95:-0.85);
+    const r=this.mesh(new T.TorusGeometry(0.28, 0.028, 12, 36), this.mat('#8e1b2b', 0.28, 0.4), show?-1.15:-1.85, 0.1, cook?0.95:show?0.95:-0.85);
     r.rotation.x=Math.PI/2;
     add('ring', r, 'bench');
   }
   if(kit.includes('plate') || kit.includes('ring')){
-    const px=cook?-1.85:-1.85, pz=cook?1.05:-0.85;
+    const px=cook?-1.85:show?-1.15:-1.85, pz=cook?1.05:show?0.95:-0.85;
     const plate=this.mesh(new T.CylinderGeometry(0.68, 0.62, 0.045, 36), this.mat('#f8f5f0', 0.28), px, 0.025, pz);
     plate.receiveShadow=true;
     const rim=this.mesh(new T.TorusGeometry(0.64, 0.022, 8, 36), this.mat('#efe6da', 0.35), px, 0.05, pz);
+    const well=this.mesh(new T.CylinderGeometry(0.5, 0.5, 0.012, 32), this.mat('#fffdf9', 0.22), px, 0.05, pz);
+    well.receiveShadow=true;
     rim.rotation.x=Math.PI/2;
   }
   if(kit.includes('ruler')){
@@ -579,7 +583,7 @@ Bench.prototype.makeKit=function(){
     rg.strokeStyle='#4a3520'; rg.fillStyle='#4a3520'; rg.font='14px sans-serif';
     for(let i=0;i<=10;i++){ const x=16+i*48; rg.beginPath(); rg.moveTo(x,8); rg.lineTo(x, i%5===0?36:24); rg.stroke(); if(i%5===0) rg.fillText(String(i), x-4, 52); }
     const r=new T.Mesh(new T.BoxGeometry(1.45, 0.018, 0.14), new T.MeshStandardMaterial({map:new T.CanvasTexture(rc), roughness:0.5}));
-    r.position.set(cook?-2.05:-1.7, 0.04, cook?1.55:-0.15); r.castShadow=true; this.scene.add(r);
+    r.position.set(cook?-2.05:show?-1.05:-1.7, 0.04, cook?1.55:show?1.4:-0.15); r.castShadow=true; this.scene.add(r);
     add('ruler', r, 'bench');
   }
   if(kit.includes('bowls')){
@@ -606,6 +610,7 @@ Bench.prototype.makeKit=function(){
     const s=box.getSize(new T.Vector3());
     this.look.set(c.x, 0.34, c.z);
     this.orbit.dist=Math.max(4.2, Math.min(cook?6.1:5.5, Math.max(s.x*0.82, s.z)+2.15));
+    if(show) this.orbit.dist=6.05;
   }
   this.applyOrbit();
 };
