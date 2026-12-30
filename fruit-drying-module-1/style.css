@@ -200,3 +200,34 @@ h1,h2,h3{font-family:B;font-weight:640;letter-spacing:-.022em;line-height:1.06;t
 body:not(.ph) .cov .cb{display:grid;grid-template-columns:1fr 1fr;max-width:440px}body:not(.ph) .cov .cb .big{margin:0;width:100%;white-space:nowrap;padding-left:0;padding-right:0;text-align:center;justify-content:center}body:not(.ph) .cov .cb .big:first-child{grid-column:1/3}
 .ls #stage:has(.le):has(#next:disabled) #next,.ls #stage:has(.le):has(#next:disabled) #back{display:none}.ls #ui>.le{top:8px}.ls #stage:has(#next:disabled) #ui>.le{bottom:8px}body:not(.ph) .gd{width:280px}
 body:not(.ph) .le .op{margin-top:16px;gap:10px}body:not(.ph) .le .op button{min-height:56px;padding:7px 16px}body:not(.ph) .le .op+.fb{margin-top:10px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;z-index:20}.skip:focus{left:8px}
+.moist{display:block;margin-top:12px;font:650 16px G;color:var(--ink)}.moist input{width:100%;margin-top:6px}
+.keep,.note,.badge{margin-top:10px;font-size:16px;line-height:1.35;color:var(--ink2)}.badge{display:inline-block;background:#fff1d6;color:var(--ink);font-weight:700;border-radius:999px;padding:6px 12px}
+.mapv{left:48px;top:84px;width:1180px;height:540px;overflow:auto;padding-right:12px}
+.mapv h2{font-size:40px}.mapv h3{margin-top:16px;font-size:18px}.mapv .intro{font-size:18px;line-height:1.4;margin-top:8px;max-width:70ch}
+.prog{height:10px;background:#e1e8e3;border-radius:99px;margin-top:12px;overflow:hidden}.prog i{display:block;height:100%;background:var(--mango)}
+.obj{margin:8px 0 0 18px}.obj li{margin-top:4px;font-size:17px}
+.maprow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:#fff;border-radius:8px;padding:10px 12px;margin-top:8px;box-shadow:inset 0 0 0 1.5px #d5ddd7;cursor:pointer;font:650 18px G;color:var(--ink)}
+.maprow small{display:block;font-weight:500;color:var(--ink2)}.maprow.lock{opacity:.7;cursor:not-allowed}.maprow svg{margin-left:auto;width:20px;height:20px}
+.goals{display:grid;gap:8px;margin-top:12px}.goal{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:#fff;border-radius:8px;padding:10px;box-shadow:inset 0 0 0 1.5px #d5ddd7;cursor:pointer;font:650 18px G}.goal b{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#e6eee8;color:var(--green)}.goal.ok b,.goal:hover b{background:var(--mango);color:var(--ink)}.goal small{display:block;font-weight:500;color:var(--ink2)}
+.drops{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.drop{width:48px;height:48px;border:0;border-radius:50%;background:#d7eef8;color:#1d6f8a;font-size:22px;cursor:pointer}.drop.gone{opacity:.25}
+.labscene{position:absolute;inset:0}.labscene svg{width:100%;height:100%;display:block}.labscene .live{position:absolute;left:16px;bottom:12px;background:#fff;padding:6px 10px;border-radius:6px;font:650 15px G}
+.nu textarea{display:block;width:100%;min-height:80px;margin-top:6px;border:1.5px solid #9fb3a8;border-radius:6px;font:500 17px G;padding:8px}
+.ph .mapv{left:16px;right:16px;top:78px;bottom:var(--fb);width:auto;height:auto}
+body:not(.ph) #ui>.le{max-height:548px;overflow:auto;padding-right:8px}
+body:not(.ph) .le .btns{flex-wrap:wrap}
+body:not(.ph) .le .btns .big{height:auto;min-height:52px;padding:10px 16px;white-space:normal;line-height:1.2}
+body:not(.ph) .mapv{height:548px}
+.ph #ui>.le,.ph #ui>.mapv{overflow:auto;padding-bottom:12px}
+.ph .nu{grid-template-columns:1fr}
+.ph .nu .big{width:100%}
+.ph #cap{background:#fff;z-index:6}
+.ph .le .btns,.ph .mapv .btns{display:flex;flex-direction:column;align-items:stretch;flex-wrap:nowrap}
+.ph .le .btns .big,.ph .mapv .btns .big{flex:none;width:100%;height:48px;white-space:normal;padding:8px 12px}
+.ph .cov .cb .big{white-space:normal}
+.film .pl{bottom:18px}
+.cov .keep{font-size:16px;margin-top:8px}
+.btns .big{white-space:normal}
+.sg button{display:flex;align-items:center;gap:16px;width:100%;border:0;background:transparent;padding:0 22px;border-bottom:1px solid var(--line);font:650 24px/1.15 B;color:#89948e;cursor:pointer;text-align:left}
+.sg button.on{color:var(--ink)}.sg button.now{background:#fff1d6}
+video::cue{background:#10261f;color:#fff}
