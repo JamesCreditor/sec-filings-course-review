@@ -306,7 +306,7 @@ body:not(.ph) .le:has(.chk) h2{font-size:26px}
 .xrbar button svg{fill:none;stroke:currentColor}
 .xrscrub{flex:1;display:flex;align-items:center}
 .xrscrub input{width:100%}
-.mcurve{width:100%;height:92px;margin-top:8px;background:#f7faf7;border-radius:8px}
+.mcurve{width:100%;height:118px;margin-top:8px;background:#f7faf7;border-radius:8px}
 .filmopen{position:absolute;left:8%;right:8%;bottom:14%;margin:0;padding:10px 14px;background:#10241ce6;color:#fff;font:650 22px/1.25 G;text-align:center;border-radius:8px;pointer-events:none}
 .vd{position:absolute}
 .lab2d .hs.aim,.lab2d .hs.hot{box-shadow:inset 0 0 0 3px #f2a51f;background:#f2a51f33}
@@ -314,5 +314,5 @@ body:not(.ph) .le:has(.chk) h2{font-size:26px}
 .ph .xrbar button{width:40px;height:40px}
 .ph #stage[data-s^="anim"] .le h2,.ph #stage[data-s^="vr"] .le h2{font-size:20px}
 .ph #stage[data-s^="anim"] .le .nt,.ph #stage[data-s^="vr"] .le .nt{display:none}
-.ph #stage[data-s^="anim"] .mcurve{height:64px}
+.ph #stage[data-s^="anim"] .mcurve{height:78px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}

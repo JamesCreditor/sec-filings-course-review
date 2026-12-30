@@ -20,7 +20,7 @@ const TOPICS={
 };
 function webgl(){try{const c=document.createElement('canvas');return !!(c.getContext('webgl')||c.getContext('experimental-webgl'))}catch(e){return false}}
 function loadScript(src,mod){return new Promise((ok,no)=>{if([...document.scripts].some(s=>s.src.includes(src.split('?')[0])))return ok();const s=document.createElement('script');if(mod)s.type='module';s.src=src;s.onload=ok;s.onerror=no;document.head.append(s)})}
-function loadThree(){if(window.THREE)return Promise.resolve();return loadScript('vendor/three.min.js?v=16')}
+function loadThree(){if(window.THREE)return Promise.resolve();return loadScript('vendor/three.min.js?v=17')}
 
 function fleshTex(THREE,kind){
  const c=document.createElement('canvas');c.width=128;c.height=128;const g=c.getContext('2d');
@@ -42,6 +42,15 @@ function buildScene(THREE,topic,vr){
  const phys=(c,r,extra)=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:r,metalness:0.02},extra||{}));
  const labels=[];
  function label(text,x,y,z){const c=document.createElement('canvas');c.width=256;c.height=64;const g=c.getContext('2d');g.fillStyle='#10241c';g.fillRect(0,0,256,64);g.fillStyle='#fff';g.font='600 28px sans-serif';g.fillText(text,12,42);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:false}));s.position.set(x,y,z);s.scale.set(0.36,0.09,1);root.add(s);labels.push(s);return s}
+ function callout(text,ax,ay,az,lx,ly,lz){
+  const c=document.createElement('canvas');c.width=160;c.height=40;const g=c.getContext('2d');
+  g.fillStyle='rgba(255,252,246,0.94)';g.fillRect(0,0,160,40);g.strokeStyle='#1d4a3c';g.lineWidth=2;g.strokeRect(1,1,158,38);
+  g.fillStyle='#14352c';g.font='600 20px sans-serif';g.fillText(text,10,26);
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:false}));
+  s.position.set(lx,ly,lz);s.scale.set(0.28,0.07,1);root.add(s);labels.push(s);
+  const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(ax,ay,az),new THREE.Vector3(lx,ly,lz)]),new THREE.LineBasicMaterial({color:0x1d4a3c}));
+  root.add(line);labels.push(line);
+ }
  const water=[];const parts={};const slices=[];const air=[];const vapour=[];
  if(topic===1){
   const slice=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.55,0.08,40),new THREE.MeshStandardMaterial({map:fleshTex(THREE,'banana'),roughness:0.46}));slice.rotation.x=Math.PI/2;slice.castShadow=true;root.add(slice);parts.Flesh=slice;
@@ -77,8 +86,8 @@ function buildScene(THREE,topic,vr){
   for(let i=0;i<8;i++){const d=new THREE.Mesh(new THREE.SphereGeometry(0.026,8,6),phys(0x6eb7dc,0.15,{transparent:true,opacity:0.8}));d.position.set(0.78,0.28,0);d.userData={home:0.78,speed:0.16};root.add(d);water.push(d)}
   label('Banana',-0.62,-0.08,0.2);label('Mango',0,-0.16,0.2);label('Pineapple',0.62,-0.1,0.2);
  }else{
-  const paint=phys(0xd5cdc0,0.42,{clearcoat:0.08});
-  const back=new THREE.Mesh(new THREE.BoxGeometry(1.2,1.02,0.05),mat(0x2c3834,0.7));back.position.set(0,0.12,-0.34);root.add(back);
+  const paint=phys(0x9c9184,0.38,{clearcoat:0.12});
+  const back=new THREE.Mesh(new THREE.BoxGeometry(1.2,1.02,0.05),mat(0x1c2824,0.72));back.position.set(0,0.12,-0.34);root.add(back);
   const left=new THREE.Mesh(new THREE.BoxGeometry(0.05,1.02,0.74),paint);left.position.set(-0.58,0.12,0);root.add(left);
   const right=left.clone();right.position.x=0.58;root.add(right);
   const top=new THREE.Mesh(new THREE.BoxGeometry(1.2,0.05,0.74),paint);top.position.set(0,0.62,0);root.add(top);
@@ -94,19 +103,25 @@ function buildScene(THREE,topic,vr){
    const s=new THREE.Mesh(new THREE.CylinderGeometry(0.085,0.085,0.028,22),new THREE.MeshStandardMaterial({map:fleshTex(THREE,'banana'),roughness:0.46,color:0xffffff}));
    s.position.set(-0.26+(i%3)*0.26,0.08,-0.08+Math.floor(i/3)*0.2);s.rotation.x=Math.PI/2;root.add(s);slices.push(s);if(i===0)parts.Slices=s;
   }
-  const door=new THREE.Mesh(new THREE.BoxGeometry(1.05,0.78,0.02),phys(0xd5eef2,0.04,{transparent:true,opacity:0.2,transmission:0.7}));
+  const door=new THREE.Mesh(new THREE.BoxGeometry(0.96,0.7,0.016),phys(0xd5eef2,0.04,{transparent:true,opacity:0.18,transmission:0.72}));
   door.position.set(0,0.1,0.38);root.add(door);
+  const frameMat=mat(0x3e4a46,0.35);
+  [[1.08,0.045,0,0.48],[1.08,0.045,0,-0.28],[0.045,0.8,-0.52,0.1],[0.045,0.8,0.52,0.1]].forEach(a=>{const bar=new THREE.Mesh(new THREE.BoxGeometry(a[0],a[1],0.03),frameMat);bar.position.set(a[2],a[3],0.39);root.add(bar)});
   const dial=new THREE.Mesh(new THREE.CylinderGeometry(0.065,0.065,0.035,22),mat(0xf2a51f,0.32));dial.rotation.x=Math.PI/2;dial.position.set(0.3,-0.26,0.38);root.add(dial);parts['Heat dial']=dial;
   const vent=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.045,0.05),mat(0x1d4a3c,0.4));vent.position.set(-0.22,0.54,0.3);root.add(vent);parts['Air vent']=vent;
   const fan=new THREE.Group();
-  for(let i=0;i<5;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.012,0.035),mat(0x1d4a3c,0.4));b.rotation.z=i*Math.PI*2/5;fan.add(b)}
-  fan.position.set(0,0.16,-0.26);root.add(fan);parts.fan=fan;
+  const fanRing=new THREE.Mesh(new THREE.TorusGeometry(0.16,0.012,8,24),mat(0xd5ddd8,0.3));fan.add(fanRing);
+  const hub=new THREE.Mesh(new THREE.CylinderGeometry(0.028,0.028,0.03,12),mat(0xe8eee9,0.35));hub.rotation.x=Math.PI/2;fan.add(hub);
+  for(let i=0;i<5;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(0.14,0.016,0.04),mat(0xf2f6f3,0.32));b.rotation.z=i*Math.PI*2/5;b.position.x=0.02;fan.add(b)}
+  fan.position.set(0,0.18,-0.22);root.add(fan);parts.fan=fan;
   const face=document.createElement('canvas');face.width=128;face.height=48;const fg=face.getContext('2d');fg.fillStyle='#07140f';fg.fillRect(0,0,128,48);fg.fillStyle='#b8ffd8';fg.font='600 26px sans-serif';fg.fillText('60 °C',18,32);
   const display=new THREE.Mesh(new THREE.PlaneGeometry(0.24,0.09),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(face)}));
   display.position.set(-0.22,-0.26,0.38);root.add(display);
   for(let i=0;i<22;i++){const a=new THREE.Mesh(new THREE.SphereGeometry(0.028,8,6),new THREE.MeshBasicMaterial({color:0xffb15a,transparent:true,opacity:0.9}));a.userData={air:1,i};root.add(a);air.push(a);water.push(a)}
   for(let i=0;i<12;i++){const v=new THREE.Mesh(new THREE.SphereGeometry(0.036,8,6),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.75}));v.userData={vap:1,i};root.add(v);vapour.push(v)}
-  label('Heat',0.42,-0.1,0.44);label('Air',-0.08,0.4,0.36);label('Slices',0.02,0.22,0.3);
+  callout('Heat',0.3,-0.26,0.4,0.62,-0.34,0.5);
+  callout('Air',-0.22,0.54,0.32,-0.26,0.4,0.52);
+  callout('Slices',0.18,0.1,0.16,0.62,0.32,0.5);
  }
  const floor=new THREE.Mesh(new THREE.CircleGeometry(vr?4:1.7,40),mat(0xd5ddd6,0.9));floor.rotation.x=-Math.PI/2;floor.position.y=-0.55;floor.receiveShadow=true;scene.add(floor);
  return {scene,root,labels,water,parts,slices,air,vapour};
@@ -237,7 +252,7 @@ function panel(topic,kind){
  const spec=TOPICS[topic];
  if(kind==='anim')return `<em>3D animation</em><h2>${spec.title}</h2>
   <p class="fb" id="fb">${spec.steps[0][1]}</p>
-  ${topic===3?'<canvas class="mcurve" id="mcurve" width="280" height="92" aria-label="Moisture against time"></canvas>':''}
+  ${topic===3?'<canvas class="mcurve" id="mcurve" width="320" height="118" aria-label="Moisture against drying hours"></canvas>':''}
   <div class="xrbar" role="toolbar" aria-label="Animation controls">
    <button type="button" id="play" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M7 5h3v14H7zm7 0h3v14h-3z"/></svg></button>
    <button type="button" id="prev" aria-label="Step back"><svg viewBox="0 0 24 24"><path d="M15 6 9 12l6 6"/></svg></button>
@@ -262,17 +277,29 @@ async function anim(ctx,topic){
  const e=ctx.add('le',panel(topic,'anim'));
  const fb=e.querySelector('#fb');
  const curve=e.querySelector('#mcurve');
- const drawCurve=pts=>{
+ const moistAt=h=>22+(71-22)*Math.exp(-0.22*h);
+ const drawCurve=(hour,moist)=>{
   if(!curve)return;
   const g=curve.getContext('2d'),w=curve.width,h=curve.height;
+  const X=hr=>36+hr/8*(w-48), Y=m=>12+(71-m)/51*(h-36);
   g.fillStyle='#f7faf7';g.fillRect(0,0,w,h);
-  g.strokeStyle='#d5ddd7';g.beginPath();g.moveTo(28,8);g.lineTo(28,h-16);g.lineTo(w-8,h-16);g.stroke();
-  g.fillStyle='#5c6b64';g.font='11px sans-serif';g.fillText('71%',2,16);g.fillText('20%',2,h-18);
-  if(pts.length>1){g.strokeStyle='#14503f';g.lineWidth=2;g.beginPath();pts.forEach((p,i)=>{const x=28+Math.min(1,p[0]/12)*(w-40);const y=10+(71-Math.max(20,Math.min(71,p[1])))/51*(h-28);i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke()}
+  g.strokeStyle='#c5d0c8';g.beginPath();g.moveTo(36,10);g.lineTo(36,h-22);g.lineTo(w-8,h-22);g.stroke();
+  g.fillStyle='#3e4f48';g.font='11px sans-serif';
+  g.fillText('71',8,Y(71)+4);g.fillText('20',8,Y(20)+4);
+  g.fillText('0',X(0)-3,h-8);g.fillText('4',X(4)-3,h-8);g.fillText('8 h',X(8)-16,h-8);
+  g.save();g.translate(11,h/2);g.rotate(-Math.PI/2);g.fillText('% moisture',-28,0);g.restore();
+  g.strokeStyle='#b7c4bc';g.lineWidth=1.5;g.beginPath();
+  for(let hr=0;hr<=8;hr+=0.25){const x=X(hr),y=Y(moistAt(hr));hr?g.lineTo(x,y):g.moveTo(x,y)}
+  g.stroke();
+  const now=Math.max(0,Math.min(8,hour));
+  g.strokeStyle='#14503f';g.lineWidth=2.2;g.beginPath();
+  for(let hr=0;hr<=now;hr+=0.2){const x=X(hr),y=Y(moistAt(hr));hr?g.lineTo(x,y):g.moveTo(x,y)}
+  g.lineTo(X(now),Y(moistAt(now)));g.stroke();
+  g.fillStyle='#c2571a';g.beginPath();g.arc(X(now),Y(moist),5,0,Math.PI*2);g.fill();
+  g.fillStyle='#14352c';g.fillText(Math.round(moist)+'%  '+now.toFixed(1)+' h',X(now)+8,Y(moist)-6);
  };
- const pts=[];
- view.onCurve=(moist,t)=>{const last=pts[pts.length-1];if(!last||t-last[0]>0.25){pts.push([t,moist]);if(pts.length>80)pts.shift();drawCurve(pts)}};
- if(curve)drawCurve([[0,71],[1,71]]);
+ view.onCurve=(moist,t)=>drawCurve(Math.min(8,t),moist);
+ if(curve)drawCurve(0,71);
  const playBtn=e.querySelector('#play');
  const setPlayIcon=()=>{playBtn.setAttribute('aria-label',view.playing?'Pause':'Play');playBtn.innerHTML=view.playing?'<svg viewBox="0 0 24 24"><path d="M7 5h3v14H7zm7 0h3v14h-3z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg>'};
  const show=n=>{view.setStep&&view.setStep(n);e.querySelector('#scrub').value=n;fb.textContent=spec.steps[n][1];const key=spec.steps[n][2];if(key)ctx.say(key,ctx.r).catch(()=>{})};
