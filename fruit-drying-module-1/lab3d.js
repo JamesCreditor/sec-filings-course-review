@@ -45,17 +45,17 @@ function steelMap(){return tex((g,w,h)=>{
  for(let i=0;i<40;i++){g.fillStyle='rgba(90,110,120,0.05)';g.fillRect(Math.random()*w,Math.random()*h,18,1)}
 },256,256)}
 function tileMap(){return tex((g,w,h)=>{
- g.fillStyle='#f4f7f4';g.fillRect(0,0,w,h);
- g.strokeStyle='#d5ddd8';g.lineWidth=4;
+ g.fillStyle='#e4ebe6';g.fillRect(0,0,w,h);
+ g.strokeStyle='#9aaba3';g.lineWidth=5;
  for(let x=0;x<=w;x+=64){g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke()}
  for(let y=0;y<=h;y+=64){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}
  g.fillStyle='rgba(255,255,255,0.35)';
  for(let y=8;y<h;y+=64)for(let x=8;x<w;x+=64)g.fillRect(x,y,18,10);
 },512,512)}
 function counterMap(){return tex((g,w,h)=>{
- g.fillStyle='#d7c4a8';g.fillRect(0,0,w,h);
- for(let i=0;i<1400;i++){g.fillStyle='rgba(110,78,42,'+(0.04+Math.random()*0.1)+')';g.fillRect(Math.random()*w,Math.random()*h,2,2)}
- for(let i=0;i<30;i++){g.strokeStyle='rgba(255,236,210,0.18)';g.beginPath();const y=Math.random()*h;g.moveTo(0,y);g.lineTo(w,y+6);g.stroke()}
+ g.fillStyle='#c4a57a';g.fillRect(0,0,w,h);
+ for(let i=0;i<1800;i++){g.fillStyle='rgba(92,58,28,'+(0.06+Math.random()*0.14)+')';g.fillRect(Math.random()*w,Math.random()*h,2,2)}
+ for(let i=0;i<36;i++){g.strokeStyle='rgba(92,58,28,0.16)';g.beginPath();const y=Math.random()*h;g.moveTo(0,y);g.lineTo(w,y+6);g.stroke()}
 },256,256)}
 function peelMap(){return tex((g,w,h)=>{
  const grd=g.createLinearGradient(0,0,0,h);grd.addColorStop(0,'#f6d65a');grd.addColorStop(0.5,'#efc43a');grd.addColorStop(1,'#e0b02e');
@@ -202,7 +202,7 @@ function mount3d(host,api,opt){
  const THREE=window.THREE;
  const scene=new THREE.Scene();
  scene.background=new THREE.Color(0xe7eee8);
- scene.background=new THREE.Color(0xd5ddd8);
+ scene.background=new THREE.Color(0xc5cec6);
  const camera=new THREE.PerspectiveCamera(38,1,0.08,30);
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});
  const phone=Math.min(window.innerWidth,window.innerHeight)<700;
@@ -211,7 +211,7 @@ function mount3d(host,api,opt){
  renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.outputColorSpace=THREE.SRGBColorSpace;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;
- renderer.toneMappingExposure=0.98;
+ renderer.toneMappingExposure=0.86;
  host.innerHTML='';
  host.append(renderer.domElement);
  renderer.domElement.setAttribute('aria-label','3D drying bench. Drag empty space to look around. Drag equipment onto the glowing sink, board, scale or dryer.');
@@ -230,13 +230,13 @@ function mount3d(host,api,opt){
   pmrem.dispose();
  }catch(e){}
 
- scene.add(new THREE.HemisphereLight(0xfff4e6,0x5c5348,0.32));
- const key=new THREE.DirectionalLight(0xffe2b8,1.7);key.position.set(2.4,5.1,2.4);key.castShadow=true;
+ scene.add(new THREE.HemisphereLight(0xfff4e6,0x4a4036,0.22));
+ const key=new THREE.DirectionalLight(0xffd7a0,2.15);key.position.set(2.6,5.4,2.2);key.castShadow=true;
  key.shadow.mapSize.set(phone?1024:2048,phone?1024:2048);
  key.shadow.camera.near=0.5;key.shadow.camera.far=14;key.shadow.camera.left=-3.2;key.shadow.camera.right=3.2;key.shadow.camera.top=3.2;key.shadow.camera.bottom=-2.2;
  key.shadow.bias=-0.00025;key.shadow.radius=3;scene.add(key);
- const fill=new THREE.DirectionalLight(0xd5e4ff,0.42);fill.position.set(-2.6,2.4,1.4);scene.add(fill);
- const rim=new THREE.DirectionalLight(0xffffff,0.28);rim.position.set(0.2,2.2,-3.2);scene.add(rim);
+ const fill=new THREE.DirectionalLight(0xd5e4ff,0.26);fill.position.set(-2.6,2.4,1.4);scene.add(fill);
+ const rim=new THREE.DirectionalLight(0xffffff,0.22);rim.position.set(0.2,2.2,-3.2);scene.add(rim);
  const windowLight=new THREE.SpotLight(0xfff6e4,0.45,10,0.7,0.45,1);windowLight.position.set(-2.4,2.6,-0.2);windowLight.target.position.set(-1.2,0.4,0.2);scene.add(windowLight);scene.add(windowLight.target);
 
  const wood=woodMap(), steelTex=steelMap(), tile=tileMap(), counter=counterMap();
@@ -245,15 +245,15 @@ function mount3d(host,api,opt){
  const steel=phys(0xf2f6f8,0.22,0.92,{map:steelTex,clearcoat:0.35,clearcoatRoughness:0.25});
  const chrome=phys(0x8e9aa1,0.18,0.95,{clearcoat:0.45,clearcoatRoughness:0.16});
 
- const floor=new THREE.Mesh(new THREE.PlaneGeometry(14,10),std(0xd5ddd8,0.92));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(14,10),std(0xb7c0b6,0.94));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
  const wall=new THREE.Mesh(new THREE.PlaneGeometry(7.2,2.8),std(0xffffff,0.78,0,tile));wall.position.set(0,1.45,-1.22);wall.receiveShadow=true;scene.add(wall);
  const windowPane=new THREE.Mesh(new THREE.PlaneGeometry(1.3,0.9),phys(0xd7eef6,0.05,0,{transparent:true,opacity:0.35,transmission:0.4}));
  windowPane.position.set(-2.15,1.7,-1.2);scene.add(windowPane);
  const sill=new THREE.Mesh(new THREE.BoxGeometry(1.42,0.04,0.08),std(0xf7f5f0,0.5));sill.position.set(-2.15,1.22,-1.16);scene.add(sill);
  const shelf=new THREE.Mesh(new THREE.BoxGeometry(1.1,0.03,0.22),std(0xffffff,0.55,0,wood));shelf.position.set(1.7,1.35,-1.05);shelf.castShadow=true;scene.add(shelf);
- const bench=new THREE.Mesh(new THREE.BoxGeometry(4.9,0.08,2.2),phys(0xe4d0b4,0.46,0.02,{map:counter,clearcoat:0.12,clearcoatRoughness:0.5}));bench.position.set(0,0.32,0.05);bench.receiveShadow=true;bench.castShadow=true;scene.add(bench);
- const lip=new THREE.Mesh(new THREE.BoxGeometry(4.9,0.14,0.06),std(0xe4e0d8,0.48));lip.position.set(0,0.25,1.12);scene.add(lip);
- const cabinet=new THREE.Mesh(new THREE.BoxGeometry(4.9,0.52,2.05),std(0xf6f4ef,0.52));cabinet.position.set(0,0.02,0);cabinet.receiveShadow=true;scene.add(cabinet);
+ const bench=new THREE.Mesh(new THREE.BoxGeometry(4.9,0.08,2.2),phys(0xc9a97c,0.5,0.02,{map:counter,clearcoat:0.08,clearcoatRoughness:0.55}));bench.position.set(0,0.32,0.05);bench.receiveShadow=true;bench.castShadow=true;scene.add(bench);
+ const lip=new THREE.Mesh(new THREE.BoxGeometry(4.9,0.14,0.06),std(0xb08958,0.52));lip.position.set(0,0.25,1.12);scene.add(lip);
+ const cabinet=new THREE.Mesh(new THREE.BoxGeometry(4.9,0.52,2.05),std(0xcfc4b4,0.58));cabinet.position.set(0,0.02,0);cabinet.receiveShadow=true;scene.add(cabinet);
 
  function add(mesh,x,y,z){mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;scene.add(mesh);return mesh}
 
@@ -378,10 +378,11 @@ function mount3d(host,api,opt){
  const rings={};
  Object.entries(ZONES).forEach(([name,z])=>{
   if(name==='oven'||name==='tray')return;
-  const ring=new THREE.Mesh(new THREE.RingGeometry(0.15,0.28,36),new THREE.MeshBasicMaterial({color:0xffb000,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));
-  ring.rotation.x=-Math.PI/2;ring.position.set(z[0],0.372,z[2]);scene.add(ring);rings[name]=ring;
-  const glow=new THREE.Mesh(new THREE.CircleGeometry(0.15,28),new THREE.MeshBasicMaterial({color:0xffc44d,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));
-  glow.rotation.x=-Math.PI/2;glow.position.set(z[0],0.37,z[2]);scene.add(glow);ring.userData.glow=glow;
+  const ringY=name==='scale'?0.47:name==='dryer'?0.42:name==='board'?0.42:0.40;
+  const ring=new THREE.Mesh(new THREE.RingGeometry(0.16,0.34,40),new THREE.MeshBasicMaterial({color:0xff9a00,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));
+  ring.rotation.x=-Math.PI/2;ring.position.set(z[0],ringY,z[2]);scene.add(ring);rings[name]=ring;
+  const glow=new THREE.Mesh(new THREE.CircleGeometry(0.2,28),new THREE.MeshBasicMaterial({color:0xffc44d,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));
+  glow.rotation.x=-Math.PI/2;glow.position.set(z[0],ringY-0.004,z[2]);scene.add(glow);ring.userData.glow=glow;
  });
 
  const items={banana,mango,pineapple,knife,tray,dish,glove,lemon,jar,dial};
@@ -442,9 +443,9 @@ function mount3d(host,api,opt){
  function showRings(){
   Object.entries(rings).forEach(([name,ring])=>{
    const on=name===hot||name===aimed;
-   ring.material.opacity=on?(name===hot?1:0.95):0;
-   ring.material.color.set(name===hot?0x1f8a5b:0xffb000);
-   if(ring.userData.glow)ring.userData.glow.material.opacity=on?0.28:0;
+   ring.material.opacity=on?1:0;
+   ring.material.color.set(name===hot?0x1f8a5b:0xff9a00);
+   if(ring.userData.glow)ring.userData.glow.material.opacity=on?0.55:0;
   });
  }
  renderer.domElement.addEventListener('pointerdown',ev=>{
@@ -501,7 +502,7 @@ function mount3d(host,api,opt){
   if(!alive)return;
   requestAnimationFrame(tick);
   const now=performance.now()/1000;
-  if(aimed&&rings[aimed]){const pulse=0.78+0.22*Math.sin(now*4);rings[aimed].material.opacity=hot===aimed?1:pulse;rings[aimed].scale.setScalar(1+0.08*Math.sin(now*4));if(rings[aimed].userData.glow)rings[aimed].userData.glow.material.opacity=0.22+0.12*Math.sin(now*4)}
+  if(aimed&&rings[aimed]){const pulse=0.82+0.18*Math.sin(now*4);rings[aimed].material.opacity=hot===aimed?1:pulse;rings[aimed].scale.setScalar(1+0.1*Math.sin(now*4));if(rings[aimed].userData.glow)rings[aimed].userData.glow.material.opacity=0.42+0.22*Math.sin(now*4)}
   if(running){fan.rotation.z+=0.32;lamp.intensity=0.7}
   else lamp.intensity=0.06;
   air.forEach(p=>{
@@ -583,6 +584,6 @@ function mount3d(host,api,opt){
 
 window.FDLab={
  mount(host,opt){const api={host};opt=opt||{};if(window.THREE&&webgl())return mount3d(host,api,opt);return mount2d(host,api,opt)},
- load(){if(window.THREE)return Promise.resolve();return new Promise((ok,no)=>{const s=document.createElement('script');s.src='vendor/three.min.js?v=17';s.onload=ok;s.onerror=no;document.head.append(s)})}
+ load(){if(window.THREE)return Promise.resolve();return new Promise((ok,no)=>{const s=document.createElement('script');s.src='vendor/three.min.js?v=18';s.onload=ok;s.onerror=no;document.head.append(s)})}
 };
 })();

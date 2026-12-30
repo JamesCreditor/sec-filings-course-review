@@ -36,7 +36,7 @@ const pre={};const load=s=>pre[s]||(pre[s]=new Promise(r=>{const i=new Image;i.o
 const close=async k=>{if(!k){cl.classList.remove('on');return}const s=`img/c${k}.webp`;await Promise.race([load(s),new Promise(r=>setTimeout(r,2500))]);cw^=1;ci[cw].src=s;ci[cw].classList.add('on');ci[1-cw].classList.remove('on');cl.classList.add('on')};
 const au=new Audio;au.preload='auto';let run=0,snd=true;
 const wait=(ms,r)=>new Promise((ok,no)=>setTimeout(()=>r===run?ok():no('x'),ms));
-const VV='17',AB={};
+const VV='18',AB={};
 const get=k=>AB[k]||(AB[k]=fetch(`a/${k}.mp3?v=${VV}`).then(q=>{if(!q.ok)throw 0;return q.blob()}).then(b=>URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}))).catch(e=>{delete AB[k];throw e}));
 const unlockAudio=()=>{removeEventListener('click',unlockAudio,true);removeEventListener('keydown',unlockAudio,true);if(au.src)return;au.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';const p=au.play();p&&p.catch(()=>{})};
 addEventListener('click',unlockAudio,true);addEventListener('keydown',unlockAudio,true);

@@ -20,7 +20,7 @@ const TOPICS={
 };
 function webgl(){try{const c=document.createElement('canvas');return !!(c.getContext('webgl')||c.getContext('experimental-webgl'))}catch(e){return false}}
 function loadScript(src,mod){return new Promise((ok,no)=>{if([...document.scripts].some(s=>s.src.includes(src.split('?')[0])))return ok();const s=document.createElement('script');if(mod)s.type='module';s.src=src;s.onload=ok;s.onerror=no;document.head.append(s)})}
-function loadThree(){if(window.THREE)return Promise.resolve();return loadScript('vendor/three.min.js?v=17')}
+function loadThree(){if(window.THREE)return Promise.resolve();return loadScript('vendor/three.min.js?v=18')}
 
 function fleshTex(THREE,kind){
  const c=document.createElement('canvas');c.width=128;c.height=128;const g=c.getContext('2d');
