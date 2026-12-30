@@ -62,7 +62,7 @@
         v = m.q('video'); try { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
       }
       function side(k) {
-        var s = U.card(sx, 6, sw, 510) + T(sx + 22, 22, sw - 44, o.k, { z: 13, f: 'i7', c: C.acc }) + T(sx + 22, 42, sw - 44, o.head, { z: 22, f: 'j8', lh: 28 }), y = U.y + 14, h = Math.min(o.h || 92, (512 - y) / o.steps.length);
+        var s = U.card(sx, 6, sw, 510) + T(sx + 22, 22, sw - 44, o.k, { z: 13, f: 'i7', c: C.acc }) + T(sx + 22, 42, sw - 44, o.head, { z: 22, f: 'j8', lh: 28 }), y = U.y + 14, h = Math.min(o.h || 92, (456 - y) / o.steps.length);
         o.steps.forEach(function (st, i) { var on = i === k, up = U.tw(st.d, 14) > sw - 84 ? 9 : 0; s += R(sx + 14, y, sw - 28, h - 8, on ? C.soft : '#fff', { r: 12, s: on ? C.acc : C.line }) + U.dot(sx + 36, y + (h - 8) / 2, 13, i + 1, st.c || C.acc) + T(sx + 60, y + (h - 8) / 2 - 21 - up, sw - 84, st.t, { z: 16, f: 'i7', max: 1 }) + T(sx + 60, y + (h - 8) / 2 + 1 - up, sw - 84, st.d, { z: 14, c: C.mute, lh: 18, max: 2 }); y += h; });
         m.g('side', s);
         var c = k >= 0 && o.steps[k].at, a = c && [vx + vw * c[0] / 100, vy + vh * c[1] / 100];
@@ -123,7 +123,7 @@
           s += R(600, y, 652, 46, on ? C.soft : ok ? C.oks : '#fff', { r: 12, s: on ? C.acc : ok ? C.ok : C.line }) + (ok ? U.tick(622, y + 23, 11) : U.dot(622, y + 23, 11, i + 1, on ? C.acc : '#94a3b8')) + T(642, y + 12, 330, q.n, { z: 16, f: on ? 'i6' : 'i4', c: on || ok ? C.ink : C.dim, max: 1 });
           if (ok) s += T(980, y + 11, 90, f(val[i], q.d), { z: 18, f: 'i7', a: 'end' });
           if (on || ok) s += T(1082, y + 13, 66, q.u, { z: 15, c: C.mute, max: 1 });
-          if (on) c += U.I(976, y + 4, 98, 38, { id: 'ci', aria: q.n, pos: 'below' }) + U.B(1150, y + 4, 94, 38, 'Check', { k: 'pri', z: 15, pad: 8, id: 'cb', cue: 'check' });
+          if (on) c += U.I(976, y + 4, 98, 38, { id: 'ci', aria: q.n, pos: 'above' }) + U.B(1150, y + 4, 94, 38, 'Check', { k: 'pri', z: 15, pad: 8, id: 'cb', cue: 'check' });
         }
         m.g('rows', s); m.c('rows', c); pg = p;
       }

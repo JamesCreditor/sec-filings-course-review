@@ -55,7 +55,7 @@
       var layer = document.getElementById('map-layer'); if (!layer) return;
       var m1 = [['1.1', './'], ['1.2', './'], ['1.3', './'], ['m1test', './']];
       function block(title, rows, soon) {
-        var h = '<section class="map-mod' + (soon ? ' soon' : '') + '"><h3>' + title + '</h3>';
+        var h = '<section class="map-mod' + (soon ? ' soon' : ' m1') + '"><h3>' + title + '</h3>';
         if (soon) return h + '<p>Coming soon</p></section>';
         rows.forEach(function (r) {
           var t = TOPICS.filter(function (x) { return x.id === r[0]; })[0], st = status(r[0]);
@@ -66,7 +66,7 @@
       }
       layer.hidden = false;
       var pdf = 'assets/Module-1-Lab-Sheets.pdf';
-      layer.innerHTML = '<div class="map-card" role="dialog" aria-modal="true" aria-labelledby="map-title"><p class="kicker">HVAC Fundamentals</p><h2 id="map-title">Course map</h2><p class="lead">Four modules, twelve topics. Module 1 is open in this course. Modules 2, 3 and 4 are coming soon.</p><h3>What you will be able to do</h3><ul class="map-objs"><li>Explain how a cooling system moves heat, and measure cooling and COP.</li><li>Read moist air on a psychrometric chart and split sensible and latent load.</li><li>Use superheat, subcooling and refrigerant safety data.</li></ul><div class="map-grid">' + block('Module 1 · How cooling works', m1) + block('Module 2', null, true) + block('Module 3', null, true) + block('Module 4', null, true) + '</div><div class="map-actions"><a class="btn ghost" href="' + pdf + '" target="_blank" rel="noopener">Module 1 lab sheets</a><button type="button" class="btn primary" id="map-close">Close map</button></div><p class="lead">Reviewers can add ?review=1 to the address to open every topic.</p></div>';
+      layer.innerHTML = '<div class="map-card" role="dialog" aria-modal="true" aria-labelledby="map-title"><div class="map-scroll"><p class="kicker">HVAC Fundamentals</p><h2 id="map-title">Course map</h2><p class="lead">This course shows how a cooling system moves heat, how moist air changes comfort, and how to read a running unit safely. Module 1 is open now. It has three topics, three labs, a lab report and a test. Modules 2, 3 and 4 are coming soon.</p><h3>What you will be able to do</h3><ul class="map-objs"><li>Explain how a cooling system moves heat, and measure cooling and COP.</li><li>Read moist air on a psychrometric chart and split sensible and latent load.</li><li>Use superheat, subcooling and refrigerant safety data.</li></ul><div class="map-grid">' + block('Module 1 · How cooling works', m1) + block('Module 2', null, true) + block('Module 3', null, true) + block('Module 4', null, true) + '</div></div><div class="map-actions"><a class="btn ghost" href="' + pdf + '" target="_blank" rel="noopener">Module 1 lab sheets</a><button type="button" class="btn primary" id="map-close">Close map</button><p class="lead map-review">Reviewers can add ?review=1 to the address to open every topic.</p></div></div>';
       layer.querySelector('#map-close').onclick = function () { layer.hidden = true; };
       layer.onclick = function (e) { if (e.target === layer) layer.hidden = true; };
       layer.querySelectorAll('.map-topic').forEach(function (b) {

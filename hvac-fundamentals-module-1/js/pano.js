@@ -3,7 +3,7 @@ import * as THREE from 'three';
 export function webglOK() { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
 export function mount(host, o) {
   const W = host.clientWidth || 906, H = host.clientHeight || 510;
-  const ren = new THREE.WebGLRenderer({ antialias: true }); ren.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); ren.setSize(W, H, false); ren.outputColorSpace = THREE.SRGBColorSpace; ren.xr.enabled = true;
+  const ren = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); ren.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); ren.setSize(W, H, false); ren.outputColorSpace = THREE.SRGBColorSpace; ren.xr.enabled = true;
   host.innerHTML = ''; host.appendChild(ren.domElement); const cv = ren.domElement; cv.style.cssText = 'width:100%;height:100%;display:block;touch-action:none;cursor:grab';
   const layer = document.createElement('div'); layer.style.cssText = 'position:absolute;inset:0;pointer-events:none;overflow:hidden'; host.appendChild(layer);
   const sc = new THREE.Scene(), rig = new THREE.Group(), cam = new THREE.PerspectiveCamera(68, W / H, .1, 100); sc.add(rig); rig.add(cam);
@@ -16,7 +16,7 @@ export function mount(host, o) {
   let yaw = 0, pit = 2, ty = null, tp = null, act = [], last = null, moved = 0, dead = false;
   function label(t, on) { const c = document.createElement('canvas'); c.width = 512; c.height = 128; const g = c.getContext('2d'); g.fillStyle = on ? '#15803d' : '#1d4ed8'; g.beginPath(); if (g.roundRect) g.roundRect(4, 4, 504, 120, 56); else g.rect(4, 4, 504, 120); g.fill(); g.fillStyle = '#fff'; g.font = '700 52px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, 256, 68); const x = new THREE.CanvasTexture(c); x.colorSpace = THREE.SRGBColorSpace; return x; }
   const spots = o.spots.map(function (s, i) {
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'ab pano'; b.dataset.v = s.k; b.textContent = s.n; b.dataset.cue = s.cue; b.style.pointerEvents = 'auto'; b.addEventListener('click', function (e) { e.stopPropagation(); if (moved < 8) o.onPick(s.k); }); layer.appendChild(b);
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'ab pano'; b.dataset.v = s.k; b.textContent = s.n; b.dataset.cue = s.cue; b.dataset.cuePos = 'below'; b.style.pointerEvents = 'auto'; b.addEventListener('click', function (e) { e.stopPropagation(); if (moved < 8) o.onPick(s.k); }); layer.appendChild(b);
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: label(s.n, false), depthTest: false })); sp.position.copy(dir(s.yaw, s.pitch, 8)); sp.scale.set(2.2, .55, 1); sp.visible = false; sp.userData.k = s.k; sc.add(sp); return { s: s, b: b, sp: sp, v: dir(s.yaw, s.pitch, 8) };
   });
   const board = new THREE.Sprite(new THREE.SpriteMaterial({ map: label(' ', false), depthTest: false })); board.position.copy(dir(0, 4.7, 8)); board.scale.set(4.4, 1.1, 1); board.visible = false; sc.add(board);
