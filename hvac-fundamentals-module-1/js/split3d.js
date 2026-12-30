@@ -79,7 +79,7 @@ export function mount(host, opts = {}) {
   const entry = opts.mode === 'entry';
   const W = () => host.clientWidth || 640, H = () => host.clientHeight || 360;
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, preserveDrawingBuffer: true });
   renderer.setPixelRatio(Math.min((devicePixelRatio || 1) * (window.STAGE_SCALE || 1), 2.5));
   renderer.setSize(W(), H());
   renderer.outputColorSpace = THREE.SRGBColorSpace;
