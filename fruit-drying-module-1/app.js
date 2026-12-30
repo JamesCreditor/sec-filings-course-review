@@ -7,10 +7,10 @@ const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charC
 const I={lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',tick:'<svg viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>'};
 let cur=null,lockWhy='';
 const box=$('#fit');let ph=false,ls=false,VW=0,VH=0,hp=0,kind='pic',vw=null,capn=0,after=[];
-const HP={cover:.43,goals:.5,path:.46,mod:.33,topic:.5,gate:.30,task:.33,about:.52,les:.46,l2:.42,l3:.46,ws:.46,test:.32,map:.2,locked:.28,anim:.46,ar:.46,vr:.46};
+const HP={cover:.43,goals:.5,path:.46,mod:.33,topic:.5,gate:.30,task:.33,about:.52,les:.46,l2:.42,l3:.46,ws:.46,test:.32,map:.2,locked:.28,anim:.66,ar:.46,vr:.64};
 const capPx=()=>{const w=(ls?VW*.42-48:VW-40);return capn?Math.ceil(capn*8/w)*21:0};
 const lay=()=>{if(!ph)return;const c=capPx();st.style.setProperty('--hp',hp+'px');st.style.setProperty('--cap',c+'px');st.style.setProperty('--fb',(kind==='cover'?16:ls?70:76+(c?c+10:0))+'px');vw&&vw();after.forEach(f=>f())};
-const fitp=()=>{if(!ph||ls||(kind!=='pic'&&kind!=='cover'))return;const e=[...ui.children].find(x=>x.classList.contains('pan')&&!x.classList.contains('out'));if(!e)return;const o=e.scrollHeight-e.clientHeight;const floor=document.querySelector('.pc.bench')?260:72;if(o>0&&hp>floor){hp=Math.max(floor,hp-o);lay()}};
+const fitp=()=>{if(!ph||ls||(kind!=='pic'&&kind!=='cover'))return;const e=[...ui.children].find(x=>x.classList.contains('pan')&&!x.classList.contains('out'));if(!e)return;const o=e.scrollHeight-e.clientHeight;const hero=cur&&(cur.startsWith('anim')||cur.startsWith('vr'));const floor=hero?Math.round(VH*0.60):(document.querySelector('.pc.bench')?260:72);if(o>0&&hp>floor){hp=Math.max(floor,hp-o);lay()}};
 const mode=(k,nm)=>{if(!ph)return;kind=k;st.dataset.k=k;hp=Math.round(VH*(HP[nm]||.36));lay()};
 const fit=()=>{const w=box.clientWidth||innerWidth,h=box.clientHeight||innerHeight;if(!w||!h){setTimeout(fit,120);return}
  const p=(w<h&&w<900)||w<700||h<450,was=ph;VW=w;VH=h;ph=p;const l=p&&w>h,wl=ls;ls=l;document.body.classList.toggle('ph',p);document.body.classList.toggle('ls',l);document.body.classList.toggle('short',p&&h<600);
@@ -36,7 +36,7 @@ const pre={};const load=s=>pre[s]||(pre[s]=new Promise(r=>{const i=new Image;i.o
 const close=async k=>{if(!k){cl.classList.remove('on');return}const s=`img/c${k}.webp`;await Promise.race([load(s),new Promise(r=>setTimeout(r,2500))]);cw^=1;ci[cw].src=s;ci[cw].classList.add('on');ci[1-cw].classList.remove('on');cl.classList.add('on')};
 const au=new Audio;au.preload='auto';let run=0,snd=true;
 const wait=(ms,r)=>new Promise((ok,no)=>setTimeout(()=>r===run?ok():no('x'),ms));
-const VV='14',AB={};
+const VV='16',AB={};
 const get=k=>AB[k]||(AB[k]=fetch(`a/${k}.mp3?v=${VV}`).then(q=>{if(!q.ok)throw 0;return q.blob()}).then(b=>URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}))).catch(e=>{delete AB[k];throw e}));
 const unlockAudio=()=>{removeEventListener('click',unlockAudio,true);removeEventListener('keydown',unlockAudio,true);if(au.src)return;au.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';const p=au.play();p&&p.catch(()=>{})};
 addEventListener('click',unlockAudio,true);addEventListener('keydown',unlockAudio,true);
@@ -199,8 +199,10 @@ async function playFilm(r,vn,K,id){
  const f=()=>ph?ls?box4(w,0,Math.max(0,(VH-VW*.42*.5625)/2),VW*.42,VW*.42*.5625):box4(w,0,64,VW,VW*.5625):box4(w,0,64,1010,568);f();after.push(f);
  const e=mk('sg in',K.st.map((x,i)=>`<button type="button" data-s="${i+1}"><b>${i+1}</b><span>${x[0]}</span></button>`).join(''));e.style.setProperty('--n',K.st.length);ui.append(e);
  const v=w.querySelector('video'),b=w.querySelector('.pb'),bar=w.querySelector('.vb0 b');v.muted=!snd;
+ const open=K.open||'';
+ if(open){const card=document.createElement('p');card.className='filmopen';card.textContent=open;w.append(card)}
  cap.innerHTML='<span>Tap play and watch. Tap a step to jump to that part of the film.</span>';
- let lc=-1;const tick=()=>{const t=v.currentTime,d=v.duration||K.dur;bar.style.width=Math.min(100,t/d*100)+'%';let k=0;K.vt.forEach((x,i)=>{if(t>=x[0]-.05)k=i});if(k!==lc){lc=k;cap.innerHTML=`<span>${K.vt[k][1]}</span>`;const s=K.vt[k][2];[...e.children].forEach((x,i)=>{x.classList.toggle('on',s===9||i+1<=s);x.classList.toggle('now',i+1===s)})}};
+ let lc=-1;const tick=()=>{const t=v.currentTime,d=v.duration||K.dur;bar.style.width=Math.min(100,t/d*100)+'%';let k=0;K.vt.forEach((x,i)=>{if(t>=x[0]-.05)k=i});if(k!==lc){lc=k;cap.innerHTML=`<span>${K.vt[k][1]}</span>`;const s=K.vt[k][2];[...e.children].forEach((x,i)=>{x.classList.toggle('on',s===9||i+1<=s);x.classList.toggle('now',i+1===s)})}const card=w.querySelector('.filmopen');if(card)card.hidden=t>3.4};
  v.ontimeupdate=tick;const pl=()=>{if(v.ended)v.currentTime=0;v.play().catch(()=>{})};
  b.onclick=ev=>{ev.stopPropagation();pl()};v.onclick=()=>v.paused?pl():v.pause();v.onplay=()=>{w.classList.add('go');b.classList.remove('pulse')};v.onpause=()=>w.classList.remove('go');
  [...e.children].forEach(btn=>btn.onclick=()=>{const step=+btn.dataset.s;const hit=K.vt.find(x=>x[2]===step);if(hit){v.currentTime=hit[0];pl()}});
