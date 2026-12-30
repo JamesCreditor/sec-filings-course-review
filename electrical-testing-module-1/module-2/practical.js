@@ -25,6 +25,7 @@ async function dmm(c, key, rec) {
 export async function lab21(c) {
   c.clearRec('2.1'); c.layout('lab');
   c.show(null); c.set({ meter: true, bench: false, frame: 'hero', dial: 0, leads: true, red: null, blk: 'COM' });
+  c.stage.m.disp.show('', '', false);
   const bench = practice(c, {
     title: 'Lab 2.1 Multimeter',
     job: 'Prove the leads, choose the function and range, then measure voltage, resistance and current.',
@@ -46,6 +47,7 @@ export async function lab22(c) {
   c.clearRec('2.2'); c.layout('lab');
   c.show('clamp'); c.set({ meter: false, leads: false, frame: 'clamp' });
   c.st()?.load?.('kettle'); c.st()?.put?.(null);
+  if (c.st()?.cm) { c.st().cm.t.open = 1; c.st().cm.t.dial = 0; c.st().cm.disp.show('', '', false); }
   const bench = practice(c, {
     title: 'Lab 2.2 Clamp meter',
     job: 'Clamp one wire, close the jaws, and compare live, neutral and the whole cable.',
@@ -53,11 +55,15 @@ export async function lab22(c) {
     hints: ['A clamp reads the field around the conductor.', 'Jaws must be closed.', 'Around the whole cable the live and neutral fields cancel.', 'This kettle example is a 120 V supply. The later fault example is 240 V.']
   });
   await bench.safety('Clamp only the insulated cable. Do not open a live conductor.');
+  bench.mark(0);
   const jobs = ['kl', 'kn', 'kc', 'pl', 'pn', 'pc'];
   for (const k of jobs) {
     c.body();
     const r = await clampLab(c, K[k], { rec: '2.2' });
     bench.log(K[k].name, r.v + ' A', r.v);
+    if (k === 'kl') bench.mark(1);
+    if (k === 'kn') bench.mark(2);
+    if (k === 'kc') bench.mark(3);
   }
   bench.mark(4);
   await closePractice(c, { key: '2.2', title: 'Lab report: clamp meter', ask: 'Where the clamp must go, and what the whole-cable reading showed ...' }, bench);
@@ -87,6 +93,9 @@ export async function lab23(c) {
     await cableLab(c, job, { rec: '2.3' });
     const row = c.rows('2.3').at(-1);
     bench.log(job.name, row ? row[1] : 'Recorded', parseFloat(row?.[1]));
+    if (job.f === 'zero') bench.mark(0);
+    if (job.name === 'Cable A, copper') bench.mark(1);
+    if (job.name === 'Cable A, cover') bench.mark(3);
   }
   bench.mark(4);
   await closePractice(c, { key: '2.3', title: 'Lab report: cable tests', ask: 'Which cable can be used, and which reading failed the 1 MΩ limit ...' }, bench);

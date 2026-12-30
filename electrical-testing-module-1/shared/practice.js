@@ -77,6 +77,7 @@ export function practice(c, spec) {
     state,
     async safety(text) {
       note.textContent = text;
+      note.scrollIntoView({ block: 'nearest' });
       await c.press('I have checked this is safe');
       state.safe = true;
       note.textContent = 'Safety check done. Continue with the next step.';
@@ -98,6 +99,7 @@ export function practice(c, spec) {
       draw();
       if (!state.mute) tone(true);
       note.className = 'note';
+      log.scrollIntoView({ block: 'nearest' });
     },
     score() {
       const done = Math.min(state.step, spec.steps.length);
