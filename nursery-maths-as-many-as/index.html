@@ -16,17 +16,25 @@
         <div class="kicker">Nursery · Maths</div>
         <div class="title">As many as</div>
       </div>
-      <button class="iconbtn" id="soundBtn" type="button" aria-pressed="true" aria-label="Sound on">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>
-      </button>
-      <button class="iconbtn" id="ccBtn" type="button" aria-pressed="false" aria-label="Captions">CC</button>
-      <button class="iconbtn" id="replayBtn" type="button" aria-label="Replay">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg>
-      </button>
+      <div class="tools">
+        <button class="iconbtn" id="soundBtn" type="button" aria-pressed="true" aria-label="Sound on">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>
+        </button>
+        <button class="iconbtn" id="ccBtn" type="button" aria-pressed="false" aria-label="Captions">CC</button>
+        <button class="iconbtn" id="replayBtn" type="button" aria-label="Replay audio">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg>
+        </button>
+      </div>
     </header>
     <nav class="dots" id="dots" aria-label="Lesson steps"></nav>
     <main id="stage"></main>
+    <footer class="foot">
+      <a class="textlink" href="ar/pond.html">Show on class screen</a>
+      <a class="textlink" href="teacher/index.html">For teachers</a>
+      <a class="textlink" id="scormLink" href="nursery-as-many-as-L1-scorm12.zip" download>SCORM</a>
+    </footer>
   </div>
-  <script src="js/app.js"></script>
+  <script src="js/scorm.js"></script>
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>
