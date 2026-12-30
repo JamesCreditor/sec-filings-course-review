@@ -1,309 +1,357 @@
 'use strict';
 (()=>{
 const $=q=>document.querySelector(q),st=$('#stage'),cam=$('#cam'),ui=$('#ui'),cap=$('#cap'),nx=$('#next'),bk=$('#back'),M=D.modules;
-const I={lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',tick:'<svg viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>',go:'<svg viewBox="0 0 24 24"><path d="M9.500 6l6 6-6 6"/></svg>',redo:'<svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.200-5.100M5 4v4h4"/></svg>',open:'<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7.500a4 4 0 0 1 7.700-1.500"/></svg>'};
-const T=(k,p)=>`<span class="ico" data-i="${k}"><svg viewBox="0 0 32 32">${p}</svg></span>`;
-const J={video:T('video','<rect x="3.500" y="6.500" width="25" height="19" rx="2"/><path d="m13.500 12 6.500 4-6.500 4z"/>'),practise:T('practise','<path d="M5 9h11M22 9h5M5 16h3M14 16h13M5 23h13M24 23h3"/><circle cx="19" cy="9" r="2.700"/><circle cx="11" cy="16" r="2.700"/><circle cx="21" cy="23" r="2.700"/>'),show:T('show','<path d="M11 6H7.500v21h17V6H21"/><rect x="11" y="4" width="10" height="4.500" rx="1"/><path d="m11.500 17.500 3.300 3.300 6-6.300"/>'),pdf:T('pdf','<path d="M18.500 4H7v24h18V10.500z"/><path d="M18.500 4v6.500H25M11 16h10M11 20h10M11 24h5"/>'),sim:T('sim','<rect x="3.500" y="5" width="25" height="17" rx="2"/><path d="M12 27h8M16 22v5M8 16.500c2.500 0 2.500-6 5-6s2.500 6 5 6 2.500-3 6-3"/>'),lab:T('lab','<path d="M12.500 4h7M14 4v8.500L6.700 25a2 2 0 0 0 1.800 3h15a2 2 0 0 0 1.800-3L18 12.500V4M10 20h12"/>'),test:T('test','<path d="M7 4h18v24H7z"/><path d="m11 11 1.500 1.500L15 10M18 11.500h3.500M11 17l1.500 1.500L15 16M18 17.500h3.500M11 23l1.500 1.500L15 22M18 23.500h3.500"/>')};
-let cur=null;
-/* size: a computer gets the 1280 x 720 stage, a phone gets its own layout */
-const box=$('#fit');let ph=false,ls=false,VW=0,VH=0,hp=0,kind='pic',hn='cover',vw=null,capn=0,after=[];
-const HP={cover:.43,goals:.5,path:.46,mod:.33,topic:.5,topic2:.34,gate:.30,task:.33,about:.52,les:.42,l2:.42,l3:.38,ws:.36,test:.32};
+const REVIEW=new URLSearchParams(location.search).get('review')==='1';
+const KEY='fd-m1';
+const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return(h>>>0).toString(16)};
+const I={lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',tick:'<svg viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>'};
+let cur=null,lockWhy='';
+const box=$('#fit');let ph=false,ls=false,VW=0,VH=0,hp=0,kind='pic',vw=null,capn=0,after=[];
+const HP={cover:.43,goals:.5,path:.46,mod:.33,topic:.5,gate:.30,task:.33,about:.52,les:.42,l2:.42,l3:.38,ws:.36,test:.32,map:.2,locked:.28};
 const capPx=()=>{const w=(ls?VW*.42-48:VW-40);return capn?Math.ceil(capn*8/w)*21:0};
 const lay=()=>{if(!ph)return;const c=capPx();st.style.setProperty('--hp',hp+'px');st.style.setProperty('--cap',c+'px');st.style.setProperty('--fb',(kind==='cover'?16:ls?70:76+(c?c+10:0))+'px');vw&&vw();after.forEach(f=>f())};
 const fitp=()=>{if(!ph||ls||(kind!=='pic'&&kind!=='cover'))return;const e=[...ui.children].find(x=>x.classList.contains('pan')&&!x.classList.contains('out'));if(!e)return;const o=e.scrollHeight-e.clientHeight;if(o>0&&hp>72){hp=Math.max(72,hp-o);lay()}};
-const mode=(k,nm)=>{if(!ph)return;kind=k;hn=nm;st.dataset.k=k;hp=Math.round(VH*(HP[nm]||.36));lay()};
+const mode=(k,nm)=>{if(!ph)return;kind=k;st.dataset.k=k;hp=Math.round(VH*(HP[nm]||.36));lay()};
 const fit=()=>{const w=box.clientWidth||innerWidth,h=box.clientHeight||innerHeight;if(!w||!h){setTimeout(fit,120);return}
  const p=(w<h&&w<900)||w<700||h<450,was=ph;VW=w;VH=h;ph=p;const l=p&&w>h,wl=ls;ls=l;document.body.classList.toggle('ph',p);document.body.classList.toggle('ls',l);document.body.classList.toggle('short',p&&h<600);
  if(p){st.style.width=w+'px';st.style.height=h+'px';st.style.transform='none';st.style.left=st.style.top='0'}
  else{st.style.width='1280px';st.style.height='720px';st.style.left=(w-1280)/2+'px';st.style.top=(h-720)/2+'px';st.style.transform=`scale(${Math.min(w/1280,h/720)})`}
- if(cur&&(was!==p||wl!==l))show(cur);else if(p&&cur){mode(kind,hn);fitp()}};
-/* six photo panels: a strip, an open row, one large picture, or the two sides of a gate */
-const isl={},gate={},hit={};let arr=['strip',0];
+ if(cur&&(was!==p||wl!==l))show(cur);else if(p&&cur){mode(kind,cur.split('.')[0]);fitp()}};
 const mk=(c,h='')=>{const e=document.createElement('div');e.className=c;e.innerHTML=h;return e};
 const box4=(e,x,y,w,h)=>Object.assign(e.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});
 const PL=()=>ph?(ls?[0,0,VW*.42,VH]:[0,0,VW,hp]):[0,64,600,568];
+const isl={},gate={},hit={};let arr=['strip',0];
 const SP=n=>[40+202*(n-1),278-27*(n-1),190,330+27*(n-1)];
-for(let n=1;n<=6;n++){const e=mk('isl off',`<img src="img/i${n}s.webp" alt="" draggable="false"><span class="lb"><b>${n<6?n:I.lock}</b><i>${n<6?M[n-1].name:'Final assignment'}</i></span>`);cam.append(e);isl[n]=e;
- if(n<5){const g=mk('gate',I.lock+I.open);cam.append(g);gate[n]=g}
+for(let n=1;n<=6;n++){const e=mk('isl off',`<img src="img/i${n}.webp" alt="" draggable="false"><span class="lb"><b>${n<6?n:I.lock}</b><i>${n<6?M[n-1].name:'Final assignment'}</i></span>`);cam.append(e);isl[n]=e;
+ if(n<5){const g=mk('gate',I.lock);cam.append(g);gate[n]=g}
  const b=document.createElement('button');b.className='hit';b.disabled=true;b.setAttribute('aria-label',n<6?`Module ${n}: ${M[n-1].name}`:'Final assignment');box4(b,...SP(n));b.onclick=()=>hit.on&&hit.on(n);hit[n]=b;cam.append(b)}
 const place=()=>{const[x,y,w,h]=PL(),[t,k]=arr;cam.dataset.a=t;for(let n=1;n<=6;n++){const e=isl[n];
   if(t==='strip')box4(e,...SP(n));else if(t==='row')n===k?box4(e,56*(k-1),y,520,h):box4(e,n<k?56*(n-1):1280-56*(7-n),y,54,h);
-  else if(t==='gate'){if(n<3)box4(e,n===1?x:x+w/2+1,y,w/2-1,h)}else if(n===k)box4(e,x,y,w,h);e.classList.toggle('mx',t!=='strip'&&t!=='gate'&&n===k)}
- for(let n=1;n<5;n++){const g=gate[n];if(t==='gate'&&n===1){g.style.left=x+w/2+'px';g.style.top=y+h/2+(ph&&!ls?18:0)+'px'}else{const[a,b2,c]=SP(n);g.style.left=a+c+6+'px';g.style.top='470px'}}};
+  else if(n===k)box4(e,x,y,w,h);e.classList.toggle('mx',t!=='strip'&&n===k)}
+ for(let n=1;n<5;n++){const g=gate[n];const[a,b2,c]=SP(n);g.style.left=a+c+6+'px';g.style.top='470px'}};
 const set=(t,k)=>{arr=[t,k];vw=place;place()};
-/* photo bands: one for each topic */
-const bands=(u,z='')=>{const e=mk('bands '+z,u.map((k,i)=>`<button class="pin" disabled><img class="p${k}" src="img/c${k}.webp" alt=""><b>${i+1}</b></button>`).join(''));ui.append(e);const f=()=>{const[x,y,w,h]=PL();box4(e,x,y,w,h);e.classList.toggle('col',ph&&!ls)};f();after.push(f);return[...e.children]};
-const big=new Set;const hi=n=>{if(big.has(n)||!n)return;big.add(n);const im=new Image;im.src=`img/i${n}.webp`;im.alt='';im.draggable=false;im.style.opacity=0;im.onload=()=>{isl[n].firstChild.after(im);requestAnimationFrame(()=>im.style.opacity=1)}};
-const open=n=>gate[n]&&gate[n].classList.add('op'),shut=n=>gate[n]&&gate[n].classList.remove('op');
-const world=(o={})=>{ // lit: modules in colour, only: keep only these
- for(let n=1;n<=6;n++){isl[n].classList.toggle('off',!(o.lit||[1]).includes(n));isl[n].classList.toggle('gone',!!o.only&&!o.only.includes(n));isl[n].classList.toggle('on',o.on===n);
-  if(gate[n]){gate[n].classList.toggle('gone',!!o.only&&!(o.gates||[]).includes(n));(o.open||[]).includes(n)?open(n):shut(n)}hit[n].disabled=true}
- hit.on=null;cam.querySelectorAll('.tap').forEach(q=>q.remove());cam.style.opacity=o.hide?0:1};
-/* close views */
+const world=(o={})=>{for(let n=1;n<=6;n++){isl[n].classList.toggle('off',!(o.lit||[1]).includes(n));isl[n].classList.toggle('gone',!!o.only&&!o.only.includes(n));hit[n].disabled=true}hit.on=null;cam.style.opacity=o.hide?0:1};
 const cl=$('#close'),ci=cl.querySelectorAll('img');let cw=0;
 const pre={};const load=s=>pre[s]||(pre[s]=new Promise(r=>{const i=new Image;i.onload=i.onerror=()=>r();i.src=s}));
-const close=async k=>{if(!k){cl.classList.remove('on');return}const s=`img/c${k}.webp`;await Promise.race([load(s),new Promise(r=>setTimeout(r,2500))]);cw^=1;ci[cw].src=s;ci[cw].dataset.u=s;ci[cw].classList.add('on');ci[1-cw].classList.remove('on');cl.classList.add('on')};
-/* voice */
+const close=async k=>{if(!k){cl.classList.remove('on');return}const s=`img/c${k}.webp`;await Promise.race([load(s),new Promise(r=>setTimeout(r,2500))]);cw^=1;ci[cw].src=s;ci[cw].classList.add('on');ci[1-cw].classList.remove('on');cl.classList.add('on')};
 const au=new Audio;au.preload='auto';let run=0,snd=true;
 const wait=(ms,r)=>new Promise((ok,no)=>setTimeout(()=>r===run?ok():no('x'),ms));
-/* every line is loaded in full before it plays, and the course moves on only when the voice has really finished */
-const VV='4',AB={},KEYS=Object.keys(D.a);
+const VV='10',AB={};
 const get=k=>AB[k]||(AB[k]=fetch(`a/${k}.mp3?v=${VV}`).then(q=>{if(!q.ok)throw 0;return q.blob()}).then(b=>URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}))).catch(e=>{delete AB[k];throw e}));
-const warm=async a=>{for(const k of a)try{await get(k)}catch(e){}};
-const unlock=()=>{removeEventListener('click',unlock,true);removeEventListener('keydown',unlock,true);if(au.src)return;au.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';const p=au.play();p&&p.catch(()=>{})};
-addEventListener('click',unlock,true);addEventListener('keydown',unlock,true);
-const say=(k,r)=>new Promise(async(ok,no)=>{const[d,t]=D.a[k];if(r!==run)return no('x');au.onended=au.onerror=null;au.pause();cap.innerHTML=`<span>${t}</span>`;
- const late=new Promise(q=>setTimeout(q,12000)),u=await Promise.race([get(k).catch(()=>get(k)).catch(()=>0),late]);if(r!==run)return no('x');
- let done=0,last=-1,still=0;const fin=()=>{if(done)return;done=1;clearInterval(tm);r===run?setTimeout(()=>r===run?ok():no('x'),220):no('x')};
- const quiet=()=>{if(done)return;clearInterval(tm);setTimeout(fin,d*1000)};
- const tm=setInterval(()=>{if(r!==run)return fin();const c=au.currentTime;if(c>last){last=c;still=0}else if(!document.hidden&&++still>8){if(still===9){const p=au.play();p&&p.catch(()=>{})}else if(still>24)fin()}},250);
- au.muted=!snd;au.onended=fin;au.onerror=quiet;au.src=u||`a/${k}.mp3?v=${VV}`;const p=au.play();p&&p.catch(e=>{if(e&&e.name==='NotAllowedError')quiet()});const i=KEYS.indexOf(k);warm(KEYS.slice(i+1,i+4))});
-const okb=b=>{b.classList.add('ok');cap.innerHTML=''};
+const unlockAudio=()=>{removeEventListener('click',unlockAudio,true);removeEventListener('keydown',unlockAudio,true);if(au.src)return;au.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';const p=au.play();p&&p.catch(()=>{})};
+addEventListener('click',unlockAudio,true);addEventListener('keydown',unlockAudio,true);
+const say=(k,r)=>new Promise(async(ok,no)=>{if(!D.a[k]){ok();return}const[d,t]=D.a[k];if(r!==run)return no('x');au.onended=au.onerror=null;au.pause();cap.innerHTML=`<span>${t}</span>`;capn=t.length;if(ph)lay();
+ const late=new Promise(q=>setTimeout(q,12000)),u=await Promise.race([get(k).catch(()=>0),late]);if(r!==run)return no('x');
+ let done=0;const fin=()=>{if(done)return;done=1;r===run?setTimeout(()=>r===run?ok():no('x'),180):no('x')};
+ au.muted=!snd;au.onended=fin;au.onerror=()=>setTimeout(fin,Math.min(4000,d*1000));au.src=u||`a/${k}.mp3?v=${VV}`;const p=au.play();p&&p.catch(()=>setTimeout(fin,Math.min(3500,d*1000)));setTimeout(()=>{if(!done&&au.paused)fin()},Math.max(2500,d*1000+800))});
 const hush=()=>{run++;au.onended=au.onerror=null;au.pause();cap.innerHTML=''};
-$('#snd').onclick=e=>{snd=!snd;au.muted=!snd;const lv=$('#lv');if(lv)lv.muted=!snd;const b=$('#snd');b.classList.toggle('off',!snd);b.setAttribute('aria-label',snd?'Sound on':'Sound off')};
-/* screens */
-const seen=new Set;try{(JSON.parse(localStorage.getItem('fds')||'[]')).forEach(x=>seen.add(x))}catch(e){}
-const add=(c,h)=>{const pan=/^(cov|mo|gl|mi|pn|tp|gp|two|mt|vm|sl|le)$|^le /.test(c);const e=mk(c+(pan?' pan':'')+' in',h);ui.append(e);if(ph&&pan){fitp();requestAnimationFrame(fitp)}return e};
-const ln=(...k)=>{warm(k);capn=Math.max(0,...k.map(x=>D.a[x][1].length))};
-const clear=()=>{[...ui.children].forEach(e=>{e.classList.remove('in');e.classList.add('out');setTimeout(()=>e.remove(),350)})};
-const crumb=(...a)=>{if(ph&&a.length>1){a.shift();if(a[1])a=[a[1].startsWith('Topic')?`Topic ${a[0].slice(-1)}.${a[1].slice(-1)}`:a[0]+(a[1]==='The gate'?' gate':' steps')]}$('#crumb').innerHTML=a.map((x,i)=>i<a.length-1?`<span>${x}</span><s>›</s>`:`<b>${x}</b>`).join('')};
+$('#snd').onclick=()=>{snd=!snd;au.muted=!snd;const lv=$('#lv');if(lv)lv.muted=!snd;const b=$('#snd');b.classList.toggle('off',!snd);b.setAttribute('aria-label',snd?'Sound on':'Sound off')};
+const blank=()=>({t1:0,t2:0,t3:0,wb:0,sim:0,lab:0,test:0,seen:[]});
+let prog=blank();
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object')prog=Object.assign(blank(),s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(prog))}catch(e){}};
+const mark=(k)=>{prog[k]=1;if(!prog.seen.includes(k))prog.seen.push(k);save()};
+const topicOpen=n=>REVIEW||n===1||(n===2&&prog.t1)||(n===3&&prog.t2);
+const afterTopics=()=>REVIEW||prog.t3;
+function gateFor(id){
+ if(REVIEW||!id)return '';
+ const [k,a,b]=id.split('.');
+ if((k==='topic'&&+a===1&&+b===2)||k==='l2')return prog.t1?'':'Topic 2 opens after you finish Topic 1.';
+ if((k==='topic'&&+a===1&&+b===3)||k==='l3')return prog.t2?'':'Topic 3 opens after you finish Topic 2.';
+ if(k==='ws'||k==='steps')return prog.t3?'':'The workbook, simulation and lab open after all three topics.';
+ if(k==='test'||k==='gate')return prog.t3?'':'The module test opens after all three topics are finished.';
+ if(k==='mod'&&+a>1)return 'This module is not open yet. Finish Module 1 first.';
+ return '';
+}
+const add=(c,h)=>{const pan=/\b(cov|mo|gl|mi|pn|tp|gp|two|mt|vm|sl|le|mapv|lockv)\b/.test(c);const e=mk(c+(pan?' pan':'')+' in',h);ui.append(e);if(ph&&pan){fitp();requestAnimationFrame(fitp)}return e};
+const clear=()=>{[...ui.children].forEach(e=>{e.classList.remove('in');e.classList.add('out');setTimeout(()=>e.remove(),280)})};
+const crumb=(...a)=>{$('#crumb').innerHTML=a.map((x,i)=>i<a.length-1?`<span>${x}</span><s>›</s>`:`<b>${x}</b>`).join('')};
 const next=t=>{nx.firstElementChild.textContent=t};
 const S={};
-async function show(id){if(!ph)id=id.replace(/^(topic\.\d\.\d)\.2$/,'$1');after=[];capn=0;hush();const r=run,[k,a,b]=id.split('.');cur=id;clear();nx.disabled=!seen.has(id);const flow=nav(id);nx.style.visibility=flow[1]?'':'hidden';bk.style.visibility=flow[0]?'':'hidden';next(flow[2]||'Next');
- $('#bar').style.opacity=k==='cover'?0:1;$('#bar').style.pointerEvents=k==='cover'?'none':'';$('#foot').style.opacity=k==='cover'?0:1;$('#foot').style.pointerEvents=k==='cover'?'none':'';
- if(!['goals','topic'].includes(k))close(null);st.querySelectorAll('video').forEach(v=>{try{v.pause()}catch(e){}});
- st.dataset.s=id;mode({steps:'list',map:'list',end:'list',cover:'cover'}[k]||'pic',id.split('.')[3]?'topic2':k);const c4=id.split('.')[3];
- try{await S[k](r,+a,+b,c4);if(r===run){seen.add(id);try{localStorage.setItem('fds',JSON.stringify([...seen]))}catch(e){}nx.disabled=false}}catch(e){if(e!=='x')console.error(e)}}
-const nav=id=>{const f=nav1(id);if(ONLY){if(id===ONLY[0])f[0]=null;if(id===ONLY[1])f[1]=null}return f};
-const ONLY=window.ONLY||null;
-function nav1(id){const[k,a,b,c]=id.split('.'),n=+a,t=+b,z=ph?'.2':'';if(k==='les'){const G=['','Measure','Simulate','Apply','Lab','Finish','Topic 2'];return[n===1?'topic.1.1'+z:`les.${n-1}`,n<6?`les.${n+1}`:'topic.1.2',G[n]]}if(k==='l2'||k==='l3'){const q=+k[1],G=['','Practise','Try it','Show','Finish',q<3?'Topic 3':'All steps'];return[n===1?`topic.1.${q}${z}`:`${k}.${n-1}`,n<5?`${k}.${n+1}`:q<3?'topic.1.3':'steps.1',G[n]]}if(k==='ws')return[n===1?'steps.1':`ws.${n-1}`,n<3?`ws.${n+1}`:'test.1',['','Simulation','Lab','Module test'][n]];if(k==='test')return['ws.3','gate.1','The gate'];if(n===1&&t>1&&k==='topic'&&(c||!ph))return[ph?`topic.1.${t}`:t===2?'les.6':'l2.5',`l${t}.1`,`Start Topic ${t}`];if(n===1&&t>1&&k==='topic')return[t===2?'les.6':'l2.5',id+'.2','Next'];if(n===1&&t===1&&k==='topic'&&(c||!ph))return[ph?'topic.1.1':'mod.1','les.1','Start Topic 1'];switch(k){
- case'cover':return[null,null];case'about':return['cover','goals'];case'goals':return['about','path','The path'];case'path':return['goals','mod.1','Module 1'];
- case'mod':return[n===1?'path':n===2?'gate.1':`mod.${n-1}`,n===1?'topic.1.1':n<5?`mod.${n+1}`:'task',n===1?'Topic 1':n<5?`Module ${n+1}`:'Assignment'];
- case'topic':if(ph&&!c)return[t===1?`mod.${n}`:`topic.${n}.${t-1}.2`,id+'.2','Next'];return[c?`topic.${n}.${t}`:t===1?`mod.${n}`:`topic.${n}.${t-1}`,t<3?`topic.${n}.${t+1}`:`steps.${n}`,t<3?`Topic ${t+1}`:'All steps'];
- case'steps':return[n===1?'l3.5':`topic.${n}.3${z}`,n===1?'ws.1':n<5?`mod.${n+1}`:'task',n===1?'Workbook':n<5?`Module ${n+1}`:'Assignment'];
- case'gate':return['test.1','mod.2','Module 2'];case'task':return['mod.5','end','Finish'];case'end':return['task',null];case'map':return[null,null]}}
-nx.onclick=()=>{const f=nav(cur);!nx.disabled&&f[1]&&show(f[1])};bk.onclick=()=>{const f=nav(cur);f[0]&&show(f[0])};$('#home').onclick=()=>show('map');
-const focus=n=>{hi(n);set('one',n)};
-const vm=(h,sub='')=>{world({hide:1});const e=add('vm',`<h2>${h}</h2>${sub?`<p>${sub}</p>`:''}<div class="vl">${[1,2,3,4,5,6].map(n=>`<button class="vb" disabled aria-label="${n<6?`Module ${n}: ${M[n-1].name}`:'Final assignment'}"><span class="vi"><img src="img/i${n}s.webp" alt=""><b>${n<6?n:I.lock}</b></span><span class="vt">${n<6?M[n-1].name:'Final assignment'}</span>${I.go}</button>`).join('')}</div>`);const b=[...e.querySelectorAll('.vb')];b.lit=k=>b.forEach((x,i)=>x.classList.toggle('dim',!k.includes(i+1)));b.on=f=>b.forEach((x,i)=>{x.disabled=false;x.onclick=()=>f(i+1)});return b};
-const go=n=>show(n<6?`mod.${n}`:'task');
+const pic=(c,h='')=>{const e=mk('pc '+c,h);ui.append(e);const f=()=>{const[x,y,w,h]=PL();box4(e,x,y,w,h)};f();after.push(f);return e};
+function nav(id){
+ const [k,a,b]=id.split('.'),n=+a,t=+b;
+ if(id==='locked')return['map','map','Course map'];
+ if(k==='les')return[n===1?'topic.1.1':`les.${n-1}`,n<6?`les.${n+1}`:'topic.1.2',n<6?'Next':'Topic 2'];
+ if(k==='l2'||k==='l3'){const q=+k[1];return[n===1?`topic.1.${q}`:`${k}.${n-1}`,n<5?`${k}.${n+1}`:q<3?'topic.1.3':'steps.1',n<5?'Next':q<3?'Topic 3':'All steps']}
+ if(k==='ws')return[n===1?'steps.1':`ws.${n-1}`,n<3?`ws.${n+1}`:'test.1',['','Simulation','Lab','Module test'][n]];
+ if(k==='test')return['ws.3','gate.1','The gate'];
+ switch(k){
+  case'cover':return[null,null];case'about':return['cover','goals'];case'goals':return['about','path','The path'];case'path':return['goals','map','Course map'];
+  case'mod':return['map',n===1?'topic.1.1':'map',n===1?'Topic 1':'Course map'];
+  case'topic':return[`mod.${n}`,n===1&&t===1?'les.1':n===1&&t===2?'l2.1':'l3.1',`Start Topic ${t}`];
+  case'steps':return['l3.5','ws.1','Workbook'];
+  case'gate':return['test.1','map','Course map'];case'task':return['map',null];case'end':return['map',null];case'map':return[null,null];
+  default:return['map',null]}
+}
+const HOLD=new Set(['les.2','les.3','les.5','l2.2','l2.3','l2.4','l3.2','l3.3','l3.4','ws.2','ws.3','test.1']);
+async function show(id){
+ after=[];capn=0;hush();const r=run;const why=gateFor(id);lockWhy=why;if(why)id='locked';
+ cur=id;clear();const flow=nav(id);nx.disabled=HOLD.has(id);nx.style.visibility=flow[1]?'':'hidden';bk.style.visibility=flow[0]?'':'hidden';next(flow[2]||'Next');
+ const cover=id==='cover';$('#bar').style.opacity=cover?0:1;$('#bar').style.pointerEvents=cover?'none':'';$('#foot').style.opacity=cover?0:1;$('#foot').style.pointerEvents=cover?'none':'';
+ if(!['goals','topic'].includes(id.split('.')[0]))close(null);st.querySelectorAll('video').forEach(v=>{try{v.pause()}catch(e){}});
+ st.dataset.s=id;mode({map:'list',steps:'list',end:'list',cover:'cover',locked:'list'}[id.split('.')[0]]||'pic',id.split('.')[0]);
+ try{await (S[id.split('.')[0]]||S.locked)(r,+id.split('.')[1],+id.split('.')[2]);}catch(e){if(e!=='x')console.error(e)}
+}
+nx.onclick=()=>{const f=nav(cur);f[1]&&show(f[1])};bk.onclick=()=>{const f=nav(cur);f[0]&&show(f[0])};$('#home').onclick=()=>show('map');
+const sheet=(u,t)=>{const o=mk('shv',`<div class="shb"><b>${t}</b><button class="big" id="shx">Close</button></div><iframe src="${u}" title="${t}"></iframe>`);document.body.append(o);o.querySelector('#shx').onclick=()=>o.remove();return o};
 const guide=()=>sheet('Course_Guide.html','Course guide');
-S.cover=async r=>{world({hide:1});const tr=mk('film in','<video src="img/film.mp4" poster="img/film.webp" muted loop playsinline autoplay preload="auto" aria-label="Fresh banana slices drying in the sun beside a farm in Guyana"></video><i class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6.500-6-6.500-11a6.500 6.500 0 0 1 13 0c0 5-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.300"/></svg>Farm in Hague, Guyana</i>');ui.append(tr);const v=tr.querySelector('video');v.muted=true;try{const p=v.play();p&&p.catch(()=>{})}catch(e){}if(ph){const f=()=>{const[x,y,w,h]=PL();box4(tr,x,y,w,h)};f();after.push(f)}
- const e=add('cov',`<small>${D.course.tag}</small><h1>Fruit Drying &amp; Dehydration</h1><p>${D.course.length}</p><div class="cb"><button class="big pulse">Read the course guide</button><button class="big alt">Start the course</button><button class="big alt">Open Topic 1</button></div>`);const bb=e.querySelectorAll('button');bb[0].onclick=guide;bb[1].onclick=()=>show('about');bb[2].onclick=()=>show('les.1')};
-S.about=async r=>{ln('a1');if(ph)lay();crumb('About the course');world({hide:1});const rl=mk('reel',['farm',ph?'grow':'farms','c21','c32'].map(k=>`<span><img src="img/${k}.webp" alt=""></span>`).join(''));ui.append(rl);const f=()=>{const[x,y,w,h]=PL();box4(rl,x,y,ph?w:1280,h)};f();after.push(f);
- const o=ph&&add('mo','<h2>Fruit Drying &amp; Dehydration</h2><p>Agro-Processing &amp; Food</p>');await say('a1',r);if(o){o.classList.add('out');setTimeout(()=>o.remove(),350)}add('mo','<h2>3 months</h2><p>Virtual</p>');await say('a2',r)};
-S.goals=async r=>{ln('o0','o5');if(ph)lay();crumb(ph?'Objectives':'What you will be able to do');world({hide:1});const e=add('gl','<h2>Five things you will be able to do</h2>'),p=add('pr','<i></i>'.repeat(5));close('11');load('img/c21.webp');await say('o0',r);
- const K=['11','23','33','43','53'];for(let i=0;i<5;i++){close(K[i]);i<4&&load(`img/c${K[i+1]}.webp`);e.classList.remove('in');void e.offsetWidth;e.innerHTML=`<em>Objective ${i+1}</em><h2>${M[i].can}</h2><p>${M[i].obj}</p>`;e.classList.add('in');fitp();p.children[i].classList.add('on');await say('o'+(i+1),r);await wait(350,r)}};
-S.path=async r=>{crumb('Your path');if(ph){ln('p0');mode('list','path');let b=vm('Your path','Five modules. Each one opens the next.');b.lit([1,2,3,4,5,6]);await say('p0',r);clear();ln('p1','p2','p3');mode('pic','path');
-  for(let n=1;n<=5;n++){const m=M[n-1];world({lit:[n],only:[n]});focus(n);const e=add('mi',`<em>Module ${n} · ${m.weeks}</em><h2>${m.name}</h2><p>${m.learn}</p>`);await say('p'+n,r);await wait(300,r);e.classList.add('out');setTimeout(()=>e.remove(),350)}
-  ln('p6');mode('list','path');b=vm('Your path','Only Module 1 is open now.');b.lit([1]);await say('p6',r);b[0].disabled=false;b[0].classList.add('pulse');b[0].onclick=()=>show('mod.1');return}
- world({});set('strip');const t=add('mt','<h2>Your path</h2><p>Five modules. Each one opens the next.</p>');await say('p0',r);t.classList.add('out');
- for(let n=1;n<=5;n++){const m=M[n-1];world({lit:[1,n]});hi(n);set('row',n);const e=add('mi',`<em>Module ${n} · ${m.weeks}</em><h2>${m.name}</h2><p>${m.learn}</p>`);e.style.left=56*(n-1)+560+'px';await say('p'+n,r);await wait(300,r);e.classList.add('out');setTimeout(()=>e.remove(),350)}
- world({});set('strip');t.remove();add('mt','<h2>Your path</h2><p>Only Module 1 is open.<br>Clear it to open the next gate.</p>');await say('p6',r);ring(1,()=>show('mod.1'))};
-const ring=(n,f)=>{hit[n].disabled=false;hit.on=f;const e=mk('tap');box4(e,...SP(n));cam.append(e);cam.querySelectorAll('.tap').forEach(q=>q!==e&&q.remove())};
-const lk=n=>n>1?`<div class="lk">${I.lock}${n>5?'Opens after Module 5':'Not open yet'}</div>`:'';
-S.mod=async(r,n)=>{const m=M[n-1];ln(...(n===1?['m1','m1b']:['m'+n]));if(ph)lay();crumb('Course',`Module ${n}`);if(!ph)focus(n);world({lit:[n],only:[n]});
- const pin=bands([1,2,3].map(t=>`${n}${t}`));
- const e=add('pn',`${ph?'':lk(n)}<em>Module ${n} · ${m.weeks}</em><h2>${m.name}</h2><ol class="lad">${m.topics.map((t,i)=>`<li><button disabled><b>${i+1}</b><span>${t.name}${n===1?`<small>${m.steps[i]}</small>`:''}</span>${n===1?I.go:''}</button></li>`).join('')}</ol>`);
- const li=[...e.querySelectorAll('li')];pin.forEach((b,i)=>b.setAttribute('aria-label',`Topic ${i+1}: ${m.topics[i].name}`));if(ph){pin.forEach(b=>{b.setAttribute('aria-hidden','true');b.tabIndex=-1});if(n>1)add('lkp',lk(n));focus(n)}
- const lit=i=>{li.forEach((x,j)=>x.classList.toggle('now',j===i));pin.forEach((x,j)=>x.classList.toggle('now',j===i));li[i].classList.add('on');pin[i].classList.add('on')};
- const on=()=>n===1&&[li.map(x=>x.firstChild),pin].forEach(q=>q.forEach((b,i)=>{b.disabled=false;b.onclick=()=>show(`topic.${n}.${i+1}`)}));if(seen.has(`mod.${n}`))on();
- for(let i=1;i<4;i++)load(`img/c${n}${i}.webp`);
- if(n===1){await say('m1',r);for(let i=0;i<3;i++){lit(i);await say('m1'+'abc'[i],r)}lit(0);await say('t0',r)}
- else{const p=say('m'+n,r);p.catch(()=>{});for(let i=0;i<3;i++){await wait(i?1150:900,r);lit(i)}await p;lit(0)}
- on();if(n===1)pin[0].classList.add('pulse')};
-S.topic=async(r,n,t,two)=>{if(n===1&&t===1&&two){ln('t1');lay()}const m=M[n-1],q=m.topics[t-1];crumb('Course',`Module ${n}`,`Topic ${t}`);world({hide:1});close(`${n}${t}`);
- const e=add('tp',`<em>${q.name}</em>${two?'':`<h2>${q.q}</h2><p class="can"><span>You will be able to</span>${q.out[0].toLowerCase()+q.out.slice(1)}</p>`}<div class="trio"${ph&&!two?' hidden':''}>${[['video','Watch','A short 3D video'],['practise','Practise',q.do],['show','Show',q.prove]].map(x=>`<div>${J[x[0]]}<section><h3>${x[1]}</h3><p>${x[2]}</p></section></div>`).join('')}</div>`),d=[...e.querySelectorAll('.trio>div')];
- if(ph&&!two)await wait(900,r);else if(n===1&&t===1){const p=say('t1',r);p.catch(()=>{});for(let i=0;i<3;i++){await wait(i?1300:1100,r);d[i].classList.add('on')}await p}
- else for(let i=0;i<3;i++){await wait(i?450:700,r);d[i].classList.add('on')}
- if(t<3)load(`img/c${n}${t+1}.webp`)};
-S.steps=async(r,n)=>{const m=M[n-1];crumb('Course',`Module ${n}`,'All steps');world({lit:[n],only:[n],hide:1});
- const k=[['pdf','Interactive PDF',m.pdf],['sim','Simulation',m.sim],['lab','Lab activity',m.lab],['test','Module test','Your key to '+(n<5?`Module ${n+1}`:'the assignment')]];
- if(ph){if(n===1)ln('j0');lay();const e=add('sl',`<h2>Module ${n}: seven steps to clear</h2><div class="sr"><div class="s"><i class="tk">${I.tick.repeat(3)}</i><section><h3>Topics 1, 2 and 3</h3><p>Watch, practise and show</p></section></div>${k.map(x=>`<div class="s">${J[x[0]]}<section><h3>${x[1]}</h3><p>${x[2]}</p></section></div>`).join('')}</div>`),s=[...e.querySelectorAll('.s')];await wait(350,r);s[0].classList.add('on');if(n===1)await say('j0',r);
-  for(let i=1;i<5;i++){s[i].classList.add('on');n===1?await say('j'+i,r):await wait(420,r)}if(n===1)hi(2);return}
- const e=add('rd',`<h2>Module ${n}: seven steps to clear</h2><div class="ln"></div>${[1,2,3].map((x,i)=>`<div class="ts" style="left:${64+120*i}px"><i class="dot">${I.tick}</i><img src="img/c${n}${x}.webp" alt=""><p>Topic ${x}</p></div>`).join('')}${k.map((x,i)=>`<div class="st" style="left:${448+194*i}px"><i class="dt"></i>${J[x[0]]}<h3>${x[1]}</h3><p>${x[2]}</p></div>`).join('')}`),dt=[...e.querySelectorAll('.ts')],s=[...e.querySelectorAll('.st')];
- const v=n===1;const p0=v?say('j0',r):0;p0&&p0.catch(()=>{});for(let i=0;i<3;i++){await wait(350,r);dt[i].classList.add('on')}await p0;
- for(let i=0;i<4;i++){s[i].classList.add('on');v?await say('j'+(i+1),r):await wait(420,r)}
- if(n===1)hi(2)};
-S.task=async r=>{ln('s0');if(ph)lay();crumb('Course','Final assignment');focus(6);world({lit:[6],only:[6]});const pin=bands(['22','43'],'bands2');const e=add('two',`${ph?'':`<div class="lk">${I.lock}Opens after Module 5</div>`}<em>${D.assign.weeks}</em><h2>Choose one final assignment</h2><ol>${D.assign.items.map((t,i)=>`<li><b>${i+1}</b>${t.replace('.','')}</li>`).join('')}</ol><p>Bring your five sheets: ${M.map(m=>m.keep.toLowerCase()).join(', ')}.</p>`),l=e.querySelectorAll('li');if(ph)add('lkp',lk(6));
- await say('s0',r);l[0].classList.add('on');pin[0].classList.add('on');await say('s1',r);l[1].classList.add('on');pin[1].classList.add('on');await say('s2',r);e.querySelector('p').classList.add('on');await say('s3',r)};
-S.end=async r=>{crumb('The whole course');if(ph){ln('e1');lay();const b=vm('From fresh fruit to a finished product');b.lit([1]);add('cr','Voice: Kyutai Pocket TTS, CC BY 4.0. <br>Photos: Pexels. <br>Farm: InOldNews, Jessica Callender, Hague, Guyana, CC BY 2.0');const p=say('e1',r);p.catch(()=>{});for(let n=2;n<7;n++){await wait(700,r);b.lit([1,2,3,4,5,6].slice(0,n))}await p;b.on(go);return}world({lit:[1],open:[1,2,3,4]});set('strip');const e=add('mt','<h2>From fresh fruit to a finished product</h2><p>Tap any module to look inside.</p>');add('cr','Voice: Kyutai Pocket TTS, CC BY 4.0. <br>Photos: Pexels. <br>Farm: InOldNews, Jessica Callender, Hague, Guyana, CC BY 2.0');const p=say('e1',r);p.catch(()=>{});for(let n=2;n<7;n++){await wait(700,r);isl[n].classList.remove('off')}await p;hub()};
-const hub=()=>{for(let n=1;n<7;n++)hit[n].disabled=false;hit.on=n=>show(n<6?`mod.${n}`:'task')};
-S.map=async r=>{crumb('Course map');if(ph){const b=vm('Course map','Tap any module to look inside.');{const q=document.createElement('button');q.className='big alt gd';q.textContent='Course guide';q.onclick=guide;[...document.querySelectorAll('.vm .vl')].pop().before(q)}b.lit([1,2,3,4,5,6]);b.on(go);return}world({});set('strip');add('mt','<h2>Course map</h2><p>Tap any module to look inside.</p><button class="big alt gd">Course guide</button>').querySelector('button').onclick=guide;cap.innerHTML='<span>For a learner, Module 1 is open first. Each gate opens the next one.</span>';hub()};
-/* Topic 1: watch, practise, try, show, lab, done */
-const LN=['Watch','Measure','Simulate','Apply','Lab'];
-const lcr=(n,tp=1,L=LN)=>{$('#crumb').innerHTML=`<span class="ln5">${L.map((x,i)=>`<i class="${i+1<n?'d':i+1===n?'c':''}"></i>`).join('')}</span><b>${n<=L.length?`${ph?'':`Topic ${tp}: `}${L[n-1]}`:`Topic ${tp}`}</b>`};
-const pic=(c,h='')=>{const e=mk('pc '+c,h);ui.append(e);const f=()=>{const[x,y,w,h]=PL();ls&&c.startsWith('g4')?box4(e,x,58,w,h-124):box4(e,x,y,w,h)};f();after.push(f);return e};
-const ping=(e,c)=>{e.classList.remove(c);void e.offsetWidth;e.classList.add(c)};
-S.les=async(r,n)=>{const K=D.les;world({hide:1});lcr(n);await[,L1,L2,L3,L4,L5,L6][n](r,K)};
-const L1=async(r,K,id='les.1',vn='t1')=>{capn=70;if(ph&&!ls){hp=Math.round(64+VW*.5625)}if(ph)lay();
- const w=mk('vd in',`<video id="lv" src="img/${vn}.mp4?v=${VV}" poster="img/${vn}.webp" playsinline preload="auto"></video><button class="pb pulse" aria-label="Play the video"><svg viewBox="0 0 24 24"><path d="M8 5.500v13l10.500-6.500z"/></svg></button><i class="vb0"><b></b></i>`);ui.append(w);
- const f=()=>ph?ls?box4(w,0,Math.max(0,(VH-VW*.42*.5625)/2),VW*.42,VW*.42*.5625):box4(w,0,64,VW,VW*.5625):box4(w,0,64,1010,568);f();after.push(f);
- const e=mk('sg in',K.st.map((x,i)=>`<div><b>${i+1}</b><span>${x[0]}</span></div>`).join(''));e.style.setProperty('--n',K.st.length);ui.append(e);const li=[...e.children],v=w.querySelector('video'),b=w.querySelector('.pb'),bar=w.querySelector('.vb0 b');v.muted=!snd;
- cap.innerHTML='<span>Tap play and watch. It takes about two minutes.</span>';
- let lc=-1;const tick=()=>{const t=v.currentTime,d=v.duration||K.dur;bar.style.width=Math.min(100,t/d*100)+'%';let k=0;K.vt.forEach((x,i)=>{if(t>=x[0]-.05)k=i});if(k!==lc&&(t>0||lc>=0)){lc=k;cap.innerHTML='';const s=K.vt[k][2];li.forEach((x,i)=>{x.classList.toggle('on',s===9||i+1<=s);x.classList.toggle('now',i+1===s)})}};
- v.ontimeupdate=tick;const pl=()=>{if(v.ended)v.currentTime=0;const p=v.play();p&&p.catch(()=>{})};
- b.onclick=e2=>{e2.stopPropagation();pl()};v.onclick=()=>v.paused?pl():v.pause();v.onplay=()=>{w.classList.add('go');b.classList.remove('pulse')};v.onpause=()=>w.classList.remove('go');
- await new Promise((ok,no)=>{v.onended=()=>{w.classList.remove('go');b.setAttribute('aria-label','Watch again');r===run?ok():no('x')};v.onerror=()=>{r===run?ok():no('x')};if(seen.has(id))nx.disabled=false})};
-/* Topic 1 lab simulation: numbers from a published banana study (Amankwah and others, 2014) */
+function shuffle(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+async function ask(r,q,head){
+ const opts=shuffle(q.o);const e=add('le',`<em>${head}</em><h2>${q.q}</h2><div class="op">${opts.map((t,j)=>`<button data-j="${j}"><i>${'ABC'[j]}</i>${t}</button>`).join('')}</div><p class="fb" role="status"></p>`);
+ const bt=[...e.querySelectorAll('button')],fb=e.querySelector('.fb');
+ await new Promise(ok=>bt.forEach(b=>b.onclick=()=>{if(r!==run)return;const right=hash(b.textContent.replace(/^[ABC]/,''))===q.k||hash(opts[+b.dataset.j])===q.k;
+  if(right){bt.forEach(x=>x.disabled=true);b.classList.add('ok');fb.className='fb good';fb.textContent=q.y||'Yes, that is right.';fitp();ok()}
+  else{b.classList.add('no');fb.className='fb bad';fb.textContent='Hint: '+(q.h||'Look at the fruit and the air again.');fitp()}}));
+ await wait(900,r);return e;
+}
 const X0=2.45,SOL=145,TGT=174;
 const KX={'50,4':[1.21e-4,.1266],'50,6':[7.94e-5,.1439],'50,8':[4.99e-5,.0858],'60,4':[1.42e-4,.0934],'60,6':[1.05e-4,.1136],'60,8':[7.60e-5,.1369],'70,4':[2.06e-4,.1126],'70,6':[1.31e-4,.1112],'70,8':[9.28e-5,.0956]};
-const Xat=(t,mm,h)=>{const[k,e]=KX[t+','+mm];return e+(X0-e)*Math.exp(-k*3600*h)};
+const Xat=(t,mm,h)=>{const key=t+','+mm;const row=KX[key]||KX['60,6'];const[k,e]=row;return e+(X0-e)*Math.exp(-k*3600*h)};
 const ISO=[[.011,.069],[.018,.112],[.045,.223],[.063,.324],[.099,.439],[.129,.526],[.223,.635],[.327,.756],[.737,.835],[1.734,.9],[2.45,.98]];
 const aw=x=>{for(let i=1;i<ISO.length;i++)if(x<=ISO[i][0]){const[a,p]=ISO[i-1],[b,q]=ISO[i];return p+(q-p)*(x-a)/(b-a)}return .98};
-/* a small sum reader, so 7.1/10*100 can be typed */
 const calc=s=>{s=String(s).replace(/,/g,'.').replace(/[×x]/g,'*').replace(/÷/g,'/').replace(/[^0-9.+\-*/()]/g,'');let i=0;const at=()=>{if(s[i]==='('){i++;const v=ex();if(s[i]===')')i++;return v}if(s[i]==='-'){i++;return-at()}let j=i;while(/[0-9.]/.test(s[i]||''))i++;return i>j?parseFloat(s.slice(j,i)):NaN},te=()=>{let v=at();while(s[i]==='*'||s[i]==='/'){const o=s[i++],w=at();v=o==='*'?v*w:v/w}return v},ex=()=>{let v=te();while(s[i]==='+'||s[i]==='-'){const o=s[i++],w=te();v=o==='+'?v+w:v-w}return v};const v=ex();return i===s.length?v:NaN};
-/* a picture whose blank display shows a live number */
-const LCD={d:[28,69.8,44,14.7],t:[29.5,68.1,41,13.6],c:[28.9,10,42.2,8.6]};
-const rig=imgs=>{const g=pic('rig',`<div class="rg">${imgs.map(([k,s],i)=>`<img src="img/${k}.webp" alt="" data-k="${k}" class="${i?'':'on'}">`).join('')}<output class="lcd"></output></div><i class="pl hr" hidden></i>`),q=g.firstChild,o=q.lastChild,im=[...q.querySelectorAll('img')],sc=Object.fromEntries(imgs);let fy=.5;
- const f=()=>{const[,,w,h]=PL(),W=Math.max(w,h*900/852),H=W*852/900;box4(q,(w-W)/2,Math.min(0,Math.max(h-H,h/2-H*fy)),W,H);g.u=W/100,o.style.fontSize=g.u*(o.dataset.s==='c'?5:7.6)+'px'};f();after.push(f);
- g.to=(k,t='')=>{im.forEach(x=>x.classList.toggle('on',x.dataset.k===k));const b=LCD[sc[k]];o.hidden=!b||!t||(ph&&!ls&&sc[k]==='c');if(b){Object.assign(o.style,{left:b[0]+'%',top:b[1]+'%',width:b[2]+'%',height:b[3]+'%'});o.dataset.s=sc[k]}o.textContent=t;fy=sc[k]==='c'?.42:sc[k]==='s'?.5:.78;f()};return g};
-/* curve picture: runs = [{p:[[h,g]],c,n}] */
-const TK=[5,10,15,20,25,30];
-const chart=(w,h,runs,o={})=>{const L=h<190?58:46,B=34,T=o.top||(h<190?12:26),R=16,mx=o.mx||12,my=o.my||500,st=mx<=8?2:mx<=16?4:6,X=v=>L+(w-L-R)*v/mx,Y=v=>T+(h-T-B)*(1-v/my),yt=h<190?[0,250,500]:[0,100,200,300,400,500];
- const F='font-family="G,sans-serif" font-size="16" font-weight="600" stroke="none"',tx=(x,y,t,c,o='')=>`<text x="${x}" y="${y}" fill="${c}" ${F} ${o}>${t}</text>`,ln1=(y,c,w,d='')=>`<path d="M${L} ${y}H${w-R}" fill="none" stroke="${c}"${d}/>`;let s=`<svg class="ch" viewBox="0 0 ${w} ${h}" style="width:${w}px;height:${h}px" role="img" aria-label="Drying curve: mass of the tray in grams against time in hours"><rect width="${w}" height="${h}" fill="#ffffff" stroke="none"/>`;
- yt.forEach(v=>s+=ln1(Y(v),'#e3e9e4',w,' stroke-width="1"')+tx(L-8,Y(v)+5,yt.length>3?v:v+' g','#55625c','text-anchor="end"'));
- for(let v=0;v<=mx;v+=st)s+=tx(X(v),h-12,v+(v===0||v+st<=mx?'':' h'),'#55625c','text-anchor="middle"');
- if(yt.length>3)s+=tx(L+6,T-6,'Mass (g)','#55625c');
- if(o.t!==0)s+=ln1(Y(TGT),'#8f5200',w,' stroke-width="2" stroke-dasharray="7 5"')+tx(L+8,Y(TGT)+18,`Target ${TGT} g`,'#8f5200');
- runs.forEach(r=>{const p=r.p.map(([a,b])=>[X(a).toFixed(1),Y(b).toFixed(1)]);s+=`<path d="M${p.map(a=>a.join(' ')).join('L')}" fill="none" stroke="${r.c}" stroke-width="3"${r.d?` stroke-dasharray="${r.d}"`:''}/>`;if(!r.q)p.forEach(a=>s+=`<circle cx="${a[0]}" cy="${a[1]}" r="5" fill="${r.c}" stroke="none"/>`);if(r.n&&r.at)s+=tx(X(r.at[0]),Y(r.at[1]),r.n,r.c)});return s+'</svg>'};
-const curve=(t,mm,to)=>Array.from({length:49},(_,i)=>{const h=to*i/48;return[h,SOL*(1+Xat(t,mm,h))]});
-/* ask for one number: a hint after the first try, the full working after the second */
-const num=(r,box,q)=>new Promise(ok=>{box.innerHTML=`<div class="nu"><label>${q.l}<input type="text" inputmode="decimal" autocomplete="off" id="nu" disabled></label><button class="big" disabled>Check</button></div><p class="fb"></p>`;const i=box.querySelector('input'),b=box.querySelector('.big'),f=box.querySelector('.fb');let n=0;fitp();
- const end=(c,t,vo)=>{i.disabled=b.disabled=true;b.classList.remove('pulse');f.className='fb '+c;f.innerHTML=t;fitp();say(vo,r).then(ok,()=>{})};
- const go=async()=>{if(r!==run||i.disabled||!i.value.trim())return;const v=calc(i.value);if(Math.abs(v-q.a)<=q.e){i.value=q.s||i.value;end('good',q.y,'ky');return}n++;if(n>1){i.value=q.s;end('work','Working: '+q.w,'wk');return}f.className='fb bad';f.innerHTML='Hint: '+q.h;fitp();i.disabled=b.disabled=true;try{await say('wn',r);i.disabled=b.disabled=false;i.select&&i.select()}catch(e){}};
- b.onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()};box.open=()=>{i.disabled=b.disabled=false;b.classList.add('pulse');if(!ph&&!ONLY)i.focus&&i.focus()}});
-const tap=(r,b)=>new Promise(ok=>{b.disabled=false;b.classList.add('pulse');b.onclick=()=>{if(r!==run)return;b.disabled=true;b.classList.remove('pulse');ok()}});
-const L2=async(r,K)=>{ln('w1','w2','w3','w4','w5','w6','w7','w8','wn','wk','wf','wc','ky');if(ph)lay();const g=rig([['di','d'],['di0','d'],['di1','d'],['di2','d'],['di3','d'],['ca0','c'],['ca1','c'],['t6_0','t'],['t6_5','t']]),hr=g.querySelector('.hr');g.to('di','0.00 g');
- const e=add('le sm1','<em></em><h2></h2><p class="sm"></p><div class="rds"><div><span>Dish</span><b>?</b></div><div><span>Dish + fresh fruit</span><b>?</b></div><div><span>Dish + dry fruit</span><b>?</b></div></div><div class="act"></div>'),[em,h2,sm,rd,ac]=e.children,v=[...rd.querySelectorAll('b')];
- const st=(n,a,b)=>{em.textContent=`Step ${n} of 7`;h2.textContent=a;sm.innerHTML=b;ac.innerHTML='';fitp()},btn=(...t)=>{ac.innerHTML=`<div class="btns">${t.map((x,i)=>`<button class="big${i?' alt':''}" disabled>${x}</button>`).join('')}</div><p class="fb"></p>`;fitp();return[...ac.querySelectorAll('.big')]};
- const more=async t=>{const b=mk('btns',`<button class="big" disabled>${t}</button>`);ac.append(b);fitp();await tap(r,b.firstChild)};
- /* weigh */
- st(1,'Weigh the empty dish','Put the dish on the balance.');let [b]=btn('Place the dish');await say('w1',r);await tap(r,b);g.to('di0','20.00 g');let p=num(r,ac,{l:'Balance reading (g)',a:20,e:.001,s:'20.00',y:'Recorded.',h:'Read the display on the balance.',w:'the display shows 20.00 g.'});ac.open();await p;v[0].textContent='20.00 g';await wait(900,r);
- st(2,'Add the fresh banana','Slice it, and spread it in the dish.');[b]=btn('Add the banana');await say('w2',r);await tap(r,b);g.to('di1','30.00 g');p=num(r,ac,{l:'Balance reading (g)',a:30,e:.001,s:'30.00',y:'Recorded.',h:'Read the display on the balance.',w:'the display shows 30.00 g.'});ac.open();await p;v[1].textContent='30.00 g';await wait(900,r);
- /* constant mass */
- const W=[30,23.69,22.99,22.9,22.9];let k=0;st(3,'Dry to constant mass','Oven at 105 °C. Stop when the mass no longer falls.');const [d,c]=btn('Dry 4 more hours','Mass is constant'),fb=ac.querySelector('.fb'),on=q=>{d.disabled=!q||k>3;c.disabled=!q||k<1;d.classList.toggle('pulse',q&&k<4);c.classList.toggle('pulse',q&&k>3)};await say('w3',r);on(1);
- await new Promise(ok=>{d.onclick=async()=>{if(r!==run)return;on(0);fb.textContent='';try{hr.hidden=false;hr.textContent=`Oven: ${(k+1)*4} h`;g.to('ca'+(k?1:0),'105 °C');await wait(1100,r);k++;g.to(k<2?'di2':'di3',W[k].toFixed(2)+' g');v[2].textContent=W[k].toFixed(2)+' g';hr.textContent=`After ${k*4} h`;on(1)}catch(q){}};
-  c.onclick=()=>{if(r!==run)return;if(W[k]!==W[k-1]){fb.className='fb bad';fb.textContent=`${W[k-1].toFixed(2)} g, then ${W[k].toFixed(2)} g. It is still falling.`;ping(c,'no');fitp();on(0);say('wf',r).then(()=>on(1),()=>{});return}on(0);fb.className='fb good';fb.textContent='22.90 g twice. All the free water is gone.';fitp();ok()}});await say('wc',r);await wait(500,r);
- /* calculate */
- const Q=async(n,a,t,vo,q)=>{st(n,a,t);const p=num(r,ac,q);await say(vo,r);ac.open();await p;await more(n===7?'Finish':'Next step')};
- await Q(4,'Moisture, wet basis','Water ÷ fresh fruit × 100','w4',{l:'Moisture (%)',a:71,e:.6,s:'71.0',y:'71 g of every 100 g is water.',h:'Water = 30.00 − 22.90. Fresh fruit = 30.00 − 20.00.',w:'7.10 ÷ 10.00 × 100 = 71.0 %.'});
- await Q(5,'Moisture ratio, dry basis','X = water ÷ dry solids','w5',{l:'X (g water per g solids)',a:7.1/2.9,e:.03,s:'2.45',y:'2.45 g of water for each gram of solids.',h:'Dry solids = 22.90 − 20.00.',w:'7.10 ÷ 2.90 = 2.45 g per g.'});
- hr.hidden=true;g.to('t6_0','500 g');rd.innerHTML='<div><span>Fresh tray</span><b>500 g</b></div><div><span>Dry solids</span><b>?</b></div><div><span>Target mass</span><b>?</b></div>';const u=rd.querySelectorAll('b');
- await Q(6,'Solids on your tray','500 g of the same banana, 71% water','w6',{l:'Dry solids (g)',a:145,e:1.5,s:'145',y:'145 g. This part stays the same all day.',h:'If 71% is water, then 29% is solids.',w:'500 × 0.29 = 145 g.'});u[1].textContent='145 g';
- await Q(7,'Your target mass','Dry to X = 0.20. At that point water activity is about 0.61, and mould needs about 0.65.','w7',{l:'Target mass (g)',a:174,e:1.5,s:'174',y:'174 g. Stop the dryer when the tray weighs this.',h:'Water left = 0.20 × 145. Then add the solids.',w:'145 + 0.20 × 145 = 174 g.'});u[2].textContent='174 g';g.to('t6_5','174 g');await say('w8',r)};
-const L3=async(r,K)=>{ln('x1','x2','x3','x4','x5','x6','x7','x8','x9','wn','wk','ky');if(ph&&!ls)hp=Math.round(VH*.34);if(ph)lay();
- const MM=[4,6,8],TC=[50,60,70],LV=[0,.2,.4,.58,.75,1],g=rig([['sl','s'],...[0,1,2].map(i=>['ca'+i,'c']),...MM.flatMap(m=>LV.map((_,i)=>[`t${m}_${i}`,'t']))]),hr=g.querySelector('.hr');g.to('sl');
- const cw=()=>ph?(ls?VW*.58-48:VW-40):560,chh=()=>ph?(ls?120:Math.max(118,Math.min(170,VH*.2))):226,runs=[],col=['#14503f','#c2571a'];
- const tray=(q,x)=>{const f=(X0-x)/(X0-.15);let b=0;LV.forEach((z,i)=>{if(Math.abs(z-f)<Math.abs(LV[b]-f))b=i});return`t${q.mm}_${b}`};
- const one=async(n)=>{const R={mm:0,t:0,p:[[0,500]]},pr=runs[0];
-  let e=add('le',`<em>Run ${n+1} of 2</em><h2>${n?'Change one setting':'Set the dryer'}</h2>${seg('Slices',MM.map(x=>x+' mm'))}${seg('Air',TC.map(x=>x+' °C'))}<p class="fb"></p><div class="btns"><button class="big" disabled>Load the dryer</button></div><p class="nt">Tray: 500 g of banana. Target: 174 g.</p>`),S2=[...e.querySelectorAll('.seg')].map(x=>[...x.querySelectorAll('button')]),b=e.querySelector('.big'),f=e.querySelector('.fb');if(pr){R.mm=pr.mm;R.t=pr.t}
-  const put=()=>{S2[0].forEach((x,i)=>x.classList.toggle('c',R.mm===MM[i]));S2[1].forEach((x,i)=>x.classList.toggle('c',R.t===TC[i]));const ch=pr?(R.mm!==pr.mm)+(R.t!==pr.t):1;f.className='fb'+(ch>1?' bad':'');f.textContent=pr&&ch>1?'Two changes. You could not tell which one made the difference.':'';const ok=R.mm&&R.t&&ch===1;b.disabled=!ok;b.classList.toggle('pulse',!!ok);fitp()};
-  await say(n?'x7':'x1',r);S2.flat().forEach(x=>x.disabled=false);put();S2[0].forEach((x,i)=>x.onclick=()=>{if(r!==run)return;R.mm=MM[i];put()});S2[1].forEach((x,i)=>x.onclick=()=>{if(r!==run)return;R.t=TC[i];put()});
-  await new Promise(ok=>b.onclick=()=>r===run&&ok());nxt(e);
-  /* dry and weigh */
-  e=add('le run',`<em>Run ${n+1}: ${R.mm} mm slices, ${R.t} °C air</em><h2>Dry, weigh, decide</h2><div class="cb0"></div><div class="rds"><div><span>Time</span><b></b></div><div><span>Mass</span><b></b></div><div><span>Moisture</span><b></b></div></div><p class="fb"></p><div class="btns"><button class="big" disabled>Dry 1 h</button><button class="big" disabled>Dry 3 h</button><button class="big alt" disabled>Stop here</button></div>`);
-  const cb=e.querySelector('.cb0'),rb=[...e.querySelectorAll('.rds b')],fb=e.querySelector('.fb'),[a1,a3,sp]=e.querySelectorAll('.big');let h=0;const x=()=>Xat(R.t,R.mm,h),m=()=>Math.round(SOL*(1+x()));
-  const draw=()=>{const o=n?[{...pr,c:col[0],d:'5 5',q:1}]:[];cb.innerHTML=chart(cw(),chh(),[...o,{...R,c:col[n]}],{mx:Math.max(12,h,n?pr.h:0)>12?24:12});rb[0].textContent=h+' h';rb[1].textContent=(h?m():500)+' g';rb[2].textContent=(x()/(1+x())*100).toFixed(1)+'%'};draw();after.push(()=>cb.isConnected&&draw());
-  const on=q=>{a1.disabled=!q||h>=24;a3.disabled=!q||h>21;sp.disabled=!q||!h;[a1,a3].forEach(z=>z.classList.toggle('pulse',!!q&&!h))};
-  hr.hidden=false;hr.textContent='Start';g.to(tray(R,X0),'500 g');fitp();if(n)await wait(500,r);else await say('x2',r);on(1);
-  await new Promise(ok=>{const go=async d=>{if(r!==run)return;on(0);fb.textContent='';try{const f=(X0-x())/(X0-.15);g.to('ca'+(f<.3?0:f<.65?1:2),R.t+' °C');hr.textContent=`Drying ${d} h`;await wait(1100,r);h+=d;R.p.push([h,m()]);g.to(tray(R,x()),m()+' g');hr.textContent=`After ${h} h`;draw();on(1)}catch(q){}};a1.onclick=()=>go(1);a3.onclick=()=>go(3);
-   sp.onclick=async()=>{if(r!==run)return;on(0);const v=x();try{if(v>.236){fb.className='fb bad';fb.textContent=`Water activity is about ${aw(v).toFixed(2)}. Mould can grow above 0.65.`;fitp();await say('x3',r);on(1);return}
-    Object.assign(R,{h,m:m(),x:v,wb:v/(1+v)*100,aw:aw(v),y:m()/5});fb.className='fb good';fb.textContent=`${R.m} g. Water activity is about ${R.aw.toFixed(2)}: safe.`;fitp();await say(v<.15?'x4':'x5',r);ok()}catch(q){}}});
-  R.n=null;runs.push(R);await wait(500,r);nxt(e);return R};
- const R1=await one(0);
- /* drying rate from their own readings */
- {const a=R1.p[0],b=R1.p[1],y=R1.p[R1.p.length-2],z=R1.p[R1.p.length-1],q1=(a[1]-b[1])/SOL/(b[0]-a[0]),q2=(y[1]-z[1])/SOL/(z[0]-y[0]);
- const e=add('le',`<em>Use your readings</em><h2>Drying rate at the start</h2><p class="sm">Water lost ÷ dry solids ÷ hours</p><div class="rds"><div><span>At 0 h</span><b>${a[1]} g</b></div><div><span>At ${b[0]} h</span><b>${b[1]} g</b></div><div><span>Dry solids</span><b>145 g</b></div></div><div class="act"></div>`),ac=e.querySelector('.act');hr.hidden=true;
- const p=num(r,ac,{l:'Rate (g per g, per hour)',a:q1,e:Math.max(.012,q1*.03),s:q1.toFixed(2),y:`At the start: ${q1.toFixed(2)}. In your last step: ${q2.toFixed(2)}. The air was the same, but the slices had less free water.`,h:`Water lost = ${a[1]} − ${b[1]}. Time = ${b[0]} h.`,w:`${a[1]-b[1]} ÷ 145 ÷ ${b[0]} = ${q1.toFixed(2)}. In your last step it was only ${q2.toFixed(2)}.`});await say('x6',r);ac.open();await p;const w=mk('btns','<button class="big" disabled>Run it again</button>');ac.append(w);fitp();await tap(r,w.firstChild);nxt(e);g.to('sl')}
- const R2=await one(1);
- /* compare */
- const rk=q=>q.t>60?'Higher':'Lower',row=(n,f)=>`<tr><th>${n}</th>${runs.map(q=>`<td>${f(q)}</td>`).join('')}</tr>`;hr.hidden=true;
- const e=add('le cmp',`<h2>Compare your runs</h2><div class="cb0"></div><table class="tb3"><tr><th></th><th>Run 1</th><th>Run 2</th></tr>${row('Setting',q=>`${q.mm} mm, ${q.t} °C`)}${row('Dryer time',q=>q.h+' h')}${row('Water activity',q=>q.aw.toFixed(2))}${row('Yield',q=>q.y.toFixed(1)+'%')}${row('Hard crust risk',rk)}</table><p class="fb"></p><div class="btns"><button class="big" disabled>Choose run 1</button><button class="big" disabled>Choose run 2</button></div>`),cb=e.querySelector('.cb0'),dr=()=>{cb.innerHTML=chart(cw(),ph?110:150,runs.map((q,i)=>({...q,c:col[i],q:0})),{mx:Math.max(R1.h,R2.h)>12?24:12})};dr();after.push(()=>cb.isConnected&&dr());fitp();
- await say('x8',r);const B=[...e.querySelectorAll('.big')],fb=e.querySelector('.fb');const i=await new Promise(ok=>B.forEach((b,i)=>{b.disabled=false;b.classList.add('pulse');b.onclick=()=>r===run&&ok(i)}));B.forEach((b,j)=>{b.disabled=true;b.classList.remove('pulse');b.classList.toggle('alt',j!==i)});
- const a=runs[i],o=runs[1-i],D1=o.h-a.h,good=[],bad=[];if(D1>0)good.push(`saves ${D1} dryer hour${D1>1?'s':''}`);if(D1<0)bad.push(`uses ${-D1} more dryer hour${D1<-1?'s':''}`);if(a.t<=60&&o.t>60)good.push('lowers the risk of a hard crust');if(a.t>60&&o.t<=60)bad.push('raises the risk of a hard crust');if(a.mm<o.mm)bad.push('takes more cutting and tray space');if(a.mm>o.mm)good.push('takes less cutting');
- fb.className='fb good';fb.textContent=`Run ${i+1} ${good.join(' and ')||'gives a safe product'}${bad.length?', but it '+bad.join(' and '):''}.`;fitp();await say('x9',r);mark('sim1',1);await wait(900,r)};
-/* four questions to apply and analyse */
-const L4=async(r,K)=>{ln('g1q','g2q','g3q','g4q','kn','ky');if(ph)lay();const g=pic('tr qs','<div class="cht on"></div><img src="img/pine.webp" alt="Pineapple, whole and sliced"><div class="cht"></div><img src="img/ca0.webp" alt="">'),im=[...g.children],dr=()=>{const[,,w,h]=PL(),t=ph&&!ls?64:20,sm=h-(ph?0:10)<190;im[0].innerHTML=chart(w,h-(ph?0:10),[{p:curve(60,6,12),c:'#14503f',q:1,n:'60 °C, 6 mm',at:[3.2,330]}],{mx:12,top:ph&&!ls&&!sm?78:t,t:0});im[2].innerHTML=chart(w,h-(ph?0:10),[{p:curve(60,4,12),c:'#14503f',q:1,n:'4 mm',at:sm?[.4,70]:[1.1,190]},{p:curve(60,8,12),c:'#c2571a',q:1,n:'8 mm',at:[4.2,330]}],{mx:12,top:t,t:sm?0:1})};dr();after.push(()=>g.isConnected&&dr());
- for(let i=0;i<4;i++){im.forEach((x,j)=>x.classList.toggle('on',j===i));const e=await ask(r,K.q[i],`g${i+1}q`,'kn','ky',`Question ${i+1} of 4`);if(i<3){const w=mk('btns','<button class="big" disabled>Next question</button>');e.append(w);fitp();await tap(r,w.firstChild);nxt(e)}}};
-/* the lab, then the lab sheet over the page */
-const sheet=(u,t='Topic 1 lab sheet')=>{const o=mk('shv',`<div class="shb"><b>${t}</b><button class="big" id="shx">Close</button></div><iframe src="${u}" title="${t}"></iframe>`);document.body.append(o);o.querySelector('#shx').onclick=()=>o.remove();return o};
-const L5=async(r,K)=>{ln('b2','b3');if(ph)lay();pic('tr','<img src="img/sl.webp" alt="" class="on">');const N=['You need','Stay safe','Method','Good result'],P=ph?['Need','Safety','Method','Result']:N,e=add('le lb1',`<h2>Lab: dry a real tray</h2><div class="tbs">${P.map(x=>`<button disabled>${x}</button>`).join('')}</div><ul class="ll"></ul><div class="btns"><button class="big" disabled>Open the lab sheet</button></div>`),t=[...e.querySelectorAll('.tbs button')],ul=e.querySelector('.ll'),b=e.querySelector('.big'),S=new Set;
- const sh=i=>{S.add(i);t.forEach((x,j)=>{x.classList.toggle('c',i===j);x.classList.toggle('v',S.has(j));x.classList.toggle('pulse',S.size<4&&!S.has(j)&&j===[0,1,2,3].find(q=>!S.has(q)))});ul.innerHTML=K.lab[i].map(x=>`<li>${x}</li>`).join('');fitp()};
- const all=new Promise(ok=>t.forEach((x,i)=>x.onclick=()=>{if(r!==run)return;sh(i);S.size===4&&ok()}));ul.innerHTML='';await say('b2',r);t.forEach(x=>x.disabled=false);sh(0);await all;t.forEach(x=>x.disabled=true);await say('b3',r);t.forEach(x=>x.disabled=false);b.disabled=false;b.classList.add('pulse');await new Promise(ok=>b.onclick=()=>{b.classList.remove('pulse');sheet('Topic_1_Lab_Sheet.html');r===run&&ok()})};
-const L6=async r=>{ln('z4');if(ph)lay();const g=pic('tr','<img src="img/farm.webp" alt="" class="on">');const e=add('le',`<h2>Topic 1 done</h2><div class="ck">${I.tick.repeat(5).split('</svg>').filter(Boolean).map(x=>`<i>${x}</svg></i>`).join('')}</div><p class="big1">Measure. Dry. Decide.</p>`);[...e.querySelectorAll('.ck i')].forEach((q,i)=>setTimeout(()=>q.className='y',400+i*160));await say('z4',r)};
-/* Topics 2 and 3, then the module steps: workbook, simulation, lab, test */
-const once=(e,r,fn)=>new Promise(ok=>fn(ok));
-const g3=(a,c='')=>{const g=pic('g4 g3 '+c,a.map((x,i)=>`<button disabled data-i="${i}" aria-label="${x[1]}"><img src="img/${x[0]}.webp" alt=""><span>${x[1]}<em>${x[2]||''}</em></span><b></b></button>`).join(''));return[g,[...g.children]]};
-const nxt=e=>{e.classList.add('out');setTimeout(()=>e.remove(),350)};
-const tryb=async(r,bt,b,k)=>{ping(b,'no');bt.forEach(x=>{x.dl=x.disabled;x.disabled=true});try{await say(k,r);bt.forEach(x=>x.disabled=x.dl)}catch(q){}};
-/* tap pictures in order; o = right order of the picture numbers */
-const order=(r,bt,o,no,f)=>new Promise(ok=>{let k=0;bt.forEach((b,i)=>{b.disabled=false;b.onclick=()=>{if(r!==run)return;if(i===o[k]){b.disabled=true;okb(b);b.lastChild.textContent=k+1;f&&f(k,i);if(++k===o.length)ok()}else tryb(r,bt,b,no)}})});
-/* one question with two or three answers */
-const ask=async(r,q,vo,no,good,head)=>{const e=add('le',`<em>${head}</em><h2>${q.q}</h2><div class="op">${q.o.map((t,j)=>`<button disabled data-j="${j}"><i>${'ABC'[j]}</i>${t}</button>`).join('')}</div><p class="fb"></p>`),bt=[...e.querySelectorAll('.op button')],fb=e.querySelector('.fb');await say(vo,r);bt.forEach(b=>b.disabled=false);
- await new Promise(ok=>bt.forEach((b,j)=>b.onclick=async()=>{if(r!==run)return;bt.forEach(x=>x.disabled=true);if(j===q.a){okb(b);fb.className='fb good';fb.textContent=q.y;fitp();ok()}else{b.classList.add('no');b.x=1;fb.className='fb bad';fb.textContent='Hint: '+q.h;fitp();try{await say(no,r);bt.forEach(x=>x.disabled=!!x.x)}catch(z){}}}));
- if(good)await say(good,r);await wait(1500,r);return e};
-const LQ=['Watch','Practise','Try it','Show'];
-const done=async(r,n,v,big1)=>{ln(v);if(ph)lay();pic('tr',`<img src="img/farm.webp" alt="" class="on">`);const e=add('le',`<h2>Topic ${n} done</h2><div class="ck">${'<i></i>'.repeat(4)}</div><p class="big1">${big1}</p>`);[...e.querySelectorAll('.ck i')].forEach((q,i)=>{q.innerHTML=I.tick;setTimeout(()=>q.className='y',400+i*160)});await say(v,r)};
-S.l2=async(r,n)=>{const K=D.l2;world({hide:1});lcr(n,2,LQ);await[,L1,P2,T2,Q2,(r)=>done(r,2,'z2','Less water. Less sugar.<br>No skin. Dries first.')][n](r,K,'l2.1','t2')};
-S.l3=async(r,n)=>{const K=D.l3;world({hide:1});lcr(n,3,LQ);await[,L1,P3,T3,Q3,(r)=>done(r,3,'z3','Warm. Moving air.<br>Thin slices.')][n](r,K,'l3.1','t3')};
-const P2=async(r,K)=>{ln('mm1','mm2','mm3','mn','ky','my');if(ph)lay();const [g,bt]=g3(K.f),em=bt.map(b=>b.querySelector('em'));
- const e=add('le',`<h2></h2><table class="tb3"><tr><th></th>${K.f.map(x=>`<th>${x[1]}</th>`).join('')}</tr>${K.p.map(x=>`<tr><th>${x.n}</th>${x.v.map(()=>'<td></td>').join('')}</tr>`).join('')}</table>`),h=e.querySelector('h2'),tr=[...e.querySelectorAll('tr')].slice(1);
- for(let i=0;i<3;i++){const p=K.p[i];h.textContent=p.q;p.v.forEach((v,j)=>{em[j].textContent=v});if(p.img)bt.forEach((b,j)=>p.img[j]&&(b.firstChild.src=`img/${p.img[j]}.webp`));await say('mm'+(i+1),r);bt.forEach(b=>b.disabled=false);
-  const j=await new Promise(ok=>bt.forEach((b,j)=>b.onclick=()=>{if(r!==run)return;j===p.a?ok(j):tryb(r,bt,b,'mn')}));bt.forEach(b=>b.disabled=true);okb(bt[j]);bt[j].lastChild.innerHTML=I.tick;[...tr[i].querySelectorAll('td')].forEach((t,k)=>{t.textContent=p.v[k];t.classList.toggle('hit3',k===j)});if(i<2)await say('ky',r);await wait(i<2?600:1200,r);bt[j].classList.remove('ok')}
- h.textContent='Water, sugar, skin';await say('my',r)};
-const T2=async(r,K)=>{ln('r1','ry','rn');if(ph)lay();const g=pic('tr g4 g3 ov',K.t.map((x,i)=>`<img src="img/${x}.webp" alt="" class="${i?'':'on'}">`).join('')+K.f.map((x,i)=>`<button disabled data-i="${i}" aria-label="${x[1]}"><span>${x[1]}</span><b></b></button>`).join('')),im=[...g.querySelectorAll('img')],bt=[...g.querySelectorAll('button')];
- const e=add('le',`<h2>Which dries first?</h2><p class="sm">Tap the fruits on the tray, from fast to slow.</p><ol class="sl4 ord">${['First','Second','Last'].map((x,i)=>`<li><b>${i+1}</b><span></span></li>`).join('')}</ol>`),li=[...e.querySelectorAll('li')];await say('r1',r);li[0].classList.add('nx');
- await order(r,bt,[0,1,2],'rn',(k,i)=>{li[k].classList.remove('nx');li[k].classList.add('on');li[k].lastChild.textContent=K.f[i][1]+K.w[i];li[k+1]&&li[k+1].classList.add('nx')});
- e.querySelector('h2').textContent='Now watch the tray dry';e.querySelector('.sm').textContent='Banana is ready first.';for(let i=1;i<im.length;i++){await wait(650,r);im.forEach((x,j)=>x.classList.toggle('on',j<=i))}await say('ry',r)};
-const Q2=async(r,K)=>{ln('f1','f2','f3','fn','fy');if(ph)lay();const [g,bt]=g3(K.n);
- const e=add('le',`<em>Question 1 of 3</em><h2>Which dries first?</h2><p class="sm">Tap from fast to slow.</p><ol class="sl4 ord">${K.n.map((x,i)=>`<li><b>${i+1}</b><span></span></li>`).join('')}</ol>`),li=[...e.querySelectorAll('li')];await say('f1',r);li[0].classList.add('nx');
- await order(r,bt,K.no,'fn',(k,i)=>{li[k].classList.remove('nx');li[k].classList.add('on');li[k].lastChild.textContent=K.n[i][1]+K.nw[i];li[k+1]&&li[k+1].classList.add('nx')});await say('fy',r);await wait(1200,r);nxt(e);nxt(g);
- const g2=pic('tr',K.q.map(q=>`<img src="img/${q.i}.webp" alt="">`).join('')),im=[...g2.children];for(let i=0;i<2;i++){im.forEach((x,j)=>x.classList.toggle('on',j===i));const e=await ask(r,K.q[i],'f'+(i+2),'kn','ky',`Question ${i+2} of 3`);if(i<1)nxt(e)}};
-/* topic 3 */
-const rd=x=>`<div class="rds">${[['Heat',x[0]],['Air',x[1]],['Slices',x[2]]].map(q=>`<div><span>${q[0]}</span><b>${q[1]}</b></div>`).join('')}</div>`;
-const P3=async(r,K)=>{ln('h1','h2','h3','hy1','hy2','hy3','hy','hn');if(ph)lay();const g=pic('tr',K.p.map(q=>`<img src="img/${q.i}.webp" alt="">`).join('')),im=[...g.children];
- for(let i=0;i<3;i++){const q=K.p[i];im.forEach((x,j)=>x.classList.toggle('on',j===i));const e=add('le',`<em>Tray ${i+1} of 3</em><h2>Why is this tray slow?</h2>${rd(q.r)}<div class="op">${K.o.map((t,j)=>`<button disabled data-j="${j}"><i>${'ABC'[j]}</i>${t}</button>`).join('')}</div><p class="fb"></p>`),bt=[...e.querySelectorAll('.op button')],fb=e.querySelector('.fb');await say('h'+(i+1),r);bt.forEach(b=>b.disabled=false);
-  await new Promise(ok=>bt.forEach((b,j)=>b.onclick=()=>{if(r!==run)return;if(j===q.a){bt.forEach(x=>x.disabled=true);okb(b);fb.className='fb good';fb.textContent=q.y;fitp();ok()}else{b.classList.add('no');tryb(r,bt,b,'hn').then(()=>{b.classList.remove('no')})}}));
-  await say('hy'+(i+1),r);if(i<2){await wait(700,r);nxt(e)}else await say('hy',r)}};
-const seg=(n,o,v)=>`<div class="seg" data-n="${n}"><span>${n}</span><p>${o.map((x,i)=>`<button disabled class="${i===v?'c':''}">${x}</button>`).join('')}</p></div>`;
-const T3=async(r,K)=>{ln('tt1','t2','t3','t4','ty');if(ph&&!ls)hp=Math.round(VH*.34);if(ph)lay();const s=[0,0,0],hr=()=>s[0]===2?0:8*[1.8,1][s[0]]*[2,1][s[1]]*[2.2,1][s[2]];
- const g=pic('tr',K.g.map((x,i)=>`<img src="img/${x}.webp" alt="" class="${i?'':'on'}">`).join('')),im=[...g.children],pk=d=>{const k=s[0]===2&&d?6:(s[2]?(s[1]?(d&&s[0]===1?5:4):(3)):(s[1]?(d?2:1):0));im.forEach((x,i)=>x.classList.toggle('on',i===k))};
- const e=add('le',`<h2>Fix the slow tray</h2>${seg('Heat',['Cool 40°C','Warm 58°C','Hot 80°C'],0)}${seg('Air',['Covered','Moving'],0)}${seg('Slices',['Thick','Thin'],0)}<div class="tm"><span>Drying time</span><b></b><div class="wb"><i></i><u></u><em>Goal: 10 hours</em></div></div><p class="fb"></p><div class="btns"><button class="big" disabled>Dry</button></div><p class="nt">Example numbers, for banana.</p>`),S3=[...e.querySelectorAll('.seg')].map(x=>[...x.querySelectorAll('button')]),b=e.querySelector('.big'),fb=e.querySelector('.fb'),tm=e.querySelector('.tm b'),bar=e.querySelector('.wb i');e.classList.add('fix');
- const put=()=>{const h=hr();tm.textContent=s[0]===2?'Hard outside':Math.round(h)+' hours';bar.style.width=(s[0]===2?100:Math.min(100,h/64*100))+'%';bar.classList.toggle('ok',h>0&&h<=10)};put();pk();
- let base=[...s],ch=-1,ok1,tries=0;const lock=()=>{S3.forEach((q,i)=>q.forEach((x,j)=>{x.classList.toggle('c',s[i]===j);x.disabled=ch>=0&&ch!==i}));b.disabled=ch<0;b.classList.toggle('pulse',ch>=0)},off=()=>{S3.flat().forEach(x=>x.disabled=true);b.disabled=true;b.classList.remove('pulse')};
- S3.forEach((q,i)=>q.forEach((x,j)=>x.onclick=()=>{if(r!==run)return;fb.textContent='';s[i]=j;ch=j===base[i]?-1:i;pk();lock()}));
- await say('tt1',r);lock();await new Promise(ok=>{b.onclick=async()=>{if(r!==run)return;off();put();pk(1);const h=hr(),was=8*[1.8,1,1][base[0]]*[2,1][base[1]]*[2.2,1][base[2]];try{await wait(900,r);
-  if(s[0]===2){fb.className='fb bad';fb.textContent='Too hot: hard outside, wet inside.';fitp();await say('t3',r);s[0]=base[0];put();pk();fb.textContent=''}
-  else if(h<=10){fb.className='fb good';fb.textContent='8 hours. Your tray is dry in time.';fitp();ok();return}
-  else{base=[...s];if(h<was){fb.className='fb good';fb.textContent=`From ${Math.round(was)} hours to ${Math.round(h)} hours.`;fitp();await say('t2',r)}else{fb.className='fb bad';fb.textContent='Slower than before. Change it back.';fitp();await say('t4',r)}}
-  ch=-1;lock()}catch(q){}}});await say('ty',r)};
-const Q3=async(r,K)=>{ln('u1','u2','u3','kn');if(ph)lay();const g=pic('tr',K.q.map(q=>`<img src="img/${q.i}.webp" alt="">`).join('')),im=[...g.children];for(let i=0;i<3;i++){im.forEach((x,j)=>x.classList.toggle('on',j===i));const e=await ask(r,K.q[i],'u'+(i+1),'kn','ky',`Question ${i+1} of 3`);if(i<2)nxt(e)}};
-/* the four steps after the topics */
-S.ws=async(r,n)=>{const K=D.ws;world({hide:1});$('#crumb').innerHTML=`<b>${['','Workbook','Simulation','Lab'][n]}</b>`;await[,W1,W2,W3][n](r,K)};
-const W1=async(r,K)=>{ln('pd1');if(ph)lay();pic('tr','<img src="img/wb.webp" alt="" class="on">');const e=add('le',`<h2>Your Module 1 workbook</h2><ol class="sl4 on3">${K.wb.map((x,i)=>`<li class="on"><b>${i+1}</b><span>${x}</span></li>`).join('')}</ol><a class="big alt pdf wait" href="Module_1_Workbook.pdf" target="_blank" rel="noopener" download>Open workbook (PDF)</a>`),a=e.querySelector('a');await say('pd1',r);a.classList.remove('wait');a.classList.add('pulse');await new Promise(ok=>a.addEventListener('click',()=>{a.classList.remove('pulse');r===run&&ok()}))};
-const W2=async(r,K)=>{ln('si1','si2','si3','si4','sy1','sy2','sy3','siy','sin','dn','dx');if(ph)lay();const g=pic('tr','<img src="img/om0.webp" alt="" class="on"><img src="img/om1.webp" alt="" style="opacity:0"><i class="pl hr">Start</i>'),im=g.children,pick=[];
- for(let i=0;i<3;i++){const c=K.c[i];const e=add('le',`<em>Choice ${i+1} of 3</em><h2>${c.q}</h2><div class="op">${c.o.map((t,j)=>`<button disabled data-j="${j}"><i>${'ABC'[j]}</i>${t}</button>`).join('')}</div><p class="fb"></p>`),bt=[...e.querySelectorAll('.op button')],fb=e.querySelector('.fb');await say('si'+(i+1),r);bt.forEach(b=>b.disabled=false);
-  await new Promise(ok=>bt.forEach((b,j)=>b.onclick=async()=>{if(r!==run)return;bt.forEach(x=>x.disabled=true);if(j===c.a){okb(b);fb.className='fb good';fb.textContent=c.y;fitp();ok()}else{b.classList.add('no');b.x=1;fb.className='fb bad';fb.textContent=c.h[j];fitp();try{await say('sin',r);bt.forEach(x=>x.disabled=!!x.x)}catch(z){}}}));await say('sy'+(i+1),r);await wait(700,r);nxt(e)}
- const e=add('le',`<h2>Dry your mango</h2><div class="mt2"><div><span>Weight</span><b class="wg"></b></div><div><span>Water inside</span><b class="wt"></b></div></div><div class="wb wb3"><i></i><u></u><em>20%: dry enough</em></div><p class="fb"></p><div class="btns"><button class="big" disabled>Dry 1 hour</button><button class="big alt" disabled>Take it out</button></div><p class="nt">Example figures for 100 g of sliced mango.</p>`),[a,b]=e.querySelectorAll('.big'),fb=e.querySelector('.fb');let h=0;
- const put=()=>{const x=K.sim[h];im[1].style.opacity=Math.min(1,h/8);im[2].textContent=h?`Hour ${h}`:'Start';e.querySelector('.wg').textContent=x[0]+' g';e.querySelector('.wt').textContent=x[1]+'%';e.querySelector('.wb i').style.width=x[1]/83*100+'%'};put();
- const on=q=>{a.disabled=!q||h>=12;b.disabled=!q||h<1;a.classList.toggle('pulse',q&&K.sim[h][1]>20);b.classList.toggle('pulse',q&&K.sim[h][1]<=20)};await say('si4',r);on(1);
- await new Promise(ok=>{a.onclick=()=>{if(r!==run)return;h++;fb.textContent='';put();on(1)};b.onclick=async()=>{if(r!==run)return;on(0);const w=K.sim[h][1];try{if(w>20){fb.className='fb bad';fb.textContent=`${w}% water: mould can still grow.`;fitp();await say('dn',r);on(1)}else if(h>11){fb.className='fb bad';fb.textContent='Too long: hard and chewy.';fitp();await say('dx',r);h=7;fb.textContent='';put();on(1)}else{fb.className='fb good';fb.textContent=`${100-K.sim[h][0]} g of water is gone.`;fitp();ok()}}catch(q){}}});await say('siy',r)};
-const W3=async(r,K)=>{ln('lb1','lb2');if(ph)lay();close('12');const e=add('le',`<h2>Your home lab</h2><ol class="sl4 on3">${K.lab.map((x,i)=>`<li><b>${i+1}</b><span>${x}</span></li>`).join('')}</ol><div class="rec"><label>Before (g)<input type="number" inputmode="decimal" min="1" disabled></label><label>After (g)<input type="number" inputmode="decimal" min="0" disabled></label><p class="fb">Water lost: <b>?</b></p></div><p class="nt">Still drying? Go on, and come back to this step later.</p>`),li=[...e.querySelectorAll('li')],[x,y]=(e.classList.add('lab'),e.querySelectorAll('input')),o=e.querySelector('.fb');
- const p=say('lb1',r);p.catch(()=>{});for(let i=0;i<3;i++){await wait(i?1000:1500,r);li[i].classList.add('on')}await p;await say('lb2',r);x.disabled=y.disabled=false;
- const c=()=>{const a=+x.value,b=+y.value,g=x.value&&y.value&&a>0&&b>0&&b<a;o.innerHTML=x.value&&y.value&&a>0&&b>0?(g?`Water lost: <b>${Math.round((a-b)*10)/10} g</b>`:'After must be less than before.'):'Water lost: <b>?</b>';mark('lab',g)};x.oninput=y.oninput=c};
-const mark=(k,v)=>{v?seen.add(k):seen.delete(k);try{localStorage.setItem('fds',JSON.stringify([...seen]))}catch(e){}};
-const STEPS=()=>[['Topic 1','les.4','les.1'],['Topic 2','l2.4','l2.1'],['Topic 3','l3.4','l3.1'],['Workbook','ws.1','ws.1'],['Simulation','ws.2','ws.2'],['Lab','lab','ws.3'],['Test','pass','test.1']].map(x=>[x[0],seen.has(x[1]),x[2]]);
-S.test=async r=>{const Q=D.test;world({hide:1});$('#crumb').innerHTML='<b>Module test</b>';ln('ee1','ey','en');if(ph)lay();const g=pic('tr',[...new Set(Q.map(q=>q.i))].map(i=>`<img src="img/${i}.webp" alt="" data-k="${i}">`).join('')),im=[...g.children],sh=k=>im.forEach(x=>x.classList.toggle('on',x.dataset.k===k));sh(Q[0].i);
- let e=add('le',`<h2>Module 1 test</h2><ol class="sl4"><li class="on"><b>10</b><span>questions, one at a time</span></li><li class="on"><b>8</b><span>right answers to pass</span></li></ol><div class="btns"><button class="big" disabled>Start the test</button></div>`),b=e.querySelector('.big');nx.disabled=true;await say('ee1',r);b.disabled=false;b.classList.add('pulse');await new Promise(ok=>b.onclick=()=>r===run&&ok());nxt(e);cap.innerHTML='';let ok=0;const miss=[];
- for(let i=0;i<Q.length;i++){const q=Q[i];sh(q.i);e=add('le',`<em>Question ${i+1} of ${Q.length}</em><i class="pg" style="--p:${(i+1)/Q.length}"></i><h2>${q.q}</h2><div class="op">${q.o.map((t,j)=>`<button data-j="${j}"><i>${'ABC'[j]}</i>${t}</button>`).join('')}</div>`);const bt=[...e.querySelectorAll('.op button')];const j=await new Promise(y=>bt.forEach((b,j)=>b.onclick=()=>r===run&&y(j)));bt.forEach(x=>x.disabled=true);bt[j].classList.add('sel');if(j===q.a)ok++;else miss.push(q.t);await wait(450,r);nxt(e)}
- const p=ok>=8;if(p)mark('pass',1);sh(p?Q[0].i:Q[3].i);const T=[...new Set(miss)].sort();
- e=add('le',`<em>Your score</em><h2 class="sc">${ok} out of ${Q.length}</h2><p class="fb ${p?'good':'bad'}">${p?'Passed. Module 2 is open.':'Not yet. You need 8.'}</p>${p?'':`<p class="sm">Go over these topics, then try again.</p>`}<div class="btns">${p?'':T.map(t=>`<button class="big alt" disabled data-t="${t}">Topic ${t}</button>`).join('')+'<button class="big" disabled>Try again</button>'}</div>`);fitp();
- e.querySelectorAll('.big.alt').forEach(b=>b.onclick=()=>show(['','les.1','l2.1','l3.1'][+b.dataset.t]));const ag=e.querySelector('.big:not(.alt)');if(ag)ag.onclick=()=>show('test.1');await say(p?'ey':'en',r);e.querySelectorAll('.big').forEach(b=>b.disabled=false);if(!p&&!seen.has('pass')){await new Promise(()=>{})}};
-S.gate=async(r,n)=>{ln('g0');if(ph)lay();crumb('Course','Module 1','The gate');hi(1);hi(2);world({lit:[1],only:[1,2],gates:[1]});set('gate');const s=STEPS(),all=s.every(x=>x[1]);
- const e=add('gp',`<h2>${all?'All seven steps are done':'Clear all seven steps to open Module 2'}</h2><div class="gs">${s.map(x=>`<button disabled class="${x[1]?'y':''}"><i>${I.tick}</i>${x[0]}</button>`).join('')}</div><p class="ckl">${all?'Module 2 is open.':'Tap a step that is not ticked to finish it.'}</p>`),bt=[...e.querySelectorAll('.gs button')];nx.disabled=true;await say('g0',r);bt.forEach((b,i)=>{b.disabled=false;b.onclick=()=>show(s[i][2])});const f=bt.find((b,i)=>!s[i][1]);if(f)f.classList.add('pulse');if(all){open(1);isl[2].classList.remove('off');await wait(900,r)}else await new Promise(()=>{})};
-/* keys */
+function chart(runs,mx){const w=ph?(ls?VW*.5:VW-36):540,h=ph?140:210,L=42,B=28,T=16,R=12,my=500,X=v=>L+(w-L-R)*v/mx,Y=v=>T+(h-T-B)*(1-v/my);
+ let s=`<svg class="ch" viewBox="0 0 ${w} ${h}" role="img" aria-label="Drying curve, tray mass against time">`;
+ [0,250,500].forEach(v=>s+=`<path d="M${L} ${Y(v)}H${w-R}" stroke="#e3e9e4"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" fill="#55625c" font-size="12">${v}</text>`);
+ s+=`<path d="M${L} ${Y(TGT)}H${w-R}" stroke="#8f5200" stroke-dasharray="6 4"/><text x="${L+6}" y="${Y(TGT)-4}" fill="#8f5200" font-size="12">Target ${TGT} g</text>`;
+ runs.forEach(rn=>{const p=rn.p.map(([a,b])=>X(a).toFixed(1)+' '+Y(b).toFixed(1));s+=`<path d="M${p.join('L')}" fill="none" stroke="${rn.c}" stroke-width="3"/>`});
+ return s+'</svg>'}
+function bench(kind){
+ const e=pic('bench','');
+ e.innerHTML=`<div class="labscene" data-kind="${kind}">
+  <svg viewBox="0 0 600 568" role="img" aria-label="Virtual drying bench">
+   <rect width="600" height="568" fill="#e7eee8"/>
+   <rect x="0" y="390" width="600" height="178" fill="#d5c2a4"/>
+   <g class="dryer"><rect x="330" y="70" width="230" height="250" rx="16" fill="#f7f4ee" stroke="#14503f" stroke-width="4"/><rect class="door" x="348" y="92" width="194" height="170" rx="8" fill="#d7ebe3"/><circle class="dial" cx="445" cy="292" r="16" fill="#f2a51f"/><text x="445" y="150" text-anchor="middle" font-size="22" fill="#14503f" class="dtemp">60 °C</text><g class="fan" opacity=".85"><path d="M430 188c18-16 36 8 18 22-22 8-36-12-18-22z" fill="#14503f"/></g></g>
+   <g class="scale"><rect x="36" y="300" width="250" height="150" rx="14" fill="#f4f6f4" stroke="#9fb3a8"/><ellipse cx="161" cy="318" rx="78" ry="16" fill="#cfd8d2"/><rect x="78" y="392" width="166" height="36" rx="6" fill="#10201a"/><text class="lcd" x="161" y="417" text-anchor="middle" fill="#d7ffe8" font-size="22">0.00 g</text></g>
+   <g class="trayg"><rect x="70" y="150" width="220" height="120" rx="8" fill="#c5d0c8"/><g class="slices"></g></g>
+   <g class="steam" opacity="0"><path d="M150 140c0-18 16-18 16-36" stroke="#fff" stroke-width="4" fill="none"/><path d="M190 140c0-18 16-18 16-36" stroke="#fff" stroke-width="4" fill="none"/></g>
+  </svg>
+  <p class="live" aria-live="polite"></p>
+ </div>`;
+ const root=e.querySelector('.labscene'),slices=root.querySelector('.slices');
+ const drawSlices=(n,wet)=>{slices.innerHTML='';for(let i=0;i<n;i++){const x=86+(i%5)*38,y=168+Math.floor(i/5)*36;slices.insertAdjacentHTML('beforeend',`<ellipse cx="${x}" cy="${y}" rx="16" ry="12" fill="${wet?'#f0d27a':'#c9842a'}"/>`)}};
+ drawSlices(10,1);
+ return {root,setMass(t){root.querySelector('.lcd').textContent=t},setTemp(t){root.querySelector('.dtemp').textContent=t+' °C'},steam(on){root.querySelector('.steam').style.opacity=on?1:0},dryLook(f){drawSlices(10,f)},say(t){root.querySelector('.live').textContent=t}}
+}
+S.cover=async r=>{world({hide:1});const tr=mk('film in',`<video src="img/film.mp4?v=${VV}" poster="img/film.webp" muted loop playsinline autoplay preload="auto" aria-label="Banana slices drying on a tray in the sun"><track kind="captions" src="img/film.vtt" srclang="en" label="English" default></video><i class="pl">Fruit drying in the sun</i>`);ui.append(tr);const v=tr.querySelector('video');v.muted=true;v.play&&v.play().catch(()=>{});if(ph){const f=()=>{const[x,y,w,h]=PL();box4(tr,x,y,w,h)};f();after.push(f)}
+ const e=add('cov',`<small>${D.course.tag}</small><h1>Fruit Drying &amp; Dehydration</h1><p>${D.course.length}</p><label class="moist">Water left in the slice <input id="mw" type="range" min="15" max="85" value="75" aria-valuetext="75 percent water"></label><p class="keep" id="keep">Fresh fruit: 75% water. It will not keep.</p><div class="cb"><button class="big pulse">Open the course map</button><button class="big alt">Read the course guide</button></div>`);
+ const rng=e.querySelector('#mw'),keep=e.querySelector('#keep');
+ const paint=()=>{const w=+rng.value;rng.setAttribute('aria-valuetext',w+' percent water');keep.textContent=w>40?`Still ${w}% water. Mould can grow, so the fruit will not keep.`:`${w}% water. Most of the free water is gone, so the fruit can keep.`;};
+ rng.oninput=paint;paint();
+ e.querySelectorAll('button')[0].onclick=()=>show('map');e.querySelector('button.alt').onclick=guide};
+S.about=async r=>{crumb('About the course');world({hide:1});close('11');
+ const e=add('le',`<em>About the course</em><h2>Take the water out, and fruit keeps</h2><p class="sm">Drag the water drops out of the slice. Fresh fruit is mostly water. Drying removes that water so mould cannot grow.</p><div class="drops" id="drops">${'<button class="drop" aria-label="Water drop">●</button>'.repeat(8)}</div><p class="fb" id="df">8 drops still in the slice.</p>`);
+ let left=8;e.querySelectorAll('.drop').forEach(b=>b.onclick=()=>{if(b.disabled)return;b.disabled=true;b.classList.add('gone');left--;e.querySelector('#df').textContent=left?`${left} drops still in the slice.`:'The slice is dry enough to keep.';fitp()});
+ await say('a1',r)};
+S.goals=async r=>{crumb('What you will be able to do');world({hide:1});
+ const e=add('le',`<em>Learning objectives</em><h2>Five things you will be able to do</h2><div class="goals">${M.map((m,i)=>`<button class="goal" data-i="${i}"><b>${i+1}</b><span>${m.can}</span></button>`).join('')}</div><p class="fb" id="gf">Tap an objective to see what it means.</p>`);
+ e.querySelectorAll('.goal').forEach(b=>b.onclick=()=>{const m=M[+b.dataset.i];e.querySelector('#gf').textContent=m.obj+'. '+m.learn;b.classList.add('ok')});
+ await say('o0',r)};
+S.path=async r=>{show('map')};
+S.map=async r=>{crumb('Course map');world({hide:1});close(null);
+ const pct=Math.round((['t1','t2','t3','wb','sim','lab','test'].filter(k=>prog[k]).length/7)*100);
+ const topic=(n,name,go)=>{const open=topicOpen(n),done=prog['t'+n];return `<button class="maprow ${open?'':'lock'}" data-go="${go}" ${open?'':'disabled'}><b>1.${n}</b><span>${name}<small>${done?'Finished':open?'Open':'Locked'}</small></span>${open?'':I.lock}</button>`};
+ const assess=(label,go,need,done)=>`<button class="maprow ${need?'':'lock'}" data-go="${go}" ${need?'':'disabled'}><span>${label}<small>${done?'Finished':need?'Open':'Locked'}</small></span>${need?'':I.lock}</button>`;
+ const e=add('mapv le',`<em>Module 1 · Fundamentals of Fruit Dehydration</em><h2>Course map</h2>
+ <p class="intro">This course shows how to dry fruit so it keeps. Module 1 has three topics, a mango tray simulation, a fruit lab and a module test. Topics open in order.</p>
+ <div class="prog" role="img" aria-label="Module progress ${pct} percent"><i style="width:${pct}%"></i></div><p class="sm">${pct}% of Module 1 finished.</p>
+ <h3>Learning objectives</h3><ul class="obj"><li>Calculate moisture content and use a drying curve to decide when a batch is ready.</li><li>Predict which fruit will dry faster, and say why.</li><li>Choose the heat, air and slice size for a tray.</li></ul>
+ <h3>Topics</h3>${topic(1,M[0].topics[0].name,'topic.1.1')}${topic(2,M[0].topics[1].name,'topic.1.2')}${topic(3,M[0].topics[2].name,'topic.1.3')}
+ <h3>Assessments and practice</h3>${assess('Workbook','ws.1',afterTopics(),prog.wb)}${assess('Mango tray simulation','ws.2',afterTopics(),prog.sim)}${assess('Fruit lab','ws.3',afterTopics(),prog.lab)}${assess('Module test','test.1',afterTopics(),prog.test)}
+ <h3>Resources</h3><div class="btns"><button class="big alt" id="gd">Course guide</button><a class="big alt pdf" href="Module_1_Workbook.pdf" target="_blank" rel="noopener">Workbook PDF</a><a class="big alt pdf" href="Topic_1_Lab_Sheet.html" target="_blank" rel="noopener">Lab sheet</a></div>
+ <p class="note">Reviewer bypass: add <code>?review=1</code> to the course address to open every topic. Learners do not use this.</p>
+ <p class="note">For review: a subject expert has not checked the water-activity estimate, the slice-thickness timing, or the typical fruit figures.</p>
+ <p class="note">Photos: Pexels. Farm photo: InOldNews, Jessica Callender, CC BY 2.0.</p>`);
+ e.querySelector('#gd').onclick=guide;
+ e.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+ if(REVIEW){const msg='Reviewer mode is on. Every topic is open.';cap.innerHTML=`<span>${msg}</span>`;capn=msg.length;if(ph)lay()}};
+S.locked=async r=>{crumb('Locked');world({hide:1});
+ add('lockv le',`<em>Locked</em><h2>This step is not open yet</h2><p class="sm">${lockWhy||'Finish the step before this one.'}</p><div class="btns"><button class="big" id="tomap">Open the course map</button></div>`);
+ $('#tomap')&&($('#tomap').onclick=()=>show('map'));
+ nx.disabled=true};
+S.mod=async(r,n)=>{if(n!==1){lockWhy='This module is not open yet. Finish Module 1 first.';return S.locked(r)}
+ crumb('Course','Module 1');world({hide:1});close('11');
+ const e=add('le',`<em>Module 1</em><h2>${M[0].name}</h2><p class="sm">${M[0].learn}</p><div class="goals">${M[0].topics.map((t,i)=>`<button class="goal" data-go="${i===0?'topic.1.1':i===1?'topic.1.2':'topic.1.3'}" ${topicOpen(i+1)?'':'disabled'}><b>${i+1}</b><span>${t.name}<small>${prog['t'+(i+1)]?'Finished':topicOpen(i+1)?'Open':'Locked'}</small></span></button>`).join('')}</div>`);
+ e.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));await say('m1',r)};
+S.topic=async(r,n,t)=>{const q=M[0].topics[t-1];crumb('Module 1',`Topic ${t}`);world({hide:1});close('1'+t);
+ const e=add('le',`<em>${q.name}</em><h2>${q.q}</h2><p class="can"><span>You will be able to</span>${q.out}</p><p class="sm">Tap the question, then start the topic. You will watch, practise and show what you know.</p><div class="btns"><button class="big" id="st">Start Topic ${t}</button></div>`);
+ e.querySelector('#st').onclick=()=>show(t===1?'les.1':t===2?'l2.1':'l3.1');
+ e.querySelector('h2').onclick=()=>{e.querySelector('.sm').textContent=q.do};};
+S.steps=async r=>{crumb('Module 1','All steps');world({hide:1});
+ const rows=[['Topics',prog.t1&&prog.t2&&prog.t3],['Workbook',prog.wb],['Simulation',prog.sim],['Lab',prog.lab],['Test',prog.test]];
+ add('le',`<h2>Module 1 steps</h2><ol class="sl4">${rows.map((x,i)=>`<li class="${x[1]?'on':''}"><b>${i+1}</b><span>${x[0]} · ${x[1]?'done':'to do'}</span></li>`).join('')}</ol>`)};
+S.task=async r=>{crumb('Final assignment');add('le','<h2>Final assignment</h2><p>This opens after later modules. Module 1 is the work in this review.</p>')};
+S.end=async r=>{show('map')};
+S.gate=async r=>{crumb('The gate');const all=prog.t1&&prog.t2&&prog.t3&&prog.wb&&prog.sim&&prog.lab&&prog.test;
+ add('le',`<h2>${all?'Module 1 is complete':'Finish every Module 1 step'}</h2><p class="sm">${all?'You passed the topics, the lab and the test.':'The gate opens when the three topics, workbook, simulation, lab and test are done.'}</p><div class="btns"><button class="big" id="tomap">Course map</button></div>`);
+ $('#tomap').onclick=()=>show('map');if(all)mark('gate')};
+async function playFilm(r,vn,K,id){
+ capn=70;if(ph)lay();
+ const w=mk('vd in',`<video id="lv" src="img/${vn}.mp4?v=${VV}" poster="img/${vn}.webp" playsinline preload="auto"><track kind="captions" src="img/${vn}.vtt" srclang="en" label="English"></video><button class="pb pulse" aria-label="Play the video"><svg viewBox="0 0 24 24"><path d="M8 5.500v13l10.500-6.500z"/></svg></button><i class="vb0"><b></b></i>`);ui.append(w);
+ const f=()=>ph?ls?box4(w,0,Math.max(0,(VH-VW*.42*.5625)/2),VW*.42,VW*.42*.5625):box4(w,0,64,VW,VW*.5625):box4(w,0,64,1010,568);f();after.push(f);
+ const e=mk('sg in',K.st.map((x,i)=>`<button type="button" data-s="${i+1}"><b>${i+1}</b><span>${x[0]}</span></button>`).join(''));e.style.setProperty('--n',K.st.length);ui.append(e);
+ const v=w.querySelector('video'),b=w.querySelector('.pb'),bar=w.querySelector('.vb0 b');v.muted=!snd;
+ cap.innerHTML='<span>Tap play and watch. Tap a step to jump to that part of the film.</span>';
+ let lc=-1;const tick=()=>{const t=v.currentTime,d=v.duration||K.dur;bar.style.width=Math.min(100,t/d*100)+'%';let k=0;K.vt.forEach((x,i)=>{if(t>=x[0]-.05)k=i});if(k!==lc){lc=k;cap.innerHTML=`<span>${K.vt[k][1]}</span>`;const s=K.vt[k][2];[...e.children].forEach((x,i)=>{x.classList.toggle('on',s===9||i+1<=s);x.classList.toggle('now',i+1===s)})}};
+ v.ontimeupdate=tick;const pl=()=>{if(v.ended)v.currentTime=0;v.play().catch(()=>{})};
+ b.onclick=ev=>{ev.stopPropagation();pl()};v.onclick=()=>v.paused?pl():v.pause();v.onplay=()=>{w.classList.add('go');b.classList.remove('pulse')};v.onpause=()=>w.classList.remove('go');
+ [...e.children].forEach(btn=>btn.onclick=()=>{const step=+btn.dataset.s;const hit=K.vt.find(x=>x[2]===step);if(hit){v.currentTime=hit[0];pl()}});
+ await new Promise((ok,no)=>{v.onended=()=>{r===run?ok():no('x')};v.onerror=()=>{r===run?ok():no('x')}})}
+const LN=['Watch','Measure','Simulate','Apply','Lab','Done'];
+const lcr=(n,tp,L)=>{$('#crumb').innerHTML=`<b>Topic ${tp}: ${L[n-1]||''}</b>`};
+S.les=async(r,n)=>{world({hide:1});lcr(n,1,LN);await[, 
+ async r=>{await playFilm(r,'t1',D.les,'les.1')},
+ measureLab, drySim, applyQs, homePrep, done1][n](r)};
+async function measureLab(r){
+ const g=bench('measure');g.setMass('0.00 g');
+ const e=add('le',`<em>Lab · moisture</em><h2>Weigh, dry, calculate</h2><p class="sm">Do each step on the bench. The balance shows a live reading.</p><div class="rds"><div><span>Dish</span><b id="r0">?</b></div><div><span>Dish + fresh</span><b id="r1">?</b></div><div><span>Dish + dry</span><b id="r2">?</b></div></div><div class="btns"><button class="big" id="b1">Place the dish</button></div><p class="fb" id="fb"></p>`);
+ const fb=e.querySelector('#fb');
+ const step=(btn,fn)=>new Promise(ok=>{btn.onclick=()=>{fn();ok()}});
+ await say('w1',r);
+ await step(e.querySelector('#b1'),()=>{g.setMass('20.00 g');e.querySelector('#r0').textContent='20.00 g';fb.textContent='Empty dish: 20.00 g.'});
+ e.querySelector('.btns').innerHTML='<button class="big" id="b2">Add the banana</button>';
+ await say('w2',r);await step(e.querySelector('#b2'),()=>{g.setMass('30.00 g');g.dryLook(1);e.querySelector('#r1').textContent='30.00 g';fb.textContent='Dish and fresh banana: 30.00 g. Fresh fruit = 10.00 g.'});
+ e.querySelector('.btns').innerHTML='<button class="big" id="b3">Dry in the oven</button>';
+ await say('w3',r);await step(e.querySelector('#b3'),()=>{g.setTemp(105);g.steam(1);g.setMass('22.90 g');g.dryLook(0);e.querySelector('#r2').textContent='22.90 g';fb.textContent='After drying to constant mass: 22.90 g.'});
+ e.insertAdjacentHTML('beforeend',`<label class="nu">Moisture, wet basis (%)<input id="nu" inputmode="decimal"></label><button class="big" id="ck">Check</button>`);
+ await say('w4',r);
+ await new Promise(ok=>{e.querySelector('#ck').onclick=()=>{const v=calc(e.querySelector('#nu').value);if(Math.abs(v-71)<=0.6){fb.className='fb good';fb.textContent='71%. Water was 7.10 g and fresh fruit was 10.00 g. A typical banana is about 75% water; this sample measured 71%.';ok()}else{fb.className='fb bad';fb.textContent='Hint: water = 30.00 − 22.90. Fresh fruit = 30.00 − 20.00.'}}});
+ mark('measure');nx.disabled=false}
+async function drySim(r){
+ const g=bench('dry');let mm=6,temp=60,h=0,pts=[[0,500]];
+ const e=add('le',`<em>Simulation</em><h2>Set the dryer and weigh the tray</h2>
+  <label class="moist">Slice thickness <input id="mm" type="range" min="4" max="8" step="2" value="6"> <b id="mmv">6 mm</b></label>
+  <label class="moist">Air temperature <input id="tp" type="range" min="50" max="70" step="10" value="60"> <b id="tpv">60 °C</b></label>
+  <div class="cb0" id="ch"></div>
+  <div class="rds"><div><span>Time</span><b id="hh">0 h</b></div><div><span>Mass</span><b id="ms">500 g</b></div><div><span>Water activity</span><b id="aw">0.98</b></div></div>
+  <div class="btns"><button class="big" id="go">Dry 1 hour</button><button class="big alt" id="stop">Stop and check</button></div><p class="fb" id="fb"></p>
+  <p class="nt">Tray starts at 500 g of this banana sample. Target 174 g, where X = 0.20. The model follows published banana drying curves.</p>`);
+ const sync=()=>{mm=+e.querySelector('#mm').value;temp=+e.querySelector('#tp').value;e.querySelector('#mmv').textContent=mm+' mm';e.querySelector('#tpv').textContent=temp+' °C';g.setTemp(temp)};
+ e.querySelector('#mm').oninput=sync;e.querySelector('#tp').oninput=sync;sync();
+ const draw=()=>{const x=Xat(temp,mm,h),m=Math.round(SOL*(1+x));e.querySelector('#hh').textContent=h+' h';e.querySelector('#ms').textContent=m+' g';e.querySelector('#aw').textContent=aw(x).toFixed(2);e.querySelector('#ch').innerHTML=chart([{p:pts,c:'#14503f'}],Math.max(12,h));g.setMass(m+' g');g.dryLook(Math.max(0,1-h/12));g.steam(h>0&&h<12)};
+ draw();
+ await say('x1',r);
+ await new Promise(ok=>{e.querySelector('#go').onclick=()=>{if(h>=24)return;h++;const x=Xat(temp,mm,h);pts.push([h,Math.round(SOL*(1+x))]);draw()};
+  e.querySelector('#stop').onclick=()=>{const x=Xat(temp,mm,h),fb=e.querySelector('#fb');if(!h){fb.textContent='Dry the tray first.';return}
+   if(x>0.236){fb.className='fb bad';fb.textContent=`Still too wet. Water activity is about ${aw(x).toFixed(2)}. Mould can grow above about 0.65.`;return}
+   if(temp>=70){fb.className='fb bad';fb.textContent='The outside dried too fast and went hard, while the inside stayed wet. Lower the heat and dry again.';h=0;pts=[[0,500]];draw();return}
+   fb.className='fb good';fb.textContent=`Stopped at ${Math.round(SOL*(1+x))} g. Water activity about ${aw(x).toFixed(2)}.`;mark('sim1');nx.disabled=false;ok()}})}
+async function applyQs(r){pic('tr','<img src="img/pine.webp" alt="Pineapple, whole and sliced" class="on">');
+ for(let i=0;i<D.les.q.length;i++){const e=await ask(r,D.les.q[i],`Question ${i+1} of ${D.les.q.length}`);e.remove()}
+ nx.disabled=false}
+async function homePrep(r){await fruitLab(r,'topic')}
+async function done1(r){mark('t1');add('le',`<h2>Topic 1 done</h2><p class="big1">You measured moisture, dried a tray and decided when to stop.</p><p class="badge">Badge: Moisture reader</p>`);await say('z4',r)}
+S.l2=async(r,n)=>{world({hide:1});lcr(n,2,['Watch','Compare','Order','Show','Done']);
+ if(n===1)return playFilm(r,'t2',D.l2,'l2.1');
+ if(n===2)return compareFruit(r);
+ if(n===3)return orderFruit(r,D.l2.f.map(x=>x[1]),['Banana','Mango','Pineapple'],'Tap from fast to slow. Banana has the least water of these three.');
+ if(n===4)return show2(r);
+ mark('t2');add('le','<h2>Topic 2 done</h2><p class="big1">Less water, and no skin, dries first.</p><p class="badge">Badge: Fruit comparer</p>');await say('z2',r)};
+async function compareFruit(r){
+ const fruits=[['Banana','75% water','about 12% sugar','Peeled'],['Mango','83% water','about 14% sugar','Skin on in this test'],['Pineapple','86% water','about 10% sugar','Peeled']];
+ const e=add('le',`<em>Compare</em><h2>Open each fruit</h2><p class="sm">Tap a fruit to read its water, sugar and skin. Typical figures, for peeled fruit unless the card says otherwise.</p><div class="goals">${fruits.map((f,i)=>`<button class="goal" data-i="${i}"><b>${i+1}</b><span>${f[0]}</span></button>`).join('')}</div><p class="fb" id="fb">Topic 1 used a measured banana sample at 71% water. These cards use typical figures: banana about 75%.</p>`);
+ pic('g4 g3',fruits.map(f=>`<div class="fruitcard"><b>${f[0]}</b></div>`).join(''));
+ e.querySelectorAll('.goal').forEach(b=>b.onclick=()=>{const f=fruits[+b.dataset.i];e.querySelector('#fb').textContent=`${f[0]}: ${f[1]}, ${f[2]}, ${f[3]}.`;b.classList.add('ok')});
+ await say('mm1',r);
+ const q=D.l2.p[0];
+ await ask(r,{q:q.q,o:D.l2.f.map(x=>x[1]),k:q.k,y:'Banana has the least water of the three.',h:'Look at the water figures.'},'Check');nx.disabled=false}
+async function orderFruit(r,names,order,hint){
+ pic('tr','<img src="img/tt0.webp" alt="Three fruits drying on trays" class="on">');
+ const e=add('le',`<h2>Which dries first?</h2><p class="sm">${hint}</p><div class="op">${shuffle(names).map((t,j)=>`<button data-n="${t}"><i>${j+1}</i>${t}</button>`).join('')}</div><p class="fb" id="fb"></p>`);
+ let k=0;await new Promise(ok=>e.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.disabled)return;if(b.dataset.n===order[k]){b.disabled=true;b.classList.add('ok');k++;if(k===order.length)ok()}else{e.querySelector('#fb').className='fb bad';e.querySelector('#fb').textContent='Not yet. Start with the fruit that has the least water, or the one with no skin.'}}));
+ e.querySelector('#fb').className='fb good';e.querySelector('#fb').textContent=order.join(', then ')+'.';nx.disabled=false}
+async function show2(r){await orderFruit(r,D.l2.n.map(x=>x[1]),['Plantain','Papaya','Guava'],'Plantain slices have the least water. Papaya slices are next. Whole guava keeps its skin.');
+ for(let i=0;i<D.l2.q.length;i++){const e=await ask(r,D.l2.q[i],`Question ${i+1}`);e.remove()}nx.disabled=false}
+S.l3=async(r,n)=>{world({hide:1});lcr(n,3,['Watch','Find the fault','Fix the tray','Show','Done']);
+ if(n===1)return playFilm(r,'t3',D.l3,'l3.1');
+ if(n===2)return faults(r);
+ if(n===3)return fixTray(r);
+ if(n===4){for(let i=0;i<D.l3.q.length;i++){const e=await ask(r,D.l3.q[i],`Question ${i+1}`);e.remove()}nx.disabled=false;return}
+ mark('t3');add('le','<h2>Topic 3 done</h2><p class="big1">Warm air, moving air, thin even slices.</p><p class="badge">Badge: Tray setter</p>');await say('z3',r)};
+async function faults(r){
+ for(let i=0;i<D.l3.p.length;i++){const p=D.l3.p[i];pic('tr',`<img src="img/${p.i}.webp" alt="A slow drying tray" class="on">`);
+  const e=await ask(r,{q:'Why is this tray slow?',o:D.l3.o,k:p.k,y:p.y,h:'Read the heat, the air and the slice size.'},`Tray ${i+1} of 3`);e.remove()}nx.disabled=false}
+async function fixTray(r){
+ const g=bench('fix');let heat=40,air='covered',mm=15,hours=28;
+ const e=add('le',`<h2>Fix the slow tray</h2><p class="sm">Change the controls. The tray and the time update at once. Goal: dry in 10 hours or less, without a hard crust.</p>
+ <label class="moist">Heat <input id="ht" type="range" min="40" max="80" step="1" value="40"> <b id="hv">40 °C</b></label>
+ <label class="moist">Air moving <input id="ar" type="range" min="0" max="1" step="1" value="0"> <b id="av">Covered</b></label>
+ <label class="moist">Slice size <input id="sz" type="range" min="5" max="15" step="1" value="15"> <b id="sv">15 mm</b></label>
+ <p class="fb" id="fb">Too cool, covered, and thick. About 28 hours.</p>
+ <div class="btns"><button class="big" id="dry">Dry this tray</button></div>`);
+ const model=()=>{heat=+e.querySelector('#ht').value;air=+e.querySelector('#ar').value?'moving':'covered';mm=+e.querySelector('#sz').value;
+  e.querySelector('#hv').textContent=heat+' °C';e.querySelector('#av').textContent=air==='moving'?'Moving':'Covered';e.querySelector('#sv').textContent=mm+' mm';
+  let t=8;if(heat<50)t*=1.8;else if(heat>68)t*=0.7;if(air!=='moving')t*=2;t*=mm/5;hours=Math.round(t);g.setTemp(heat);g.steam(air==='moving');
+  e.querySelector('#fb').textContent=heat>68?'Too hot. The outside will go hard and trap water.':`${hours} hours with these settings.`};
+ e.querySelectorAll('input').forEach(i=>i.oninput=model);model();
+ await say('tt1',r);
+ await new Promise(ok=>{e.querySelector('#dry').onclick=()=>{const fb=e.querySelector('#fb');if(heat>68){fb.className='fb bad';fb.textContent='Too hot: hard outside, wet inside. Lower the heat.';return}if(hours<=10&&air==='moving'&&mm<=6&&heat>=55&&heat<=65){fb.className='fb good';fb.textContent=`${hours} hours. Warm heat, moving air and thin slices.`;nx.disabled=false;ok()}else{fb.className='fb bad';fb.textContent=`Still ${hours} hours. Change one thing and watch the time.`}}})}
+S.ws=async(r,n)=>{world({hide:1});crumb(['','Workbook','Simulation','Lab'][n]);await[,workbook,mangoLab,fruitLab][n](r)};
+async function workbook(r){
+ const e=add('le',`<h2>Your Module 1 workbook</h2><p class="sm">Write one note, then open the workbook. The note stays on this device.</p><label class="nu">What makes drying fast?<textarea id="note" rows="3"></textarea></label><div class="btns"><button class="big" id="sv">Save note</button><a class="big alt pdf" href="Module_1_Workbook.pdf" target="_blank" rel="noopener">Open workbook PDF</a></div><p class="fb" id="fb"></p>`);
+ try{e.querySelector('#note').value=localStorage.getItem('fd-note')||''}catch(err){}
+ e.querySelector('#sv').onclick=()=>{try{localStorage.setItem('fd-note',e.querySelector('#note').value)}catch(err){}e.querySelector('#fb').textContent='Note saved.';if(e.querySelector('#note').value.trim())mark('wb')};
+ e.querySelector('a.pdf').onclick=()=>mark('wb');
+ await say('pd1',r)}
+async function mangoLab(r){
+ const g=bench('mango');let peel=false,mm=8,air=0,temp=50,h=0,mass=500,wet=0.83;
+ const e=add('le',`<em>Mango tray</em><h2>Prepare and dry the mango</h2>
+ <div class="btns"><button class="big alt" id="peel">Peel and slice</button></div>
+ <label class="moist">Slice thickness <input id="mm" type="range" min="4" max="15" value="8"> <b id="mmv">8 mm</b></label>
+ <label class="moist">Moving air <input id="ar" type="range" min="0" max="1" value="0"> <b id="av">Still</b></label>
+ <label class="moist">Heat <input id="tp" type="range" min="40" max="80" value="50"> <b id="tv">50 °C</b></label>
+ <div class="rds"><div><span>Mass</span><b id="ms">500 g</b></div><div><span>Water</span><b id="wt">83%</b></div><div><span>Hours</span><b id="hh">0</b></div></div>
+ <div class="btns"><button class="big" id="go">Dry 1 hour</button><button class="big alt" id="stop">Take it out</button></div><p class="fb" id="fb">Peel the mango first. Skin keeps the water in.</p>`);
+ const sync=()=>{mm=+e.querySelector('#mm').value;air=+e.querySelector('#ar').value;temp=+e.querySelector('#tp').value;e.querySelector('#mmv').textContent=mm+' mm';e.querySelector('#av').textContent=air?'Moving':'Still';e.querySelector('#tv').textContent=temp+' °C';g.setTemp(temp)};
+ e.querySelectorAll('input').forEach(i=>i.oninput=sync);sync();
+ e.querySelector('#peel').onclick=()=>{peel=true;e.querySelector('#fb').textContent='Peeled and sliced. Now set air and heat, then dry.'};
+ const rate=()=>{let k=0.28;if(!peel)k*=0.25;if(!air)k*=0.45;if(temp<50)k*=0.6;if(temp>70)k*=1.15;k*=6/mm;return k};
+ await new Promise(ok=>{e.querySelector('#go').onclick=()=>{if(!peel){e.querySelector('#fb').textContent='Peel and slice before drying.';return}h++;wet=0.17+(wet-0.17)*Math.exp(-rate());mass=Math.round(500*(0.17/(1-wet)));e.querySelector('#ms').textContent=mass+' g';e.querySelector('#wt').textContent=Math.round(wet*100)+'%';e.querySelector('#hh').textContent=h;g.setMass(mass+' g');g.steam(1);g.dryLook(wet>0.3);
+   if(temp>72)e.querySelector('#fb').textContent='The surface is drying too fast. A hard crust can trap water inside.';
+   else e.querySelector('#fb').textContent=`Hour ${h}: ${mass} g, ${Math.round(wet*100)}% water.`};
+  e.querySelector('#stop').onclick=()=>{const fb=e.querySelector('#fb');if(wet>0.22){fb.className='fb bad';fb.textContent='Still too wet to store. Keep drying.';return}if(temp>72){fb.className='fb bad';fb.textContent='Case hardening: hard outside, wetter inside. Lower the heat and dry a fresh tray.';h=0;wet=0.83;mass=500;return}fb.className='fb good';fb.textContent=`Mango stopped at ${mass} g and ${Math.round(wet*100)}% water.`;mark('sim');nx.disabled=false;ok()}})}
+async function fruitLab(r){
+ const g=bench('home');const rec={washed:0,mm:6,fresh:0,dry:0,hours:0,temp:60,notes:[]};
+ const e=add('le',`<em>Fruit lab</em><h2>Dry a tray yourself</h2><p class="sm">Wash, slice, weigh, dry and weigh again. The report uses your readings.</p>
+ <div class="btns"><button class="big" id="wash">Wash hands and fruit</button></div>
+ <label class="moist">Slice thickness <input id="mm" type="range" min="3" max="15" value="6"> <b id="mmv">6 mm</b></label>
+ <label class="moist">Dryer heat <input id="tp" type="range" min="40" max="80" value="60"> <b id="tv">60 °C</b></label>
+ <div class="rds"><div><span>Fresh</span><b id="fr">?</b></div><div><span>Now</span><b id="nw">?</b></div><div><span>Yield</span><b id="yd">?</b></div></div>
+ <div class="btns"><button class="big" id="weigh">Weigh the fresh tray</button><button class="big alt" id="dry">Dry 1 hour</button><button class="big alt" id="again">Weigh again</button></div>
+ <label class="nu">Your yield (%)<input id="yin" inputmode="decimal"></label><button class="big" id="chk">Check yield</button>
+ <p class="fb" id="fb">Start by washing.</p><div class="btns"><button class="big alt" id="dl" disabled>Download lab report</button><button class="big alt" id="labsheet">Open the home lab sheet</button></div>`);
+ e.querySelector('#mm').oninput=()=>{rec.mm=+e.querySelector('#mm').value;e.querySelector('#mmv').textContent=rec.mm+' mm'};
+ e.querySelector('#tp').oninput=()=>{rec.temp=+e.querySelector('#tp').value;e.querySelector('#tv').textContent=rec.temp+' °C';g.setTemp(rec.temp)};
+ e.querySelector('#wash').onclick=()=>{rec.washed=1;e.querySelector('#fb').textContent='Washed. Set the slice thickness, then weigh.'};
+ e.querySelector('#weigh').onclick=()=>{if(!rec.washed){e.querySelector('#fb').textContent='Wash first.';return}rec.fresh=500;e.querySelector('#fr').textContent='500 g';e.querySelector('#nw').textContent='500 g';g.setMass('500 g');e.querySelector('#fb').textContent='Fresh tray: 500 g.'};
+ e.querySelector('#dry').onclick=()=>{if(!rec.fresh){e.querySelector('#fb').textContent='Weigh the fresh tray first.';return}rec.hours++;const x=Xat(Math.min(70,Math.max(50,rec.temp)),rec.mm<=4?4:rec.mm>=8?8:6,rec.hours);rec.now=Math.round(SOL*(1+x));if(rec.temp>=75)rec.case=1;e.querySelector('#nw').textContent=rec.now+' g';g.setMass(rec.now+' g');g.steam(1);g.dryLook(rec.hours<8);e.querySelector('#fb').textContent=rec.case?'Too hot. The slices are hard outside.':`After ${rec.hours} h the tray is ${rec.now} g.`};
+ e.querySelector('#again').onclick=()=>{if(!rec.now){e.querySelector('#fb').textContent='Dry for at least one hour, then weigh.';return}rec.dry=rec.now;const y=rec.dry/rec.fresh*100;e.querySelector('#yd').textContent=y.toFixed(1)+'%';e.querySelector('#fb').textContent=`Weighed again: ${rec.dry} g. Yield = dried mass ÷ fresh mass × 100.`};
+ e.querySelector('#chk').onclick=()=>{if(!rec.dry){e.querySelector('#fb').textContent='Weigh the dried tray first.';return}const y=rec.dry/rec.fresh*100;const v=calc(e.querySelector('#yin').value);const fb=e.querySelector('#fb');
+  if(Math.abs(v-y)>0.6){fb.className='fb bad';fb.textContent='Check the yield: dried mass ÷ fresh mass × 100.';return}
+  if(rec.case){fb.className='fb bad';fb.textContent='Yield is right, but the high heat case-hardened the fruit. Dry a new tray near 60 °C.';return}
+  if(rec.dry>TGT+8){fb.className='fb bad';fb.textContent='The tray is still heavy. Dry longer, then weigh again.';return}
+  fb.className='fb good';fb.textContent=`Yield ${y.toFixed(1)}%. Record saved.`;mark('lab');nx.disabled=false;e.querySelector('#dl').disabled=false};
+ e.querySelector('#dl').onclick=()=>{const y=rec.dry&&rec.fresh?(rec.dry/rec.fresh*100).toFixed(1):'?';const text=`Fruit drying lab report\nFresh mass: ${rec.fresh} g\nDried mass: ${rec.dry} g\nYield: ${y}%\nSlices: ${rec.mm} mm\nHeat: ${rec.temp} C\nHours: ${rec.hours}\n`;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download='fruit-drying-lab-report.txt';a.click()};
+ e.querySelector('#labsheet').onclick=()=>sheet('Topic_1_Lab_Sheet.html','Topic 1 lab sheet');
+ await say('b2',r)}
+S.test=async r=>{world({hide:1});crumb('Module test');
+ let e=add('le',`<h2>Module 1 test</h2><p>Ten questions. You need eight right. Choose one answer for each question. The test does not show which answers are right until the end, and it does not name the right option.</p><div class="btns"><button class="big" id="st">Start the test</button></div>`);
+ await new Promise(ok=>e.querySelector('#st').onclick=ok);e.remove();
+ let score=0;
+ for(let i=0;i<D.test.length;i++){const q=D.test[i];const opts=shuffle(q.o);
+  e=add('le',`<em>Question ${i+1} of 10</em><h2>${q.q}</h2><div class="op">${opts.map((t,j)=>`<button data-j="${j}"><i>${'ABC'[j]}</i>${t}</button>`).join('')}</div>`);
+  const j=await new Promise(ok=>e.querySelectorAll('button').forEach(b=>b.onclick=()=>ok(+b.dataset.j)));
+  if(hash(opts[j])===q.k)score++;
+  e.remove()}
+ const pass=score>=8;if(pass)mark('test');nx.disabled=false;
+ e=add('le',`<em>Your score</em><h2>${score} out of 10</h2><p class="fb ${pass?'good':'bad'}">${pass?'Passed.':'Not yet. You need 8. Go over the topics, then try again.'}</p><div class="btns"><button class="big" id="map">Course map</button>${pass?'':'<button class="big alt" id="ag">Try again</button>'}</div>`);
+ e.querySelector('#map').onclick=()=>show('map');const ag=e.querySelector('#ag');if(ag)ag.onclick=()=>show('test.1');
+ if(pass)e.insertAdjacentHTML('beforeend','<p class="badge">Badge: Module 1 passed</p>')};
 addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&!nx.disabled)nx.click();if(e.key==='ArrowLeft')bk.click()});
-window.__fd={show,get cur(){return cur}};
-set('strip');fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,250));window.ResizeObserver&&new ResizeObserver(fit).observe(box);show(ONLY?ONLY[0]:'cover');if(ONLY)document.body.classList.add('only');cam.classList.add('cut');requestAnimationFrame(()=>requestAnimationFrame(()=>cam.classList.remove('cut')));
-setTimeout(()=>['farm',ph?'grow':'farms','c21','c32'].forEach(k=>load(`img/${k}.webp`)),900);
+window.__fd={show,get cur(){return cur},get prog(){return prog},review:REVIEW};
+set('strip');fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,250));
+const start=location.hash.replace('#','');show(start||'cover');
+if(REVIEW)document.body.classList.add('review');
 })();
