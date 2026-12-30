@@ -21,7 +21,8 @@ header{display:flex;align-items:center;gap:18px;padding:8px 18px;background:#fff
 #steps i{display:block;height:6px;border-radius:3px;background:#e1e7ef;margin-bottom:4px;overflow:hidden}
 #steps i b{display:block;height:100%;background:var(--gold)}
 #steps .on{color:var(--navy)}
-#snd{flex:none;min-height:40px;padding:6px 14px;font-size:14px}
+#snd,#mapb{flex:none;min-height:40px;padding:6px 14px;font-size:14px}
+#mapb{border-color:var(--navy);color:var(--navy)}
 main{flex:1;min-height:0;display:flex}
 #stage{position:relative;flex:1.35;background:linear-gradient(#fff,#e7eef6);overflow:hidden}
 #c{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:none}
@@ -129,5 +130,39 @@ textarea{width:100%;height:84px;border:2px solid var(--line);border-radius:12px;
 @media(max-height:480px) and (min-width:561px){.labc .lcd{font-size:15px;padding:9px 0;flex:1.45!important}.labc .row{gap:7px}}
 
 .cover .mod{align-self:flex-start;font:700 17px/1.2 Jakarta,Inter,sans-serif;color:var(--navy,#14264a);background:#fff;border:2px solid #14264a;border-radius:12px;padding:11px 20px;text-decoration:none}.cover .mod:focus-visible{outline:3px solid #f5b52e;outline-offset:3px}
+.cmap{display:flex;flex-direction:column;gap:16px;width:100%;max-width:1120px}
+.cintro h2,.cobj h3,.cres h3{font:800 26px/1.2 Jakarta,Inter,sans-serif;color:var(--navy);margin:0 0 8px}
+.cintro p,.cobj li{color:var(--ink);font-size:16px}
+.kicker{font:700 13px/1.2 Jakarta,Inter,sans-serif;letter-spacing:.04em;color:var(--teal);text-transform:uppercase}
+.cobj ul,.reslist{margin:0;padding-left:1.2em}
+.cres a{color:var(--navy);font-weight:700}
+.map button.lock{opacity:.72;border-top-color:#9aa6b8;cursor:not-allowed}
+.map button.lock em{color:#7a8699}
+#steps li.lock{opacity:.45}
+.readout{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:16px}
+.filmctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.badge{display:inline-block;background:#e8f5ec;color:var(--ok);border-radius:999px;padding:4px 10px;font-weight:700}
+.home #panel{overflow:auto}
+.spatial{width:100%;display:flex;flex-direction:column;gap:8px}
+.spatial input[type=range]{width:100%}
+.xr-badges span,.badge3d{display:inline-block;background:#14284b;color:#fff;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:700;font-style:normal}
+.map .badge3d{align-self:flex-start;margin-top:4px}
+.prac{width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;max-height:42vh;overflow:auto}
+.prac-head b{display:block;color:var(--navy);font:800 16px/1.2 Jakarta,Inter,sans-serif}
+.prac-head span,.prac .note{color:var(--soft);font-size:14px}
+.prac-steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+.prac-steps li{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--soft)}
+.prac-steps li b{flex:none;width:22px;height:22px;border-radius:50%;background:#e1e7ef;color:var(--navy);display:grid;place-items:center;font-size:12px}
+.prac-steps li.now{color:var(--navy);font-weight:700}
+.prac-steps li.now b{background:var(--gold)}
+.prac-steps li.done b{background:#d9f0df;color:var(--ok)}
+.prac-log{width:100%;border-collapse:collapse;font-size:13px}
+.prac-log th,.prac-log td{border-bottom:1px solid var(--line);padding:3px 6px;text-align:left}
+.prac-chart{width:100%;height:90px;background:#f7f9fc;border-radius:8px}
+.prac .note.err{color:var(--bad)}
+#panel:has(.prac){justify-content:flex-start;overflow:auto}
+@media print{.prac-tools,header,footer,#stage{display:none!important}#panel{max-width:none;overflow:visible}}
+@media(max-width:760px){.prac{max-height:34vh;padding:8px}.prac-steps li{font-size:13px}}
+@media(max-width:760px){#mapb{min-height:44px;padding:4px 12px}.cintro h2{font-size:22px}.cmap{gap:12px}}
 @media(max-width:760px){.cover .mod{align-self:stretch;text-align:center;font-size:16px;padding:10px 14px}}
 @media(max-height:480px) and (min-width:561px){.cover .mod{font-size:15px;padding:8px 12px}}
