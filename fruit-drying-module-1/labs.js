@@ -21,7 +21,7 @@ function awOf(x){const ISO=[[.011,.069],[.018,.112],[.045,.223],[.063,.324],[.09
 
 function panel(title,steps){
  return `<em>Practical lab</em><h2>${title}</h2>
- <p class="fb" id="fb" role="status">Do the highlighted step on the bench. Drag the equipment, or use the keys below.</p>
+ <p class="fb" id="fb" role="status">Drag the equipment onto the glowing target on the bench. The keys do the same step.</p>
  <div class="livegrid"><div><span>Scale</span><b id="rd">0.00 g</b></div><div><span>Dryer</span><b id="tp">off</b></div><div><span>Moisture</span><b id="mc">—</b></div></div>
  <div class="keys" id="keys"></div>
  <div class="btns"><button class="big alt" id="hint" type="button">Hint</button></div>
@@ -79,7 +79,7 @@ async function fruit(ctx,opt){
  e.querySelector('.livegrid').before(thick);
  thick.querySelector('#mm').oninput=()=>{rec.mm=+thick.querySelector('#mm').value;thick.querySelector('#mmv').textContent=rec.mm+' mm'};
  keys(e,[['sink','Place fruit in the sink'],['lemon','Dip in lemon'],['board','Put fruit on the board'],['cut','Cut the slices'],['load','Load the tray'],['scale','Weigh the tray'],['glove','Put on the glove'],['dryer','Put tray in the dryer'],['hour','Run 1 hour'],['pack','Condition and pack']]);
- const refresh=()=>{markStep(e,rec.step);e.querySelector('#tp').textContent=rec.hours||rec.step>=5?rec.temp+' °C':'off'};
+ const refresh=()=>{markStep(e,rec.step);e.querySelector('#tp').textContent=rec.hours||rec.step>=5?rec.temp+' °C':'off';lab.aim&&lab.aim(['sink','lemon','board','board','scale','dryer','dryer','scale','jar'][rec.step]||'sink')};
  lab.onDial=t=>{rec.temp=t;e.querySelector('#tp').textContent=t+' °C';lab.setTemp(t)};
  function bad(msg){rec.fails++;lab.sound('bad');sayFb(e,msg,'bad')}
  async function weigh(note){
@@ -209,7 +209,7 @@ async function fruit(ctx,opt){
 async function moisture(ctx){
  const lab=await boot(ctx,{fruit:'banana'});
  hideAll(lab,['dish','banana']);
- lab.place('dish','scale');lab.place('banana','board');lab.setMass(0,2);
+ lab.place('dish','scale');lab.place('banana','board');lab.setMass(0,2);lab.aim&&lab.aim('scale');
  const steps=['Place the empty dish','Add the fresh sample','Dry toward constant mass','Weigh the dry dish','Calculate wet-basis moisture'];
  const e=ctx.add('le',panel('Measure moisture on a wet basis',steps));
  let step=0, dish=0;
@@ -250,7 +250,7 @@ async function moisture(ctx){
 async function dryer(ctx){
  const lab=await boot(ctx,{fruit:'banana'});
  hideAll(lab,['tray','glove','knife']);
- lab.place('tray','board');lab.place('glove','home');lab.setSlices({count:8,mm:6,wet:1,fruit:'banana'});lab.setTemp(60);lab.setMass(500,1);
+ lab.place('tray','board');lab.place('glove','home');lab.setSlices({count:8,mm:6,wet:1,fruit:'banana'});lab.setTemp(60);lab.setMass(500,1);lab.aim&&lab.aim('dryer');
  const steps=['Load the weighed tray','Set heat and slice size','Dry and weigh each hour','Stop at the endpoint'];
  const e=ctx.add('le',panel('Set the dryer and follow the drying curve',steps));
  let mm=6,temp=60,h=0,mass=500,pts=[[0,500]],rows=[['0 h','500.0 g','Fresh tray']],glove=0,hard=0;
@@ -300,7 +300,7 @@ async function dryer(ctx){
 async function mango(ctx){
  const lab=await boot(ctx,{fruit:'mango'});
  hideAll(lab,['mango','knife','tray','glove']);
- lab.place('mango','home');lab.place('tray','board');lab.place('glove','home');lab.setTemp(50);lab.setMass(500,0);
+ lab.place('mango','home');lab.place('tray','board');lab.place('glove','home');lab.setTemp(50);lab.setMass(500,0);lab.aim&&lab.aim('board');
  const steps=['Peel and slice the mango','Set air and heat','Dry and weigh','Take the tray out when ready'];
  const e=ctx.add('le',panel('Prepare and dry a mango tray',steps));
  e.querySelector('#rd').textContent='500 g';e.querySelector('#tp').textContent='50 °C';
@@ -347,7 +347,7 @@ async function mango(ctx){
 async function fix(ctx){
  const lab=await boot(ctx,{fruit:'banana'});
  hideAll(lab,['tray','glove']);
- lab.place('tray','board');lab.setTemp(40);lab.setSlices({count:6,mm:15,wet:1,fruit:'banana'});lab.effect('fan',0);lab.effect('cover',1);lab.effect('door',1);lab.setMass(500,1);
+ lab.place('tray','board');lab.setTemp(40);lab.setSlices({count:6,mm:15,wet:1,fruit:'banana'});lab.effect('fan',0);lab.effect('cover',1);lab.effect('door',1);lab.setMass(500,1);lab.aim&&lab.aim('dryer');
  const steps=['Read the fault on the tray','Change heat, air or slice size','Dry and check the time'];
  const e=ctx.add('le',panel('Fix the slow tray',steps));
  let heat=40,mm=15,air=0,hours=28;
