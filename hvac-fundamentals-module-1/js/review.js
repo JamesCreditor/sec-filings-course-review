@@ -1,7 +1,15 @@
-/* Review copy only: add ?screen=12 to the address to open a screen directly. All other screens are open in the menu. */
+/* Reviewer bypass only. Add ?review=1 to the address to open every screen.
+   ?screen=N does nothing unless review=1 is also present, so learners cannot skip the locks. */
 (function () {
-  var q = /[?&]screen=(\d+)/.exec(location.search); if (!q) return;
-  var S = window.SLIDES || [], i = Math.min(S.length, Math.max(1, +q[1])) - 1, done = {};
-  S.forEach(function (s, k) { if (k !== i) done[s.id] = 1; });
-  try { var o = JSON.parse(localStorage.getItem('hvac-fundamentals-m1-v2') || 'null') || {}; localStorage.setItem('hvac-fundamentals-m1-v2', JSON.stringify({ i: i, max: S.length - 1, done: done, quiz: null, lab: o.lab || {} })); } catch (e) { /* storage blocked */ }
+  var q = location.search || '';
+  if (!/[?&]review=1(?:&|$)/.test(q)) return;
+  window.HVAC_REVIEW = true;
+  var S = window.SLIDES || [], done = {};
+  S.forEach(function (s) { done[s.id] = 1; });
+  var m = /[?&]screen=(\d+)/.exec(q);
+  var i = m ? Math.min(S.length, Math.max(1, +m[1])) - 1 : 0;
+  try {
+    var o = JSON.parse(localStorage.getItem('hvac-fundamentals-m1-v2') || 'null') || {};
+    localStorage.setItem('hvac-fundamentals-m1-v2', JSON.stringify({ i: i, max: S.length - 1, done: done, quiz: o.quiz || null, lab: o.lab || {} }));
+  } catch (e) { /* storage blocked */ }
 })();

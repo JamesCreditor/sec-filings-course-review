@@ -42,9 +42,12 @@
     function draw(k) {
       m.g('b', P.map(function (p, i) { var x = 28 + i * 247, on = i <= k; return '<g opacity="' + (on ? 1 : .25) + '">' + U.card(x, 84, 235, 244, { s: i === k ? C.acc : C.line }) + (p[2] ? U.img(x + 8, 92, 219, 140, A + p[2], 10) : R(x + 8, 92, 219, 140, C.soft, { r: 10 }) + U.tick(x + 117, 162, 40)) + U.dot(x + 32, 258, 15, i + 1) + T(x + 56, 245, 170, p[0], { z: 20, f: 'j8' }) + T(x + 56, 276, 170, p[1], { z: 16, c: C.mute }) + '</g>'; }).join(''));
     }
-    m.g('tp', [['1.1', 'The refrigeration cycle and heat transfer', 'AR'], ['1.2', 'HVAC principles: moist air and comfort', 'VR'], ['1.3', 'Refrigerants and system operation', 'AR']].map(function (t, i) { var x = 28 + i * 412; return U.card(x, 356, 400, 112) + T(x + 22, 374, 360, 'Topic ' + t[0] + ' · with ' + t[2], { z: 14, f: 'i7', c: C.acc }) + T(x + 22, 396, 356, t[1], { z: 20, f: 'j7', lh: 27, max: 2 }); }).join(''));
-    draw(-1); ctx.hint('Watch and listen.'); var mk = {}; [1, 2, 3, 4, 5].forEach(function (s, i) { mk['s' + s] = function () { if (ctx.is()) draw(i); }; });
-    ctx.say('path', mk).then(function () { if (ctx.is()) { draw(4); ctx.done(); } });
+    m.g('tp', [['1.1', 'The refrigeration cycle and heat transfer'], ['1.2', 'HVAC principles: moist air and comfort'], ['1.3', 'Refrigerants and system operation']].map(function (t, i) { var x = 28 + i * 412; return U.card(x, 348, 400, 100) + T(x + 22, 358, 360, 'Topic ' + t[0] + ' · 3D · AR · VR', { z: 14, f: 'i7', c: C.acc }) + T(x + 22, 380, 356, t[1], { z: 18, f: 'j7', lh: 24, max: 2 }); }).join(''));
+    draw(-1); ctx.hint('Watch and listen.'); var mk = {}, seen = {};
+    [1, 2, 3, 4, 5].forEach(function (s, i) { mk['s' + s] = function () { if (ctx.is()) draw(i); }; });
+    m.c('steps', P.map(function (p, i) { return U.B(28 + i * 247, 460, 235, 40, 'Open ' + p[0], { v: i, z: 14 }); }).join(''));
+    m.on('steps', 'click', 'button', function (b) { var i = +b.dataset.v; seen[i] = 1; draw(i); if (Object.keys(seen).length === 5) ctx.done('All five steps opened. Select Next.'); else ctx.hint('Tap each of the five steps.'); });
+    ctx.say('path', mk).then(function () { if (ctx.is()) { draw(4); ctx.hint('Tap each of the five steps.'); } });
   } });
 
   /* ---------- 2 Safety ---------- */
