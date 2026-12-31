@@ -47,7 +47,13 @@
     q5_ok: "Correct. Work stopped after Alauddin Khalji died.",
     q5_bad: "Not quite. Work stopped after Alauddin Khalji died.",
     end: "Well done. Your passport is full. You are a Heritage Explorer.",
-    stamp: "Stamp collected."
+    stamp: "Stamp collected.",
+    stamp1: "Stamp 1 of 6 collected!",
+    stamp2: "Stamp 2 of 6 collected!",
+    stamp3: "Stamp 3 of 6 collected!",
+    stamp4: "Stamp 4 of 6 collected!",
+    stamp5: "Stamp 5 of 6 collected!",
+    stamp6: "Stamp 6 of 6 collected!"
   };
 
   const STOPS = [
@@ -224,11 +230,14 @@
   function speak(id, opts) {
     opts = opts || {};
     const text = LINES[id] || id;
-    if (state.cc) {
+    const onScreen = (stage.innerText || "").replace(/\s+/g, " ");
+    const duplicate = onScreen.indexOf(text.replace(/\s+/g, " ")) >= 0;
+    if (state.cc && !duplicate) {
       cap.hidden = false;
       capText.textContent = text;
     } else {
       cap.hidden = true;
+      if (state.cc) capText.textContent = text;
     }
     stopVoice();
     if (!state.sound) {
@@ -779,6 +788,8 @@
     const reason = nextBlockReason();
     nextBtn.setAttribute("aria-disabled", reason ? "true" : "false");
     nextBtn.dataset.blocked = reason ? "1" : "0";
+    nextBtn.classList.toggle("blocked", !!reason);
+    if (reason) nextBtn.classList.remove("pulse");
   }
 
   function mapSvg(here) {
@@ -816,18 +827,28 @@
     });
   }
 
-  function setStep(text) {
+  function setStep(text, dots) {
     const box = $("hints");
-    box.innerHTML = text ? '<div class="chip dglass stepline" id="stepLine">' + text + "</div>" : "";
+    box.innerHTML = text ? '<div class="stepline" id="stepLine"><span>' + text + "</span>" + (dots || "") + "</div>" : "";
+  }
+
+  function clueDots(found) {
+    let html = '<span class="dots" aria-hidden="true">';
+    for (let i = 0; i < 3; i++) html += i < found ? "●" : "○";
+    return html + "</span>";
   }
 
   function renderPassport() {
     const strip = $("passportStrip");
     if (!strip) return;
     strip.hidden = state.screen === "title";
+    const scene = SCENES[state.screen];
+    const current = scene && scene.stop ? scene.stop : 0;
     let html = "";
     for (let i = 0; i < 6; i++) {
-      html += '<span class="slot' + (state.stamps[i] ? " got" : "") + '" data-slot="' + i + '">' + (state.stamps[i] ? "✓" : (i + 1)) + "</span>";
+      const stop = STOPS[i];
+      html += '<span class="slot' + (state.stamps[i] ? " got" : "") + (current === stop.n ? " cur" : "") + '" data-slot="' + i + '" title="' + stop.label + '">' +
+        "<b>" + (state.stamps[i] ? "✓" : stop.n) + "</b><small>" + stop.label + "</small></span>";
     }
     strip.innerHTML = html;
   }
@@ -839,10 +860,10 @@
     const found = cluesFound(scene);
     const nextCase = (scene.hotspots || []).find(function (h) { return h.case && !state.seen[h.id]; });
     if (found >= 2 && nextCase) {
-      setStep(nextCase.case === 1 ? "Tap the inscription band" : "Tap the unfinished tower");
+      setStep(nextCase.case === 1 ? "Tap the inscription band" : "Tap the unfinished tower", clueDots(found));
       return;
     }
-    setStep("Find 3 glowing clues · Clues found: " + found + " of 3");
+    setStep("Find 3 glowing clues", clueDots(found));
   }
 
   function wave() {
@@ -857,13 +878,11 @@
     if (state.step !== "clues" && !state.stamps[(SCENES[state.screen] || {}).stop - 1]) return;
     state.seen[h.id] = true;
     if (h.case) state.cases[h.case - 1] = true;
-    cap.hidden = true;
-    speak(h.line);
-    cap.hidden = true;
     stage.innerHTML = '<div class="card glass" data-card="' + h.id + '">' +
       '<div class="ct"><div><h2>' + h.title + "</h2></div>" +
       '<button class="x" type="button" id="closeCard" aria-label="Close">' + ICONS.close + "</button></div>" +
       '<p class="t">' + h.body + "</p></div>";
+    speak(h.line);
     document.body.classList.add("cardopen");
     $("closeCard").onclick = function () {
       document.body.classList.remove("cardopen");
@@ -887,33 +906,42 @@
     state.stamps[n - 1] = true;
     state.step = "stamp";
     stopVoice();
+    const place = STOPS[n - 1].label.toUpperCase();
+    const moment = document.createElement("div");
+    moment.className = "stampmoment";
+    moment.id = "stampMoment";
+    moment.innerHTML = '<div class="bigstamp"><span>' + place + '</span><b>✓</b></div>';
+    document.body.appendChild(moment);
     if (state.sound) {
-      const chime = new Audio("assets/audio/stamp.mp3");
-      chime.volume = 0.7;
+      const chime = new Audio("assets/audio/stamp_chime.mp3");
+      chime.volume = 0.8;
       chime.play().catch(function () {});
+      logAudio("chime", "stamp_chime");
     }
-    flyStamp(n - 1);
-    renderPassport();
     hintsFor(SCENES[state.screen]);
     setNext("Next");
-    nextBtn.classList.add("pulse");
+    nextBtn.classList.remove("pulse");
+    setTimeout(function () {
+      flyStamp(n - 1, moment);
+    }, 2000);
   }
 
-  function flyStamp(index) {
+  function flyStamp(index, moment) {
     const slot = document.querySelector('[data-slot="' + index + '"]');
-    const fly = document.createElement("div");
-    fly.className = "flystamp";
-    fly.textContent = "✓";
-    document.body.appendChild(fly);
+    const fly = moment || document.createElement("div");
+    fly.className = "stampmoment fly";
     const end = slot ? slot.getBoundingClientRect() : { left: innerWidth / 2, top: 24, width: 28, height: 28 };
-    fly.style.left = (innerWidth / 2 - 22) + "px";
-    fly.style.top = (innerHeight / 2 - 22) + "px";
-    requestAnimationFrame(function () {
-      fly.style.left = (end.left + end.width / 2 - 22) + "px";
-      fly.style.top = (end.top + end.height / 2 - 22) + "px";
-      fly.style.transform = "scale(.55)";
-    });
-    setTimeout(function () { fly.remove(); }, 900);
+    const stamp = fly.querySelector(".bigstamp") || fly;
+    stamp.style.left = (end.left + end.width / 2) + "px";
+    stamp.style.top = (end.top + end.height / 2) + "px";
+    stamp.style.transform = "translate(-50%, -50%) scale(.22)";
+    setTimeout(function () {
+      fly.remove();
+      renderPassport();
+      speak("stamp" + (index + 1));
+      nextBtn.classList.add("pulse");
+      refreshNext();
+    }, 700);
   }
 
   function stopChrome() {
@@ -1201,7 +1229,7 @@
     }).join("");
     stage.innerHTML =
       '<div class="cons glass"><h2>Sort each card</h2>' +
-      '<p>Would you do this at a monument?</p>' +
+      '<p>Sort each card. Would you do this at a monument?</p>' +
       '<div class="sort">' + cards + "</div></div>";
     setStep("Sort each card");
     stage.querySelectorAll("[data-sort]").forEach(function (btn) {
@@ -1312,13 +1340,7 @@
       '<p class="desc">for filling the Heritage Passport and completing the check.</p>' +
       '<div class="stats"><div><b>' + state.stamps.filter(Boolean).length + '/6</b><span>stamps</span></div><div><b>' + hotspots + '</b><span>clues</span></div><div><b>' + quizScore() + '/5</b><span>quiz</span></div></div>' +
       '<div class="epass"><div class="pt">' + (state.stamps.every(Boolean) ? "Heritage passport complete" : "Heritage passport · " + state.stamps.filter(Boolean).length + "/6") + '</div><div class="stamps">' + stamps + "</div></div>" +
-      '<div class="mini">' + (state.cases[0] && state.cases[1] ? '<span class="db">Monument Detective</span>' : "") +
-      '<button class="cl" type="button" id="dlCert">Download certificate</button></div></div>' +
-      '<div class="ctaend dglass"><div class="eyebrow" style="color:#FF8A8B">For teachers &amp; school leaders</div>' +
-      "<h2>Bring immersive lessons to every class</h2>" +
-      "<ol><li><b>See it live.</b> A short walkthrough with your teachers.</li><li><b>Choose your topics.</b> Pick the grades, subjects and chapters to turn into immersive lessons.</li><li><b>Pilot with one class.</b> Progress tracking and reports are built in.</li></ol>" +
-      '<a class="book" href="mailto:javed@lmsathena.com?subject=Book%20a%20walkthrough%20%E2%80%94%20Qutub%20Minar%20VR">Book a walkthrough →</a>' +
-      '<div class="pw">Powered by <b>Edulectual LMS</b></div></div></div>';
+      '<div class="mini"><button class="cl" type="button" id="dlCert">Download certificate</button></div></div></div>';
     $("certName").textContent = state.name || "Student";
     $("dlCert").onclick = downloadCert;
     nextBtn.hidden = true;
@@ -1404,7 +1426,9 @@
     state.cc = !state.cc;
     $("btnCC").setAttribute("aria-pressed", state.cc ? "true" : "false");
     $("btnCC").classList.toggle("off", !state.cc);
-    cap.hidden = !state.cc || !capText.textContent;
+    const onScreen = (stage.innerText || "").replace(/\s+/g, " ");
+    const duplicate = capText.textContent && onScreen.indexOf(capText.textContent.replace(/\s+/g, " ")) >= 0;
+    cap.hidden = !state.cc || !capText.textContent || duplicate;
   };
   $("btnRestart").onclick = function () {
     state.stamps = [false, false, false, false, false, false];
