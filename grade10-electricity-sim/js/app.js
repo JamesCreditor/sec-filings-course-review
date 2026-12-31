@@ -172,6 +172,7 @@
 
   function place(part) {
     if (S.screen === "howto" && part === "battery") {
+      S.placed.battery = true;
       S.howto = true; markDone(); speak("howto", "Narrator", "You can drag a part, or tap it and then tap its slot. The keyboard works too.");
       render(); return;
     }
@@ -328,7 +329,7 @@
   }
 
   function renderWarmup() {
-    $("stage").innerHTML = '<div class="wl" data-ov="cell-panel"><svg viewBox="0 0 420 494">' + LabSVG.DEFS + '<g transform="translate(70,200) scale(2.6)"><rect x="0" y="0" width="78" height="36" rx="6" fill="url(#cellB)"/><rect x="62" y="0" width="16" height="36" fill="url(#cellC)"/><text x="32" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">1.5 V</text></g><text x="210" y="340" text-anchor="middle" font-size="14" fill="#fff">A dry cell, like the one in a torch</text></svg></div><div class="wq" data-ov="question"><div class="k">WARM-UP · FROM EARLIER CLASSES</div><h2>What does a cell do in a circuit?</h2><div class="op"><button class="o" data-w="0"><span>A</span>It pushes charge around a closed loop.</button><button class="o" data-w="1"><span>B</span>It stores light for the bulb.</button><button class="o" data-w="2"><span>C</span>It uses up the current.</button></div><div class="fb" id="wfb" hidden></div></div>';
+    $("stage").innerHTML = '<div class="wl" data-ov="cell-panel">' + LabSVG.dryCell() + '</div><div class="wq" data-ov="question"><div class="k">WARM-UP · FROM EARLIER CLASSES</div><h2>What does a cell do in a circuit?</h2><div class="op"><button class="o" data-w="0"><span>A</span>It pushes charge around a closed loop.</button><button class="o" data-w="1"><span>B</span>It stores light for the bulb.</button><button class="o" data-w="2"><span>C</span>It uses up the current.</button></div><div class="fb" id="wfb" hidden></div></div>';
     setTask("Warm-up", S.hint || "Tap the best answer.", "", !!S.hint);
     speak("warmup", "Narrator", window.LINES.warmup);
     $("stage").querySelectorAll("[data-w]").forEach(function (b) {
@@ -353,8 +354,8 @@
   }
 
   function renderHowto() {
-    S.placed = { battery: false, switch: false, bulb: false, ammeter: false, voltmeter: false };
-    $("stage").innerHTML = '<div class="bench full" data-ov="bench">' + LabSVG.exp1({ placed: S.placed, switchOn: false, active: "battery" }) + '</div><div class="side"><h3>Practice</h3><button class="tr now" id="dragBat" draggable="true" data-part="battery"><b>1</b><span>Battery</span></button></div>';
+    if (!S.howto) S.placed = { battery: false, switch: false, bulb: false, ammeter: false, voltmeter: false };
+    $("stage").innerHTML = '<div class="bench full" data-ov="bench">' + LabSVG.exp1({ placed: S.placed, switchOn: false, active: S.placed.battery ? "" : "battery" }) + '</div><div class="side"><h3>Practice</h3><button class="tr now" id="dragBat" draggable="true" data-part="battery"><b>1</b><span>Battery</span></button></div>';
     setTask("How to use", "Drag the battery onto the bench.");
     speak("howto", "Narrator", window.LINES.howto);
     bindDrag();

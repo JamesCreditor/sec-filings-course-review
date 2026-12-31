@@ -1,5 +1,8 @@
 (function (global) {
-  var DEFS = "";
+  var DEFS = '<defs>' +
+    '<linearGradient id="cellB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a3a"/><stop offset=".45" stop-color="#6b6b6b"/><stop offset="1" stop-color="#1e1e1e"/></linearGradient>' +
+    '<linearGradient id="cellC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8792f"/><stop offset=".45" stop-color="#f3c47c"/><stop offset="1" stop-color="#7a4b16"/></linearGradient>' +
+    "</defs>";
 
   function phone() { return window.innerWidth <= 900; }
 
@@ -20,10 +23,50 @@
       '<text x="' + (x + w / 2) + '" y="' + (y + h / 2 + 16) + '" text-anchor="middle" font-size="14" font-weight="600" fill="#FFC2C2">' + label + "</text></g>";
   }
 
-  function setMeterText(svg, kind, value) {
-    var shown = kind === "A" ? Number(value).toFixed(2) + " A" : Number(value).toFixed(1) + " V";
-    var from = kind === "A" ? "0.30 A" : "3.0 V";
-    return svg.replace(from, shown);
+  function needleLine(val, max) {
+    var t = Math.max(0, Math.min(1, Number(val) / max));
+    var a = (-60 + t * 120) * Math.PI / 180;
+    var x = Math.sin(a) * 54;
+    var y = 16 - Math.cos(a) * 54;
+    return '<line x1="0" y1="16" x2="' + x + '" y2="' + y + '" stroke="#DA4E4F" stroke-width="2.4" stroke-linecap="round"/>';
+  }
+
+  function setMeter(svg, key, val, max, unit) {
+    var start = svg.indexOf('data-ov="' + key + '"');
+    if (start < 0) return svg;
+    var end = svg.indexOf("</g>", start);
+    if (end < 0) return svg;
+    var group = svg.slice(start, end);
+    var shown = unit === "A" ? Number(val).toFixed(2) + " A" : Number(val).toFixed(1) + " V";
+    group = group.replace(/letter-spacing="1">[^<]*<\/text>/, 'letter-spacing="1">' + shown + "</text>");
+    group = group.replace(/<line x1="0" y1="16" x2="[^"]+" y2="[^"]+" stroke="#DA4E4F" stroke-width="2.4" stroke-linecap="round"\/>/, needleLine(val, max));
+    return svg.slice(0, start) + group + svg.slice(end);
+  }
+
+  function setFlow(svg, on) {
+    if (on) return svg;
+    return svg.replace(/<path class="cur-dots"[^>]*\/>/g, "");
+  }
+
+  function setBulb(svg, on) {
+    if (on) return svg;
+    svg = svg.replace(/<circle cx="[^"]+" cy="[^"]+" r="[^"]+" fill="url\(#halo\)"[^/]*\/>/g, "");
+    svg = svg.replace(/fill="url\(#glassOn\)"/g, 'fill="url(#glassOff)"');
+    svg = svg.replace(/stroke="#ff7a1a"/g, 'stroke="#7d7d7d"');
+    return svg;
+  }
+
+  function setSwitch(svg, on) {
+    if (on) return svg;
+    svg = svg.replace('x2="32" y2="-3"', 'x2="18" y2="-34"');
+    svg = svg.replace(">Switch on<", ">Switch off<");
+    return svg;
+  }
+
+  function setBatteryLabel(svg, text) {
+    svg = svg.replace(/(data-ov="battery-label"[^>]*>)[^<]*/, "$1" + text);
+    svg = svg.replace(/(data-ov="l-bat"[^>]*>)[^<]*/, "$1" + text);
+    return svg;
   }
 
   function exp1(st) {
@@ -32,11 +75,28 @@
     if (!placed.battery) svg = hidePart(svg, "battery");
     if (!placed.switch) svg = hidePart(svg, "switch");
     if (!placed.bulb) svg = hidePart(svg, "bulb");
-    if (!placed.ammeter) svg = hidePart(svg, "ammeter");
-    if (!placed.voltmeter) svg = hidePart(svg, "voltmeter");
-    var on = st.switchOn && placed.battery && placed.switch && placed.bulb && placed.ammeter && placed.voltmeter;
-    svg = setMeterText(svg, "A", on ? 0.30 : 0);
-    svg = setMeterText(svg, "V", on ? 3.0 : 0);
+    if (!placed.ammeter) svg = svg.replace('data-ov="ammeter"', 'data-ov="ammeter" opacity="0.72"');
+    if (!placed.voltmeter) svg = svg.replace('data-ov="voltmeter"', 'data-ov="voltmeter" opacity="0.72"');
+    var closed = placed.battery && placed.switch && placed.bulb && placed.ammeter && placed.voltmeter;
+    var on = !!(st.switchOn && closed);
+    var I = on ? 0.30 : 0;
+    var V = on ? 3.0 : 0;
+    svg = setMeter(svg, "ammeter", I, 1.5, "A");
+    svg = setMeter(svg, "voltmeter", V, 6, "V");
+    svg = setFlow(svg, on);
+    svg = setBulb(svg, on);
+    svg = setSwitch(svg, on);
+    svg = setBatteryLabel(svg, placed.battery ? "Battery 3.0 V" : "Battery: drop here");
+    if (phone() && st.active !== "switch" && st.active !== "switchon") {
+      svg = svg.replace(/<g data-ov="switch-active">[\s\S]*?<\/g>/, "");
+    } else {
+      svg = svg.replace('data-ov="switch-active"', 'data-switch-active="1"');
+    }
+    if (phone() && (st.active === "switch" || st.active === "switchon")) {
+      svg = svg.replace('<g transform="translate(60,278) scale(.6)">', '<g data-ov="switch" transform="translate(60,278) scale(.6)">');
+    } else if (phone()) {
+      svg = svg.replace('<g transform="translate(60,278) scale(.6)">', '<g data-ov="switch" transform="translate(60,278) scale(.6)">');
+    }
     var slot = "";
     if (phone()) {
       if (st.active === "battery" && !placed.battery) slot = drop("Battery", 100, 250, 150, 50);
@@ -56,11 +116,19 @@
 
   function exp2(st) {
     var svg = base("exp2");
-    var V = st.voltage || 1.5;
+    var V = Number(st.voltage || 1.5);
     var I = V / 5;
-    svg = svg.replace(/Battery [0-9.]+ V/g, "Battery " + V.toFixed(1) + " V");
-    svg = setMeterText(svg, "A", I);
-    svg = setMeterText(svg, "V", V);
+    var on = st.powered !== false;
+    if (!on) { V = 0; I = 0; }
+    svg = setMeter(svg, "ammeter", I, 1.5, "A");
+    svg = setMeter(svg, "voltmeter", on ? Number(st.voltage || 1.5) : 0, 6, "V");
+    svg = setFlow(svg, on && I > 0);
+    svg = setBulb(svg, on && I > 0);
+    svg = svg.replace(/Battery [0-9.]+ V/g, "Battery " + Number(st.voltage || 1.5).toFixed(1) + " V");
+    svg = svg.replace(/(data-ov="battery"[\s\S]*?<text[^>]*>)[0-9.]+ V/, "$1" + Number(st.voltage || 1.5).toFixed(1) + " V");
+    [["1.5", "1.5"], ["3.0", "3.0"], ["4.5", "4.5"], ["6.0", "6.0"]].forEach(function (pair) {
+      svg = svg.replace(new RegExp('(font-size="11"[^>]*)>' + pair[0] + " V</text>"), '$1 data-dial="' + pair[1] + '">' + pair[0] + " V</text>");
+    });
     if (st.highlight === "ammeter") svg = svg.replace('data-ov="ammeter"', 'data-ov="ammeter" class="glow"');
     if (st.highlight === "voltmeter") svg = svg.replace('data-ov="voltmeter"', 'data-ov="voltmeter" class="glow"');
     return svg;
@@ -68,8 +136,10 @@
 
   function exp3(st) {
     var svg = base("exp3");
-    var I = st.current == null ? 0.25 : st.current;
-    svg = setMeterText(svg, "A", Math.min(I, 1.5));
+    var I = st.current == null ? 0 : Number(st.current);
+    var on = I > 0;
+    svg = setMeter(svg, "ammeter", on ? Math.min(I, 1.5) : 0, 1.5, "A");
+    svg = setFlow(svg, on);
     return svg;
   }
 
@@ -125,6 +195,14 @@
     return '<svg viewBox="0 0 120 120" width="88" height="88"><circle cx="60" cy="60" r="60" fill="#FDE3E3"/><path d="M22 120c2-26 18-38 38-38s36 12 38 38z" fill="#fff"/><path d="M50 84l10 14 10-14" fill="#DA4E4F"/><ellipse cx="60" cy="54" rx="20" ry="23" fill="#c68a63"/><path d="M33 50c0-20 12-31 27-31s27 11 27 31c0 6-1 12-3 16H36c-2-4-3-10-3-16z" fill="#2b1d16"/><circle cx="52" cy="55" r="2.6" fill="#2b1d16"/><circle cx="68" cy="55" r="2.6" fill="#2b1d16"/><path d="M53 66c4 3 10 3 14 0" fill="none" stroke="#7a3b2a" stroke-width="2.2"/></svg>';
   }
 
+  function dryCell() {
+    return '<svg viewBox="0 0 420 280" data-ov="cell-art"><rect x="70" y="78" width="250" height="110" rx="18" fill="#3a3a3a"/>' +
+      '<rect x="250" y="78" width="70" height="110" fill="#e0a24a"/>' +
+      '<rect x="320" y="112" width="28" height="42" rx="6" fill="#c8c8c8"/>' +
+      '<text x="175" y="148" text-anchor="middle" font-size="42" font-weight="700" fill="#fff">1.5 V</text>' +
+      '<text x="210" y="230" text-anchor="middle" font-size="20" font-weight="600" fill="#fff">A dry cell, like the one in a torch</text></svg>';
+  }
+
   global.LabSVG = {
     DEFS: DEFS,
     exp1: exp1,
@@ -135,6 +213,7 @@
     graph: graph,
     village: village,
     riya: riya,
+    dryCell: dryCell,
     meter: function () { return ""; },
     battery: function () { return ""; },
     sw: function () { return ""; }
