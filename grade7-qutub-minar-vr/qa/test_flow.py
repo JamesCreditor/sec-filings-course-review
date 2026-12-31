@@ -26,14 +26,27 @@ def shot(page, name):
     page.screenshot(path=os.path.join(SHOTS, name), full_page=False)
 
 
+def wait_cue(page):
+    page.wait_for_function(
+        """() => {
+          const log = window.__g7audio || [];
+          const screen = document.body.dataset.screen;
+          return log.some(ev => ev.ev === 'play' && String(ev.id).indexOf('cue_') === 0 && ev.screen === screen);
+        }""",
+        timeout=20000,
+    )
+
+
 def click_next(page):
+    wait_cue(page)
     page.locator("#next").click(force=True)
     page.wait_for_timeout(200)
 
 
 def expect_blocked(page, label):
     before = screen(page)
-    click_next(page)
+    page.locator("#next").click(force=True)
+    page.wait_for_timeout(200)
     if screen(page) != before:
         raise AssertionError(f"{label}: Next advanced before the task was done")
 
@@ -166,6 +179,15 @@ def run_viewport(browser, name, viewport, mobile):
     else:
         shot(page, "g7_mobile_certificate.png")
     audio_overlap(page)
+    cues = page.evaluate(
+        """() => (window.__g7audio || []).filter(ev => ev.ev === 'play' && String(ev.id).indexOf('cue_') === 0)"""
+    )
+    screens = [ev.get("screen") for ev in cues]
+    expected = ["story", "stop1", "stop2", "stop3", "stop4", "stop5", "stop6", "heritage", "quiz0", "quiz1", "quiz2", "quiz3", "quiz4"]
+    if screens != expected:
+        raise AssertionError(f"{name}: cue screens {screens}")
+    if any(screens.count(s) != 1 for s in expected):
+        raise AssertionError(f"{name}: a screen played the Next cue more than once")
     if errors:
         raise AssertionError(f"{name}: console errors {errors}")
     if bad:
