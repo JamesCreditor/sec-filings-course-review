@@ -4714,6 +4714,29 @@ function Ig(s, t = {}) {
     n.add(D);
     let N = Tg();
     n.add(N);
+    N.traverse(R => {
+        R.isMesh && (R.visible = !1)
+    });
+    let neoTex = {},
+        neoPlane = new vt(new mh.PlaneGeometry(1, 1), new mh.MeshBasicMaterial({
+            transparent: !0,
+            depthWrite: !1,
+            side: mh.DoubleSide
+        }));
+    neoPlane.position.set(0, 1.72, .2), neoPlane.renderOrder = 4, N.add(neoPlane), N.userData.sprite = neoPlane;
+    ["stand", "wave", "happy", "laugh", "thinking", "surprised", "neutral", "wink"].forEach(R => {
+        new ho().load("img/neo/" + R + ".png", H => {
+            H.colorSpace = Le, neoTex[R] = H, neoPlane.material.map || (neoPlane.material.map = H, neoPlane.material.needsUpdate = !0)
+        })
+    });
+    N.userData.setSprite = R => {
+        let H = neoTex[R] || neoTex.stand;
+        if (!H || neoPlane.userData.key === R) return;
+        neoPlane.userData.key = R, neoPlane.material.map = H, neoPlane.material.needsUpdate = !0;
+        let k = H.image ? H.image.width / H.image.height : .48,
+            $ = R === "wave" ? 3.22 : 3.62;
+        neoPlane.scale.set($ * k, $, 1), neoPlane.position.y = $ / 2
+    };
     let U = ib();
     U.visible = !1, n.add(U);
     let q = sb();
@@ -4834,9 +4857,9 @@ function Ig(s, t = {}) {
             },
             async hop() {
                 await Y(N, {
-                    "position.y": N.position.y + .6
+                    "position.y": N.position.y + .28
                 }, .22, "out"), await Y(N, {
-                    "position.y": N.position.y - .6
+                    "position.y": N.position.y - .28
                 }, .3, "bounce")
             },
             async flyIn(R, H) {
@@ -4848,10 +4871,8 @@ function Ig(s, t = {}) {
             },
             holdBasket(R) {
                 U.visible = R;
-                let H = Lt.arms.L.userData.hand;
                 if (R) {
-                    let k = Lt.arms.L;
-                    k.rotation.z = .25, k.rotation.x = -.5, H.add(U), U.scale.setScalar(.6), U.position.set(0, -.62, .1), U.rotation.set(.5, 0, -.25), U.userData.follow = !0
+                    N.add(U), U.traverse(k => k.renderOrder = 6), U.scale.setScalar(.68), U.position.set(-.82, .92, .9), U.rotation.set(.05, .2, -.1), U.userData.follow = !0
                 } else U.userData.follow = !1, n.add(U), U.scale.setScalar(1), U.rotation.set(0, 0, 0)
             },
             setCam(R, H, k = 1.4) {
@@ -4945,7 +4966,9 @@ function Ig(s, t = {}) {
                 eyes: I,
                 smile: A
             } = Lt, F = Math.sin(k * 2.2);
-            if (K.position.y = Lt.bodyY + F * .03, K.position.x = Math.sin(k * 1.15) * .04, K.rotation.z = Math.sin(k * 1.15) * .05, $.position.y = Lt.headY + F * .04, $.rotation.z = Math.sin(k * 1.1) * .06 + (_t.puzzled ? .18 : 0), $.rotation.x = _t.puzzled ? -.06 : Math.sin(k * .9) * .035, _t.surprised > 0 && (_t.surprised -= H), _t.wink > 0 && (_t.wink -= H), Ag(Lt, _t, k, H), _t.wave > 0 && (_t.wave -= H, tt.R.rotation.z = 2.15 + Math.sin(k * 7.2) * .18, tt.R.rotation.x = -.15, tt.R.rotation.y = .35, tt.R.userData.hand.rotation.x = .12, tt.R.userData.hand.rotation.z = .2 + Math.sin(k * 9) * .28, tt.R.userData.hand.rotation.y = -.15, _t.wave <= 0 && (tt.R.rotation.z = .42, tt.R.rotation.x = -.38, tt.R.rotation.y = 0, tt.R.userData.hand.rotation.x = 0, tt.R.userData.hand.rotation.z = 0, tt.R.userData.hand.rotation.y = 0)), _t.cheer > 0) {
+            if (K.position.y = Lt.bodyY + F * .03, K.position.x = Math.sin(k * 1.15) * .04, K.rotation.z = Math.sin(k * 1.15) * .05, $.position.y = Lt.headY + F * .04, $.rotation.z = Math.sin(k * 1.1) * .06 + (_t.puzzled ? .18 : 0), $.rotation.x = _t.puzzled ? -.06 : Math.sin(k * .9) * .035, _t.surprised > 0 && (_t.surprised -= H), _t.wink > 0 && (_t.wink -= H), Ag(Lt, _t, k, H), N.userData.sprite && (N.traverse(et => {
+                (() => { if (!et.isMesh || et === N.userData.sprite) return; let p = et, held = !1; while (p) { if (p === U) held = !0; p = p.parent } held || (et.visible = !1) })()
+            }), N.userData.sprite.visible = !0, (() => { let neoQ = new mh.Quaternion, camQ = new mh.Quaternion; N.getWorldQuaternion(neoQ), st.getWorldQuaternion(camQ), N.userData.sprite.quaternion.copy(neoQ.invert().multiply(camQ)), N.userData.sprite.position.x = 0, N.userData.sprite.position.z = 0 })(), N.userData.setSprite(_t.wave > 0 ? "wave" : _t.cheer > 0 || _t.clap > 0 ? "laugh" : _t.puzzled ? "thinking" : _t.surprised > 0 ? "surprised" : _t.wink > 0 ? "wink" : _t.talk ? "happy" : "stand"), (() => { let R = N.userData.sprite.userData.key || "stand", H = neoTex[R] || neoTex.stand; if (!H) return; let k = H.image ? H.image.width / H.image.height : .48, base = R === "wave" ? 3.22 : 3.62, dist = st.position.distanceTo(N.position), mul = Math.max(1, dist / 10.6); N.userData.sprite.scale.set(base * k * mul, base * mul, 1) })(), N.userData.sprite.position.y = N.userData.sprite.scale.y / 2 + F * .045, U.userData.follow && U.parent === N && (U.position.y = 1.05 + F * .045)), _t.wave > 0 && (_t.wave -= H, tt.R.rotation.z = 2.15 + Math.sin(k * 7.2) * .18, tt.R.rotation.x = -.15, tt.R.rotation.y = .35, tt.R.userData.hand.rotation.x = .12, tt.R.userData.hand.rotation.z = .2 + Math.sin(k * 9) * .28, tt.R.userData.hand.rotation.y = -.15, _t.wave <= 0 && (tt.R.rotation.z = .42, tt.R.rotation.x = -.38, tt.R.rotation.y = 0, tt.R.userData.hand.rotation.x = 0, tt.R.userData.hand.rotation.z = 0, tt.R.userData.hand.rotation.y = 0)), _t.cheer > 0) {
                 _t.cheer -= H;
                 let et = 2.6 + Math.sin(k * 10) * .2;
                 _t.wave <= 0 && (tt.R.rotation.z = et, tt.L.rotation.z = -et), N.position.y = Math.abs(Math.sin(k * 6)) * .35, _t.cheer <= 0 && _t.wave <= 0 && (tt.R.rotation.z = .42, tt.L.rotation.z = U.userData.follow ? .5 : -.42, tt.R.rotation.x = -.38, tt.L.rotation.x = -.38, N.position.y = 0)
@@ -5336,10 +5359,10 @@ function Lg(s) {
                 }, .55, "back", .3)]), await c(.3), s.point(null)
             },
             async eat() {
-                await p(Math.PI / 2, .3), s.walk(!0), await o(m.position, {
-                    x: 3.95,
+                await p(Math.PI / 2, .3), s.walk(!0),                 await o(m.position, {
+                    x: 2.55,
                     z: .3
-                }, .6, "linear"), s.walk(!1), m.position.y = 0, s.holdBasket(!1), v.scale.setScalar(.85), v.position.set(4.85, .03, .75), v.rotation.set(0, -.4, 0), await p(-.15, .3), s.sit(!0), await o(m.position, {
+                }, .6, "linear"), s.walk(!1), m.position.y = 0, s.holdBasket(!1), v.scale.setScalar(.85), v.position.set(3.35, .03, .75), v.rotation.set(0, -.4, 0), await p(-.15, .3), s.sit(!0), await o(m.position, {
                     y: -(m.userData.sitDrop || .6)
                 }, .4, "out");
                 let it = m.userData.arms.R.userData.hand;
@@ -5348,8 +5371,8 @@ function Lg(s) {
                 s.scene.add(C), C.visible = !1
             },
             async eatEmpty() {
-                await p(Math.PI / 2, .3), s.walk(!0), await o(m.position, {
-                    x: 3.95,
+                await p(Math.PI / 2, .3), s.walk(!0),                 await o(m.position, {
+                    x: 2.55,
                     z: .3
                 }, .7, "linear"), s.walk(!1), m.position.y = 0, await p(-.15, .3), s.sit(!0), await o(m.position, {
                     y: -(m.userData.sitDrop || .6)
@@ -5605,49 +5628,215 @@ var de = (s, t = document) => t.querySelector(s),
         hadult: ["NEO", "Ask an adult to help you."]
     },
     ur = {
-        t4n: 1.18,
-        hw1: 2.3,
-        hw2: 1.57,
-        hw3: 2.17,
-        hw4: 2.17,
-        hw5: 2.98,
-        hw6: 2.06,
-        hw7: 3.24,
-        hw8: 3.53,
-        gl0: 2.14,
-        gl1: 2.59,
-        gl2: 2.01,
-        gl3: 1.91,
-        gl4: 2.76,
-        w1b: 1.91,
-        cfirst: 1.13,
-        clast: .89,
-        cnext: .94,
-        hadult: 2.47,
-        hex: 6.12,
-        hhint: 4.1,
-        hsimple: 6.94,
-        lvlg12: 1.54,
-        lvlnk: 1.57,
-        r1: 2.69,
-        r2: 3.77,
-        r3: 3.16,
-        r4: 1.59,
-        rok: 3.46,
-        rshow: 4.34,
-        rtell: 4.55,
-        rtry: 2.86,
-        rtry2: 2.88,
-        rtry3: 2.86,
-        t1: 2.22,
-        t2: 2.74,
-        t3: 2.3,
-        t4: 1.2,
-        w1: 1.88,
-        w2: 4.78,
-        w3: 4.31,
-        w4: 2.76,
-        w5: 1.33
+        cfirst: 1.01,
+        clast: 0.79,
+        cnext: 0.84,
+        gl0: 2.09,
+        gl1: 3.00,
+        gl2: 2.17,
+        gl3: 2.56,
+        gl4: 2.47,
+        h10b: 4.42,
+        h10c: 3.96,
+        h11b: 4.20,
+        h11c: 3.79,
+        h1a: 3.77,
+        h2b: 5.26,
+        h2c: 4.56,
+        h3a: 4.15,
+        h3b: 3.41,
+        h3c: 5.40,
+        h4a: 2.47,
+        h4b: 3.94,
+        h4c: 5.23,
+        h5b: 3.10,
+        h5c: 4.30,
+        h6b: 4.13,
+        h6c: 4.58,
+        h7b: 4.18,
+        h7c: 4.58,
+        h8: 4.13,
+        h8a: 2.23,
+        h8b: 4.20,
+        h8c: 4.92,
+        h9b: 3.36,
+        h9c: 4.56,
+        hadult: 2.21,
+        hex: 5.45,
+        hhint: 3.67,
+        hlisten: 4.80,
+        hnav1: 3.38,
+        hnav2: 2.52,
+        hnav3: 3.10,
+        hsimple: 6.19,
+        hv1: 2.59,
+        hv2: 1.33,
+        hv3: 1.33,
+        hv4: 1.75,
+        hv5: 2.98,
+        hv6: 3.00,
+        hv7: 2.76,
+        hv8: 2.17,
+        hvskip: 4.26,
+        hw1: 3.29,
+        hw2: 1.93,
+        hw3: 3.00,
+        hw4: 3.00,
+        hw5: 3.84,
+        hw6: 2.59,
+        hw7: 2.88,
+        hw8: 4.78,
+        hwatch: 2.71,
+        lvlg12: 1.75,
+        lvlnk: 1.33,
+        r1: 2.59,
+        r2: 3.34,
+        r3: 3.42,
+        r4: 2.17,
+        rok: 3.10,
+        rshow: 5.51,
+        rtell: 5.12,
+        rtry: 2.54,
+        rtry2: 2.59,
+        rtry3: 2.54,
+        s10a: 2.17,
+        s10a3: 2.17,
+        s10b: 3.50,
+        s10b3: 5.52,
+        s10c: 1.28,
+        s10c3: 2.59,
+        s10d: 4.54,
+        s10d3: 6.58,
+        s10e: 4.68,
+        s10ok: 1.75,
+        s10ok3: 1.94,
+        s10show: 2.59,
+        s10show2: 2.56,
+        s10show3: 3.84,
+        s10show4: 3.84,
+        s10try: 2.74,
+        s10try3: 3.48,
+        s11a: 3.40,
+        s11b: 5.51,
+        s11bnk: 5.09,
+        s11c: 6.37,
+        s11d: 7.16,
+        s11e: 1.75,
+        s11ok: 2.14,
+        s11q1: 4.26,
+        s11q1nk: 3.00,
+        s11q2: 5.51,
+        s11q2nk: 3.00,
+        s11q3: 7.18,
+        s11q3nk: 6.14,
+        s11s1: 1.75,
+        s11s2: 3.00,
+        s11s3: 3.00,
+        s11show1: 4.26,
+        s11show1nk: 2.17,
+        s11show2: 3.00,
+        s11show2nk: 2.17,
+        s11show3: 3.84,
+        s11try: 2.14,
+        s11why: 3.00,
+        s12a: 2.83,
+        s12b: 7.58,
+        s12c: 2.59,
+        s12d: 6.37,
+        s12done: 2.62,
+        s12e: 2.62,
+        s3a: 1.88,
+        s3b: 3.47,
+        s3c: 4.26,
+        s3d: 3.40,
+        s3e: 2.95,
+        s3g: 3.42,
+        s3n1: 3.00,
+        s3n2: 2.12,
+        s3n3: 2.17,
+        s4a: 1.75,
+        s4b: 5.09,
+        s4c: 3.36,
+        s4d: 2.56,
+        s4e: 2.42,
+        s4ok: 2.35,
+        s4q: 2.43,
+        s4try: 2.26,
+        s5a: 1.75,
+        s5b: 2.22,
+        s5brk: 3.50,
+        s5c: 2.17,
+        s5d: 2.56,
+        s5ok: 5.04,
+        s5show: 5.09,
+        s5try: 3.82,
+        s5why: 4.13,
+        s6a: 3.00,
+        s6b: 4.13,
+        s6c: 3.87,
+        s6d: 2.59,
+        s6d12: 3.84,
+        s6e: 3.00,
+        s6g12: 4.68,
+        s6ok: 3.62,
+        s6ok12: 4.32,
+        s6show: 2.64,
+        s6show12: 4.26,
+        s6try: 3.36,
+        s7a: 1.75,
+        s7b: 7.01,
+        s7c: 3.00,
+        s7d: 2.59,
+        s7d12: 2.59,
+        s7ok: 3.74,
+        s7s0: 3.38,
+        s7s1: 2.59,
+        s7s2: 2.14,
+        s7s3: 2.17,
+        s7show: 4.73,
+        s7try: 3.14,
+        s7why: 4.15,
+        s8a: 1.46,
+        s8b: 2.17,
+        s8c: 2.21,
+        s8d: 4.15,
+        s8e: 3.76,
+        s8f: 0.82,
+        s8g: 4.68,
+        s8ok: 2.78,
+        s8q: 2.59,
+        s8try: 3.22,
+        s9a: 1.75,
+        s9b: 2.98,
+        s9c: 5.93,
+        s9c12: 7.24,
+        s9d: 7.31,
+        s9d12: 9.69,
+        s9e: 1.78,
+        s9ok: 2.76,
+        s9show: 3.87,
+        s9try: 2.93,
+        s9why: 4.23,
+        st1: 1.33,
+        st2: 1.44,
+        st3: 1.33,
+        st4: 1.75,
+        st5: 1.33,
+        t1: 1.83,
+        t2: 2.59,
+        t3: 2.06,
+        t4: 0.91,
+        t4n: 0.91,
+        tcheck: 1.33,
+        w1: 1.75,
+        w1b: 2.59,
+        w2: 4.25,
+        w3: 5.09,
+        w4: 2.45,
+        w5: 1.33,
+        wback: 2.28,
+        wnext: 2.17,
+        wstory: 2.95
     };
 Object.assign($e, {
     hlisten: ["NEO", "Listen to the question again. Look at each picture before you tap."],
@@ -5741,95 +5930,215 @@ Object.assign($e, {
     s12done: ["NEO", "Well done! See you next time."]
 });
 Object.assign(ur, {
-    hlisten: 5.38,
-    hwatch: 3.05,
-    wback: 2.54,
-    wnext: 1.93,
-    tcheck: 1.33,
-    s3a: 2.01,
-    s3b: 3.37,
-    s3c: 3.34,
-    s3g: 3.58,
-    s3d: 3.29,
-    s3e: 3.31,
-    s4a: 1.93,
-    s4b: 4.36,
-    s4c: 3.77,
-    s4d: 2.06,
-    s4e: 2.71,
-    s5a: 1.62,
-    s5b: 2.3,
-    s5c: 2.32,
-    s5d: 1.91,
-    s5ok: 5.64,
-    s5try: 4.27,
-    s5show: 4.02,
-    s5why: 3,
-    s5brk: 2.59,
-    s6a: 2.32,
-    s6b: 3.6,
-    s6c: 3.45,
-    s6d: 2.12,
-    s6e: 2.98,
-    s6ok: 4.06,
-    s6ok12: 4.87,
-    s6try: 3.77,
-    s6show: 2.25,
-    s6show12: 3.76,
-    s6g12: 6.35,
-    s7a: 2.09,
-    s7b: 7.87,
-    s7c: 2.77,
-    s7d: 1.91,
-    s7ok: 4.2,
-    s7try: 3.5,
-    s7show: 3.37,
-    s7why: 3.19,
-    s8a: 1.33,
-    s8b: 1.85,
-    s8c: 2.47,
-    s8d: 2.93,
-    s8e: 2.98,
-    s8f: .91,
-    s8g: 4.02,
-    h8: 4.63,
+    cfirst: 1.03,
+    clast: 0.82,
+    cnext: 0.86,
+    gl0: 2.09,
+    gl1: 3.00,
+    gl2: 2.17,
+    gl3: 2.56,
+    gl4: 2.5,
+    h10b: 4.42,
+    h10c: 3.96,
+    h11b: 4.20,
+    h11c: 3.82,
+    h1a: 3.77,
+    h2b: 5.26,
+    h2c: 4.56,
+    h3a: 4.15,
+    h3b: 3.41,
+    h3c: 5.40,
+    h4a: 2.47,
+    h4b: 3.96,
+    h4c: 5.23,
+    h5b: 3.10,
+    h5c: 4.30,
+    h6b: 4.13,
+    h6c: 4.58,
+    h7b: 4.2,
+    h7c: 4.58,
+    h8: 4.13,
+    h8a: 2.23,
+    h8b: 4.20,
+    h8c: 4.92,
+    h9b: 3.38,
+    h9c: 4.56,
+    hadult: 2.23,
+    hex: 5.45,
+    hhint: 3.7,
+    hlisten: 4.80,
+    hnav1: 3.38,
+    hnav2: 2.52,
+    hnav3: 3.10,
+    hsimple: 6.19,
+    hv1: 2.59,
+    hv2: 1.36,
+    hv3: 1.36,
+    hv4: 1.78,
+    hv5: 2.98,
+    hv6: 3.00,
+    hv7: 2.78,
+    hv8: 2.19,
+    hvskip: 4.26,
+    hw1: 3.29,
+    hw2: 1.93,
+    hw3: 3.00,
+    hw4: 3.00,
+    hw5: 3.84,
+    hw6: 2.61,
+    hw7: 2.88,
+    hw8: 4.78,
+    hwatch: 2.74,
+    lvlg12: 1.78,
+    lvlnk: 1.36,
+    r1: 2.61,
+    r2: 3.34,
+    r3: 3.42,
+    r4: 2.17,
+    rok: 3.12,
+    rshow: 5.51,
+    rtell: 5.15,
+    rtry: 2.54,
+    rtry2: 2.59,
+    rtry3: 2.54,
+    s10a: 2.17,
+    s10a3: 2.19,
+    s10b: 3.50,
+    s10b3: 5.52,
+    s10c: 1.31,
+    s10c3: 2.59,
+    s10d: 4.54,
+    s10d3: 6.58,
+    s10e: 4.68,
+    s10ok: 1.78,
+    s10ok3: 1.97,
+    s10show: 2.59,
+    s10show2: 2.59,
+    s10show3: 3.84,
+    s10show4: 3.84,
+    s10try: 2.78,
+    s10try3: 3.48,
+    s11a: 3.40,
+    s11b: 5.51,
+    s11bnk: 5.09,
+    s11c: 6.37,
+    s11d: 7.16,
+    s11e: 1.78,
+    s11ok: 2.14,
+    s11q1: 4.26,
+    s11q1nk: 3.00,
+    s11q2: 5.51,
+    s11q2nk: 3.03,
+    s11q3: 7.18,
+    s11q3nk: 6.14,
+    s11s1: 1.78,
+    s11s2: 3.00,
+    s11s3: 3.00,
+    s11show1: 4.26,
+    s11show1nk: 2.19,
+    s11show2: 3.00,
+    s11show2nk: 2.17,
+    s11show3: 3.84,
+    s11try: 2.14,
+    s11why: 3.00,
+    s12a: 2.83,
+    s12b: 7.58,
+    s12c: 2.59,
+    s12d: 6.37,
+    s12done: 2.62,
+    s12e: 2.62,
+    s3a: 1.91,
+    s3b: 3.47,
+    s3c: 4.26,
+    s3d: 3.40,
+    s3e: 2.95,
+    s3g: 3.42,
+    s3n1: 3.00,
+    s3n2: 2.12,
+    s3n3: 2.17,
+    s4a: 1.78,
+    s4b: 5.09,
+    s4c: 3.36,
+    s4d: 2.56,
+    s4e: 2.45,
+    s4ok: 2.38,
+    s4q: 2.46,
+    s4try: 2.28,
+    s5a: 1.78,
+    s5b: 2.22,
+    s5brk: 3.50,
+    s5c: 2.17,
+    s5d: 2.56,
+    s5ok: 5.04,
+    s5show: 5.09,
+    s5try: 3.82,
+    s5why: 4.13,
+    s6a: 3.00,
+    s6b: 4.13,
+    s6c: 3.89,
+    s6d: 2.59,
+    s6d12: 3.84,
+    s6e: 3.00,
+    s6g12: 4.68,
+    s6ok: 3.65,
+    s6ok12: 4.32,
+    s6show: 2.66,
+    s6show12: 4.26,
+    s6try: 3.36,
+    s7a: 1.75,
+    s7b: 7.01,
+    s7c: 3.03,
+    s7d: 2.59,
+    s7d12: 2.59,
+    s7ok: 3.74,
+    s7s0: 3.38,
+    s7s1: 2.59,
+    s7s2: 2.14,
+    s7s3: 2.19,
+    s7show: 4.73,
+    s7try: 3.17,
+    s7why: 4.15,
+    s8a: 1.49,
+    s8b: 2.19,
+    s8c: 2.23,
+    s8d: 4.15,
+    s8e: 3.79,
+    s8f: 0.84,
+    s8g: 4.68,
+    s8ok: 2.81,
+    s8q: 2.59,
+    s8try: 3.22,
     s9a: 1.78,
-    s9b: 2.32,
-    s9c: 4.75,
-    s9d: 5.67,
-    s9ok: 3.1,
-    s9try: 3.31,
-    s9show: 2.48,
-    s9e: 2.12,
-    s9why: 3.37,
-    s10a: 2.06,
-    s10b: 3.94,
-    s10c: 1.67,
-    s10d: 5.09,
-    s10ok: 1.97,
-    s10try: 3.07,
-    s10show: 2.32,
-    s10show2: 2.32,
-    s10e: 3.47,
-    s11a: 2.53,
-    s11b: 5.09,
-    s11bnk: 4.52,
-    s11c: 4.86,
-    s11d: 5.04,
-    s11ok: 2.4,
-    s11try: 2.4,
-    s11show1: 4.52,
-    s11show1nk: 2.06,
-    s11show2: 2.77,
-    s11show3: 3.06,
-    s11e: 1.75,
-    s11why: 2.38,
-    s12a: 3.17,
-    s12b: 13.66,
-    s12c: 2.93,
-    s12d: 12.46,
-    s12e: 2.93,
-    s12done: 2.95
+    s9b: 2.98,
+    s9c: 5.93,
+    s9c12: 7.24,
+    s9d: 7.31,
+    s9d12: 9.69,
+    s9e: 1.8,
+    s9ok: 2.76,
+    s9show: 3.89,
+    s9try: 2.93,
+    s9why: 4.23,
+    st1: 1.36,
+    st2: 1.44,
+    st3: 1.36,
+    st4: 1.78,
+    st5: 1.36,
+    t1: 1.83,
+    t2: 2.59,
+    t3: 2.09,
+    t4: 0.91,
+    t4n: 0.94,
+    tcheck: 1.36,
+    w1: 1.78,
+    w1b: 2.61,
+    w2: 4.25,
+    w3: 5.09,
+    w4: 2.45,
+    w5: 1.36,
+    wback: 2.3,
+    wnext: 2.19,
+    wstory: 2.95
 });
 Object.assign($e, {
     s3n1: ["NAR", "Now you! Tap what Neo did first."],
@@ -5841,13 +6150,13 @@ Object.assign($e, {
     s7s3: ["NAR", "Last, Neo closes the sandwich."]
 });
 Object.assign(ur, {
-    s3n1: 2.48,
-    s3n2: 1.83,
-    s3n3: 1.83,
-    s7s0: 3.79,
-    s7s1: 2.17,
-    s7s2: 1.99,
-    s7s3: 2.43
+    s3n1: 3.00,
+    s3n2: 2.12,
+    s3n3: 2.17,
+    s7s0: 3.38,
+    s7s1: 2.59,
+    s7s2: 2.14,
+    s7s3: 2.19
 });
 Object.assign($e, {
     hv1: ["NAR", "Quick tour! These buttons help you."],
@@ -5926,59 +6235,59 @@ Object.assign($e, {
     h11c: ["NEO", "Remember: first is the start, last is the end."]
 });
 var ub = {
-    r2: 2500,
-    rtell: 3e3,
-    s5why: 3e3,
-    s7why: 3e3,
-    s9why: 3e3,
-    s11why: 3e3,
-    s8c: 2500,
-    s4c: 2500,
-    s10e: 2500,
-    s12d: 4e3,
-    s12c: 800,
-    rok: 2500,
-    rshow: 2500,
-    rtry: 2500,
-    rtry2: 2500,
-    rtry3: 2500,
-    s3e: 2500,
-    s4ok: 2500,
-    s4try: 2500,
-    s4e: 2500,
-    s5ok: 2500,
-    s5try: 2500,
-    s5show: 2500,
-    s6ok: 2500,
-    s6ok12: 2500,
-    s6try: 2500,
-    s6show: 2500,
-    s6show12: 2500,
-    s7ok: 2500,
-    s7try: 2500,
-    s7show: 2500,
-    s8ok: 2500,
-    s8try: 2500,
-    s8f: 2500,
-    s9ok: 2500,
-    s9try: 2500,
-    s9show: 2500,
-    s10ok: 2500,
-    s10ok3: 2500,
-    s10try: 2500,
-    s10try3: 2500,
-    s10show: 2500,
-    s10show2: 2500,
-    s10show3: 2500,
-    s10show4: 2500,
-    s11ok: 2500,
-    s11try: 2500,
-    s11show1: 2500,
-    s11show1nk: 2500,
-    s11show2: 2500,
-    s11show2nk: 2500,
-    s11show3: 2500,
-    s12a: 2500
+    r2: 2225,
+    rtell: 2670,
+    s5why: 2670,
+    s7why: 2670,
+    s9why: 2670,
+    s11why: 2670,
+    s8c: 2225,
+    s4c: 2225,
+    s10e: 2225,
+    s12d: 3560,
+    s12c: 710,
+    rok: 2225,
+    rshow: 2225,
+    rtry: 2225,
+    rtry2: 2225,
+    rtry3: 2225,
+    s3e: 2225,
+    s4ok: 2225,
+    s4try: 2225,
+    s4e: 2225,
+    s5ok: 2225,
+    s5try: 2225,
+    s5show: 2225,
+    s6ok: 2225,
+    s6ok12: 2225,
+    s6try: 2225,
+    s6show: 2225,
+    s6show12: 2225,
+    s7ok: 2225,
+    s7try: 2225,
+    s7show: 2225,
+    s8ok: 2225,
+    s8try: 2225,
+    s8f: 2225,
+    s9ok: 2225,
+    s9try: 2225,
+    s9show: 2225,
+    s10ok: 2225,
+    s10ok3: 2225,
+    s10try: 2225,
+    s10try3: 2225,
+    s10show: 2225,
+    s10show2: 2225,
+    s10show3: 2225,
+    s10show4: 2225,
+    s11ok: 2225,
+    s11try: 2225,
+    s11show1: 2225,
+    s11show1nk: 2225,
+    s11show2: 2225,
+    s11show2nk: 2225,
+    s11show3: 2225,
+    s12a: 2225
 };
 Object.assign($e, {
     st1: ["NAR", "Part one: remember."],
@@ -5988,300 +6297,300 @@ Object.assign($e, {
     st5: ["NAR", "Part five: check."]
 });
 Object.assign(ur, {
-    cfirst: 1.13,
-    clast: .89,
-    cnext: .94,
-    gl0: 2.32,
-    gl1: 3.33,
-    gl2: 2.39,
-    gl3: 2.86,
-    gl4: 2.76,
-    h10b: 4.97,
-    h10c: 4.44,
-    h11b: 4.7,
-    h11c: 4.25,
-    h1a: 4.22,
-    h2b: 5.9,
-    h2c: 5.11,
-    h3a: 4.66,
-    h3b: 3.84,
-    h3c: 6.07,
-    h4a: 2.78,
-    h4b: 4.39,
-    h4c: 5.86,
-    h5b: 3.48,
-    h5c: 4.8,
-    h6b: 4.66,
-    h6c: 5.16,
-    h7b: 4.66,
-    h7c: 5.16,
-    h8: 4.63,
-    h8a: 2.52,
-    h8b: 4.73,
-    h8c: 5.52,
-    h9b: 3.74,
-    h9c: 5.11,
-    hadult: 2.47,
-    hex: 6.12,
-    hhint: 4.1,
-    hlisten: 5.38,
-    hnav1: 3.79,
-    hnav2: 2.83,
-    hnav3: 3.48,
-    hsimple: 6.94,
-    hv1: 2.86,
-    hv2: 1.46,
-    hv3: 1.46,
-    hv4: 1.92,
-    hv5: 3.33,
-    hv6: 3.33,
-    hv7: 3.1,
-    hv8: 2.39,
-    hvskip: 4.74,
-    hw1: 3.66,
-    hw2: 2.16,
-    hw3: 3.34,
-    hw4: 3.33,
-    hw5: 4.27,
-    hw6: 2.86,
-    hw7: 3.24,
-    hw8: 5.32,
-    hwatch: 3.05,
-    lvlg12: 1.92,
-    lvlnk: 1.46,
-    r1: 2.86,
-    r2: 3.77,
-    r3: 3.8,
-    r4: 2.39,
-    rok: 3.46,
-    rshow: 6.14,
-    rtell: 5.67,
-    rtry: 2.86,
-    rtry2: 2.88,
-    rtry3: 2.86,
-    s10a: 2.39,
-    s10a3: 2.39,
-    s10b: 3.94,
-    s10b3: 6.19,
-    s10c: 1.4,
-    s10c3: 2.86,
-    s10d: 5.09,
-    s10d3: 7.39,
-    s10e: 5.21,
-    s10ok: 1.97,
-    s10ok3: 2.16,
-    s10show: 2.86,
-    s10show2: 2.82,
-    s10show3: 4.27,
-    s10show4: 4.27,
-    s10try: 3.07,
-    s10try3: 3.91,
-    s11a: 3.8,
-    s11b: 6.15,
-    s11bnk: 5.67,
-    s11c: 7.09,
-    s11d: 8.02,
-    s11e: 1.93,
-    s11ok: 2.4,
-    s11q1: 4.74,
-    s11q1nk: 3.33,
-    s11q2: 6.14,
-    s11q2nk: 3.33,
-    s11q3: 8.01,
-    s11q3nk: 6.86,
-    s11s1: 1.93,
-    s11s2: 3.33,
-    s11s3: 3.33,
-    s11show1: 4.74,
-    s11show1nk: 2.39,
-    s11show2: 3.33,
-    s11show2nk: 2.39,
-    s11show3: 4.27,
-    s11try: 2.4,
-    s11why: 3.33,
-    s12a: 3.17,
-    s12b: 8.49,
-    s12c: 2.86,
-    s12d: 7.08,
-    s12done: 2.95,
-    s12e: 2.93,
-    s3a: 2.06,
-    s3b: 3.8,
-    s3c: 4.74,
-    s3d: 3.8,
-    s3e: 3.31,
-    s3g: 3.8,
-    s3n1: 3.33,
-    s3n2: 2.31,
-    s3n3: 2.39,
-    s4a: 1.93,
-    s4b: 5.67,
-    s4c: 3.77,
-    s4d: 2.86,
-    s4e: 2.71,
-    s4ok: 2.62,
-    s4q: 2.69,
-    s4try: 2.52,
-    s5a: 1.92,
-    s5b: 2.46,
-    s5brk: 3.9,
-    s5c: 2.39,
-    s5d: 2.85,
-    s5ok: 5.64,
-    s5show: 5.67,
-    s5try: 4.27,
-    s5why: 4.61,
-    s6a: 3.33,
-    s6b: 4.59,
-    s6c: 4.27,
-    s6d: 2.86,
-    s6d12: 4.27,
-    s6e: 3.33,
-    s6g12: 5.21,
-    s6ok: 4.06,
-    s6ok12: 4.87,
-    s6show: 2.91,
-    s6show12: 4.74,
-    s6try: 3.77,
-    s7a: 1.93,
-    s7b: 7.87,
-    s7c: 3.33,
-    s7d: 2.86,
-    s7d12: 2.86,
-    s7ok: 4.2,
-    s7s0: 3.79,
-    s7s1: 2.86,
-    s7s2: 2.37,
-    s7s3: 2.39,
-    s7show: 5.29,
-    s7try: 3.5,
-    s7why: 4.63,
-    s8a: 1.6,
-    s8b: 2.39,
-    s8c: 2.47,
-    s8d: 4.61,
-    s8e: 4.16,
-    s8f: .91,
-    s8g: 5.21,
-    s8ok: 3.12,
-    s8q: 2.86,
-    s8try: 3.62,
-    s9a: 1.92,
-    s9b: 3.31,
-    s9c: 6.61,
-    s9c12: 8.08,
-    s9d: 8.16,
-    s9d12: 10.84,
-    s9e: 1.95,
-    s9ok: 3.1,
-    s9show: 4.27,
-    s9try: 3.31,
-    s9why: 4.7,
-    st1: 1.45,
-    st2: 1.59,
-    st3: 1.44,
-    st4: 1.93,
-    st5: 1.46,
-    t1: 2.03,
-    t2: 2.86,
-    t3: 2.3,
-    t4: .99,
-    t4n: .99,
-    tcheck: 1.46,
-    w1: 1.93,
-    w1b: 2.86,
-    w2: 4.78,
-    w3: 5.68,
-    w4: 2.76,
-    w5: 1.46,
-    wback: 2.54,
-    wnext: 2.39,
-    wstory: 3.31
+    cfirst: 1.03,
+    clast: 0.82,
+    cnext: 0.86,
+    gl0: 2.09,
+    gl1: 3.00,
+    gl2: 2.17,
+    gl3: 2.56,
+    gl4: 2.5,
+    h10b: 4.42,
+    h10c: 3.96,
+    h11b: 4.20,
+    h11c: 3.82,
+    h1a: 3.77,
+    h2b: 5.26,
+    h2c: 4.56,
+    h3a: 4.15,
+    h3b: 3.41,
+    h3c: 5.40,
+    h4a: 2.47,
+    h4b: 3.96,
+    h4c: 5.23,
+    h5b: 3.10,
+    h5c: 4.30,
+    h6b: 4.13,
+    h6c: 4.58,
+    h7b: 4.2,
+    h7c: 4.58,
+    h8: 4.13,
+    h8a: 2.23,
+    h8b: 4.20,
+    h8c: 4.92,
+    h9b: 3.38,
+    h9c: 4.56,
+    hadult: 2.23,
+    hex: 5.45,
+    hhint: 3.7,
+    hlisten: 4.80,
+    hnav1: 3.38,
+    hnav2: 2.52,
+    hnav3: 3.10,
+    hsimple: 6.19,
+    hv1: 2.59,
+    hv2: 1.36,
+    hv3: 1.36,
+    hv4: 1.78,
+    hv5: 2.98,
+    hv6: 3.00,
+    hv7: 2.78,
+    hv8: 2.19,
+    hvskip: 4.26,
+    hw1: 3.29,
+    hw2: 1.93,
+    hw3: 3.00,
+    hw4: 3.00,
+    hw5: 3.84,
+    hw6: 2.61,
+    hw7: 2.88,
+    hw8: 4.78,
+    hwatch: 2.74,
+    lvlg12: 1.78,
+    lvlnk: 1.36,
+    r1: 2.61,
+    r2: 3.34,
+    r3: 3.42,
+    r4: 2.17,
+    rok: 3.12,
+    rshow: 5.51,
+    rtell: 5.15,
+    rtry: 2.54,
+    rtry2: 2.59,
+    rtry3: 2.54,
+    s10a: 2.17,
+    s10a3: 2.19,
+    s10b: 3.50,
+    s10b3: 5.52,
+    s10c: 1.31,
+    s10c3: 2.59,
+    s10d: 4.54,
+    s10d3: 6.58,
+    s10e: 4.68,
+    s10ok: 1.78,
+    s10ok3: 1.97,
+    s10show: 2.59,
+    s10show2: 2.59,
+    s10show3: 3.84,
+    s10show4: 3.84,
+    s10try: 2.78,
+    s10try3: 3.48,
+    s11a: 3.40,
+    s11b: 5.51,
+    s11bnk: 5.09,
+    s11c: 6.37,
+    s11d: 7.16,
+    s11e: 1.78,
+    s11ok: 2.14,
+    s11q1: 4.26,
+    s11q1nk: 3.00,
+    s11q2: 5.51,
+    s11q2nk: 3.03,
+    s11q3: 7.18,
+    s11q3nk: 6.14,
+    s11s1: 1.78,
+    s11s2: 3.00,
+    s11s3: 3.00,
+    s11show1: 4.26,
+    s11show1nk: 2.19,
+    s11show2: 3.00,
+    s11show2nk: 2.17,
+    s11show3: 3.84,
+    s11try: 2.14,
+    s11why: 3.00,
+    s12a: 2.83,
+    s12b: 7.58,
+    s12c: 2.59,
+    s12d: 6.37,
+    s12done: 2.62,
+    s12e: 2.62,
+    s3a: 1.91,
+    s3b: 3.47,
+    s3c: 4.26,
+    s3d: 3.40,
+    s3e: 2.95,
+    s3g: 3.42,
+    s3n1: 3.00,
+    s3n2: 2.12,
+    s3n3: 2.17,
+    s4a: 1.78,
+    s4b: 5.09,
+    s4c: 3.36,
+    s4d: 2.56,
+    s4e: 2.45,
+    s4ok: 2.38,
+    s4q: 2.46,
+    s4try: 2.28,
+    s5a: 1.78,
+    s5b: 2.22,
+    s5brk: 3.50,
+    s5c: 2.17,
+    s5d: 2.56,
+    s5ok: 5.04,
+    s5show: 5.09,
+    s5try: 3.82,
+    s5why: 4.13,
+    s6a: 3.00,
+    s6b: 4.13,
+    s6c: 3.89,
+    s6d: 2.59,
+    s6d12: 3.84,
+    s6e: 3.00,
+    s6g12: 4.68,
+    s6ok: 3.65,
+    s6ok12: 4.32,
+    s6show: 2.66,
+    s6show12: 4.26,
+    s6try: 3.36,
+    s7a: 1.75,
+    s7b: 7.01,
+    s7c: 3.03,
+    s7d: 2.59,
+    s7d12: 2.59,
+    s7ok: 3.74,
+    s7s0: 3.38,
+    s7s1: 2.59,
+    s7s2: 2.14,
+    s7s3: 2.19,
+    s7show: 4.73,
+    s7try: 3.17,
+    s7why: 4.15,
+    s8a: 1.49,
+    s8b: 2.19,
+    s8c: 2.23,
+    s8d: 4.15,
+    s8e: 3.79,
+    s8f: 0.84,
+    s8g: 4.68,
+    s8ok: 2.81,
+    s8q: 2.59,
+    s8try: 3.22,
+    s9a: 1.78,
+    s9b: 2.98,
+    s9c: 5.93,
+    s9c12: 7.24,
+    s9d: 7.31,
+    s9d12: 9.69,
+    s9e: 1.8,
+    s9ok: 2.76,
+    s9show: 3.89,
+    s9try: 2.93,
+    s9why: 4.23,
+    st1: 1.36,
+    st2: 1.44,
+    st3: 1.36,
+    st4: 1.78,
+    st5: 1.36,
+    t1: 1.83,
+    t2: 2.59,
+    t3: 2.09,
+    t4: 0.91,
+    t4n: 0.94,
+    tcheck: 1.36,
+    w1: 1.78,
+    w1b: 2.61,
+    w2: 4.25,
+    w3: 5.09,
+    w4: 2.45,
+    w5: 1.36,
+    wback: 2.3,
+    wnext: 2.19,
+    wstory: 2.95
 });
 Object.assign(ur, {
-    cfirst: 1.13,
-    clast: .89,
-    cnext: .94,
-    gl4: 2.76,
-    h10b: 4.97,
-    h10c: 4.44,
-    h11b: 4.7,
-    h11c: 4.25,
-    h1a: 4.22,
-    h2b: 5.9,
-    h2c: 5.11,
-    h3a: 4.66,
-    h3b: 3.84,
-    h3c: 6.07,
-    h4a: 2.78,
-    h4b: 4.39,
-    h4c: 5.86,
-    h5b: 3.48,
-    h5c: 4.8,
-    h6b: 4.66,
-    h6c: 5.16,
-    h7b: 4.66,
-    h7c: 5.16,
-    h8: 4.63,
-    h8a: 2.52,
-    h8b: 4.73,
-    h8c: 5.52,
-    h9b: 3.74,
-    h9c: 5.11,
-    hadult: 2.47,
-    hex: 6.12,
-    hhint: 4.1,
-    hlisten: 5.38,
-    hnav1: 3.79,
-    hnav2: 2.83,
-    hnav3: 3.48,
-    hsimple: 6.94,
-    hv7: 3.1,
-    hw7: 3.24,
-    hwatch: 3.05,
-    r2: 3.77,
-    rok: 3.46,
-    rtry: 2.86,
-    rtry2: 2.88,
-    rtry3: 2.86,
-    s10b: 3.94,
-    s10b3: 6.19,
-    s10d: 5.09,
-    s10d3: 7.39,
-    s10ok: 1.97,
-    s10ok3: 2.16,
-    s10try: 3.07,
-    s10try3: 3.91,
-    s11ok: 2.4,
-    s11try: 2.4,
-    s12a: 3.17,
-    s12done: 2.95,
-    s12e: 2.93,
-    s3e: 3.31,
-    s4c: 3.77,
-    s4e: 2.71,
-    s4ok: 2.62,
-    s4try: 2.52,
-    s5ok: 5.64,
-    s5try: 4.27,
-    s6ok: 4.06,
-    s6ok12: 4.87,
-    s6try: 3.77,
-    s7b: 7.87,
-    s7ok: 4.2,
-    s7s0: 3.79,
-    s7try: 3.5,
-    s8c: 2.47,
-    s8f: .91,
-    s8ok: 3.12,
-    s8try: 3.62,
-    s9ok: 3.1,
-    s9try: 3.31,
-    t3: 2.3,
-    w2: 4.78,
-    w4: 2.76,
-    wback: 2.54,
-    wstory: 3.31
+    cfirst: 1.03,
+    clast: 0.82,
+    cnext: 0.86,
+    gl4: 2.5,
+    h10b: 4.42,
+    h10c: 3.96,
+    h11b: 4.20,
+    h11c: 3.82,
+    h1a: 3.77,
+    h2b: 5.26,
+    h2c: 4.56,
+    h3a: 4.15,
+    h3b: 3.41,
+    h3c: 5.40,
+    h4a: 2.47,
+    h4b: 3.96,
+    h4c: 5.23,
+    h5b: 3.10,
+    h5c: 4.30,
+    h6b: 4.13,
+    h6c: 4.58,
+    h7b: 4.2,
+    h7c: 4.58,
+    h8: 4.13,
+    h8a: 2.23,
+    h8b: 4.20,
+    h8c: 4.92,
+    h9b: 3.38,
+    h9c: 4.56,
+    hadult: 2.23,
+    hex: 5.45,
+    hhint: 3.7,
+    hlisten: 4.80,
+    hnav1: 3.38,
+    hnav2: 2.52,
+    hnav3: 3.10,
+    hsimple: 6.19,
+    hv7: 2.78,
+    hw7: 2.88,
+    hwatch: 2.74,
+    r2: 3.34,
+    rok: 3.12,
+    rtry: 2.54,
+    rtry2: 2.59,
+    rtry3: 2.54,
+    s10b: 3.50,
+    s10b3: 5.52,
+    s10d: 4.54,
+    s10d3: 6.58,
+    s10ok: 1.78,
+    s10ok3: 1.97,
+    s10try: 2.78,
+    s10try3: 3.48,
+    s11ok: 2.14,
+    s11try: 2.14,
+    s12a: 2.83,
+    s12done: 2.62,
+    s12e: 2.62,
+    s3e: 2.95,
+    s4c: 3.36,
+    s4e: 2.45,
+    s4ok: 2.38,
+    s4try: 2.28,
+    s5ok: 5.04,
+    s5try: 3.82,
+    s6ok: 3.65,
+    s6ok12: 4.32,
+    s6try: 3.36,
+    s7b: 7.01,
+    s7ok: 3.74,
+    s7s0: 3.38,
+    s7try: 3.17,
+    s8c: 2.23,
+    s8f: 0.84,
+    s8ok: 2.81,
+    s8try: 3.22,
+    s9ok: 2.76,
+    s9try: 2.93,
+    t3: 2.09,
+    w2: 4.25,
+    w4: 2.45,
+    wback: 2.3,
+    wstory: 2.95
 });
 var Th = /[?&]qa=1/.test(location.search),
     db = Th && +(location.search.match(/[?&]fast=(\d+)/) || [0, 1])[1] || 1,
@@ -6456,6 +6765,20 @@ function Ah() {
     at.camera.updateMatrixWorld();
     let s = at.neo,
         t = s.position.y;
+    if (s.userData.sprite) {
+        let spr = s.userData.sprite,
+            body = ar(spr),
+            headH = (body.bottom - body.top) * .46;
+        return {
+            body,
+            head: {
+                left: body.left + (body.right - body.left) * .12,
+                right: body.right - (body.right - body.left) * .08,
+                top: body.top,
+                bottom: body.top + headH
+            }
+        }
+    }
     if (t <= .001) return {
         body: ar(s),
         head: ar(s.userData.head)
@@ -6540,7 +6863,7 @@ function kg() {
                 bottom: (l.bottom - h.top) / u
             } : df(o)
         },
-        e = [...document.querySelectorAll(".scr .h1")].filter(s).map(t).filter(o => o.right > o.left),
+        e = [...document.querySelectorAll(".scr .h1")].filter(s).map(df).filter(o => o.right > o.left),
         n = [...document.querySelectorAll(".scr > *:not(.h1)")].filter(o => o.offsetParent !== null && !o.closest(".out")),
         i = o => o.right > o.left && o.bottom > o.top,
         r = n.filter(s).map(df).filter(i),
@@ -6555,10 +6878,8 @@ function kg() {
 }
 
 function bf(s, t, e, n = "side", i = !1) {
-    let r = parseFloat(ge.style.left),
-        a = parseFloat(ge.style.top),
-        o = ge.className;
-    ge.querySelector("span").textContent = s, ge.className = "bubble " + t, ge.style.right = "auto", ge.style.bottom = "auto", ge.style.left = "0px", ge.style.top = "0px";
+    let keepIn = i || ge.classList.contains("in");
+    ge.querySelector("span").textContent = s, ge.className = "bubble " + t + (keepIn ? " in" : ""), ge.style.right = "auto", ge.style.bottom = "auto", ge.style.left = "0px", ge.style.top = "0px";
     let c = ge.offsetWidth,
         l = ge.offsetHeight,
         {
@@ -6567,98 +6888,81 @@ function bf(s, t, e, n = "side", i = !1) {
         } = Ah(),
         f = (u.top + u.bottom) / 2,
         d = (u.left + u.right) / 2,
-        g = 34,
+        g = 18,
         {
             heads: x,
             boxes: m,
             soon: p
-        } = kg(),
-        b = [0, -30, -60, 60, 120, 180, 240, 300].map(w => f - l * .55 + w).filter((w, E) => E < 3 || w + l <= h.bottom + 10),
-        M = {
-            right: b.map(w => ({
-                cls: "side",
-                x: h.right + g,
-                y: w
-            })),
-            left: b.map(w => ({
-                cls: "sideR",
-                x: h.left - g - c,
-                y: w
-            })),
-            above: [.5, .3, .15, .7].map(w => ({
-                cls: "top",
-                x: d - c * w,
-                y: h.top - g - l
-            })),
-            below: [.5, .3, .7].map(w => ({
-                cls: "bot",
-                x: d - c * w,
-                y: h.bottom + 12
-            }))
-        },
-        y = null;
-    t: for (let w of e)
-        for (let E of M[w]) {
-            let S = Math.max(12, Math.min(1268 - c, E.x)),
-                _ = Math.max(70, Math.min(640 - l, E.y)),
-                v = {
-                    left: S,
-                    top: _,
-                    right: S + c,
-                    bottom: _ + l
-                },
-                C = nn(v, h) * 4 + nn(v, u) * 20 + x.reduce((D, N) => D + nn(v, N, 24) * 3, 0) + m.reduce((D, N) => D + nn(v, N) * 2, 0) + p.reduce((D, N) => D + nn(v, N), 0);
-            if ((!y || C < y.cost) && (y = {
-                    cost: C,
-                    x: S,
-                    y: _,
-                    cls: E.cls
-                }), C === 0) break t
+        } = kg();
+    let hit = v => x.some(N => nn(v, N, 6)) || m.some(N => nn(v, N, 6)) || p.some(N => nn(v, N, 4)) || nn(v, h, 4) || v.right > h.left - 8 || v.bottom > 640 || v.right > 1268 || v.top < 64;
+    let place = () => {
+        let x0 = Math.max(12, h.left - g - c),
+            y0 = Math.max(72, Math.min(536 - l, u.top + 8));
+        return {
+            left: x0,
+            top: y0,
+            right: x0 + c,
+            bottom: y0 + l
         }
-    if (Th) {
-        let w = (C, D) => ({
-                left: C,
-                top: D,
-                right: C + c,
-                bottom: D + l
-            }),
-            E = {
-                x: d,
-                y: f
-            },
-            S = w(Math.min(E.x + 80, 900), Math.max(E.y - 70, 270)),
-            _ = n === "neo" ? w(E.x + 30 - c, E.y - 105 - l) : S;
-        n === "neo" && x.some(C => nn(_, C, 10)) && (_ = S);
-        let v = w(y.x, y.y);
-        (window.__bub ||= []).push({
-            scr: oa[Rn]?.id,
-            t: s,
-            again: i,
-            oldHead: Math.round(nn(_, u, 0)),
-            oldBody: Math.round(nn(_, h, 0)),
-            newHead: Math.round(nn(v, u, 0)),
-            newBody: Math.round(nn(v, h, 0)),
-            newHeading: Math.round(x.reduce((C, D) => C + nn(v, D, 0), 0)),
-            newContent: Math.round(m.reduce((C, D) => C + nn(v, D, 0), 0)),
-            pos: y.cls,
-            inStage: v.left >= 0 && v.right <= 1280 && v.top >= 0 && v.bottom <= 720
-        })
+    };
+    let box = place();
+    if (hit(box) || box.left < 12) {
+        ge.classList.add("compact"), c = ge.offsetWidth, l = ge.offsetHeight, box = place()
     }
-    if (i && Math.abs(y.x - r) < 2 && Math.abs(y.y - a) < 2) {
-        ge.className = o, ge.style.left = r + "px", ge.style.top = a + "px";
-        return
+    if (hit(box) || box.left < 12) {
+        ge.classList.add("tight"), c = ge.offsetWidth, l = ge.offsetHeight, box = place()
     }
-    ge.className = "bubble " + y.cls + " " + t, ge.style.left = y.x + "px", ge.style.top = y.y + "px", y.cls === "top" || y.cls === "bot" ? ge.style.setProperty("--tx", Math.max(24, Math.min(c - 52, d - y.x - 14)) + "px") : ge.style.setProperty("--ty", Math.max(16, Math.min(l - 44, f - y.y - 14)) + "px");
-    let T = ++bh;
-    clearInterval(wh), i ? ge.classList.add("in") : requestAnimationFrame(() => {
-        T === bh && ge.classList.add("in")
+    let guard = 0;
+    while ((hit(box) || box.left < 12) && at.neo && at.neo.position.x < 4.35 && guard < 14) {
+        at.neo.position.x = Math.min(4.35, at.neo.position.x + .12), ({
+            body: h,
+            head: u
+        } = Ah()), f = (u.top + u.bottom) / 2, box = place(), guard++
+    }
+    let cls = "sideR";
+    if (hit(box) || box.left < 12) {
+        let x0 = Math.max(12, h.left - g - c);
+        for (let y0 = Math.max(72, u.top + 8); y0 <= 536 - l; y0 += 8) {
+            let lower = {
+                left: x0,
+                top: y0,
+                right: x0 + c,
+                bottom: y0 + l
+            };
+            if (!hit(lower) && lower.left >= 12 && lower.right <= h.left - 8) {
+                box = lower;
+                break
+            }
+        }
+    }
+    if (hit(box) || box.left < 12) {
+        let x0 = Math.max(12, Math.min(1268 - c, (u.left + u.right) / 2 - c / 2)),
+            y0 = Math.max(72, u.top - l - 16);
+        let above = {
+            left: x0,
+            top: y0,
+            right: x0 + c,
+            bottom: y0 + l
+        };
+        if (!hit(above) && above.bottom < u.top - 4) box = above, cls = "bot"
+    }
+    let y = {
+        cls,
+        x: box.left,
+        y: box.top
+    };
+    ge.className = "bubble " + cls + " " + t + (ge.classList.contains("compact") ? " compact" : "") + (ge.classList.contains("tight") ? " tight" : "") + (keepIn ? " in" : ""), ge.style.left = y.x + "px", ge.style.top = y.y + "px", ge.style.setProperty("--ty", Math.max(16, Math.min(l - 44, f - y.y - 14)) + "px"), ge.style.setProperty("--tx", Math.max(18, Math.min(c - 46, (u.left + u.right) / 2 - y.x - 14)) + "px");
+    let Tfix = ++bh;
+    clearInterval(wh), keepIn ? ge.classList.add("in") : requestAnimationFrame(() => {
+        Tfix === bh && ge.classList.add("in")
     }), wh = setInterval(() => {
-        if (T !== bh) {
+        if (Tfix !== bh) {
             clearInterval(wh);
             return
         }
-        ge.classList.contains("in") && !Bg() && bf(s, t, e, n, !0)
-    }, 300)
+        if (!ge.classList.contains("in") || Bg()) return;
+        bf(s, t, e, n, !0)
+    }, 300);
 }
 
 function Bg() {
@@ -6675,7 +6979,7 @@ function Bg() {
             head: i
         } = Ah(),
         r = kg();
-    return !(nn(e, i, 0) || nn(e, n, 0) || r.heads.some(a => nn(e, a, 0)) || r.boxes.some(a => nn(e, a, 0)))
+    return e.right <= n.left - 6 && e.right <= i.left + 10 && !(nn(e, n, 0) || nn(e, i, 0) || r.heads.some(a => nn(e, a, 0)) || r.boxes.some(a => nn(e, a, 0)))
 }
 
 function Ye(s, t = "") {
@@ -6907,9 +7211,9 @@ async function Bi(s, t = !1) {
     }
 }
 async function _b(s, t) {
-    await at.setCam([0, 4.2, 15], [0, 2, 0], 0), at.neo.position.set(3.1, 0, .6), at.neo.rotation.y = -.42, at.holdBasket(!0), at.blanket.visible = !0, at.blanket.position.set(1.6, .02, 2.2), at.blanket.rotation.y = .3, at.apple.visible = !0, at.apple.position.set(1.3, .02, 2.8), at.apple.scale.setScalar(1.2);
+    await at.setCam([0, 4.2, 15], [0, 2, 0], 0), at.neo.position.set(3.55, 0, .6), at.neo.rotation.y = -.42, at.holdBasket(!0), at.blanket.visible = !0, at.blanket.position.set(1.6, .02, 2.2), at.blanket.rotation.y = .3, at.apple.visible = !0, at.apple.position.set(1.3, .02, 2.8), at.apple.scale.setScalar(1.2);
     let e = It('<div class="kicker pop" style="left:110px;top:150px">Stories, songs and patterns</div>'),
-        n = It(`<div class="h1" style="left:110px;top:225px;width:620px;font-size:68px">${an("Story Steps:")}<br>${an("First, Next and Last")}</div>`),
+        n = It(`<div class="h1" style="left:110px;top:225px;width:512px;font-size:68px">${an("Story Steps:")}<br>${an("First, Next and Last")}</div>`),
         i = It('<button class="btn big pop" style="position:absolute;left:110px;top:470px">Next <svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg></button>');
     s.append(e, n, i), i.onclick = () => {
         i.classList.contains("in") && (mt("tap"), we(), Rh("how"))
@@ -6947,11 +7251,11 @@ var pf = [{
 }];
 async function vb(s, t) {
     await Pn(), Cn();
-    let e = It(`<div class="h1" style="left:110px;top:84px;width:760px">${an("Quick tour")}</div>`),
-        n = It(`<div class="glass pop" style="left:110px;top:172px;width:690px;height:254px"><div class="howGrid">${pf.map(l=>`<div class="howTile">${l.ic}<span>${l.label}</span></div>`).join("")}</div></div>`);
+    let e = It(`<div class="h1" style="left:96px;top:84px;width:560px">${an("Quick tour")}</div>`),
+        n = It(`<div class="glass pop" style="left:96px;top:172px;width:560px;height:254px"><div class="howGrid">${pf.map(l=>`<div class="howTile">${l.ic}<span>${l.label}</span></div>`).join("")}</div></div>`);
     s.append(e, n);
     let i = [...n.querySelectorAll(".howTile")],
-        r = fi(s, 110, 450),
+        r = fi(s, 96, 448),
         a = null;
     Zt.seenHow && (a = It(`<button class="btn mid alt pop" style="position:absolute;left:430px;top:548px">Skip tour ${Vg}</button>`), s.append(a), a.onclick = () => {
         a.classList.contains("in") && (mt("tap"), we(), Rh("goals"))
@@ -6990,7 +7294,7 @@ var mf = [{
 }];
 async function Mb(s, t) {
     await Pn(), Cn();
-    let e = It(`<div class="h1" style="left:110px;top:84px;width:760px">${an("What you'll learn")}</div>`),
+    let e = It(`<div class="h1" style="left:96px;top:84px;width:560px">${an("What you'll learn")}</div>`),
         n = mf.map((i, r) => It(`<div class="glass goal pop" style="top:${172+r*118}px"><span class="num">${r+1}</span><img src="${Qn(i.pic)}" alt=""><span class="gt">${i.t}</span></div>`));
     s.append(e, ...n), rn(e), await ft("gl0", t);
     for (let i = 0; i < mf.length; i++) Ft(n[i]), mt("pop", .4), await lt(150, t), await ft(mf[i].k, t);
@@ -7001,13 +7305,13 @@ async function Mb(s, t) {
 }
 async function bb(s, t) {
     await at.setCam([0, 2.6, 11], [0, 1.6, 0], 0), at.neo.visible = !1;
-    let e = It(`<div class="h1" style="left:110px;top:84px;width:760px">${an("Let's get ready!")}</div>`),
-        n = It(`<div class="glass panel pop" style="left:110px;top:178px;width:430px;height:278px;padding:22px 24px">
+    let e = It(`<div class="h1" style="left:96px;top:84px;width:560px">${an("Let's get ready!")}</div>`),
+        n = It(`<div class="glass panel pop" style="left:96px;top:178px;width:340px;height:278px;padding:18px 16px">
      <h2 id="lvlHead">Adult: choose a level</h2>
      <button class="lvl sel" data-l="NK"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>Nursery or K</button>
      <button class="lvl" data-l="G12"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>Grades 1 to 2</button></div>`),
-        i = It('<div class="glass see today pop" style="left:566px;top:178px;width:270px;height:278px"><b>Today: a picnic story!</b></div>'),
-        r = It(`<button class="btn pop" style="position:absolute;left:110px;top:490px">Let's go! <svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg></button>`);
+        i = It('<div class="glass see today pop" style="left:452px;top:178px;width:210px;height:278px"><b>Today: a picnic story!</b></div>'),
+        r = It(`<button class="btn pop" style="position:absolute;left:96px;top:490px">Let's go! <svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg></button>`);
     s.append(e, n, i, r), n.querySelectorAll(".lvl").forEach(h => {
         h.classList.toggle("sel", h.dataset.l === Zt.level), h.onclick = () => {
             Zt.level = h.dataset.l, n.querySelectorAll(".lvl").forEach(u => u.classList.toggle("sel", u === h)), mt("tap"), jn.save({
@@ -7018,7 +7322,7 @@ async function bb(s, t) {
     }), r.onclick = () => {
         r.classList.contains("in") && (mt("tap"), we(), Rh("s02"))
     }, rn(e);
-    let a = at.flyIn(us(3.3, 0, .4), us(8, 7, -3));
+    let a = at.flyIn(us(3.7, 0, .4), us(4.15, 0, .4));
     at.neo.rotation.y = -.35, mt("whoosh", .5), await Promise.race([a, lt(900, t)]), at.wave(6), Ye("Hi! I am Neo."), await ft("w2", t), await lt(800, t), _e(), Ft(n), await lt(300, t), await ft("w3", t), de("#lvlHead").textContent = "Level", Ft(i), await lt(350, t);
     let o = zg(i),
         c = at.basket;
@@ -7041,20 +7345,20 @@ var Eo = {
         last: "Last"
     };
 async function wb(s, t) {
-    await at.setCam([0, 2.6, 11], [0, 1.6, 0], 0), at.neo.position.set(3.35, 0, .4), at.neo.rotation.y = -.4;
-    let e = It(`<div class="h1" style="left:110px;top:84px;width:700px">${an("Remember a Story?")}</div>`),
-        n = [110, 352, 594],
+    await at.setCam([0, 2.6, 11], [0, 1.6, 0], 0), at.neo.position.set(3.95, 0, .4), at.neo.rotation.y = -.4;
+    let e = It(`<div class="h1" style="left:80px;top:84px;width:560px">${an("Remember a Story?")}</div>`),
+        n = [80, 268, 456],
         i = ["first", "next", "last"],
-        r = n.map((y, T) => It(`<div class="slotF pop" style="left:${y}px;top:170px"><div class="slot"></div></div>`)),
-        a = It('<div class="tray pop" style="left:110px;top:392px;width:704px;height:96px"></div>'),
+        r = n.map((y, T) => It(`<div class="slotF pop" style="left:${y}px;top:170px;width:176px;height:188px"><div class="slot"></div></div>`)),
+        a = It('<div class="tray pop" style="left:80px;top:392px;width:552px;height:96px"></div>'),
         o = {};
     ["last", "first", "next"].forEach(y => {
         let T = It(`<button class="chip ${y}" disabled>${Eo[y]}${To[y]}</button>`);
         o[y] = T, a.appendChild(T)
     });
-    let c = It('<div class="instr tap pop" style="left:110px;top:510px">Tap the words in order.</div>'),
-        l = It('<div class="instr tell pop" style="left:110px;top:510px">Tell an adult: first, next, last.</div>'),
-        h = It('<button class="btn pop" style="position:absolute;left:612px;top:500px;height:78px;font-size:28px;padding:0 36px">Next <svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg></button>');
+    let c = It('<div class="instr tap pop" style="left:80px;top:492px">Tap the words in order.</div>'),
+        l = It('<div class="instr tell pop" style="left:80px;top:492px">Tell an adult: first, next, last.</div>'),
+        h = It('<button class="btn pop" style="position:absolute;left:430px;top:548px;height:70px;font-size:26px;padding:0 28px">Next <svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg></button>');
     s.append(e, ...r, a, c, l, h), h.onclick = () => {
         h.classList.contains("in") && (mt("tap"), we(), Rh("s03"))
     };
@@ -7149,8 +7453,8 @@ var lr = {
     park: "Park"
 };
 
-function Cn(s = 3.35) {
-    at.neo.position.set(s, 0, .4), at.neo.rotation.y = -.4
+function Cn(s = 3.95) {
+    at.neo.position.set(Math.min(s, 4.12), 0, .4), at.neo.rotation.y = -.4
 }
 async function Pn() {
     await at.setCam([0, 2.6, 11], [0, 1.6, 0], 0)
@@ -7177,7 +7481,7 @@ function Sb(s, t, e) {
 async function Co(s, t, {
     replay: e = !0,
     key: n = "wnext",
-    y: i = 548
+    y: i = 572
 } = {}) {
     let r = e ? Sb(s, 110, i) : null,
         a = ds(s, e ? 430 : 110, i);
@@ -7198,7 +7502,8 @@ function fi(s, t, e) {
 }
 async function waitContinue(t, y = 548) {
     let s = document.querySelector("#screens .scr") || document.getElementById("screens");
-    let a = ds(s, 110, y, "Continue");
+    let a = ds(s, 96, 548, "Continue");
+    a.id = "continueBtn";
     a.onclick = null;
     Ft(a), mt("chime", .45), await lt(220, t), Re(a);
     await new Promise((e, n) => {
@@ -7242,8 +7547,8 @@ function Ug(s) {
     }
 }
 
-function wf(s, t, e = 150) {
-    let n = It(`<div class="ribbon pop${t.length>3?" g4":""}" style="left:110px;top:${e}px"></div>`),
+function wf(s, t, e = 158) {
+    let n = It(`<div class="ribbon pop${t.length>3?" g4":""}" style="left:96px;top:${e}px"></div>`),
         i = [],
         r = [];
     return t.forEach((a, o) => {
@@ -7490,10 +7795,10 @@ async function Tb(s, t, e = 0) {
         }],
         r = i.length,
         a = null;
-    e ? (await Pn(), Cn(3.55)) : (a = Ro.picnic({
+    e ? (await Pn(), Cn(3.95)) : (a = Ro.picnic({
         blanketStep: n
     }), await a.intro(), dn(t));
-    let o = It(`<div class="h1" style="left:110px;top:84px;width:760px">${an("Story Time: The Picnic")}</div>`);
+    let o = It(`<div class="h1" style="left:96px;top:78px;width:560px;font-size:42px">${an("Story Time: The Picnic")}</div>`);
     s.append(o);
     let c = wf(s, i);
     if (e) rn(o), c.quiz(), Ft(c.e), await lt(400, t);
@@ -7507,24 +7812,24 @@ async function Tb(s, t, e = 0) {
         };
         for (let [p, b] of i.entries()) c.light(p), mt("page", .5), await Promise.all([ft(b.v, t), m[b.k]()]), dn(t), await lt(350, t);
         c.light(-1), Oi("Yum! A story has steps in order."), at.cheer(6), await ft("s3e", t), _e(), await Sf(t, async () => {
-            a.done(), at.reset(), await Pn(), Cn(3.55), c.quiz()
+            a.done(), at.reset(), await Pn(), Cn(3.95), c.quiz()
         })
     }
     So(1);
     let l = n ? ["walk", "eat", "pack", "blanket"] : ["eat", "pack", "walk"],
-        h = n ? 150 : 168,
-        u = n ? 190 : 236,
+        h = n ? 118 : 132,
+        u = n ? 136 : 176,
         f = l.map((m, p) => {
             let b = aa(m, {
                 w: h,
                 pos: 1,
-                x: 110 + p * u,
+                x: 96 + p * u,
                 y: 296,
                 cap: lr[m]
             });
             return b.classList.add("pop"), b.setAttribute("role", "button"), s.append(b), b
         }),
-        d = fi(s, 110, 540);
+        d = fi(s, 96, 486);
     f.forEach((m, p) => setTimeout(() => Ft(m), 120 + p * 140)), mt("whoosh", .4), await lt(700, t);
     let g = r === 3 ? ["s3n1", "s3n2", "s3n3"] : ["s3n1", "s3n2", "s3n2", "s3n3"],
         x = null;
@@ -7566,14 +7871,14 @@ async function Ab(s, t) {
         startAtPark: !0
     });
     await e.intro(), dn(t);
-    let n = It(`<div class="h1" style="left:110px;top:84px;width:760px">${an("Watch: A Mixed-Up Picnic")}</div>`);
+    let n = It(`<div class="h1" style="left:96px;top:78px;width:560px;font-size:40px">${an("Watch: A Mixed-Up Picnic")}</div>`);
     s.append(n);
     let i = ["first", "next", "last"],
         r = wf(s, ["eat", "pack", "walk"].map((u, f) => ({
             k: u,
             pos: i[f]
         }))),
-        a = fi(s, 110, 548);
+        a = fi(s, 96, 486);
     rn(n), mt("whoosh", .5), await ft("s4a", t), Ft(r.e), await lt(500, t);
     let o = ft("s4b", t);
     r.light(0), mt("page", .5);
@@ -7607,12 +7912,12 @@ async function Ab(s, t) {
     }), we(), ki(), mt("tada", .5), at.cheer(8), Oi("Yes! Pack first.", "ok"), await ft("s4ok", t), await waitContinue(t), _e(), await a.set("Pack first. Eat last.", t, "tap"), mt("whoosh", .55), r.e.classList.remove("bad"), await r.swap(["pack", "walk", "eat"]), r.allOn(), Oi("Pack first. Eat last.", "ok"), at.hop(), await ft("s4e", t), _e(), a.hide(), await lt(400, t), a.e.remove(), await Co(s, t)
 }
 async function Rb(s, t) {
-    await Pn(), Cn(3.5);
-    let e = It(`<div class="h1" style="left:110px;top:84px;width:760px">${an("Which Order Makes Sense?")}</div>`),
-        n = (x, m, p, b) => It(`<button class="row ${p} pop" style="left:110px;top:${b}px;width:720px" disabled><span class="lbl">${x}</span>${m.map((M,y)=>`${y?'<span class="ar">\u203A</span>':""}<div class="pcard" data-k="${M}"><img src="${Qn(M)}" alt="${lr[M]}" draggable="false"></div>`).join("")}</button>`),
-        i = n("Story 1", ["pack", "walk", "eat"], "lav", 166),
-        r = n("Story 2", ["walk", "eat", "pack"], "cy", 326),
-        a = fi(s, 110, 496);
+    await Pn(), Cn(3.95);
+    let e = It(`<div class="h1" style="left:96px;top:78px;width:620px;font-size:40px">${an("Which Order Makes Sense?")}</div>`),
+        n = (x, m, p, b) => It(`<button class="row ${p} pop" style="left:96px;top:${b}px;width:560px" disabled><span class="lbl">${x}</span>${m.map((M,y)=>`${y?'<span class="ar">\u203A</span>':""}<div class="pcard" data-k="${M}"><img src="${Qn(M)}" alt="${lr[M]}" draggable="false"></div>`).join("")}</button>`),
+        i = n("Story 1", ["pack", "walk", "eat"], "lav", 176),
+        r = n("Story 2", ["walk", "eat", "pack"], "cy", 332),
+        a = fi(s, 96, 486);
     s.append(e, i, r), rn(e), Ft(i), await lt(200, t), Ft(r), mt("whoosh", .45), await ft("s5a", t);
     let o = async (x, m) => {
         x.classList.add("glow");
@@ -7654,35 +7959,35 @@ async function Rb(s, t) {
     })
 }
 async function Cb(s, t) {
-    await Pn(), Cn(3.55);
+    await Pn(), Cn(3.95);
     let e = Zt.level === "G12",
         n = e ? ["pack", "walk", "blanket", "eat"] : ["pack", "walk", "eat"],
         i = e ? ["walk", "eat", "pack", "blanket"] : ["walk", "eat", "pack"],
         r = e ? ["first", "next", "next", "last"] : ["first", "next", "last"],
         a = n.length,
-        o = a === 3 ? 170 : 150,
-        c = a === 3 ? 230 : 186,
-        l = 110 + (a === 3 ? 40 : 10),
-        h = It(`<div class="h1 sm" style="left:110px;top:86px;width:760px">${an("Put the Picnic in Order")}</div>`);
+        o = a === 3 ? 128 : 118,
+        c = a === 3 ? 176 : 140,
+        l = 96 + (a === 3 ? 8 : 16),
+        h = It(`<div class="h1 sm" style="left:96px;top:86px;width:560px">${an("Put the Picnic in Order")}</div>`);
     s.append(h);
     let u = [],
         f = [];
     r.forEach((S, _) => {
         let v = l + _ * c,
-            C = It(`<div class="chip sm ${S} pop posAbs" style="left:${v+o/2-75}px;top:150px">${Eo[S]}${To[S]}</div>`),
-            D = It(`<div class="box pop" style="left:${v}px;top:208px;width:${o}px;height:${o}px"></div>`);
+            C = It(`<div class="chip sm ${S} pop posAbs" style="left:${v+o/2-70}px;top:168px">${Eo[S]}${To[S]}</div>`),
+            D = It(`<div class="box pop" style="left:${v}px;top:226px;width:${o}px;height:${o}px"></div>`);
         D.dataset.k = n[_], f.push(C), u.push(D), s.append(C, D)
     });
-    let d = It(`<div class="tray2 pop" style="left:110px;top:${208+o+18}px;width:${a===3?720:740}px;height:150px"></div>`);
+    let d = It(`<div class="tray2 pop" style="left:96px;top:${226+o+12}px;width:560px;height:112px"></div>`);
     s.append(d);
     let g = i.map(S => {
             let _ = aa(S);
             return d.appendChild(_), _
         }),
-        x = fi(s, 110, 208 + o + 186),
-        m = It(`<button class="btn mid pop" aria-disabled="true" style="position:absolute;left:620px;top:${208+o+180}px">Check</button>`);
+        x = fi(s, 96, 486),
+        m = It(`<button class="btn mid pop" aria-disabled="true" style="position:absolute;left:430px;top:548px">Check</button>`);
     s.append(m);
-    let p = It('<div class="note pop" style="left:890px;top:96px;width:300px">Adult: you may drag. Your child chooses.</div>');
+    let p = It('<div class="note pop" style="left:96px;top:128px;width:250px;font-size:15px;padding:6px 10px">Adult: you may drag.</div>');
     s.append(p);
     let b;
     b = Wg({
@@ -7760,14 +8065,14 @@ async function Cb(s, t) {
     Ft(E), mt("chime", .5), await lt(220, t), Re(E)
 }
 async function Pb(s, t) {
-    await Pn(), Cn(3.55);
+    await Pn(), Cn(3.95);
     let e = Zt.level !== "G12",
         n = ["bread", "cheese", "close"],
         i = ["first", "next", "last"],
-        r = 168,
-        a = 240,
-        o = 130,
-        c = It(`<div class="h1 sm" style="left:110px;top:86px;width:760px">${an("Label First, Next, Last")}</div>`);
+        r = 128,
+        a = 148,
+        o = 88,
+        c = It(`<div class="h1 sm" style="left:88px;top:86px;width:560px">${an("Label First, Next, Last")}</div>`);
     s.append(c);
     let l = n.map((E, S) => {
             let _ = aa(E, {
@@ -7783,15 +8088,15 @@ async function Pb(s, t) {
             let _ = It(`<div class="box lslot pop" style="left:${o+S*a-6}px;top:${150+r+50}px;width:${r+12}px;height:66px"></div>`);
             return _.dataset.k = i[S], s.append(_), _
         }),
-        u = It('<div class="tray pop" style="left:110px;top:452px;width:720px;height:92px"></div>');
+        u = It('<div class="tray pop" style="left:88px;top:404px;width:540px;height:78px"></div>');
     s.append(u);
     let f = {};
     ["next", "last", "first"].forEach(E => {
         let S = It(`<button class="chip ${E}" data-k="${E}">${Eo[E]}${To[E]}</button>`);
         f[E] = S, u.appendChild(S)
     });
-    let d = fi(s, 110, 562),
-        g = It('<button class="btn mid pop" aria-disabled="true" style="position:absolute;left:620px;top:556px">Check</button>');
+    let d = fi(s, 88, 490),
+        g = It('<button class="btn mid pop" aria-disabled="true" style="position:absolute;left:430px;top:548px">Check</button>');
     s.append(g);
     let x, m = Object.values(f);
     x = Wg({
@@ -7820,7 +8125,7 @@ async function Pb(s, t) {
     let y = [() => b.bread(), () => b.cheese(), () => b.close()];
     for (let E = 0; E < 3; E++) M.light(E), mt("page", .5), await Promise.all([ft("s7s" + (E + 1), t), y[E]()]), dn(t), await lt(350, t);
     if (M.light(-1), await lt(700, t), await Sf(t, async () => {
-            at.reset(), await Pn(), Cn(3.55), M.e.remove()
+            at.reset(), await Pn(), Cn(3.95), M.e.remove()
         }), l.forEach((E, S) => setTimeout(() => Ft(E), 150 + S * 160)), mt("whoosh", .45), await ft("s7a", t), h.forEach((E, S) => setTimeout(() => Ft(E), S * 120)), Ft(u), mt("pop"), await ft("s7c", t), e) {
         let E = f.next;
         E.dataset.lock = "1", E.classList.add("locked"), x.put(E, h[1], !1)
@@ -7851,15 +8156,15 @@ async function Pb(s, t) {
         }
     }
     l.forEach(E => E.classList.remove("glow")), sn(u), e || (await d.set("Tell an adult: what must happen before the last step?", t, "tell"), await ft("s7why", t), d.hide(), await lt(350, t));
-    let w = ds(s, 620, 556);
+    let w = ds(s, 430, 548);
     Ft(w), mt("chime", .5), await lt(220, t), Re(w)
 }
 async function Ib(s, t) {
-    await Pn(), Cn(3.6);
-    let e = It(`<div class="h1" style="left:110px;top:84px;width:760px">${an("Clear or Vague?")}</div>`),
-        n = It(`<div class="panelL lav pop" style="left:110px;top:156px;width:360px;height:300px"><div class="sent pop" id="v1">Put it in.</div><img src="${Qn("puzzled")}" alt="Neo looks puzzled" style="position:absolute;left:96px;top:86px;width:170px;height:170px;object-fit:contain;mix-blend-mode:multiply"><div class="lab vague pop" style="right:16px;bottom:16px">Vague</div></div>`),
-        i = It('<div class="panelL see pop" style="left:500px;top:156px;width:380px;height:300px"><div class="sent pop" id="c1"><span data-w="A">Put</span> <span data-w="O">the apple</span> <span data-w="P">in the basket</span>.</div><div class="lab clear pop" style="right:16px;bottom:16px">Clear</div></div>'),
-        r = It('<div class="pop" style="position:absolute;left:110px;top:476px"><span class="wchip a">Action</span><span class="wchip o">Object</span><span class="wchip p">Place</span></div>');
+    await Pn(), Cn(3.95);
+    let e = It(`<div class="h1" style="left:80px;top:78px;width:560px">${an("Clear or Vague?")}</div>`),
+        n = It(`<div class="panelL lav pop" style="left:72px;top:148px;width:286px;height:318px"><div class="sent pop" id="v1">Put it in.</div><img src="img/neo/thinking.png" alt="Neo looks puzzled" style="position:absolute;left:78px;top:86px;width:120px;height:176px;object-fit:contain"><div class="lab vague pop" style="right:12px;bottom:12px">Vague</div></div>`),
+        i = It('<div class="panelL see pop" style="left:370px;top:148px;width:286px;height:318px"><div class="sent pop" id="c1"><span data-w="A">Put</span> <span data-w="O">the apple</span> <span data-w="P">in the basket</span>.</div><div class="lab clear pop" style="right:12px;bottom:12px">Clear</div></div>'),
+        r = It('<div class="pop" style="position:absolute;left:80px;top:478px"><span class="wchip a">Action</span><span class="wchip o">Object</span><span class="wchip p">Place</span></div>');
     s.append(e, n, i, r);
     let a = n.querySelector("#v1"),
         o = n.querySelector(".vague"),
@@ -7868,7 +8173,7 @@ async function Ib(s, t) {
     rn(e), Ft(n), await lt(150, t), Ft(i), mt("whoosh", .45), await ft("s8a", t), Ft(a), await ft("s8b", t), at.puzzled(!0), mt("boing", .7), Ye("Put what? In where?"), await ft("s8c", t), await lt(200, t), _e(), at.puzzled(!1);
     let h = at.basket,
         u = at.apple;
-    h.visible = !0, u.visible = !0, wo(h, 790, 372, 8.4), h.scale.setScalar(.95), h.rotation.set(.25, -.3, 0), wo(u, 590, 360, 8.4), u.scale.setScalar(1.35);
+        h.visible = !0, u.visible = !0, wo(h, 560, 392, 8.4), h.scale.setScalar(.62), h.rotation.set(.25, -.3, 0), wo(u, 455, 400, 8.4), u.scale.setScalar(.78);
     let f = u.position.clone();
     u.userData.spin = .8;
     let d = h.position.clone();
@@ -7893,7 +8198,7 @@ async function Ib(s, t) {
     }, .12).then(() => at.tween(h.scale, {
         y: .95
     }, .35, "back")), await g, Ye("Got it!", "ok"), at.cheer(6), at.hop(), await ft("s8f", t), await lt(400, t), _e();
-    let x = fi(s, 110, 476);
+    let x = fi(s, 80, 490);
     await x.set("Which one helps Neo? Tap it.", t), await ft("s8q", t);
     let m = 0,
         p = [n, i];
@@ -7934,11 +8239,11 @@ async function Ib(s, t) {
     })
 }
 async function Lb(s, t, e = 0) {
-    await Pn(), Cn(3.6);
+    await Pn(), Cn(3.95);
     let n = Zt.level === "G12",
-        i = It(`<div class="h1 sm" style="left:110px;top:86px;width:780px">${an("Choose the Clear Instruction")}</div>`);
+        i = It(`<div class="h1 sm" style="left:80px;top:78px;width:560px">${an("Choose the Clear Instruction")}</div>`);
     s.append(i);
-    let r = fi(s, 110, 548),
+    let r = fi(s, 80, 492),
         a = n ? [{
             goal: "Neo wants the teddy on the blanket.",
             pics: ["teddy", "blanket"],
@@ -7976,12 +8281,12 @@ async function Lb(s, t, e = 0) {
     for (let c = e; c < 2; c++) {
         So(c);
         let l = a[c],
-            h = It(`<div class="panelL ${l.cls} pop" style="left:110px;top:150px;width:770px;height:382px">
+            h = It(`<div class="panelL ${l.cls} pop" style="left:72px;top:136px;width:580px;height:348px">
       <div class="gchip">${l.goal}</div>
-      <div style="position:absolute;left:24px;top:84px;display:flex;align-items:center;gap:20px">${aa(l.pics[0],{w:124}).outerHTML}<span class="ar" style="font-size:40px;color:#8f72e0;font-weight:800">\u203A</span>${aa(l.pics[1],{w:124}).outerHTML}</div></div>`),
+      <div style="position:absolute;left:24px;top:72px;display:flex;align-items:center;gap:20px">${aa(l.pics[0],{w:112}).outerHTML}<span class="ar" style="font-size:40px;color:#8f72e0;font-weight:800">\u203A</span>${aa(l.pics[1],{w:112}).outerHTML}</div></div>`),
             u = l.ch.length,
-            f = u === 2 ? 350 : 230,
-            d = l.ch.map((T, w) => It(`<button class="choice" style="left:${24+w*(f+18)}px;top:240px;width:${f}px;min-height:110px${u===3?";font-size:22px;padding:12px 14px":""}" disabled>${T}</button>`));
+            f = u === 2 ? 258 : 172,
+            d = l.ch.map((T, w) => It(`<button class="choice" style="left:${16+w*(f+10)}px;top:214px;width:${f}px;height:108px;min-height:108px;font-size:18px;padding:8px 8px" disabled>${T}</button>`));
         h.append(...d), s.append(h), Ft(h), mt("whoosh", .4);
         let g = d[l.ok],
             x = d.filter(T => T !== g);
@@ -8009,15 +8314,15 @@ async function Lb(s, t, e = 0) {
         }), x.forEach(T => T.classList.add("no")), g.classList.add("ok"), y === "ok" ? (g.classList.add("bounce"), await dr(t, "s9ok", "Yes! It says what and where.", c === 1)) : (g.style.transform = "scale(1.06)", g.classList.add("hl"), await hs(t, "s9show", "The clear one names the thing and the place.")), Zt["s09r" + (c + 1)] = y === "ok" && m === 0 ? 1 : 0, r.hide(), await lt(400, t), c === 0 && (sn(h), await lt(450, t), h.remove())
     }
     n && (await r.set("Tell an adult: say a clear instruction for the apple.", t, "tell"), await ft("s9why", t), r.hide(), await lt(350, t)), r.e.style.display = "none";
-    let o = ds(s, 110, 548);
+    let o = ds(s, 96, 548);
     Ft(o), mt("chime", .5), await lt(220, t), Re(o), await ft("s9e", t)
 }
 async function Nb(s, t, e = 0) {
-    await Pn(), Cn(3.6);
+    await Pn(), Cn(3.95);
     let n = Zt.level === "G12",
-        i = It(`<div class="h1 sm" style="left:110px;top:86px;width:780px">${an(n?"Listen and Do: Three Steps":"Listen and Do: Two Steps")}</div>`),
-        r = It('<div class="strip pop" style="left:110px;top:152px;width:770px;height:92px"></div>'),
-        a = It('<div class="mat pop" style="left:110px;top:262px;width:770px;height:210px"></div>'),
+        i = It(`<div class="h1 sm" style="left:80px;top:78px;width:560px">${an(n?"Listen and Do: Three Steps":"Listen and Do: Two Steps")}</div>`),
+        r = It('<div class="strip pop" style="left:72px;top:142px;width:580px;height:84px"></div>'),
+        a = It('<div class="mat pop" style="left:72px;top:240px;width:580px;height:200px"></div>'),
         o = {};
     ["blanket", "apple", "teddy", "basket"].forEach(m => {
         let p = aa(m, {
@@ -8025,7 +8330,7 @@ async function Nb(s, t, e = 0) {
         });
         o[m] = p, a.appendChild(p)
     });
-    let c = fi(s, 110, 518);
+    let c = fi(s, 80, 490);
     s.append(i, r, a);
     let l = (m, p) => {
         r.innerHTML = m.map((b, M) => `<div class="it"><span class="nb">${M+1}</span><img src="${Qn(b)}" alt="">${p[M]}</div>`).join("")
@@ -8124,9 +8429,9 @@ var gf = s => {
 };
 async function Db(s, t, e = 0) {
     let n = Zt.level !== "G12",
-        i = It(`<div class="h1 sm" style="left:110px;top:86px;width:560px">${an("Quiz Time!")}</div>`),
-        r = It('<div class="stars pop" style="left:420px;top:92px"><i></i><i></i><i></i></div>'),
-        a = fi(s, 110, 548);
+        i = It(`<div class="h1 sm" style="left:80px;top:78px;width:420px">${an("Quiz Time!")}</div>`),
+        r = It('<div class="stars pop" style="left:500px;top:86px"><i></i><i></i><i></i></div>'),
+        a = fi(s, 80, 490);
     s.append(i, r);
     let o = e && Zt.qs || 0,
         c = [...r.children];
@@ -8144,12 +8449,12 @@ async function Db(s, t, e = 0) {
             ["water", "s11s3", () => l.water()]
         ]) mt("page", .5), await Promise.all([ft(w, t), E()]), dn(t), await lt(200, t), h[T] = u();
     await lt(400, t), await Sf(t, async () => {
-        l.hide(), at.reset(), await Pn(), Cn(3.6)
+        l.hide(), at.reset(), await Pn(), Cn(3.95)
     });
     let f = T => It(`<div class="pcard qcard" data-k="${T}"><img src="${h[T]}" alt="" draggable="false"></div>`);
     async function d(T, w) {
         So(T);
-        let E = It(`<div class="panelL ${T%2?"cy":"lav"} pop" style="left:110px;top:160px;width:770px;height:368px"></div>`);
+        let E = It(`<div class="panelL ${T%2?"cy":"lav"} pop" style="left:72px;top:142px;width:580px;height:340px"></div>`);
         s.append(E);
         let S = w(E);
         Ft(E), mt("whoosh", .4), await a.set(S.ask, t), await ft(S.key, t), S.enable();
@@ -8261,8 +8566,8 @@ async function Db(s, t, e = 0) {
     Ft(y), mt("chime", .5), await lt(220, t), Re(y), await ft("s11e", t)
 }
 async function Ub(s, t) {
-    await Pn(), Cn(3.4);
-    let e = It(`<div class="h1" style="left:110px;top:84px;width:780px">${an("Hooray! Story Steps Star!")}</div>`);
+    await Pn(), Cn(3.95);
+    let e = It(`<div class="h1" style="left:80px;top:78px;width:560px;font-size:40px">${an("Hooray! Story Steps Star!")}</div>`);
     s.append(e);
     let n = at.tokens.last;
     n.visible = !0;
@@ -8275,11 +8580,11 @@ async function Ub(s, t) {
         y: 1,
         z: 1
     }, .9, "back"), n.userData.spin = 1.4, Oi("Hooray! Story steps star!", "ok"), await ft("s12a", t), _e();
-    let i = It(`<div class="proj pop" style="left:110px;top:160px;width:760px;background:rgba(226,250,253,.94)"><h3>My Story-to-Steps Strip</h3><p>Make a three-picture \u201Cgetting ready for a picnic\u201D sequence. Give one precise instruction so another person can follow it.</p><span class="tchip">60 min project + 30 min assessment</span><div class="thumbs"><img src="${Qn("pack")}" alt=""><img src="${Qn("walk")}" alt=""><img src="${Qn("eat")}" alt=""></div><em class="pop" id="prt">No screen? Use the print-and-act cards.</em></div>`);
+    let i = It(`<div class="proj pop" style="left:72px;top:168px;width:580px;background:rgba(226,250,253,.94)"><h3>My Story-to-Steps Strip</h3><p>Make a three-picture \u201Cgetting ready for a picnic\u201D sequence. Give one precise instruction so another person can follow it.</p><span class="tchip">60 min project + 30 min assessment</span><div class="thumbs"><img src="${Qn("pack")}" alt=""><img src="${Qn("walk")}" alt=""><img src="${Qn("eat")}" alt=""></div><em class="pop" id="prt">No screen? Use the print-and-act cards.</em></div>`);
     s.append(i), Ft(i), mt("whoosh", .4), await ft("s12b", t), Ft(i.querySelector("#prt")), await ft("s12c", t), await lt(300, t), sn(i), await lt(450, t), i.remove();
-    let r = It('<div class="proj pop" style="left:110px;top:160px;width:760px;background:rgba(238,232,255,.95)"><h3>Quick try, about 1 minute</h3><p>Tell an adult three steps for brushing teeth. Say first, next and last. This is a warm-up, not the project.</p><em>The adult listens; the child says the steps.</em></div>');
+    let r = It('<div class="proj pop" style="left:72px;top:156px;width:580px;background:rgba(238,232,255,.95)"><h3>Quick try, about 1 minute</h3><p>Tell an adult three steps for brushing teeth. Say first, next and last. This is a warm-up, not the project.</p><em>The adult listens; the child says the steps.</em></div>');
     s.append(r), Ft(r), mt("whoosh", .4), await ft("s12d", t);
-    let a = ds(s, 110, 420, "Finish", () => Fb(s));
+    let a = ds(s, 80, 430, "Finish", () => Fb(s));
     a.classList.add("big"), Ft(a), mt("chime", .5), await lt(450, t), a.classList.add("pulse"), Re(a), Oi("Bye-bye, friend!"), at.wave(5), at.wink(3), await ft("s12e", t), _e()
 }
 var Ob = ["s01", "s02", "s03", "s04", "s05", "s06", "s07", "s08", "s09", "s10", "s11", "s12"];
