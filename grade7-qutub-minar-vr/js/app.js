@@ -3,67 +3,50 @@
   "use strict";
 
   const LINES = {
-    story1: "Meher was tidying her grandfather's bookshelf when a folded page slipped out of his old travel journal.",
-    story2: "On it, in Nanu's neat handwriting, were four riddles. Find the tower of five storeys, the pillar that never rusts, the gate of true arches, and the tower that was never finished.",
-    story3: "At the bottom he had written: Collect a stamp at each, and the story is yours.",
-    story4: "The riddles led Meher here, to the Qutb complex in Mehrauli, Delhi. Its first buildings were raised by the Delhi Sultans more than 800 years ago.",
-    story5: "Meher wondered: is this really the place from Nanu's journal? Let's find out together. Look around, then tap Begin the tour.",
-    stop1: "Welcome to the Qutb complex, Meher. Look around. Six stops are waiting, and a stamp at each one fills your passport.",
-    s1_city: "These buildings were begun in the 1190s, when Delhi became the capital of the Delhi Sultanate.",
-    s1_unesco: "Since 1993, the Qutb complex has been protected as a World Heritage Site, important for everyone in the world.",
-    s1_listen: "Hear the parakeets and the visitors? Sultans, soldiers and builders walked here 800 years ago.",
-    s1_map: "Six stops. Collect a stamp at each one to fill your passport.",
-    stop2: "Look up, Meher! The Qutub Minar rises about 72.5 metres, five storeys of stone. Tap the glowing points to discover who built it and how.",
-    s2_top: "Lightning damaged the top of the Minar. In the 1300s, Firuz Shah Tughluq repaired it and built the top storeys using white marble and sandstone.",
-    s2_balc: "The Minar has five storeys, and each ends in a balcony. Honeycomb-like stone brackets hold the balconies up.",
-    s2_insc: "Bands of carved Arabic writing wrap around the tower. Some name the rulers who built it.",
-    s2_who: "Qutbuddin Aibak began the Minar around 1199. Iltutmish, his successor, added more storeys around 1229. Later rulers repaired it after lightning and earthquakes.",
-    case1: "Sultans used beautiful Arabic writing as decoration. Drag to look, and tap the band of carved writing on the Minar.",
-    case1_ok: "Case solved! These bands are carved Arabic inscriptions.",
-    case1_bad: "Look closer, between the balconies.",
-    case1_h1: "It's just under a balcony.",
-    stop3: "This is the Quwwat-ul-Islam Mosque. Qutbuddin Aibak began it in the 1190s. Look at the carved pillars of the colonnade.",
-    s3_early: "Qutbuddin Aibak began this mosque in the 1190s. Iltutmish and Alauddin Khalji made it bigger later.",
-    s3_pillars: "Look at the carvings. Many of these pillars were taken from older temples and reused by the builders.",
-    s3_screen: "A tall stone screen of arches stood in front of the prayer hall. Parts of it still stand today.",
-    stop4: "Meher read the clue again: the pillar that never rusts. Here it was, standing in the mosque courtyard for centuries.",
-    s4_pillar: "About 7.2 metres tall and more than 6 tonnes of iron. It was made around 1,600 years ago, in the Gupta period.",
-    s4_insc: "A Sanskrit inscription praises a king called Chandra, probably Chandragupta the Second. Scholars think the pillar was brought here from somewhere else.",
-    s4_rust: "The iron contains a lot of phosphorus. This helps form a thin protective layer that slows down rust.",
-    s4_arches: "Those mosque screen arches link us back to the Quwwat-ul-Islam Mosque.",
-    stop5: "The third riddle was the gate of true arches. This is the Alai Darwaza, built by Alauddin Khalji in 1311.",
-    s5_gate: "Alauddin Khalji built this gateway in 1311 as a grand entrance to the mosque.",
-    s5_arch: "The stones are cut so they lock together, with a keystone at the top. This is called a true arch.",
-    s5_colour: "Red sandstone is decorated with white marble inlay, patterns and inscriptions.",
-    s5_dome: "Inside, a true dome sits over the square room. It is one of the earliest in India.",
-    stop6: "The last riddle was the tower that was never finished. Look carefully at both towers.",
-    s6_plan: "Alauddin Khalji planned a minar about twice as tall as the Qutub Minar.",
-    s6_one: "Only the first storey, about 25 metres of rough rubble stone, was built. Work stopped when Alauddin Khalji died in 1316.",
-    case2: "Alauddin Khalji wanted a tower twice as tall as the Qutub Minar. Look around and tap the tower that was never finished.",
-    case2_ok: "Case solved! This is the Alai Minar. Only its first storey, about 25 metres of rough rubble stone, was built. Work stopped when Alauddin Khalji died in 1316.",
-    case2_bad: "Not this one. The Qutub Minar is finished!",
-    case2_done: "Meher grinned. The last riddle was the tower that was never finished, and here it stood, a giant stump of stone beside the Qutub Minar.",
-    heritage: "Monuments cannot protect themselves. Every scratch, every piece of litter, adds up. What could you do to help?",
-    heritage_who: "The Archaeological Survey of India looks after the site. Since 1993 it has been a UNESCO World Heritage Site, a treasure for the whole world.",
-    heritage_fence: "So many visitors used to hug and rub the Iron Pillar that a fence was put around it to protect it.",
-    pledge: "I will respect and protect our monuments.",
-    q1: "Question 1. Who began building the Qutub Minar?",
-    q1_ok: "Correct. Aibak began it around 1199. Iltutmish added more storeys later.",
-    q1_bad: "Not quite. Aibak began it around 1199. Iltutmish added more storeys later.",
-    q2: "Question 2. How many storeys does the Qutub Minar have today?",
-    q2_ok: "Correct. The Qutub Minar has five storeys today.",
-    q2_bad: "Not quite. The Qutub Minar has five storeys today.",
-    q3: "Question 3. Why has the Iron Pillar hardly rusted?",
-    q3_ok: "Correct. Phosphorus in the iron helps form a protective layer.",
-    q3_bad: "Not quite. Phosphorus in the iron helps form a protective layer.",
-    q4: "Question 4. The Alai Darwaza is special because it was one of the first buildings in India to use true arches and a true dome.",
-    q4_ok: "Correct. Builders shaped the stones so each one locked into place, with a keystone at the top of every arch.",
-    q4_bad: "Not quite. The Alai Darwaza is known for true arches and a true dome.",
-    q5: "Question 5. Why does the Alai Minar look unfinished?",
-    q5_ok: "Correct. Work stopped after Alauddin Khalji died in 1316.",
-    q5_bad: "Not quite. Work stopped after Alauddin Khalji died in 1316.",
-    end: "Well done. You are a Heritage Explorer. Your passport is full, and the Qutb complex has shared its story with you.",
-    idle: "Tap a glowing point, or press Next.",
+    story: "Meher's grandfather left her a Heritage Passport with 6 empty stamp boxes. Visit all 6 places, find the clues, and stamp each box to become a Heritage Explorer.",
+    howto: "Drag or move your phone to look around. Tap the glowing clues. Collect a stamp at each stop.",
+    stop1: "Welcome to the Qutb complex. Look around this courtyard.",
+    s1_city: "These buildings began in the 1190s, when Delhi became the Sultanate capital.",
+    s1_unesco: "Since 1993, the Qutb complex has been a UNESCO World Heritage Site.",
+    s1_listen: "You can hear birds and visitors. Builders walked here 800 years ago.",
+    stop2: "Look up. The Qutub Minar is about 72.5 metres tall.",
+    s2_top: "Firuz Shah Tughluq repaired the top in the 1300s with marble and sandstone.",
+    s2_who: "Qutbuddin Aibak began the Minar around 1199. Iltutmish added more storeys.",
+    s2_insc: "Bands of carved Arabic writing wrap around the tower.",
+    case1: "Tap the band of carved writing on the Minar.",
+    stop3: "This is the Quwwat-ul-Islam Mosque. Look at the carved pillars.",
+    s3_early: "Qutbuddin Aibak began this mosque in the 1190s.",
+    s3_pillars: "Many pillars were carved for older temples and reused here.",
+    s3_screen: "A tall stone screen of arches stood before the prayer hall.",
+    stop4: "Here is the Iron Pillar, standing in the mosque courtyard.",
+    s4_pillar: "The Iron Pillar is about 7.2 metres tall and over 1,600 years old.",
+    s4_insc: "A Sanskrit inscription praises a king called Chandra.",
+    s4_rust: "Phosphorus in the iron helps form a layer that slows rust.",
+    stop5: "This is the Alai Darwaza, a gate built in 1311.",
+    s5_gate: "Alauddin Khalji built this gateway in 1311.",
+    s5_arch: "The stones lock together with a keystone. This is a true arch.",
+    s5_colour: "Red sandstone is decorated with white marble.",
+    stop6: "Look at both towers. One of them was never finished.",
+    s6_plan: "Alauddin Khalji planned a minar twice as tall as the Qutub Minar.",
+    s6_one: "Only the first storey was built. Work stopped in 1316.",
+    case2: "Tap the tower that was never finished.",
+    heritage: "Sort each card. Would you do this at a monument?",
+    q1: "Who began building the Qutub Minar?",
+    q1_ok: "Correct. Aibak began it around 1199.",
+    q1_bad: "Not quite. Aibak began it around 1199.",
+    q2: "How many storeys does the Qutub Minar have today?",
+    q2_ok: "Correct. It has five storeys.",
+    q2_bad: "Not quite. It has five storeys.",
+    q3: "Why has the Iron Pillar hardly rusted?",
+    q3_ok: "Correct. Phosphorus helps form a protective layer.",
+    q3_bad: "Not quite. Phosphorus helps form a protective layer.",
+    q4: "What makes the Alai Darwaza special?",
+    q4_ok: "Correct. It uses true arches and a true dome.",
+    q4_bad: "Not quite. It uses true arches and a true dome.",
+    q5: "Why does the Alai Minar look unfinished?",
+    q5_ok: "Correct. Work stopped after Alauddin Khalji died.",
+    q5_bad: "Not quite. Work stopped after Alauddin Khalji died.",
+    end: "Well done. Your passport is full. You are a Heritage Explorer.",
     stamp: "Stamp collected."
   };
 
@@ -79,19 +62,19 @@
   const QUIZ = [
     { id: "q1", q: "Who began building the Qutub Minar?", img: "assets/photos/minar_look.jpg", cap: "Qutub Minar · Mehrauli", stop: "stop2",
       opts: [["A", "Alauddin Khalji"], ["B", "Qutbuddin Aibak"], ["C", "Firuz Shah Tughluq"], ["D", "Iltutmish"]], ans: "B",
-      ok: "Aibak began it around 1199. Iltutmish added more storeys later." },
+      ok: "Aibak began it around 1199." },
     { id: "q2", q: "How many storeys does the Qutub Minar have today?", img: "assets/photos/minar_look.jpg", cap: "Qutub Minar · five storeys", stop: "stop2",
       opts: [["A", "3"], ["B", "4"], ["C", "5"], ["D", "7"]], ans: "C",
-      ok: "The Qutub Minar has five storeys today. Each storey ends in a balcony." },
+      ok: "The Qutub Minar has five storeys today." },
     { id: "q3", q: "Why has the Iron Pillar hardly rusted?", img: "assets/photos/iron.jpg", cap: "Iron Pillar · mosque courtyard", stop: "stop4",
       opts: [["A", "It is painted every year"], ["B", "Phosphorus in the iron helps form a protective layer"], ["C", "It is made of steel"], ["D", "It is kept indoors"]], ans: "B",
-      ok: "Phosphorus in the iron helps form a thin protective layer that slows rust." },
+      ok: "Phosphorus in the iron helps form a protective layer." },
     { id: "q4", q: "The Alai Darwaza is special because it was one of the first buildings in India to use…", img: "assets/photos/alai_darwaza.jpg", cap: "Alai Darwaza · built 1311", stop: "stop5",
       opts: [["A", "Glass windows and tiles"], ["B", "True arches and a true dome"], ["C", "Iron beams to hold the roof"], ["D", "A tall minaret on top"]], ans: "B",
-      ok: "Builders shaped the stones so each one locked into place, with a keystone at the top of every arch. Look at the red sandstone and white marble decoration too." },
+      ok: "It uses true arches and a true dome." },
     { id: "q5", q: "Why does the Alai Minar look unfinished?", img: "assets/photos/alai_pair.jpg", cap: "Alai Minar · unfinished", stop: "stop6",
       opts: [["A", "An earthquake destroyed it"], ["B", "Work stopped after Alauddin Khalji died"], ["C", "It was only a lookout post"], ["D", "Lightning hit it"]], ans: "B",
-      ok: "Work stopped after Alauddin Khalji died in 1316. Only the first storey was built." }
+      ok: "Work stopped after Alauddin Khalji died in 1316." }
   ];
 
   const SORT = [
@@ -106,101 +89,83 @@
   const SCENES = {
     title: { kind: "pano", pano: "inside", yaw: 286, pitch: 46, myaw: 268, mpitch: 40, auto: true },
     story: { kind: "pano", pano: "outside", yaw: 6, pitch: 14, myaw: 8, mpitch: 12, auto: false },
+    howto: { kind: "pano", pano: "outside", yaw: 10, pitch: 8, myaw: 12, mpitch: 6, auto: false },
     stop1: { kind: "pano", pano: "outside", yaw: 10, pitch: 8, myaw: 12, mpitch: 6, auto: false, stop: 1,
       intro: "stop1",
       hotspots: [
         { id: "s1_city", yaw: 4, pitch: 4, label: "A city of the Sultans", icon: "i", side: "r", line: "s1_city",
-          title: "A city of the Sultans", body: "These buildings were begun in the 1190s, when Delhi became the capital of the Delhi Sultanate.", pic: "assets/photos/courtyard.jpg" },
-        { id: "s1_unesco", yaw: 28, pitch: 26, label: "UNESCO World Heritage Site", icon: "i", side: "l", line: "s1_unesco",
-          title: "UNESCO World Heritage Site", body: "Since 1993, the Qutb complex has been protected as a World Heritage Site, important for everyone in the world.", pic: "assets/photos/minar_look.jpg" },
+          title: "A city of the Sultans", body: "These buildings began in the 1190s, when Delhi became the Sultanate capital.", pic: "assets/photos/courtyard.jpg" },
+        { id: "s1_unesco", yaw: 28, pitch: 26, label: "World Heritage Site", icon: "i", side: "l", line: "s1_unesco",
+          title: "World Heritage Site", body: "Since 1993, the Qutb complex has been a UNESCO World Heritage Site.", pic: "assets/photos/minar_look.jpg" },
         { id: "s1_listen", yaw: 14, pitch: -2, label: "Listen around you", icon: "a", side: "l", line: "s1_listen",
-          title: "Listen around you", body: "Hear the parakeets and the visitors? Sultans, soldiers and builders walked here 800 years ago.", pic: "assets/photos/courtyard.jpg" },
-        { id: "s1_map", yaw: 2, pitch: -8, label: "The map", icon: "i", side: "r", line: "s1_map",
-          title: "Six stops", body: "Six stops. Collect a stamp at each one to fill your passport.", pic: "assets/photos/courtyard.jpg" }
+          title: "Listen around you", body: "You can hear birds and visitors. Builders walked here 800 years ago.", pic: "assets/photos/courtyard.jpg" }
       ] },
     stop2: { kind: "pano", pano: "inside", yaw: 282, pitch: 44, myaw: 268, mpitch: 34, auto: false, stop: 2,
       intro: "stop2",
       hotspots: [
-        { id: "s2_top", yaw: 268, pitch: 56, label: "Top storeys: marble & sandstone", short: "Top storeys", icon: "i", side: "l", line: "s2_top",
-          title: "Top storeys: marble and sandstone", body: "Lightning damaged the top of the Minar. In the 1300s, Firuz Shah Tughluq repaired it and built the top storeys using white marble and sandstone.",
-          pic: "assets/photos/minar_detail.jpg", facts: [["5", "storeys"], ["≈ 72.5 m", "tall"]] },
-        { id: "s2_balc", yaw: 269, pitch: 44, label: "Balconies · 3D", icon: "3", side: "r", line: "s2_balc",
-          title: "Balconies", body: "The Minar has five storeys, and each ends in a balcony. Honeycomb-like stone brackets hold the balconies up.",
-          pic: "assets/photos/minar_detail.jpg" },
-        { id: "s2_insc", yaw: 267, pitch: 28, label: "Arabic inscriptions", icon: "s", side: "l", line: "s2_insc", case: 1,
-          title: "Arabic inscriptions", body: "Bands of carved Arabic writing wrap around the tower. Some name the rulers who built it.",
+        { id: "s2_top", yaw: 268, pitch: 56, label: "Top storeys", icon: "i", side: "l", line: "s2_top",
+          title: "Top storeys", body: "Firuz Shah Tughluq repaired the top in the 1300s with marble and sandstone.",
           pic: "assets/photos/minar_detail.jpg" },
         { id: "s2_who", yaw: 266, pitch: 18, label: "Who built it?", icon: "a", side: "r", line: "s2_who",
-          title: "Who built it?", body: "Qutbuddin Aibak began the Minar around 1199. Iltutmish, his successor, added more storeys around 1229. Later rulers repaired it after lightning and earthquakes.",
-          pic: "assets/photos/minar_look.jpg", facts: [["1199", "begun"], ["1229", "more storeys"]] },
-        { id: "s2_pillars", yaw: 328, pitch: 16, label: "Carved stone pillars", icon: "a", side: "l", line: "s3_pillars", dim: true,
-          title: "Carved stone pillars", body: "Look right, toward the colonnade. Many pillars were taken from older temples and reused.",
-          pic: "assets/photos/courtyard.jpg" }
+          title: "Who built it?", body: "Qutbuddin Aibak began the Minar around 1199. Iltutmish added more storeys.",
+          pic: "assets/photos/minar_look.jpg" },
+        { id: "s2_insc", yaw: 267, pitch: 28, label: "Inscription band", icon: "s", side: "l", line: "s2_insc", case: 1,
+          title: "Inscription band", body: "Bands of carved Arabic writing wrap around the tower.",
+          pic: "assets/photos/minar_detail.jpg" }
       ] },
-    case1: { kind: "pano", pano: "inside", yaw: 278, pitch: 30, myaw: 268, mpitch: 16, auto: false, stop: 2, detective: 1 },
     stop3: { kind: "pano", pano: "inside", yaw: 318, pitch: 6, myaw: 312, mpitch: 6, auto: false, stop: 3,
       intro: "stop3",
       hotspots: [
-        { id: "s3_early", yaw: 312, pitch: -4, label: "One of the earliest mosques", icon: "i", side: "r", line: "s3_early",
-          title: "One of the earliest mosques in Delhi", body: "Qutbuddin Aibak began this mosque in the 1190s. Iltutmish and Alauddin Khalji made it bigger later.",
+        { id: "s3_early", yaw: 312, pitch: -4, label: "An early mosque", icon: "i", side: "r", line: "s3_early",
+          title: "An early mosque", body: "Qutbuddin Aibak began this mosque in the 1190s.",
           pic: "assets/photos/courtyard.jpg" },
-        { id: "s3_pillars", yaw: 332, pitch: 8, label: "Carved pillars · 3D", icon: "3", side: "r", line: "s3_pillars",
-          title: "Carved stone pillars", body: "Look at the carvings. Many of these pillars were taken from older temples and reused by the builders.",
+        { id: "s3_pillars", yaw: 332, pitch: 8, label: "Carved pillars", icon: "3", side: "r", line: "s3_pillars",
+          title: "Carved pillars", body: "Many pillars were carved for older temples and reused here.",
           pic: "assets/photos/courtyard.jpg" },
-        { id: "s3_screen", yaw: 292, pitch: 8, label: "The great screen of arches", short: "Screen of arches", icon: "i", side: "r", line: "s3_screen",
-          title: "The great screen of arches", body: "A tall stone screen of arches stood in front of the prayer hall. Parts of it still stand today.",
+        { id: "s3_screen", yaw: 292, pitch: 8, label: "Screen of arches", icon: "i", side: "r", line: "s3_screen",
+          title: "Screen of arches", body: "A tall stone screen of arches stood before the prayer hall.",
           pic: "assets/photos/iron.jpg" }
       ] },
     stop4: { kind: "photo", src: "assets/photos/iron.jpg", stop: 4, intro: "stop4", focus: 46,
       hotspots: [
-        { id: "s4_pillar", x: 50, y: 50, label: "The Iron Pillar", short: "Iron Pillar", icon: "i", side: "r", line: "s4_pillar",
-          title: "The Iron Pillar", body: "This pillar was made in the Gupta period (around the 4th–5th century CE), long before the Delhi Sultans. Its Sanskrit inscription praises a king called Chandra, probably Chandragupta II.",
-          pic: "assets/photos/iron_detail.jpg", facts: [["≈ 7.2 m", "tall"], ["6+ tonnes", "of iron"], ["≈ 1,600", "years old"]],
-          dyk: ["Why hasn't it rusted?", "The iron contains a lot of phosphorus. It helps form a thin protective layer on the surface that slows down rust."] },
-        { id: "s4_insc", x: 50, y: 34, label: "The inscription", short: "Inscription", icon: "s", side: "l", line: "s4_insc",
-          title: "The inscription", body: "A Sanskrit inscription praises a king called Chandra, probably Chandragupta II. Scholars think the pillar was brought here from somewhere else.",
+        { id: "s4_pillar", x: 50, y: 50, label: "Iron Pillar", icon: "i", side: "r", line: "s4_pillar",
+          title: "The Iron Pillar", body: "The Iron Pillar is about 7.2 metres tall and over 1,600 years old.",
+          pic: "assets/photos/iron_detail.jpg" },
+        { id: "s4_insc", x: 50, y: 34, label: "Inscription", icon: "s", side: "l", line: "s4_insc",
+          title: "The inscription", body: "A Sanskrit inscription praises a king called Chandra.",
           pic: "assets/photos/iron_detail.jpg" },
         { id: "s4_rust", x: 50, y: 66, label: "Why no rust?", icon: "a", side: "l", line: "s4_rust",
-          title: "Why no rust?", body: "The iron contains a lot of phosphorus. This helps form a thin protective layer that slows down rust.",
-          pic: "assets/photos/iron.jpg" },
-        { id: "s4_arches", x: 22, y: 48, label: "Mosque screen arches", short: "Screen arches", icon: "s", side: "l", line: "s4_arches", dim: true,
-          title: "Mosque screen arches", body: "The carved arches around the pillar belong to the mosque screen. They link this stop back to the Quwwat-ul-Islam Mosque.",
+          title: "Why no rust?", body: "Phosphorus in the iron helps form a layer that slows rust.",
           pic: "assets/photos/iron.jpg" }
       ] },
     stop5: { kind: "photo", src: "assets/photos/alai_darwaza_ext.jpg", stop: 5, intro: "stop5", focus: 46,
       hotspots: [
-        { id: "s5_gate", x: 32, y: 48, label: "The gate of true arches", icon: "i", side: "r", line: "s5_gate",
-          title: "The gate of true arches (1311)", body: "Alauddin Khalji built this gateway in 1311 as a grand entrance to the mosque.",
-          pic: "assets/photos/alai_darwaza_ext.jpg", facts: [["1311", "built"], ["Alauddin", "Khalji"]] },
-        { id: "s5_arch", x: 32, y: 33, label: "The true arch · 3D", icon: "3", side: "l", line: "s5_arch",
-          title: "The true arch", body: "The stones are cut so they lock together, with a keystone at the top. This is called a true arch.",
+        { id: "s5_gate", x: 32, y: 48, label: "The gate", icon: "i", side: "r", line: "s5_gate",
+          title: "The gate", body: "Alauddin Khalji built this gateway in 1311.",
+          pic: "assets/photos/alai_darwaza_ext.jpg" },
+        { id: "s5_arch", x: 32, y: 33, label: "True arch", icon: "3", side: "l", line: "s5_arch",
+          title: "True arch", body: "The stones lock together with a keystone. This is a true arch.",
           pic: "assets/photos/alai_darwaza.jpg" },
         { id: "s5_colour", x: 52, y: 30, label: "Red and white", icon: "i", side: "r", line: "s5_colour",
-          title: "Red and white", body: "Red sandstone is decorated with white marble inlay, patterns and inscriptions.",
-          pic: "assets/photos/alai_darwaza_ext.jpg" },
-        { id: "s5_dome", x: 48, y: 22, label: "Look up", icon: "a", side: "l", line: "s5_dome",
-          title: "Look up", body: "Inside, a true dome sits over the square room. It is one of the earliest in India.",
-          pic: "assets/photos/alai_darwaza.jpg" }
+          title: "Red and white", body: "Red sandstone is decorated with white marble.",
+          pic: "assets/photos/alai_darwaza_ext.jpg" }
       ] },
     stop6: { kind: "photo", src: "assets/photos/alai_pair.jpg", stop: 6, intro: "stop6", wide: true, focus: 50,
       hotspots: [
-        { id: "s6_plan", x: 22, y: 36, label: "The tower that was never finished", short: "Unfinished", icon: "i", side: "l", line: "s6_plan",
-          title: "The tower that was never finished", body: "Alauddin Khalji planned a minar about twice as tall as the Qutub Minar.",
+        { id: "s6_plan", x: 22, y: 36, label: "Never finished", icon: "i", side: "l", line: "s6_plan",
+          title: "Never finished", body: "Alauddin Khalji planned a minar twice as tall as the Qutub Minar.",
           pic: "assets/photos/alai_minar_close.jpg" },
-        { id: "s6_one", x: 28, y: 68, label: "Only one storey", short: "One storey", icon: "i", side: "r", line: "s6_one",
-          title: "Only one storey", body: "Only the first storey, about 25 m of rough rubble stone, was built. Work stopped when Alauddin Khalji died in 1316.",
-          pic: "assets/photos/alai_pair.jpg", facts: [["≈ 25 m", "built"], ["1316", "work stopped"]] }
+        { id: "s6_one", x: 28, y: 68, label: "One storey", icon: "i", side: "r", line: "s6_one",
+          title: "One storey", body: "Only the first storey was built. Work stopped in 1316.",
+          pic: "assets/photos/alai_pair.jpg" },
+        { id: "s6_find", x: 24, y: 48, label: "Unfinished tower", icon: "s", side: "l", line: "case2", case: 2,
+          title: "The unfinished tower", body: "This is the Alai Minar. Only its first storey was built.",
+          pic: "assets/photos/alai_minar_close.jpg" }
       ] },
-    case2: { kind: "photo", src: "assets/photos/alai_pair.jpg", stop: 6, detective: 2, wide: true, focus: 48 },
-    heritage: { kind: "pano", pano: "inside", yaw: 328, pitch: 8, myaw: 330, mpitch: 6, auto: false,
-      hotspots: [
-        { id: "h_pillars", yaw: 318, pitch: 6, label: "Carved pillars · 800+ years old", icon: "i", side: "r", line: "heritage_who",
-          title: "Carved pillars", body: "These pillars have stood for more than 800 years. The Archaeological Survey of India looks after them.",
-          pic: "assets/photos/courtyard.jpg" }
-      ] }
+    heritage: { kind: "pano", pano: "inside", yaw: 328, pitch: 8, myaw: 330, mpitch: 6, auto: false, hotspots: [] }
   };
 
-  const ORDER = ["title", "story", "stop1", "stop2", "case1", "stop3", "stop4", "stop5", "stop6", "case2", "heritage", "quiz0", "quiz1", "quiz2", "quiz3", "quiz4", "end"];
+  const ORDER = ["title", "story", "howto", "stop1", "stop2", "stop3", "stop4", "stop5", "stop6", "heritage", "quiz0", "quiz1", "quiz2", "quiz3", "quiz4", "end"];
 
   const state = {
     screen: "title",
@@ -216,6 +181,8 @@
     cc: true,
     storyBeat: 0,
     idleCount: 0,
+    step: "look",
+    howtoSeen: false,
     startedAt: Date.now()
   };
 
@@ -236,13 +203,22 @@
   let idleTimer = null;
   let lineEndedAt = 0;
 
+  const audioLog = [];
+  window.__g7audio = audioLog;
+  function logAudio(ev, id) {
+    audioLog.push({ t: Date.now(), ev: ev, id: id || "", playing: speaking && !voice.paused });
+  }
+
   function stopVoice() {
+    if (speaking || (voice.src && !voice.paused)) logAudio("stop", voice.dataset.line || "");
     voiceToken++;
     speaking = false;
+    voice.onended = null;
     voice.pause();
     voice.removeAttribute("src");
     voice.load();
     ambient.volume = 0.22;
+    clearTimeout(idleTimer);
   }
 
   function speak(id, opts) {
@@ -251,41 +227,37 @@
     if (state.cc) {
       cap.hidden = false;
       capText.textContent = text;
-    }
-    if (!state.sound) {
-      speaking = false;
-      lineEndedAt = Date.now();
-      scheduleIdle();
-      return;
+    } else {
+      cap.hidden = true;
     }
     stopVoice();
+    if (!state.sound) {
+      lineEndedAt = Date.now();
+      if (opts.then) opts.then();
+      return;
+    }
     const token = voiceToken;
     speaking = true;
     ambient.volume = 0.08;
+    voice.dataset.line = id;
     voice.src = "assets/audio/" + id + ".mp3";
+    logAudio("play", id);
     const play = voice.play();
-    if (play && play.catch) play.catch(function () { speaking = false; lineEndedAt = Date.now(); });
+    if (play && play.catch) play.catch(function () {
+      if (token !== voiceToken) return;
+      speaking = false;
+      lineEndedAt = Date.now();
+      logAudio("error", id);
+      if (opts.then) opts.then();
+    });
     voice.onended = function () {
       if (token !== voiceToken) return;
       speaking = false;
       ambient.volume = 0.22;
       lineEndedAt = Date.now();
+      logAudio("ended", id);
       if (opts.then) opts.then();
-      scheduleIdle();
     };
-  }
-
-  function scheduleIdle() {
-    clearTimeout(idleTimer);
-    if (state.screen === "title" || state.screen === "end") return;
-    if (state.idleCount >= 2) return;
-    idleTimer = setTimeout(function () {
-      if (speaking) return;
-      if (Date.now() - lineEndedAt < 7000) { scheduleIdle(); return; }
-      if (state.idleCount >= 2) return;
-      state.idleCount++;
-      speak("idle");
-    }, 8000);
   }
 
   function startAmbient() {
@@ -757,8 +729,11 @@
   }
 
   function dots(label, stopIndex, doneAll) {
+    renderPassport();
     const box = $("pdots");
-    box.hidden = false;
+    if (!box) return;
+    box.hidden = true;
+    return;
     $("gradechip").hidden = true;
     let html = "";
     for (let i = 1; i <= 6; i++) {
@@ -785,18 +760,18 @@
   }
 
   function certificateReady() {
-    return state.cases[0] && state.cases[1] && heritageDone() && quizAnswered();
+    return state.stamps.every(Boolean) && heritageDone() && quizAnswered();
   }
 
   function nextBlockReason() {
-    if (state.screen === "case1" && !state.cases[0]) return "Find the inscription band before you continue.";
-    if (state.screen === "case2" && !state.cases[1]) return "Tap the unfinished tower before you continue.";
+    const scene = SCENES[state.screen];
+    if (scene && scene.stop && !state.stamps[scene.stop - 1]) return "Find the 3 clues and collect the stamp.";
     if (state.screen === "heritage" && !heritageDone()) return "Sort all four cards before you continue.";
     if (state.screen.indexOf("quiz") === 0) {
       const i = Number(state.screen.slice(4));
       if (state.quiz[i] == null) return "Choose an answer before you continue.";
     }
-    if (state.screen === "quiz4" && !certificateReady()) return "Finish the cases, heritage activity and quiz before the certificate.";
+    if (state.screen === "quiz4" && !certificateReady()) return "Fill the passport, finish the heritage sort and answer the quiz.";
     return "";
   }
 
@@ -830,30 +805,44 @@
       '<div class="pass"><span class="pl">' + ICONS.stamp + " Passport</span>" + stamps + '<span class="pc">' + got + "/6</span></div></div>";
   }
 
-  function hintsFor(scene) {
+  function cluesFound(scene) {
+    return (scene.hotspots || []).filter(function (h) { return state.seen[h.id]; }).length;
+  }
+
+  function visibleHotspots(scene) {
+    const found = cluesFound(scene);
+    return (scene.hotspots || []).filter(function (h) {
+      return !h.case || found >= 2 || state.seen[h.id];
+    });
+  }
+
+  function setStep(text) {
     const box = $("hints");
-    if (!scene || !scene.stop) { box.innerHTML = ""; return; }
-    const left = (scene.hotspots || []).filter(function (h) { return !h.dim && !state.seen[h.id]; }).length;
-    const total = (scene.hotspots || []).filter(function (h) { return !h.dim; }).length;
-    box.innerHTML =
-      '<div class="chip dglass"><span class="hi">↔</span>Drag to look around · ' + (scene.kind === "pano" ? "360°" : "photo view") + "</div>" +
-      '<div class="chip dglass"><span class="hi">♪</span>Ambient: birdsong · soft crowd murmur</div>' +
-      (total ? '<div class="chip dglass"><b>' + left + "</b>&nbsp;of " + total + " points left</div>" : "");
-    if (innerWidth < 820) {
-      box.innerHTML = '<div class="chip dglass stopchip"><b style="color:#FF8A8B">' + scene.stop + "/6</b>&nbsp; " + STOPS[scene.stop - 1].name + "</div>" +
-        '<button class="chip dglass mapbtn" type="button" id="mapBtn">Map</button>' +
-        '<button class="chip dglass teacherchip" type="button" id="teacherChip">Teacher</button>' +
-        (scene.kind === "pano" ? '<button class="chip dglass gyro" type="button" id="gyroBtn"><span class="gi">◎</span><span><b>Magic window</b><small>Move your phone to look around</small></span></button>' : "");
-      const mb = $("mapBtn");
-      if (mb) mb.onclick = function () {
-        const m = $("mapPanel");
-        if (m) m.classList.toggle("open");
-      };
-      const gb = $("gyroBtn");
-      if (gb) gb.onclick = requestGyro;
-      const tb = $("teacherChip");
-      if (tb) tb.onclick = openJump;
+    box.innerHTML = text ? '<div class="chip dglass stepline" id="stepLine">' + text + "</div>" : "";
+  }
+
+  function renderPassport() {
+    const strip = $("passportStrip");
+    if (!strip) return;
+    strip.hidden = state.screen === "title";
+    let html = "";
+    for (let i = 0; i < 6; i++) {
+      html += '<span class="slot' + (state.stamps[i] ? " got" : "") + '" data-slot="' + i + '">' + (state.stamps[i] ? "✓" : (i + 1)) + "</span>";
     }
+    strip.innerHTML = html;
+  }
+
+  function hintsFor(scene) {
+    if (!scene || !scene.stop) { setStep(""); return; }
+    if (state.stamps[scene.stop - 1]) { setStep("Stamp earned"); return; }
+    if (state.step === "look") { setStep("Look around"); return; }
+    const found = cluesFound(scene);
+    const nextCase = (scene.hotspots || []).find(function (h) { return h.case && !state.seen[h.id]; });
+    if (found >= 2 && nextCase) {
+      setStep(nextCase.case === 1 ? "Tap the inscription band" : "Tap the unfinished tower");
+      return;
+    }
+    setStep("Find 3 glowing clues · Clues found: " + found + " of 3");
   }
 
   function wave() {
@@ -865,57 +854,70 @@
   }
 
   function openHotspot(h) {
+    if (state.step !== "clues" && !state.stamps[(SCENES[state.screen] || {}).stop - 1]) return;
     state.seen[h.id] = true;
-    state.idleCount = 0;
+    if (h.case) state.cases[h.case - 1] = true;
+    cap.hidden = true;
     speak(h.line);
-    const facts = (h.facts || []).map(function (f) {
-      return '<div class="f"><b>' + f[0] + "</b><span>" + f[1] + "</span></div>";
-    }).join("");
-    const dyk = h.dyk ? '<div class="dyk"><div class="q">' + h.dyk[0] + "</div><p>" + h.dyk[1] + "</p></div>" : "";
+    cap.hidden = true;
     stage.innerHTML = '<div class="card glass" data-card="' + h.id + '">' +
-      '<div class="ct"><div><div class="eyebrow">Stop ' + (SCENES[state.screen].stop || "") + " · Info card</div><h2>" + h.title + "</h2></div>" +
+      '<div class="ct"><div><h2>' + h.title + "</h2></div>" +
       '<button class="x" type="button" id="closeCard" aria-label="Close">' + ICONS.close + "</button></div>" +
-      '<div class="row"><div class="pic" style="background-image:url(' + h.pic + ')">' + (h.icon === "3" || h.id === "s4_pillar" ? '<span class="b3d">Drag to turn · 3D</span>' : "") + '</div><div class="facts">' + facts + "</div></div>" +
-      '<p class="t">' + h.body + "</p>" + dyk +
-      '<div class="act"><button class="aud" type="button" id="replayCard"><span class="pb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span>' + wave() + '<span class="dur" id="cardDur">0:20</span></button>' +
-      '<button class="col" type="button" id="collectStamp">' + ICONS.stamp + " Collect stamp</button></div></div>";
+      '<p class="t">' + h.body + "</p></div>";
     document.body.classList.add("cardopen");
-    $("closeCard").onclick = function () { document.body.classList.remove("cardopen"); stage.innerHTML = stopChrome(SCENES[state.screen]); renderHotspots(SCENES[state.screen].hotspots); };
-    $("replayCard").onclick = function () { speak(h.line); };
-    const probe = new Audio("assets/audio/" + h.line + ".mp3");
-    probe.addEventListener("loadedmetadata", function () {
-      const d = $("cardDur");
-      if (!d || !isFinite(probe.duration)) return;
-      const s = Math.round(probe.duration);
-      d.textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
-    });
-    $("collectStamp").onclick = function () { collectStamp(SCENES[state.screen].stop); };
-    renderHotspots(SCENES[state.screen].hotspots);
-    const el = document.querySelector('[data-hotspot="' + h.id + '"]');
-    if (el) el.classList.add("on");
-    if (h.case === 1 && !state.cases[0]) {
-      /* opening the inscription card invites the detective case after close */
-    }
-  }
-
-  function collectStamp(n) {
-    if (!n) return;
-    state.stamps[n - 1] = true;
-    document.body.classList.remove("cardopen");
-    speak("stamp");
-    toast("Stamp " + n + " collected");
+    $("closeCard").onclick = function () {
+      document.body.classList.remove("cardopen");
+      stage.innerHTML = "";
+      afterClue();
+    };
     const scene = SCENES[state.screen];
-    if (scene) {
-      stage.innerHTML = stopChrome(scene);
-      renderHotspots(scene.hotspots);
-      hintsFor(scene);
-      dots("Stop " + n + " of 6 · " + STOPS[n - 1].name, n);
-    }
+    renderHotspots(visibleHotspots(scene));
+    hintsFor(scene);
   }
 
-  function stopChrome(scene) {
-    if (!scene || !scene.stop) return "";
-    return mapSvg(scene.stop);
+  function afterClue() {
+    const scene = SCENES[state.screen];
+    if (!scene || !scene.stop) return;
+    renderHotspots(visibleHotspots(scene));
+    if (cluesFound(scene) >= 3 && !state.stamps[scene.stop - 1]) awardStamp(scene.stop);
+    else hintsFor(scene);
+  }
+
+  function awardStamp(n) {
+    state.stamps[n - 1] = true;
+    state.step = "stamp";
+    stopVoice();
+    if (state.sound) {
+      const chime = new Audio("assets/audio/stamp.mp3");
+      chime.volume = 0.7;
+      chime.play().catch(function () {});
+    }
+    flyStamp(n - 1);
+    renderPassport();
+    hintsFor(SCENES[state.screen]);
+    setNext("Next");
+    nextBtn.classList.add("pulse");
+  }
+
+  function flyStamp(index) {
+    const slot = document.querySelector('[data-slot="' + index + '"]');
+    const fly = document.createElement("div");
+    fly.className = "flystamp";
+    fly.textContent = "✓";
+    document.body.appendChild(fly);
+    const end = slot ? slot.getBoundingClientRect() : { left: innerWidth / 2, top: 24, width: 28, height: 28 };
+    fly.style.left = (innerWidth / 2 - 22) + "px";
+    fly.style.top = (innerHeight / 2 - 22) + "px";
+    requestAnimationFrame(function () {
+      fly.style.left = (end.left + end.width / 2 - 22) + "px";
+      fly.style.top = (end.top + end.height / 2 - 22) + "px";
+      fly.style.transform = "scale(.55)";
+    });
+    setTimeout(function () { fly.remove(); }, 900);
+  }
+
+  function stopChrome() {
+    return "";
   }
 
   /* ---------- detective ---------- */
@@ -1031,14 +1033,16 @@
     cap.hidden = !state.cc;
     nextBtn.hidden = false;
 
+    renderPassport();
+    nextBtn.classList.remove("pulse");
     if (name === "title") return showTitle();
     if (name === "story") return showStory();
+    if (name === "howto") return showHowto();
     if (name.indexOf("quiz") === 0) return showQuiz(Number(name.slice(4)));
     if (name === "end") return showEnd();
     if (name === "heritage") return showHeritage();
     const lens = $("lensFollow");
     if (lens) lens.hidden = true;
-    if (name === "case1" || name === "case2") return showCase(name === "case1" ? 1 : 2);
     return showStop(name);
   }
 
@@ -1057,7 +1061,8 @@
 
   function showTitle() {
     $("pdots").hidden = true;
-    $("gradechip").hidden = false;
+    $("gradechip").hidden = true;
+    renderPassport();
     nextBtn.hidden = true;
     cap.hidden = true;
     mountScene(SCENES.title);
@@ -1066,30 +1071,12 @@
       '<div class="titlecard glass">' +
       '<div class="eyebrow">Qutb complex · Mehrauli, Delhi · UNESCO World Heritage Site</div>' +
       "<h1>Step inside the<br><span>Qutub Minar</span></h1>" +
-      '<p class="lead">Walk through the real Qutb complex, built by the Delhi Sultans more than 800 years ago, and crack its mysteries with explorer Meher.</p>' +
+      '<p class="lead">Fill Meher\'s passport. Visit 6 places and collect every stamp.</p>' +
       '<div class="nameRow"><input id="studentName" maxlength="40" placeholder="Your name, for the certificate" value="' + (state.name || "") + '"></div>' +
-      '<div class="cta"><button class="b1" type="button" id="btnVR"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-4l-2-2.5h-2L9 17H5a2 2 0 0 1-2-2z"/><circle cx="8" cy="12" r="1.6" fill="currentColor"/><circle cx="16" cy="12" r="1.6" fill="currentColor"/></svg>Enter VR</button><button class="b2" type="button" id="btnStart"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>Start on this screen</button></div>' +
-      '<div class="meta"><span>35 min</span><span>6 stops</span><span>2 detective cases</span><span>1 badge</span></div>' +
-      '<div class="sep"></div><div class="sub">Curriculum link</div>' +
-      '<div class="ncert"><a href="https://ncert.nic.in/textbook.php?gess2=0-8" target="_blank" rel="noopener">NCERT Class 7 · <i>Our Pasts II</i></a> — Ch. 3 The Delhi Sultans · Ch. 5 Rulers and Buildings</div>' +
-      '<div class="sub" style="margin-top:12px">By the end, students can</div>' +
-      "<ul><li>name the main monuments and the Sultans who built them</li><li>spot Sultanate features: true arches, domes, inscriptions</li><li>explain why heritage sites need protecting</li></ul>" +
-      '<div class="tags"><span>Engage</span><span>Explore</span><span>Explain</span><span>Elaborate</span><span>Evaluate</span></div>' +
-      '<button class="more" type="button" id="titleMore">Lesson details</button></div>' +
-      '<div class="dev chip dglass"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-4l-2-2.5h-2L9 17H5a2 2 0 0 1-2-2z"/><circle cx="8" cy="12" r="1.6" fill="currentColor"/><circle cx="16" cy="12" r="1.6" fill="currentColor"/></svg></span>Desktop · phone · VR headset — no app needed</div>';
+      '<div class="cta"><button class="b1" type="button" id="btnVR">Enter VR</button><button class="b2" type="button" id="btnStart">Start</button></div></div>';
     $("btnVR").onclick = function () { startAmbient(); enterVR(); };
     $("btnStart").onclick = startLesson;
-    const more = $("titleMore");
-    if (more) more.onclick = function () {
-      const card = document.querySelector(".titlecard");
-      const open = card.classList.toggle("open");
-      more.textContent = open ? "Hide details" : "Lesson details";
-    };
     $("studentName").addEventListener("keydown", function (e) { if (e.key === "Enter") startLesson(); });
-    if (innerWidth < 820) {
-      $("hints").innerHTML = '<button class="chip dglass" type="button" id="teacherChip">Teacher</button>';
-      $("teacherChip").onclick = openJump;
-    }
   }
 
   function startLesson() {
@@ -1106,31 +1093,57 @@
   }
 
   function showStory() {
-    dots("Story · The Qutb complex", 0);
     mountScene(SCENES.story);
-    state.storyBeat = 0;
+    renderPassport();
+    const slots = [1, 2, 3, 4, 5, 6].map(function (n) { return '<span class="pslot">' + n + "</span>"; }).join("");
     stage.innerHTML =
-      '<div class="journal"><div class="jt">Nanu\'s travel journal · page 47</div>' +
-      '<p class="hand">“Find the <b>tower of five storeys</b>,<br>the <b>pillar that never rusts</b>,<br>the <b>gate of true arches</b>,<br>and the <b>tower that was never finished</b>.<br>Collect a stamp at each, and the story is yours.”</p>' +
-      '<div class="clues"><span>Tower</span><span>Pillar</span><span>Gate</span><span>Unfinished</span></div></div>' +
-      '<div class="meher glass"><div class="av">M</div><div><b>Meher</b><span>Class 7 · student explorer</span></div><div class="mq">“Is this the place from Nanu\'s journal?”</div></div>';
+      '<div class="journal glass" id="storyPassport"><div class="jt">Heritage Passport</div>' +
+      '<p class="hand">Meher\'s grandfather left her a Heritage Passport with 6 empty stamp boxes. Visit all 6 places, find the clues, and stamp each box to become a Heritage Explorer.</p>' +
+      '<div class="pslots">' + slots + "</div></div>";
     setNext("Next");
-    speak("story1");
+    speak("story");
+  }
+
+  function showHowto() {
+    if (state.howtoSeen) { go("stop1"); return; }
+    mountScene(SCENES.howto);
+    stage.innerHTML = '<div class="journal glass howto" id="howtoCard"><div class="jt">How to play</div>' +
+      "<p>Drag or move your phone to look around.</p><p>Tap the glowing clues.</p><p>Collect a stamp at each stop.</p></div>";
+    nextBtn.hidden = true;
+    speak("howto");
+    setTimeout(function () {
+      if (state.screen !== "howto") return;
+      state.howtoSeen = true;
+      go("stop1");
+    }, 3000);
   }
 
   function showStop(name) {
     const scene = SCENES[name];
-    if (scene && scene.stop) state.stamps[scene.stop - 1] = true;
     mountScene(scene);
-    dots("Stop " + scene.stop + " of 6 · " + STOPS[scene.stop - 1].name, scene.stop);
-    stage.innerHTML = stopChrome(scene);
-    renderHotspots(scene.hotspots);
-    hintsFor(scene);
+    renderPassport();
+    stage.innerHTML = "";
     setNext("Next");
-    speak(scene.intro);
-    if (innerWidth < 820 && window.DeviceOrientationEvent) {
-      /* magic window offered via the chip */
+    if (state.stamps[scene.stop - 1]) {
+      state.step = "stamp";
+      renderHotspots(scene.hotspots);
+      hintsFor(scene);
+      nextBtn.classList.add("pulse");
+      return;
     }
+    state.step = "look";
+    hotRoot.innerHTML = "";
+    photoHot.innerHTML = "";
+    hintsFor(scene);
+    const beginClues = function () {
+      if (state.screen !== name || state.step !== "look") return;
+      state.step = "clues";
+      renderHotspots(visibleHotspots(scene));
+      hintsFor(scene);
+      refreshNext();
+    };
+    if (!state.sound) setTimeout(beginClues, 1200);
+    else speak(scene.intro, { then: beginClues });
   }
 
   function highlightCase1() {
@@ -1187,27 +1200,17 @@
       return '<button class="sc ' + cls + '" type="button" data-sort="' + i + '"><span class="si">' + mark + "</span>" + c.t + "</button>";
     }).join("");
     stage.innerHTML =
-      '<div class="cons glass"><div class="eyebrow">Heritage moment · 3 min</div>' +
-      "<h2>Who keeps the Qutb complex safe?</h2>" +
-      "<p>The <b>Archaeological Survey of India (ASI)</b> looks after the site. Since <b>1993</b> it has been a <b>UNESCO World Heritage Site</b>, a treasure for the whole world.</p>" +
-      '<div class="sub" style="margin-top:12px">Would you do it? Tap to sort</div>' +
-      '<div class="sort">' + cards + "</div>" +
-      '<div class="why"><b>Why the fence?</b> So many visitors used to hug and rub the Iron Pillar that a fence was put around it to protect it.</div>' +
-      '<button class="pledge' + (state.pledge ? " done" : "") + '" type="button" id="pledgeBtn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 5 6v6c0 5 3.2 8.4 7 9.5 3.8-1.1 7-4.5 7-9.5V6z"/></svg>' + (state.pledge ? "Pledge taken" : "Take the Heritage Pledge") + "</button></div>";
+      '<div class="cons glass"><h2>Sort each card</h2>' +
+      '<p>Would you do this at a monument?</p>' +
+      '<div class="sort">' + cards + "</div></div>";
+    setStep("Sort each card");
     stage.querySelectorAll("[data-sort]").forEach(function (btn) {
       btn.onclick = function () {
         const i = Number(btn.dataset.sort);
         state.sort[i] = SORT[i].ok;
-        speak(i === 3 ? "heritage_fence" : "heritage");
         showHeritageKeep();
       };
     });
-    $("pledgeBtn").onclick = function () {
-      state.pledge = true;
-      speak("pledge");
-      $("pledgeBtn").textContent = "Pledge taken";
-      $("pledgeBtn").classList.add("done");
-    };
     setNext("Next");
     speak("heritage");
   }
@@ -1252,6 +1255,7 @@
     stage.querySelectorAll("[data-opt]").forEach(function (btn) {
       btn.onclick = function () { answerQuiz(i, btn.dataset.opt); };
     });
+    setStep("Choose one answer");
     setNext(i === 4 ? "See my badge" : "Next question");
     speak(item.id);
     if (state.quiz[i]) answerQuiz(i, state.quiz[i], true);
@@ -1285,7 +1289,7 @@
   function showEnd() {
     if (!certificateReady()) {
       go("quiz4");
-      toast("Finish the cases, heritage activity and quiz to unlock the certificate.");
+      toast("Fill the passport, finish the heritage sort and answer the quiz.");
       return;
     }
     hidePhoto();
@@ -1305,8 +1309,8 @@
       '<div class="medal"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="#DA4E4F"/><circle cx="60" cy="60" r="47" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 4"/><path d="M54 26h12l1 8h-14zM52 36h16l2 16H50zM49 54h22l3 22H46zM45 78h30l3 18H42z" fill="#fff"/></svg></div>' +
       '<div class="eyebrow">Badge earned</div><h1>Heritage Explorer</h1>' +
       '<p class="nm">Awarded to <b id="certName"></b> · Class 7</p>' +
-      '<p class="desc">for exploring the Qutb complex in 360° VR, solving Monument Detective cases and completing the heritage check.</p>' +
-      '<div class="stats"><div><b>' + state.stamps.filter(Boolean).length + '/6</b><span>stops</span></div><div><b>' + hotspots + '</b><span>hotspots</span></div><div><b>' + state.cases.filter(Boolean).length + '/2</b><span>cases</span></div><div><b>' + quizScore() + '/5</b><span>quiz</span></div></div>' +
+      '<p class="desc">for filling the Heritage Passport and completing the check.</p>' +
+      '<div class="stats"><div><b>' + state.stamps.filter(Boolean).length + '/6</b><span>stamps</span></div><div><b>' + hotspots + '</b><span>clues</span></div><div><b>' + quizScore() + '/5</b><span>quiz</span></div></div>' +
       '<div class="epass"><div class="pt">' + (state.stamps.every(Boolean) ? "Heritage passport complete" : "Heritage passport · " + state.stamps.filter(Boolean).length + "/6") + '</div><div class="stamps">' + stamps + "</div></div>" +
       '<div class="mini">' + (state.cases[0] && state.cases[1] ? '<span class="db">Monument Detective</span>' : "") +
       '<button class="cl" type="button" id="dlCert">Download certificate</button></div></div>' +
@@ -1380,16 +1384,6 @@
       return;
     }
     stopVoice();
-    if (state.screen === "story") {
-      if (state.storyBeat < 4) {
-        state.storyBeat++;
-        speak("story" + (state.storyBeat + 1));
-        if (state.storyBeat === 4) setNext("Begin the tour");
-        return;
-      }
-      go("stop1");
-      return;
-    }
     const i = ORDER.indexOf(state.screen);
     if (i >= 0 && i < ORDER.length - 1) go(ORDER[i + 1]);
   }
@@ -1423,19 +1417,28 @@
   };
   $("lnkClass").onclick = function () { document.body.classList.toggle("big"); };
   $("lnkTeacher").onclick = openJump;
+  $("btnTeacher").onclick = openJump;
+  $("passportStrip").onclick = function () {
+    $("sheet").innerHTML = "<h2>Heritage Passport</h2><p>" + state.stamps.filter(Boolean).length + " of 6 stamps collected.</p><div class=\"pslots big\">" +
+      STOPS.map(function (s, i) { return '<span class="pslot' + (state.stamps[i] ? " got" : "") + '">' + (state.stamps[i] ? "✓" : s.n) + "<small>" + s.label + "</small></span>"; }).join("") +
+      '</div><p style="margin-top:12px"><button class="col" type="button" id="closeModal">Close</button></p>';
+    $("modal").classList.add("on");
+    $("closeModal").onclick = function () { $("modal").classList.remove("on"); };
+  };
   $("lnkCredits").onclick = openCredits;
 
   function openJump() {
     const items = [
-      ["title", "Title"], ["story", "Story hook"], ["stop1", "Stop 1 · Welcome"], ["stop2", "Stop 2 · Qutub Minar"],
-      ["case1", "Detective case 1"], ["stop3", "Stop 3 · Mosque"], ["stop4", "Stop 4 · Iron Pillar"],
-      ["stop5", "Stop 5 · Alai Darwaza"], ["stop6", "Stop 6 · Alai Minar"], ["case2", "Detective case 2"],
-      ["heritage", "Heritage & conservation"], ["quiz0", "Check · Q1"], ["quiz1", "Check · Q2"], ["quiz2", "Check · Q3"],
-      ["quiz3", "Check · Q4"], ["quiz4", "Check · Q5"], ["end", "End · badge"]
+      ["title", "Title"], ["story", "Passport"], ["stop1", "Stop 1"], ["stop2", "Stop 2"],
+      ["stop3", "Stop 3"], ["stop4", "Stop 4"], ["stop5", "Stop 5"], ["stop6", "Stop 6"],
+      ["heritage", "Heritage"], ["quiz0", "Quiz"], ["end", "Certificate"]
     ];
-    $("sheet").innerHTML = "<h2>Teacher jump menu</h2><p>Jump to any stop or screen while you share the lesson.</p><div class=\"jump\">" +
+    const here = SCENES[state.screen] && SCENES[state.screen].stop ? SCENES[state.screen].stop : 1;
+    $("sheet").innerHTML = "<h2>Teacher menu</h2><div class=\"jump\">" +
       items.map(function (it) { return '<button type="button" data-jump="' + it[0] + '">' + it[1] + "</button>"; }).join("") +
-      '</div><p style="margin-top:12px"><a href="teacher/">Open the teacher dashboard</a> · <a href="teacher/lesson-plan.html">Lesson plan</a> · <a href="grade7-qutub-minar-vr-scorm12.zip">SCORM</a> · <button type="button" id="jumpCredits">Image credits</button></p>';
+      '</div><div class="teachacts"><button type="button" id="jumpMap">Map</button><button type="button" id="jumpGyro">Move phone to look</button><button type="button" id="jumpClass">Show on class screen</button><button type="button" id="jumpRestart">Restart</button></div>' +
+      mapSvg(here) +
+      '<p style="margin-top:12px"><a href="teacher/">Dashboard</a> · <a href="teacher/lesson-plan.html">Lesson plan</a> · <a href="teacher/checklist.html">Class checklist</a> · <button type="button" id="jumpCredits">Image credits</button></p>';
     $("modal").classList.add("on");
     $("sheet").querySelectorAll("[data-jump]").forEach(function (b) {
       b.onclick = function () {
@@ -1446,12 +1449,20 @@
           state.sort = [true, false, true, false];
           state.quiz = QUIZ.map(function (q) { return q.ans; });
         }
+        if (b.dataset.jump !== "howto") state.howtoSeen = true;
         $("modal").classList.remove("on");
         go(b.dataset.jump);
       };
     });
     const cred = $("jumpCredits");
     if (cred) cred.onclick = openCredits;
+    $("jumpMap").onclick = function () {
+      const m = $("mapPanel");
+      if (m) m.classList.toggle("open");
+    };
+    $("jumpGyro").onclick = function () { $("modal").classList.remove("on"); requestGyro(); };
+    $("jumpClass").onclick = function () { document.body.classList.toggle("big"); $("modal").classList.remove("on"); };
+    $("jumpRestart").onclick = function () { $("btnRestart").click(); };
   }
 
   function openCredits() {
@@ -1498,6 +1509,7 @@
   if (jump && ORDER.indexOf(jump) >= 0) {
     state.name = "Student";
     startAmbient();
+    state.howtoSeen = true;
     if (jump === "end") {
       state.stamps = [true, true, true, true, true, true];
       state.cases = [true, true];

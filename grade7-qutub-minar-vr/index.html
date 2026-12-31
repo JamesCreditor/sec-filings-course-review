@@ -19,13 +19,15 @@
 <header>
   <div class="brand">
     <div class="logo glass"><img src="assets/brand/logo.png" alt="The Class of One"></div>
-    <div class="chip dglass gradechip" id="gradechip">Grade 7 · Social Science · VR Field Trip</div>
-    <div class="pdots dglass" id="pdots" hidden></div>
+    <button class="passport dglass" id="passportStrip" type="button" hidden aria-label="Heritage Passport"></button>
+    <div class="pdots" id="pdots" hidden></div>
+    <div class="chip dglass gradechip" id="gradechip" hidden></div>
   </div>
   <div class="btns">
     <button class="rb" id="btnSound" type="button" aria-label="Sound" title="Sound"></button>
     <button class="rb" id="btnCC" type="button" aria-pressed="true" title="Captions">CC</button>
-    <button class="rb w" id="btnRestart" type="button" aria-label="Restart" title="Restart"></button>
+    <button class="rb w" id="btnTeacher" type="button" aria-label="Teacher menu" title="Teacher menu">☰</button>
+    <button class="rb w" id="btnRestart" type="button" aria-label="Restart" title="Restart" hidden></button>
   </div>
 </header>
 
@@ -36,15 +38,10 @@
 <div class="cap dglass" id="cap" hidden><span class="who">Narrator</span><p id="capText"></p></div>
 <button class="next" id="next" type="button" hidden>Next <span aria-hidden="true">→</span></button>
 
-<footer>
+<footer hidden>
   <button type="button" id="lnkTeacher">Teacher</button>
   <button type="button" id="lnkClass">Show on class screen</button>
-  <a href="grade7-qutub-minar-vr-scorm12.zip" download>SCORM</a>
-  <a href="overview/">Overview</a>
-  <a href="why-this-works.html">Why this works</a>
   <button type="button" id="lnkCredits">Image credits</button>
-  <a href="teacher/">Teacher view</a>
-  <span>Powered by <b>Edulectual LMS</b></span>
 </footer>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet glass" id="sheet"></div></div>
