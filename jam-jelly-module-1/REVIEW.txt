@@ -1,0 +1,7 @@
+Reviewer bypass
+
+Add ?review=1 to the Module 1 address to open every topic, step, the module test, the interactive PDF and the lab manual.
+
+Example: index.html?review=1
+
+Without that flag, Safety start comes first. Topic 1.2 opens after Topic 1.1. Topic 1.3 opens after Topic 1.2. The module test opens after all three topics. Progress is saved in the browser.

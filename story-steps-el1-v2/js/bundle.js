@@ -3821,12 +3821,4564 @@ void main() {
 
 	}
 
-}`,ku=class{constructor(){this.texture=null,this.mesh=null,this.depthNear=0,this.depthFar=0}init(t,e,n){if(this.texture===null){let i=new Ne,r=t.properties.get(i);r.__webglTexture=e.texture,(e.depthNear!=n.depthNear||e.depthFar!=n.depthFar)&&(this.depthNear=e.depthNear,this.depthFar=e.depthFar),this.texture=i}}getMesh(t){if(this.texture!==null&&this.mesh===null){let e=t.cameras[0].viewport,n=new un({vertexShader:Y1,fragmentShader:$1,uniforms:{depthColor:{value:this.texture},depthWidth:{value:e.z},depthHeight:{value:e.w}}});this.mesh=new vt(new En(20,20),n)}return this.mesh}reset(){this.texture=null,this.mesh=null}getDepthTexture(){return this.texture}},Bu=class extends On{constructor(t,e){super();let n=this,i=null,r=1,a=null,o="local-floor",c=1,l=null,h=null,u=null,f=null,d=null,g=null,x=new ku,m=e.getContextAttributes(),p=null,b=null,M=[],y=[],T=new nt,w=null,E=new Pe;E.viewport=new re;let S=new Pe;S.viewport=new re;let _=[E,S],v=new hl,C=null,D=null;this.cameraAutoUpdate=!0,this.enabled=!1,this.isPresenting=!1,this.getController=function(Y){let ut=M[Y];return ut===void 0&&(ut=new Na,M[Y]=ut),ut.getTargetRaySpace()},this.getControllerGrip=function(Y){let ut=M[Y];return ut===void 0&&(ut=new Na,M[Y]=ut),ut.getGripSpace()},this.getHand=function(Y){let ut=M[Y];return ut===void 0&&(ut=new Na,M[Y]=ut),ut.getHandSpace()};function N(Y){let ut=y.indexOf(Y.inputSource);if(ut===-1)return;let Pt=M[ut];Pt!==void 0&&(Pt.update(Y.inputSource,Y.frame,l||a),Pt.dispatchEvent({type:Y.type,data:Y.inputSource}))}function U(){i.removeEventListener("select",N),i.removeEventListener("selectstart",N),i.removeEventListener("selectend",N),i.removeEventListener("squeeze",N),i.removeEventListener("squeezestart",N),i.removeEventListener("squeezeend",N),i.removeEventListener("end",U),i.removeEventListener("inputsourceschange",q);for(let Y=0;Y<M.length;Y++){let ut=y[Y];ut!==null&&(y[Y]=null,M[Y].disconnect(ut))}C=null,D=null,x.reset(),t.setRenderTarget(p),d=null,f=null,u=null,i=null,b=null,Ot.stop(),n.isPresenting=!1,t.setPixelRatio(w),t.setSize(T.width,T.height,!1),n.dispatchEvent({type:"sessionend"})}this.setFramebufferScaleFactor=function(Y){r=Y,n.isPresenting===!0&&console.warn("THREE.WebXRManager: Cannot change framebuffer scale while presenting.")},this.setReferenceSpaceType=function(Y){o=Y,n.isPresenting===!0&&console.warn("THREE.WebXRManager: Cannot change reference space type while presenting.")},this.getReferenceSpace=function(){return l||a},this.setReferenceSpace=function(Y){l=Y},this.getBaseLayer=function(){return f!==null?f:d},this.getBinding=function(){return u},this.getFrame=function(){return g},this.getSession=function(){return i},this.setSession=async function(Y){if(i=Y,i!==null){if(p=t.getRenderTarget(),i.addEventListener("select",N),i.addEventListener("selectstart",N),i.addEventListener("selectend",N),i.addEventListener("squeeze",N),i.addEventListener("squeezestart",N),i.addEventListener("squeezeend",N),i.addEventListener("end",U),i.addEventListener("inputsourceschange",q),m.xrCompatible!==!0&&await e.makeXRCompatible(),w=t.getPixelRatio(),t.getSize(T),i.renderState.layers===void 0){let ut={antialias:m.antialias,alpha:!0,depth:m.depth,stencil:m.stencil,framebufferScaleFactor:r};d=new XRWebGLLayer(i,e,ut),i.updateRenderState({baseLayer:d}),t.setPixelRatio(1),t.setSize(d.framebufferWidth,d.framebufferHeight,!1),b=new wn(d.framebufferWidth,d.framebufferHeight,{format:hn,type:oi,colorSpace:t.outputColorSpace,stencilBuffer:m.stencil})}else{let ut=null,Pt=null,pt=null;m.depth&&(pt=m.stencil?e.DEPTH24_STENCIL8:e.DEPTH_COMPONENT24,ut=m.stencil?Bs:Ds,Pt=m.stencil?ks:Ii);let Lt={colorFormat:e.RGBA8,depthFormat:pt,scaleFactor:r};u=new XRWebGLBinding(i,e),f=u.createProjectionLayer(Lt),i.updateRenderState({layers:[f]}),t.setPixelRatio(1),t.setSize(f.textureWidth,f.textureHeight,!1),b=new wn(f.textureWidth,f.textureHeight,{format:hn,type:oi,depthTexture:new Ya(f.textureWidth,f.textureHeight,Pt,void 0,void 0,void 0,void 0,void 0,void 0,ut),stencilBuffer:m.stencil,colorSpace:t.outputColorSpace,samples:m.antialias?4:0,resolveDepthBuffer:f.ignoreDepthValues===!1})}b.isXRRenderTarget=!0,this.setFoveation(c),l=null,a=await i.requestReferenceSpace(o),Ot.setContext(i),Ot.start(),n.isPresenting=!0,n.dispatchEvent({type:"sessionstart"})}},this.getEnvironmentBlendMode=function(){if(i!==null)return i.environmentBlendMode},this.getDepthTexture=function(){return x.getDepthTexture()};function q(Y){for(let ut=0;ut<Y.removed.length;ut++){let Pt=Y.removed[ut],pt=y.indexOf(Pt);pt>=0&&(y[pt]=null,M[pt].disconnect(Pt))}for(let ut=0;ut<Y.added.length;ut++){let Pt=Y.added[ut],pt=y.indexOf(Pt);if(pt===-1){for(let _t=0;_t<M.length;_t++)if(_t>=y.length){y.push(Pt),pt=_t;break}else if(y[_t]===null){y[_t]=Pt,pt=_t;break}if(pt===-1)break}let Lt=M[pt];Lt&&Lt.connect(Pt)}}let V=new L,it=new L;function X(Y,ut,Pt){V.setFromMatrixPosition(ut.matrixWorld),it.setFromMatrixPosition(Pt.matrixWorld);let pt=V.distanceTo(it),Lt=ut.projectionMatrix.elements,_t=Pt.projectionMatrix.elements,Vt=Lt[14]/(Lt[10]-1),qt=Lt[14]/(Lt[10]+1),Q=(Lt[9]+1)/Lt[5],ht=(Lt[9]-1)/Lt[5],R=(Lt[8]-1)/Lt[0],H=(_t[8]+1)/_t[0],k=Vt*R,$=Vt*H,K=pt/(-R+H),tt=K*-R;if(ut.matrixWorld.decompose(Y.position,Y.quaternion,Y.scale),Y.translateX(tt),Y.translateZ(K),Y.matrixWorld.compose(Y.position,Y.quaternion,Y.scale),Y.matrixWorldInverse.copy(Y.matrixWorld).invert(),Lt[10]===-1)Y.projectionMatrix.copy(ut.projectionMatrix),Y.projectionMatrixInverse.copy(ut.projectionMatrixInverse);else{let ot=Vt+K,I=qt+K,A=k-tt,F=$+(pt-tt),J=Q*qt/I*ot,rt=ht*qt/I*ot;Y.projectionMatrix.makePerspective(A,F,J,rt,ot,I),Y.projectionMatrixInverse.copy(Y.projectionMatrix).invert()}}function st(Y,ut){ut===null?Y.matrixWorld.copy(Y.matrix):Y.matrixWorld.multiplyMatrices(ut.matrixWorld,Y.matrix),Y.matrixWorldInverse.copy(Y.matrixWorld).invert()}this.updateCamera=function(Y){if(i===null)return;let ut=Y.near,Pt=Y.far;x.texture!==null&&(x.depthNear>0&&(ut=x.depthNear),x.depthFar>0&&(Pt=x.depthFar)),v.near=S.near=E.near=ut,v.far=S.far=E.far=Pt,(C!==v.near||D!==v.far)&&(i.updateRenderState({depthNear:v.near,depthFar:v.far}),C=v.near,D=v.far),E.layers.mask=Y.layers.mask|2,S.layers.mask=Y.layers.mask|4,v.layers.mask=E.layers.mask|S.layers.mask;let pt=Y.parent,Lt=v.cameras;st(v,pt);for(let _t=0;_t<Lt.length;_t++)st(Lt[_t],pt);Lt.length===2?X(v,E,S):v.projectionMatrix.copy(E.projectionMatrix),yt(Y,v,pt)};function yt(Y,ut,Pt){Pt===null?Y.matrix.copy(ut.matrixWorld):(Y.matrix.copy(Pt.matrixWorld),Y.matrix.invert(),Y.matrix.multiply(ut.matrixWorld)),Y.matrix.decompose(Y.position,Y.quaternion,Y.scale),Y.updateMatrixWorld(!0),Y.projectionMatrix.copy(ut.projectionMatrix),Y.projectionMatrixInverse.copy(ut.projectionMatrixInverse),Y.isPerspectiveCamera&&(Y.fov=Br*2*Math.atan(1/Y.projectionMatrix.elements[5]),Y.zoom=1)}this.getCamera=function(){return v},this.getFoveation=function(){if(!(f===null&&d===null))return c},this.setFoveation=function(Y){c=Y,f!==null&&(f.fixedFoveation=Y),d!==null&&d.fixedFoveation!==void 0&&(d.fixedFoveation=Y)},this.hasDepthSensing=function(){return x.texture!==null},this.getDepthSensingMesh=function(){return x.getMesh(v)};let bt=null;function Ct(Y,ut){if(h=ut.getViewerPose(l||a),g=ut,h!==null){let Pt=h.views;d!==null&&(t.setRenderTargetFramebuffer(b,d.framebuffer),t.setRenderTarget(b));let pt=!1;Pt.length!==v.cameras.length&&(v.cameras.length=0,pt=!0);for(let _t=0;_t<Pt.length;_t++){let Vt=Pt[_t],qt=null;if(d!==null)qt=d.getViewport(Vt);else{let ht=u.getViewSubImage(f,Vt);qt=ht.viewport,_t===0&&(t.setRenderTargetTextures(b,ht.colorTexture,f.ignoreDepthValues?void 0:ht.depthStencilTexture),t.setRenderTarget(b))}let Q=_[_t];Q===void 0&&(Q=new Pe,Q.layers.enable(_t),Q.viewport=new re,_[_t]=Q),Q.matrix.fromArray(Vt.transform.matrix),Q.matrix.decompose(Q.position,Q.quaternion,Q.scale),Q.projectionMatrix.fromArray(Vt.projectionMatrix),Q.projectionMatrixInverse.copy(Q.projectionMatrix).invert(),Q.viewport.set(qt.x,qt.y,qt.width,qt.height),_t===0&&(v.matrix.copy(Q.matrix),v.matrix.decompose(v.position,v.quaternion,v.scale)),pt===!0&&v.cameras.push(Q)}let Lt=i.enabledFeatures;if(Lt&&Lt.includes("depth-sensing")){let _t=u.getDepthInformation(Pt[0]);_t&&_t.isValid&&_t.texture&&x.init(t,_t,i.renderState)}}for(let Pt=0;Pt<M.length;Pt++){let pt=y[Pt],Lt=M[Pt];pt!==null&&Lt!==void 0&&Lt.update(pt,ut,l||a)}bt&&bt(Y,ut),ut.detectedPlanes&&n.dispatchEvent({type:"planesdetected",data:ut}),g=null}let Ot=new cg;Ot.setAnimationLoop(Ct),this.setAnimationLoop=function(Y){bt=Y},this.dispose=function(){}}},_s=new Sn,Z1=new Wt;function J1(s,t){function e(m,p){m.matrixAutoUpdate===!0&&m.updateMatrix(),p.value.copy(m.matrix)}function n(m,p){p.color.getRGB(m.fogColor.value,ag(s)),p.isFog?(m.fogNear.value=p.near,m.fogFar.value=p.far):p.isFogExp2&&(m.fogDensity.value=p.density)}function i(m,p,b,M,y){p.isMeshBasicMaterial||p.isMeshLambertMaterial?r(m,p):p.isMeshToonMaterial?(r(m,p),u(m,p)):p.isMeshPhongMaterial?(r(m,p),h(m,p)):p.isMeshStandardMaterial?(r(m,p),f(m,p),p.isMeshPhysicalMaterial&&d(m,p,y)):p.isMeshMatcapMaterial?(r(m,p),g(m,p)):p.isMeshDepthMaterial?r(m,p):p.isMeshDistanceMaterial?(r(m,p),x(m,p)):p.isMeshNormalMaterial?r(m,p):p.isLineBasicMaterial?(a(m,p),p.isLineDashedMaterial&&o(m,p)):p.isPointsMaterial?c(m,p,b,M):p.isSpriteMaterial?l(m,p):p.isShadowMaterial?(m.color.value.copy(p.color),m.opacity.value=p.opacity):p.isShaderMaterial&&(p.uniformsNeedUpdate=!1)}function r(m,p){m.opacity.value=p.opacity,p.color&&m.diffuse.value.copy(p.color),p.emissive&&m.emissive.value.copy(p.emissive).multiplyScalar(p.emissiveIntensity),p.map&&(m.map.value=p.map,e(p.map,m.mapTransform)),p.alphaMap&&(m.alphaMap.value=p.alphaMap,e(p.alphaMap,m.alphaMapTransform)),p.bumpMap&&(m.bumpMap.value=p.bumpMap,e(p.bumpMap,m.bumpMapTransform),m.bumpScale.value=p.bumpScale,p.side===Oe&&(m.bumpScale.value*=-1)),p.normalMap&&(m.normalMap.value=p.normalMap,e(p.normalMap,m.normalMapTransform),m.normalScale.value.copy(p.normalScale),p.side===Oe&&m.normalScale.value.negate()),p.displacementMap&&(m.displacementMap.value=p.displacementMap,e(p.displacementMap,m.displacementMapTransform),m.displacementScale.value=p.displacementScale,m.displacementBias.value=p.displacementBias),p.emissiveMap&&(m.emissiveMap.value=p.emissiveMap,e(p.emissiveMap,m.emissiveMapTransform)),p.specularMap&&(m.specularMap.value=p.specularMap,e(p.specularMap,m.specularMapTransform)),p.alphaTest>0&&(m.alphaTest.value=p.alphaTest);let b=t.get(p),M=b.envMap,y=b.envMapRotation;M&&(m.envMap.value=M,_s.copy(y),_s.x*=-1,_s.y*=-1,_s.z*=-1,M.isCubeTexture&&M.isRenderTargetTexture===!1&&(_s.y*=-1,_s.z*=-1),m.envMapRotation.value.setFromMatrix4(Z1.makeRotationFromEuler(_s)),m.flipEnvMap.value=M.isCubeTexture&&M.isRenderTargetTexture===!1?-1:1,m.reflectivity.value=p.reflectivity,m.ior.value=p.ior,m.refractionRatio.value=p.refractionRatio),p.lightMap&&(m.lightMap.value=p.lightMap,m.lightMapIntensity.value=p.lightMapIntensity,e(p.lightMap,m.lightMapTransform)),p.aoMap&&(m.aoMap.value=p.aoMap,m.aoMapIntensity.value=p.aoMapIntensity,e(p.aoMap,m.aoMapTransform))}function a(m,p){m.diffuse.value.copy(p.color),m.opacity.value=p.opacity,p.map&&(m.map.value=p.map,e(p.map,m.mapTransform))}function o(m,p){m.dashSize.value=p.dashSize,m.totalSize.value=p.dashSize+p.gapSize,m.scale.value=p.scale}function c(m,p,b,M){m.diffuse.value.copy(p.color),m.opacity.value=p.opacity,m.size.value=p.size*b,m.scale.value=M*.5,p.map&&(m.map.value=p.map,e(p.map,m.uvTransform)),p.alphaMap&&(m.alphaMap.value=p.alphaMap,e(p.alphaMap,m.alphaMapTransform)),p.alphaTest>0&&(m.alphaTest.value=p.alphaTest)}function l(m,p){m.diffuse.value.copy(p.color),m.opacity.value=p.opacity,m.rotation.value=p.rotation,p.map&&(m.map.value=p.map,e(p.map,m.mapTransform)),p.alphaMap&&(m.alphaMap.value=p.alphaMap,e(p.alphaMap,m.alphaMapTransform)),p.alphaTest>0&&(m.alphaTest.value=p.alphaTest)}function h(m,p){m.specular.value.copy(p.specular),m.shininess.value=Math.max(p.shininess,1e-4)}function u(m,p){p.gradientMap&&(m.gradientMap.value=p.gradientMap)}function f(m,p){m.metalness.value=p.metalness,p.metalnessMap&&(m.metalnessMap.value=p.metalnessMap,e(p.metalnessMap,m.metalnessMapTransform)),m.roughness.value=p.roughness,p.roughnessMap&&(m.roughnessMap.value=p.roughnessMap,e(p.roughnessMap,m.roughnessMapTransform)),p.envMap&&(m.envMapIntensity.value=p.envMapIntensity)}function d(m,p,b){m.ior.value=p.ior,p.sheen>0&&(m.sheenColor.value.copy(p.sheenColor).multiplyScalar(p.sheen),m.sheenRoughness.value=p.sheenRoughness,p.sheenColorMap&&(m.sheenColorMap.value=p.sheenColorMap,e(p.sheenColorMap,m.sheenColorMapTransform)),p.sheenRoughnessMap&&(m.sheenRoughnessMap.value=p.sheenRoughnessMap,e(p.sheenRoughnessMap,m.sheenRoughnessMapTransform))),p.clearcoat>0&&(m.clearcoat.value=p.clearcoat,m.clearcoatRoughness.value=p.clearcoatRoughness,p.clearcoatMap&&(m.clearcoatMap.value=p.clearcoatMap,e(p.clearcoatMap,m.clearcoatMapTransform)),p.clearcoatRoughnessMap&&(m.clearcoatRoughnessMap.value=p.clearcoatRoughnessMap,e(p.clearcoatRoughnessMap,m.clearcoatRoughnessMapTransform)),p.clearcoatNormalMap&&(m.clearcoatNormalMap.value=p.clearcoatNormalMap,e(p.clearcoatNormalMap,m.clearcoatNormalMapTransform),m.clearcoatNormalScale.value.copy(p.clearcoatNormalScale),p.side===Oe&&m.clearcoatNormalScale.value.negate())),p.dispersion>0&&(m.dispersion.value=p.dispersion),p.iridescence>0&&(m.iridescence.value=p.iridescence,m.iridescenceIOR.value=p.iridescenceIOR,m.iridescenceThicknessMinimum.value=p.iridescenceThicknessRange[0],m.iridescenceThicknessMaximum.value=p.iridescenceThicknessRange[1],p.iridescenceMap&&(m.iridescenceMap.value=p.iridescenceMap,e(p.iridescenceMap,m.iridescenceMapTransform)),p.iridescenceThicknessMap&&(m.iridescenceThicknessMap.value=p.iridescenceThicknessMap,e(p.iridescenceThicknessMap,m.iridescenceThicknessMapTransform))),p.transmission>0&&(m.transmission.value=p.transmission,m.transmissionSamplerMap.value=b.texture,m.transmissionSamplerSize.value.set(b.width,b.height),p.transmissionMap&&(m.transmissionMap.value=p.transmissionMap,e(p.transmissionMap,m.transmissionMapTransform)),m.thickness.value=p.thickness,p.thicknessMap&&(m.thicknessMap.value=p.thicknessMap,e(p.thicknessMap,m.thicknessMapTransform)),m.attenuationDistance.value=p.attenuationDistance,m.attenuationColor.value.copy(p.attenuationColor)),p.anisotropy>0&&(m.anisotropyVector.value.set(p.anisotropy*Math.cos(p.anisotropyRotation),p.anisotropy*Math.sin(p.anisotropyRotation)),p.anisotropyMap&&(m.anisotropyMap.value=p.anisotropyMap,e(p.anisotropyMap,m.anisotropyMapTransform))),m.specularIntensity.value=p.specularIntensity,m.specularColor.value.copy(p.specularColor),p.specularColorMap&&(m.specularColorMap.value=p.specularColorMap,e(p.specularColorMap,m.specularColorMapTransform)),p.specularIntensityMap&&(m.specularIntensityMap.value=p.specularIntensityMap,e(p.specularIntensityMap,m.specularIntensityMapTransform))}function g(m,p){p.matcap&&(m.matcap.value=p.matcap)}function x(m,p){let b=t.get(p).light;m.referencePosition.value.setFromMatrixPosition(b.matrixWorld),m.nearDistance.value=b.shadow.camera.near,m.farDistance.value=b.shadow.camera.far}return{refreshFogUniforms:n,refreshMaterialUniforms:i}}function K1(s,t,e,n){let i={},r={},a=[],o=s.getParameter(s.MAX_UNIFORM_BUFFER_BINDINGS);function c(b,M){let y=M.program;n.uniformBlockBinding(b,y)}function l(b,M){let y=i[b.id];y===void 0&&(g(b),y=h(b),i[b.id]=y,b.addEventListener("dispose",m));let T=M.program;n.updateUBOMapping(b,T);let w=t.render.frame;r[b.id]!==w&&(f(b),r[b.id]=w)}function h(b){let M=u();b.__bindingPointIndex=M;let y=s.createBuffer(),T=b.__size,w=b.usage;return s.bindBuffer(s.UNIFORM_BUFFER,y),s.bufferData(s.UNIFORM_BUFFER,T,w),s.bindBuffer(s.UNIFORM_BUFFER,null),s.bindBufferBase(s.UNIFORM_BUFFER,M,y),y}function u(){for(let b=0;b<o;b++)if(a.indexOf(b)===-1)return a.push(b),b;return console.error("THREE.WebGLRenderer: Maximum number of simultaneously usable uniforms groups reached."),0}function f(b){let M=i[b.id],y=b.uniforms,T=b.__cache;s.bindBuffer(s.UNIFORM_BUFFER,M);for(let w=0,E=y.length;w<E;w++){let S=Array.isArray(y[w])?y[w]:[y[w]];for(let _=0,v=S.length;_<v;_++){let C=S[_];if(d(C,w,_,T)===!0){let D=C.__offset,N=Array.isArray(C.value)?C.value:[C.value],U=0;for(let q=0;q<N.length;q++){let V=N[q],it=x(V);typeof V=="number"||typeof V=="boolean"?(C.__data[0]=V,s.bufferSubData(s.UNIFORM_BUFFER,D+U,C.__data)):V.isMatrix3?(C.__data[0]=V.elements[0],C.__data[1]=V.elements[1],C.__data[2]=V.elements[2],C.__data[3]=0,C.__data[4]=V.elements[3],C.__data[5]=V.elements[4],C.__data[6]=V.elements[5],C.__data[7]=0,C.__data[8]=V.elements[6],C.__data[9]=V.elements[7],C.__data[10]=V.elements[8],C.__data[11]=0):(V.toArray(C.__data,U),U+=it.storage/Float32Array.BYTES_PER_ELEMENT)}s.bufferSubData(s.UNIFORM_BUFFER,D,C.__data)}}}s.bindBuffer(s.UNIFORM_BUFFER,null)}function d(b,M,y,T){let w=b.value,E=M+"_"+y;if(T[E]===void 0)return typeof w=="number"||typeof w=="boolean"?T[E]=w:T[E]=w.clone(),!0;{let S=T[E];if(typeof w=="number"||typeof w=="boolean"){if(S!==w)return T[E]=w,!0}else if(S.equals(w)===!1)return S.copy(w),!0}return!1}function g(b){let M=b.uniforms,y=0,T=16;for(let E=0,S=M.length;E<S;E++){let _=Array.isArray(M[E])?M[E]:[M[E]];for(let v=0,C=_.length;v<C;v++){let D=_[v],N=Array.isArray(D.value)?D.value:[D.value];for(let U=0,q=N.length;U<q;U++){let V=N[U],it=x(V),X=y%T,st=X%it.boundary,yt=X+st;y+=st,yt!==0&&T-yt<it.storage&&(y+=T-yt),D.__data=new Float32Array(it.storage/Float32Array.BYTES_PER_ELEMENT),D.__offset=y,y+=it.storage}}}let w=y%T;return w>0&&(y+=T-w),b.__size=y,b.__cache={},this}function x(b){let M={boundary:0,storage:0};return typeof b=="number"||typeof b=="boolean"?(M.boundary=4,M.storage=4):b.isVector2?(M.boundary=8,M.storage=8):b.isVector3||b.isColor?(M.boundary=16,M.storage=12):b.isVector4?(M.boundary=16,M.storage=16):b.isMatrix3?(M.boundary=48,M.storage=48):b.isMatrix4?(M.boundary=64,M.storage=64):b.isTexture?console.warn("THREE.WebGLRenderer: Texture samplers can not be part of an uniforms group."):console.warn("THREE.WebGLRenderer: Unsupported uniform value type.",b),M}function m(b){let M=b.target;M.removeEventListener("dispose",m);let y=a.indexOf(M.__bindingPointIndex);a.splice(y,1),s.deleteBuffer(i[M.id]),delete i[M.id],delete r[M.id]}function p(){for(let b in i)s.deleteBuffer(i[b]);a=[],i={},r={}}return{bind:c,update:l,dispose:p}}var Ja=class{constructor(t={}){let{canvas:e=sg(),context:n=null,depth:i=!0,stencil:r=!1,alpha:a=!1,antialias:o=!1,premultipliedAlpha:c=!0,preserveDrawingBuffer:l=!1,powerPreference:h="default",failIfMajorPerformanceCaveat:u=!1,reverseDepthBuffer:f=!1}=t;this.isWebGLRenderer=!0;let d;if(n!==null){if(typeof WebGLRenderingContext<"u"&&n instanceof WebGLRenderingContext)throw new Error("THREE.WebGLRenderer: WebGL 1 is not supported since r163.");d=n.getContextAttributes().alpha}else d=a;let g=new Uint32Array(4),x=new Int32Array(4),m=null,p=null,b=[],M=[];this.domElement=e,this.debug={checkShaderErrors:!0,onShaderError:null},this.autoClear=!0,this.autoClearColor=!0,this.autoClearDepth=!0,this.autoClearStencil=!0,this.sortObjects=!0,this.clippingPlanes=[],this.localClippingEnabled=!1,this._outputColorSpace=Le,this.toneMapping=Ai,this.toneMappingExposure=1;let y=this,T=!1,w=0,E=0,S=null,_=-1,v=null,C=new re,D=new re,N=null,U=new Mt(0),q=0,V=e.width,it=e.height,X=1,st=null,yt=null,bt=new re(0,0,V,it),Ct=new re(0,0,V,it),Ot=!1,Y=new Hs,ut=!1,Pt=!1,pt=new Wt,Lt=new Wt,_t=new L,Vt=new re,qt={background:null,fog:null,environment:null,overrideMaterial:null,isScene:!0},Q=!1;function ht(){return S===null?X:1}let R=n;function H(P,B){return e.getContext(P,B)}try{let P={alpha:!0,depth:i,stencil:r,antialias:o,premultipliedAlpha:c,preserveDrawingBuffer:l,powerPreference:h,failIfMajorPerformanceCaveat:u};if("setAttribute"in e&&e.setAttribute("data-engine","three.js r170"),e.addEventListener("webglcontextlost",ct,!1),e.addEventListener("webglcontextrestored",At,!1),e.addEventListener("webglcontextcreationerror",Et,!1),R===null){let B="webgl2";if(R=H(B,P),R===null)throw H(B)?new Error("Error creating WebGL context with your selected attributes."):new Error("Error creating WebGL context.")}}catch(P){throw console.error("THREE.WebGLRenderer: "+P.message),P}let k,$,K,tt,ot,I,A,F,J,rt,j,et,xt,Rt,Yt,dt,Nt,Gt,Xt,Dt,se,ne,xe,O;function St(){k=new hv(R),k.init(),ne=new fg(R,k),$=new sv(R,k,t,ne),K=new B1(R,k),$.reverseDepthBuffer&&f&&K.buffers.depth.setReversed(!0),tt=new fv(R),ot=new T1,I=new X1(R,k,K,ot,$,ne,tt),A=new av(y),F=new lv(y),J=new vx(R),xe=new nv(R,J),rt=new uv(R,J,tt,xe),j=new mv(R,rt,J,tt),Xt=new pv(R,$,I),dt=new rv(ot),et=new E1(y,A,F,k,$,xe,dt),xt=new J1(y,ot),Rt=new R1,Yt=new D1(k),Gt=new ev(y,A,F,K,j,d,c),Nt=new F1(y,j,$),O=new K1(R,tt,$,K),Dt=new iv(R,k,tt),se=new dv(R,k,tt),tt.programs=et.programs,y.capabilities=$,y.extensions=k,y.properties=ot,y.renderLists=Rt,y.shadowMap=Nt,y.state=K,y.info=tt}St();let Z=new Bu(y,R);this.xr=Z,this.getContext=function(){return R},this.getContextAttributes=function(){return R.getContextAttributes()},this.forceContextLoss=function(){let P=k.get("WEBGL_lose_context");P&&P.loseContext()},this.forceContextRestore=function(){let P=k.get("WEBGL_lose_context");P&&P.restoreContext()},this.getPixelRatio=function(){return X},this.setPixelRatio=function(P){P!==void 0&&(X=P,this.setSize(V,it,!1))},this.getSize=function(P){return P.set(V,it)},this.setSize=function(P,B,G=!0){if(Z.isPresenting){console.warn("THREE.WebGLRenderer: Can't change size while VR device is presenting.");return}V=P,it=B,e.width=Math.floor(P*X),e.height=Math.floor(B*X),G===!0&&(e.style.width=P+"px",e.style.height=B+"px"),this.setViewport(0,0,P,B)},this.getDrawingBufferSize=function(P){return P.set(V*X,it*X).floor()},this.setDrawingBufferSize=function(P,B,G){V=P,it=B,X=G,e.width=Math.floor(P*G),e.height=Math.floor(B*G),this.setViewport(0,0,P,B)},this.getCurrentViewport=function(P){return P.copy(C)},this.getViewport=function(P){return P.copy(bt)},this.setViewport=function(P,B,G,W){P.isVector4?bt.set(P.x,P.y,P.z,P.w):bt.set(P,B,G,W),K.viewport(C.copy(bt).multiplyScalar(X).round())},this.getScissor=function(P){return P.copy(Ct)},this.setScissor=function(P,B,G,W){P.isVector4?Ct.set(P.x,P.y,P.z,P.w):Ct.set(P,B,G,W),K.scissor(D.copy(Ct).multiplyScalar(X).round())},this.getScissorTest=function(){return Ot},this.setScissorTest=function(P){K.setScissorTest(Ot=P)},this.setOpaqueSort=function(P){st=P},this.setTransparentSort=function(P){yt=P},this.getClearColor=function(P){return P.copy(Gt.getClearColor())},this.setClearColor=function(){Gt.setClearColor.apply(Gt,arguments)},this.getClearAlpha=function(){return Gt.getClearAlpha()},this.setClearAlpha=function(){Gt.setClearAlpha.apply(Gt,arguments)},this.clear=function(P=!0,B=!0,G=!0){let W=0;if(P){let z=!1;if(S!==null){let gt=S.texture.format;z=gt===uh||gt===hh||gt===go}if(z){let gt=S.texture.type,Tt=gt===oi||gt===Ii||gt===kr||gt===ks||gt===oh||gt===ch,kt=Gt.getClearColor(),Bt=Gt.getClearAlpha(),$t=kt.r,te=kt.g,zt=kt.b;Tt?(g[0]=$t,g[1]=te,g[2]=zt,g[3]=Bt,R.clearBufferuiv(R.COLOR,0,g)):(x[0]=$t,x[1]=te,x[2]=zt,x[3]=Bt,R.clearBufferiv(R.COLOR,0,x))}else W|=R.COLOR_BUFFER_BIT}B&&(W|=R.DEPTH_BUFFER_BIT),G&&(W|=R.STENCIL_BUFFER_BIT,this.state.buffers.stencil.setMask(4294967295)),R.clear(W)},this.clearColor=function(){this.clear(!0,!1,!1)},this.clearDepth=function(){this.clear(!1,!0,!1)},this.clearStencil=function(){this.clear(!1,!1,!0)},this.dispose=function(){e.removeEventListener("webglcontextlost",ct,!1),e.removeEventListener("webglcontextrestored",At,!1),e.removeEventListener("webglcontextcreationerror",Et,!1),Rt.dispose(),Yt.dispose(),ot.dispose(),A.dispose(),F.dispose(),j.dispose(),xe.dispose(),O.dispose(),et.dispose(),Z.dispose(),Z.removeEventListener("sessionstart",Af),Z.removeEventListener("sessionend",Rf),fs.stop()};function ct(P){P.preventDefault(),console.log("THREE.WebGLRenderer: Context Lost."),T=!0}function At(){console.log("THREE.WebGLRenderer: Context Restored."),T=!1;let P=tt.autoReset,B=Nt.enabled,G=Nt.autoUpdate,W=Nt.needsUpdate,z=Nt.type;St(),tt.autoReset=P,Nt.enabled=B,Nt.autoUpdate=G,Nt.needsUpdate=W,Nt.type=z}function Et(P){console.error("THREE.WebGLRenderer: A WebGL context could not be created. Reason: ",P.statusMessage)}function Qt(P){let B=P.target;B.removeEventListener("dispose",Qt),Se(B)}function Se(P){Ze(P),ot.remove(P)}function Ze(P){let B=ot.get(P).programs;B!==void 0&&(B.forEach(function(G){et.releaseProgram(G)}),P.isShaderMaterial&&et.releaseShaderCache(P))}this.renderBufferDirect=function(P,B,G,W,z,gt){B===null&&(B=qt);let Tt=z.isMesh&&z.matrixWorld.determinant()<0,kt=Xg(P,B,G,W,z);K.setMaterial(W,Tt);let Bt=G.index,$t=1;if(W.wireframe===!0){if(Bt=rt.getWireframeAttribute(G),Bt===void 0)return;$t=2}let te=G.drawRange,zt=G.attributes.position,oe=te.start*$t,ye=(te.start+te.count)*$t;gt!==null&&(oe=Math.max(oe,gt.start*$t),ye=Math.min(ye,(gt.start+gt.count)*$t)),Bt!==null?(oe=Math.max(oe,0),ye=Math.min(ye,Bt.count)):zt!=null&&(oe=Math.max(oe,0),ye=Math.min(ye,zt.count));let ve=ye-oe;if(ve<0||ve===1/0)return;xe.setup(z,W,kt,G,Bt);let fn,he=Dt;if(Bt!==null&&(fn=J.get(Bt),he=se,he.setIndex(fn)),z.isMesh)W.wireframe===!0?(K.setLineWidth(W.wireframeLinewidth*ht()),he.setMode(R.LINES)):he.setMode(R.TRIANGLES);else if(z.isLine){let Ht=W.linewidth;Ht===void 0&&(Ht=1),K.setLineWidth(Ht*ht()),z.isLineSegments?he.setMode(R.LINES):z.isLineLoop?he.setMode(R.LINE_LOOP):he.setMode(R.LINE_STRIP)}else z.isPoints?he.setMode(R.POINTS):z.isSprite&&he.setMode(R.TRIANGLES);if(z.isBatchedMesh)if(z._multiDrawInstances!==null)he.renderMultiDrawInstances(z._multiDrawStarts,z._multiDrawCounts,z._multiDrawCount,z._multiDrawInstances);else if(k.get("WEBGL_multi_draw"))he.renderMultiDraw(z._multiDrawStarts,z._multiDrawCounts,z._multiDrawCount);else{let Ht=z._multiDrawStarts,mi=z._multiDrawCounts,ue=z._multiDrawCount,Vn=Bt?J.get(Bt).bytesPerElement:1,fr=ot.get(W).currentProgram.getUniforms();for(let _n=0;_n<ue;_n++)fr.setValue(R,"_gl_DrawID",_n),he.render(Ht[_n]/Vn,mi[_n])}else if(z.isInstancedMesh)he.renderInstances(oe,ve,z.count);else if(G.isInstancedBufferGeometry){let Ht=G._maxInstanceCount!==void 0?G._maxInstanceCount:1/0,mi=Math.min(G.instanceCount,Ht);he.renderInstances(oe,ve,mi)}else he.render(oe,ve)};function fe(P,B,G){P.transparent===!0&&P.side===gn&&P.forceSinglePass===!1?(P.side=Oe,P.needsUpdate=!0,Io(P,B,G),P.side=Ci,P.needsUpdate=!0,Io(P,B,G),P.side=gn):Io(P,B,G)}this.compile=function(P,B,G=null){G===null&&(G=P),p=Yt.get(G),p.init(B),M.push(p),G.traverseVisible(function(z){z.isLight&&z.layers.test(B.layers)&&(p.pushLight(z),z.castShadow&&p.pushShadow(z))}),P!==G&&P.traverseVisible(function(z){z.isLight&&z.layers.test(B.layers)&&(p.pushLight(z),z.castShadow&&p.pushShadow(z))}),p.setupLights();let W=new Set;return P.traverse(function(z){if(!(z.isMesh||z.isPoints||z.isLine||z.isSprite))return;let gt=z.material;if(gt)if(Array.isArray(gt))for(let Tt=0;Tt<gt.length;Tt++){let kt=gt[Tt];fe(kt,G,z),W.add(kt)}else fe(gt,G,z),W.add(gt)}),M.pop(),p=null,W},this.compileAsync=function(P,B,G=null){let W=this.compile(P,B,G);return new Promise(z=>{function gt(){if(W.forEach(function(Tt){ot.get(Tt).currentProgram.isReady()&&W.delete(Tt)}),W.size===0){z(P);return}setTimeout(gt,10)}k.get("KHR_parallel_shader_compile")!==null?gt():setTimeout(gt,10)})};let Hn=null;function pi(P){Hn&&Hn(P)}function Af(){fs.stop()}function Rf(){fs.start()}let fs=new cg;fs.setAnimationLoop(pi),typeof self<"u"&&fs.setContext(self),this.setAnimationLoop=function(P){Hn=P,Z.setAnimationLoop(P),P===null?fs.stop():fs.start()},Z.addEventListener("sessionstart",Af),Z.addEventListener("sessionend",Rf),this.render=function(P,B){if(B!==void 0&&B.isCamera!==!0){console.error("THREE.WebGLRenderer.render: camera is not an instance of THREE.Camera.");return}if(T===!0)return;if(P.matrixWorldAutoUpdate===!0&&P.updateMatrixWorld(),B.parent===null&&B.matrixWorldAutoUpdate===!0&&B.updateMatrixWorld(),Z.enabled===!0&&Z.isPresenting===!0&&(Z.cameraAutoUpdate===!0&&Z.updateCamera(B),B=Z.getCamera()),P.isScene===!0&&P.onBeforeRender(y,P,B,S),p=Yt.get(P,M.length),p.init(B),M.push(p),Lt.multiplyMatrices(B.projectionMatrix,B.matrixWorldInverse),Y.setFromProjectionMatrix(Lt),Pt=this.localClippingEnabled,ut=dt.init(this.clippingPlanes,Pt),m=Rt.get(P,b.length),m.init(),b.push(m),Z.enabled===!0&&Z.isPresenting===!0){let gt=y.xr.getDepthSensingMesh();gt!==null&&Ch(gt,B,-1/0,y.sortObjects)}Ch(P,B,0,y.sortObjects),m.finish(),y.sortObjects===!0&&m.sort(st,yt),Q=Z.enabled===!1||Z.isPresenting===!1||Z.hasDepthSensing()===!1,Q&&Gt.addToRenderList(m,P),this.info.render.frame++,ut===!0&&dt.beginShadows();let G=p.state.shadowsArray;Nt.render(G,P,B),ut===!0&&dt.endShadows(),this.info.autoReset===!0&&this.info.reset();let W=m.opaque,z=m.transmissive;if(p.setupLights(),B.isArrayCamera){let gt=B.cameras;if(z.length>0)for(let Tt=0,kt=gt.length;Tt<kt;Tt++){let Bt=gt[Tt];Pf(W,z,P,Bt)}Q&&Gt.render(P);for(let Tt=0,kt=gt.length;Tt<kt;Tt++){let Bt=gt[Tt];Cf(m,P,Bt,Bt.viewport)}}else z.length>0&&Pf(W,z,P,B),Q&&Gt.render(P),Cf(m,P,B);S!==null&&(I.updateMultisampleRenderTarget(S),I.updateRenderTargetMipmap(S)),P.isScene===!0&&P.onAfterRender(y,P,B),xe.resetDefaultState(),_=-1,v=null,M.pop(),M.length>0?(p=M[M.length-1],ut===!0&&dt.setGlobalState(y.clippingPlanes,p.state.camera)):p=null,b.pop(),b.length>0?m=b[b.length-1]:m=null};function Ch(P,B,G,W){if(P.visible===!1)return;if(P.layers.test(B.layers)){if(P.isGroup)G=P.renderOrder;else if(P.isLOD)P.autoUpdate===!0&&P.update(B);else if(P.isLight)p.pushLight(P),P.castShadow&&p.pushShadow(P);else if(P.isSprite){if(!P.frustumCulled||Y.intersectsSprite(P)){W&&Vt.setFromMatrixPosition(P.matrixWorld).applyMatrix4(Lt);let Tt=j.update(P),kt=P.material;kt.visible&&m.push(P,Tt,kt,G,Vt.z,null)}}else if((P.isMesh||P.isLine||P.isPoints)&&(!P.frustumCulled||Y.intersectsObject(P))){let Tt=j.update(P),kt=P.material;if(W&&(P.boundingSphere!==void 0?(P.boundingSphere===null&&P.computeBoundingSphere(),Vt.copy(P.boundingSphere.center)):(Tt.boundingSphere===null&&Tt.computeBoundingSphere(),Vt.copy(Tt.boundingSphere.center)),Vt.applyMatrix4(P.matrixWorld).applyMatrix4(Lt)),Array.isArray(kt)){let Bt=Tt.groups;for(let $t=0,te=Bt.length;$t<te;$t++){let zt=Bt[$t],oe=kt[zt.materialIndex];oe&&oe.visible&&m.push(P,Tt,oe,G,Vt.z,zt)}}else kt.visible&&m.push(P,Tt,kt,G,Vt.z,null)}}let gt=P.children;for(let Tt=0,kt=gt.length;Tt<kt;Tt++)Ch(gt[Tt],B,G,W)}function Cf(P,B,G,W){let z=P.opaque,gt=P.transmissive,Tt=P.transparent;p.setupLightsView(G),ut===!0&&dt.setGlobalState(y.clippingPlanes,G),W&&K.viewport(C.copy(W)),z.length>0&&Po(z,B,G),gt.length>0&&Po(gt,B,G),Tt.length>0&&Po(Tt,B,G),K.buffers.depth.setTest(!0),K.buffers.depth.setMask(!0),K.buffers.color.setMask(!0),K.setPolygonOffset(!1)}function Pf(P,B,G,W){if((G.isScene===!0?G.overrideMaterial:null)!==null)return;p.state.transmissionRenderTarget[W.id]===void 0&&(p.state.transmissionRenderTarget[W.id]=new wn(1,1,{generateMipmaps:!0,type:k.has("EXT_color_buffer_half_float")||k.has("EXT_color_buffer_float")?ta:oi,minFilter:si,samples:4,stencilBuffer:r,resolveDepthBuffer:!1,resolveStencilBuffer:!1,colorSpace:ie.workingColorSpace}));let gt=p.state.transmissionRenderTarget[W.id],Tt=W.viewport||C;gt.setSize(Tt.z,Tt.w);let kt=y.getRenderTarget();y.setRenderTarget(gt),y.getClearColor(U),q=y.getClearAlpha(),q<1&&y.setClearColor(16777215,.5),y.clear(),Q&&Gt.render(G);let Bt=y.toneMapping;y.toneMapping=Ai;let $t=W.viewport;if(W.viewport!==void 0&&(W.viewport=void 0),p.setupLightsView(W),ut===!0&&dt.setGlobalState(y.clippingPlanes,W),Po(P,G,W),I.updateMultisampleRenderTarget(gt),I.updateRenderTargetMipmap(gt),k.has("WEBGL_multisampled_render_to_texture")===!1){let te=!1;for(let zt=0,oe=B.length;zt<oe;zt++){let ye=B[zt],ve=ye.object,fn=ye.geometry,he=ye.material,Ht=ye.group;if(he.side===gn&&ve.layers.test(W.layers)){let mi=he.side;he.side=Oe,he.needsUpdate=!0,If(ve,G,W,fn,he,Ht),he.side=mi,he.needsUpdate=!0,te=!0}}te===!0&&(I.updateMultisampleRenderTarget(gt),I.updateRenderTargetMipmap(gt))}y.setRenderTarget(kt),y.setClearColor(U,q),$t!==void 0&&(W.viewport=$t),y.toneMapping=Bt}function Po(P,B,G){let W=B.isScene===!0?B.overrideMaterial:null;for(let z=0,gt=P.length;z<gt;z++){let Tt=P[z],kt=Tt.object,Bt=Tt.geometry,$t=W===null?Tt.material:W,te=Tt.group;kt.layers.test(G.layers)&&If(kt,B,G,Bt,$t,te)}}function If(P,B,G,W,z,gt){P.onBeforeRender(y,B,G,W,z,gt),P.modelViewMatrix.multiplyMatrices(G.matrixWorldInverse,P.matrixWorld),P.normalMatrix.getNormalMatrix(P.modelViewMatrix),z.onBeforeRender(y,B,G,W,P,gt),z.transparent===!0&&z.side===gn&&z.forceSinglePass===!1?(z.side=Oe,z.needsUpdate=!0,y.renderBufferDirect(G,B,W,z,P,gt),z.side=Ci,z.needsUpdate=!0,y.renderBufferDirect(G,B,W,z,P,gt),z.side=gn):y.renderBufferDirect(G,B,W,z,P,gt),P.onAfterRender(y,B,G,W,z,gt)}function Io(P,B,G){B.isScene!==!0&&(B=qt);let W=ot.get(P),z=p.state.lights,gt=p.state.shadowsArray,Tt=z.state.version,kt=et.getParameters(P,z.state,gt,B,G),Bt=et.getProgramCacheKey(kt),$t=W.programs;W.environment=P.isMeshStandardMaterial?B.environment:null,W.fog=B.fog,W.envMap=(P.isMeshStandardMaterial?F:A).get(P.envMap||W.environment),W.envMapRotation=W.environment!==null&&P.envMap===null?B.environmentRotation:P.envMapRotation,$t===void 0&&(P.addEventListener("dispose",Qt),$t=new Map,W.programs=$t);let te=$t.get(Bt);if(te!==void 0){if(W.currentProgram===te&&W.lightsStateVersion===Tt)return Nf(P,kt),te}else kt.uniforms=et.getUniforms(P),P.onBeforeCompile(kt,y),te=et.acquireProgram(kt,Bt),$t.set(Bt,te),W.uniforms=kt.uniforms;let zt=W.uniforms;return(!P.isShaderMaterial&&!P.isRawShaderMaterial||P.clipping===!0)&&(zt.clippingPlanes=dt.uniform),Nf(P,kt),W.needsLights=Yg(P),W.lightsStateVersion=Tt,W.needsLights&&(zt.ambientLightColor.value=z.state.ambient,zt.lightProbe.value=z.state.probe,zt.directionalLights.value=z.state.directional,zt.directionalLightShadows.value=z.state.directionalShadow,zt.spotLights.value=z.state.spot,zt.spotLightShadows.value=z.state.spotShadow,zt.rectAreaLights.value=z.state.rectArea,zt.ltc_1.value=z.state.rectAreaLTC1,zt.ltc_2.value=z.state.rectAreaLTC2,zt.pointLights.value=z.state.point,zt.pointLightShadows.value=z.state.pointShadow,zt.hemisphereLights.value=z.state.hemi,zt.directionalShadowMap.value=z.state.directionalShadowMap,zt.directionalShadowMatrix.value=z.state.directionalShadowMatrix,zt.spotShadowMap.value=z.state.spotShadowMap,zt.spotLightMatrix.value=z.state.spotLightMatrix,zt.spotLightMap.value=z.state.spotLightMap,zt.pointShadowMap.value=z.state.pointShadowMap,zt.pointShadowMatrix.value=z.state.pointShadowMatrix),W.currentProgram=te,W.uniformsList=null,te}function Lf(P){if(P.uniformsList===null){let B=P.currentProgram.getUniforms();P.uniformsList=Fr.seqWithValue(B.seq,P.uniforms)}return P.uniformsList}function Nf(P,B){let G=ot.get(P);G.outputColorSpace=B.outputColorSpace,G.batching=B.batching,G.batchingColor=B.batchingColor,G.instancing=B.instancing,G.instancingColor=B.instancingColor,G.instancingMorph=B.instancingMorph,G.skinning=B.skinning,G.morphTargets=B.morphTargets,G.morphNormals=B.morphNormals,G.morphColors=B.morphColors,G.morphTargetsCount=B.morphTargetsCount,G.numClippingPlanes=B.numClippingPlanes,G.numIntersection=B.numClipIntersection,G.vertexAlphas=B.vertexAlphas,G.vertexTangents=B.vertexTangents,G.toneMapping=B.toneMapping}function Xg(P,B,G,W,z){B.isScene!==!0&&(B=qt),I.resetTextureUnits();let gt=B.fog,Tt=W.isMeshStandardMaterial?B.environment:null,kt=S===null?y.outputColorSpace:S.isXRRenderTarget===!0?S.texture.colorSpace:nr,Bt=(W.isMeshStandardMaterial?F:A).get(W.envMap||Tt),$t=W.vertexColors===!0&&!!G.attributes.color&&G.attributes.color.itemSize===4,te=!!G.attributes.tangent&&(!!W.normalMap||W.anisotropy>0),zt=!!G.morphAttributes.position,oe=!!G.morphAttributes.normal,ye=!!G.morphAttributes.color,ve=Ai;W.toneMapped&&(S===null||S.isXRRenderTarget===!0)&&(ve=y.toneMapping);let fn=G.morphAttributes.position||G.morphAttributes.normal||G.morphAttributes.color,he=fn!==void 0?fn.length:0,Ht=ot.get(W),mi=p.state.lights;if(ut===!0&&(Pt===!0||P!==v)){let In=P===v&&W.id===_;dt.setState(W,P,In)}let ue=!1;W.version===Ht.__version?(Ht.needsLights&&Ht.lightsStateVersion!==mi.state.version||Ht.outputColorSpace!==kt||z.isBatchedMesh&&Ht.batching===!1||!z.isBatchedMesh&&Ht.batching===!0||z.isBatchedMesh&&Ht.batchingColor===!0&&z.colorTexture===null||z.isBatchedMesh&&Ht.batchingColor===!1&&z.colorTexture!==null||z.isInstancedMesh&&Ht.instancing===!1||!z.isInstancedMesh&&Ht.instancing===!0||z.isSkinnedMesh&&Ht.skinning===!1||!z.isSkinnedMesh&&Ht.skinning===!0||z.isInstancedMesh&&Ht.instancingColor===!0&&z.instanceColor===null||z.isInstancedMesh&&Ht.instancingColor===!1&&z.instanceColor!==null||z.isInstancedMesh&&Ht.instancingMorph===!0&&z.morphTexture===null||z.isInstancedMesh&&Ht.instancingMorph===!1&&z.morphTexture!==null||Ht.envMap!==Bt||W.fog===!0&&Ht.fog!==gt||Ht.numClippingPlanes!==void 0&&(Ht.numClippingPlanes!==dt.numPlanes||Ht.numIntersection!==dt.numIntersection)||Ht.vertexAlphas!==$t||Ht.vertexTangents!==te||Ht.morphTargets!==zt||Ht.morphNormals!==oe||Ht.morphColors!==ye||Ht.toneMapping!==ve||Ht.morphTargetsCount!==he)&&(ue=!0):(ue=!0,Ht.__version=W.version);let Vn=Ht.currentProgram;ue===!0&&(Vn=Io(W,B,z));let fr=!1,_n=!1,la=!1,Me=Vn.getUniforms(),ti=Ht.uniforms;if(K.useProgram(Vn.program)&&(fr=!0,_n=!0,la=!0),W.id!==_&&(_=W.id,_n=!0),fr||v!==P){K.buffers.depth.getReversed()?(pt.copy(P.projectionMatrix),Q0(pt),tx(pt),Me.setValue(R,"projectionMatrix",pt)):Me.setValue(R,"projectionMatrix",P.projectionMatrix),Me.setValue(R,"viewMatrix",P.matrixWorldInverse);let zi=Me.map.cameraPosition;zi!==void 0&&zi.setValue(R,_t.setFromMatrixPosition(P.matrixWorld)),$.logarithmicDepthBuffer&&Me.setValue(R,"logDepthBufFC",2/(Math.log(P.far+1)/Math.LN2)),(W.isMeshPhongMaterial||W.isMeshToonMaterial||W.isMeshLambertMaterial||W.isMeshBasicMaterial||W.isMeshStandardMaterial||W.isShaderMaterial)&&Me.setValue(R,"isOrthographic",P.isOrthographicCamera===!0),v!==P&&(v=P,_n=!0,la=!0)}if(z.isSkinnedMesh){Me.setOptional(R,z,"bindMatrix"),Me.setOptional(R,z,"bindMatrixInverse");let In=z.skeleton;In&&(In.boneTexture===null&&In.computeBoneTexture(),Me.setValue(R,"boneTexture",In.boneTexture,I))}z.isBatchedMesh&&(Me.setOptional(R,z,"batchingTexture"),Me.setValue(R,"batchingTexture",z._matricesTexture,I),Me.setOptional(R,z,"batchingIdTexture"),Me.setValue(R,"batchingIdTexture",z._indirectTexture,I),Me.setOptional(R,z,"batchingColorTexture"),z._colorsTexture!==null&&Me.setValue(R,"batchingColorTexture",z._colorsTexture,I));let ha=G.morphAttributes;if((ha.position!==void 0||ha.normal!==void 0||ha.color!==void 0)&&Xt.update(z,G,Vn),(_n||Ht.receiveShadow!==z.receiveShadow)&&(Ht.receiveShadow=z.receiveShadow,Me.setValue(R,"receiveShadow",z.receiveShadow)),W.isMeshGouraudMaterial&&W.envMap!==null&&(ti.envMap.value=Bt,ti.flipEnvMap.value=Bt.isCubeTexture&&Bt.isRenderTargetTexture===!1?-1:1),W.isMeshStandardMaterial&&W.envMap===null&&B.environment!==null&&(ti.envMapIntensity.value=B.environmentIntensity),_n&&(Me.setValue(R,"toneMappingExposure",y.toneMappingExposure),Ht.needsLights&&qg(ti,la),gt&&W.fog===!0&&xt.refreshFogUniforms(ti,gt),xt.refreshMaterialUniforms(ti,W,X,it,p.state.transmissionRenderTarget[P.id]),Fr.upload(R,Lf(Ht),ti,I)),W.isShaderMaterial&&W.uniformsNeedUpdate===!0&&(Fr.upload(R,Lf(Ht),ti,I),W.uniformsNeedUpdate=!1),W.isSpriteMaterial&&Me.setValue(R,"center",z.center),Me.setValue(R,"modelViewMatrix",z.modelViewMatrix),Me.setValue(R,"normalMatrix",z.normalMatrix),Me.setValue(R,"modelMatrix",z.matrixWorld),W.isShaderMaterial||W.isRawShaderMaterial){let In=W.uniformsGroups;for(let zi=0,Hi=In.length;zi<Hi;zi++){let Df=In[zi];O.update(Df,Vn),O.bind(Df,Vn)}}return Vn}function qg(P,B){P.ambientLightColor.needsUpdate=B,P.lightProbe.needsUpdate=B,P.directionalLights.needsUpdate=B,P.directionalLightShadows.needsUpdate=B,P.pointLights.needsUpdate=B,P.pointLightShadows.needsUpdate=B,P.spotLights.needsUpdate=B,P.spotLightShadows.needsUpdate=B,P.rectAreaLights.needsUpdate=B,P.hemisphereLights.needsUpdate=B}function Yg(P){return P.isMeshLambertMaterial||P.isMeshToonMaterial||P.isMeshPhongMaterial||P.isMeshStandardMaterial||P.isShadowMaterial||P.isShaderMaterial&&P.lights===!0}this.getActiveCubeFace=function(){return w},this.getActiveMipmapLevel=function(){return E},this.getRenderTarget=function(){return S},this.setRenderTargetTextures=function(P,B,G){ot.get(P.texture).__webglTexture=B,ot.get(P.depthTexture).__webglTexture=G;let W=ot.get(P);W.__hasExternalTextures=!0,W.__autoAllocateDepthBuffer=G===void 0,W.__autoAllocateDepthBuffer||k.has("WEBGL_multisampled_render_to_texture")===!0&&(console.warn("THREE.WebGLRenderer: Render-to-texture extension was disabled because an external texture was provided"),W.__useRenderToTexture=!1)},this.setRenderTargetFramebuffer=function(P,B){let G=ot.get(P);G.__webglFramebuffer=B,G.__useDefaultFramebuffer=B===void 0},this.setRenderTarget=function(P,B=0,G=0){S=P,w=B,E=G;let W=!0,z=null,gt=!1,Tt=!1;if(P){let Bt=ot.get(P);if(Bt.__useDefaultFramebuffer!==void 0)K.bindFramebuffer(R.FRAMEBUFFER,null),W=!1;else if(Bt.__webglFramebuffer===void 0)I.setupRenderTarget(P);else if(Bt.__hasExternalTextures)I.rebindTextures(P,ot.get(P.texture).__webglTexture,ot.get(P.depthTexture).__webglTexture);else if(P.depthBuffer){let zt=P.depthTexture;if(Bt.__boundDepthTexture!==zt){if(zt!==null&&ot.has(zt)&&(P.width!==zt.image.width||P.height!==zt.image.height))throw new Error("WebGLRenderTarget: Attached DepthTexture is initialized to the incorrect size.");I.setupDepthRenderbuffer(P)}}let $t=P.texture;($t.isData3DTexture||$t.isDataArrayTexture||$t.isCompressedArrayTexture)&&(Tt=!0);let te=ot.get(P).__webglFramebuffer;P.isWebGLCubeRenderTarget?(Array.isArray(te[B])?z=te[B][G]:z=te[B],gt=!0):P.samples>0&&I.useMultisampledRTT(P)===!1?z=ot.get(P).__webglMultisampledFramebuffer:Array.isArray(te)?z=te[G]:z=te,C.copy(P.viewport),D.copy(P.scissor),N=P.scissorTest}else C.copy(bt).multiplyScalar(X).floor(),D.copy(Ct).multiplyScalar(X).floor(),N=Ot;if(K.bindFramebuffer(R.FRAMEBUFFER,z)&&W&&K.drawBuffers(P,z),K.viewport(C),K.scissor(D),K.setScissorTest(N),gt){let Bt=ot.get(P.texture);R.framebufferTexture2D(R.FRAMEBUFFER,R.COLOR_ATTACHMENT0,R.TEXTURE_CUBE_MAP_POSITIVE_X+B,Bt.__webglTexture,G)}else if(Tt){let Bt=ot.get(P.texture),$t=B||0;R.framebufferTextureLayer(R.FRAMEBUFFER,R.COLOR_ATTACHMENT0,Bt.__webglTexture,G||0,$t)}_=-1},this.readRenderTargetPixels=function(P,B,G,W,z,gt,Tt){if(!(P&&P.isWebGLRenderTarget)){console.error("THREE.WebGLRenderer.readRenderTargetPixels: renderTarget is not THREE.WebGLRenderTarget.");return}let kt=ot.get(P).__webglFramebuffer;if(P.isWebGLCubeRenderTarget&&Tt!==void 0&&(kt=kt[Tt]),kt){K.bindFramebuffer(R.FRAMEBUFFER,kt);try{let Bt=P.texture,$t=Bt.format,te=Bt.type;if(!$.textureFormatReadable($t)){console.error("THREE.WebGLRenderer.readRenderTargetPixels: renderTarget is not in RGBA or implementation defined format.");return}if(!$.textureTypeReadable(te)){console.error("THREE.WebGLRenderer.readRenderTargetPixels: renderTarget is not in UnsignedByteType or implementation defined type.");return}B>=0&&B<=P.width-W&&G>=0&&G<=P.height-z&&R.readPixels(B,G,W,z,ne.convert($t),ne.convert(te),gt)}finally{let Bt=S!==null?ot.get(S).__webglFramebuffer:null;K.bindFramebuffer(R.FRAMEBUFFER,Bt)}}},this.readRenderTargetPixelsAsync=async function(P,B,G,W,z,gt,Tt){if(!(P&&P.isWebGLRenderTarget))throw new Error("THREE.WebGLRenderer.readRenderTargetPixels: renderTarget is not THREE.WebGLRenderTarget.");let kt=ot.get(P).__webglFramebuffer;if(P.isWebGLCubeRenderTarget&&Tt!==void 0&&(kt=kt[Tt]),kt){let Bt=P.texture,$t=Bt.format,te=Bt.type;if(!$.textureFormatReadable($t))throw new Error("THREE.WebGLRenderer.readRenderTargetPixelsAsync: renderTarget is not in RGBA or implementation defined format.");if(!$.textureTypeReadable(te))throw new Error("THREE.WebGLRenderer.readRenderTargetPixelsAsync: renderTarget is not in UnsignedByteType or implementation defined type.");if(B>=0&&B<=P.width-W&&G>=0&&G<=P.height-z){K.bindFramebuffer(R.FRAMEBUFFER,kt);let zt=R.createBuffer();R.bindBuffer(R.PIXEL_PACK_BUFFER,zt),R.bufferData(R.PIXEL_PACK_BUFFER,gt.byteLength,R.STREAM_READ),R.readPixels(B,G,W,z,ne.convert($t),ne.convert(te),0);let oe=S!==null?ot.get(S).__webglFramebuffer:null;K.bindFramebuffer(R.FRAMEBUFFER,oe);let ye=R.fenceSync(R.SYNC_GPU_COMMANDS_COMPLETE,0);return R.flush(),await j0(R,ye,4),R.bindBuffer(R.PIXEL_PACK_BUFFER,zt),R.getBufferSubData(R.PIXEL_PACK_BUFFER,0,gt),R.deleteBuffer(zt),R.deleteSync(ye),gt}else throw new Error("THREE.WebGLRenderer.readRenderTargetPixelsAsync: requested read bounds are out of range.")}},this.copyFramebufferToTexture=function(P,B=null,G=0){P.isTexture!==!0&&(wa("WebGLRenderer: copyFramebufferToTexture function signature has changed."),B=arguments[0]||null,P=arguments[1]);let W=Math.pow(2,-G),z=Math.floor(P.image.width*W),gt=Math.floor(P.image.height*W),Tt=B!==null?B.x:0,kt=B!==null?B.y:0;I.setTexture2D(P,0),R.copyTexSubImage2D(R.TEXTURE_2D,G,0,0,Tt,kt,z,gt),K.unbindTexture()},this.copyTextureToTexture=function(P,B,G=null,W=null,z=0){P.isTexture!==!0&&(wa("WebGLRenderer: copyTextureToTexture function signature has changed."),W=arguments[0]||null,P=arguments[1],B=arguments[2],z=arguments[3]||0,G=null);let gt,Tt,kt,Bt,$t,te,zt,oe,ye,ve=P.isCompressedTexture?P.mipmaps[z]:P.image;G!==null?(gt=G.max.x-G.min.x,Tt=G.max.y-G.min.y,kt=G.isBox3?G.max.z-G.min.z:1,Bt=G.min.x,$t=G.min.y,te=G.isBox3?G.min.z:0):(gt=ve.width,Tt=ve.height,kt=ve.depth||1,Bt=0,$t=0,te=0),W!==null?(zt=W.x,oe=W.y,ye=W.z):(zt=0,oe=0,ye=0);let fn=ne.convert(B.format),he=ne.convert(B.type),Ht;B.isData3DTexture?(I.setTexture3D(B,0),Ht=R.TEXTURE_3D):B.isDataArrayTexture||B.isCompressedArrayTexture?(I.setTexture2DArray(B,0),Ht=R.TEXTURE_2D_ARRAY):(I.setTexture2D(B,0),Ht=R.TEXTURE_2D),R.pixelStorei(R.UNPACK_FLIP_Y_WEBGL,B.flipY),R.pixelStorei(R.UNPACK_PREMULTIPLY_ALPHA_WEBGL,B.premultiplyAlpha),R.pixelStorei(R.UNPACK_ALIGNMENT,B.unpackAlignment);let mi=R.getParameter(R.UNPACK_ROW_LENGTH),ue=R.getParameter(R.UNPACK_IMAGE_HEIGHT),Vn=R.getParameter(R.UNPACK_SKIP_PIXELS),fr=R.getParameter(R.UNPACK_SKIP_ROWS),_n=R.getParameter(R.UNPACK_SKIP_IMAGES);R.pixelStorei(R.UNPACK_ROW_LENGTH,ve.width),R.pixelStorei(R.UNPACK_IMAGE_HEIGHT,ve.height),R.pixelStorei(R.UNPACK_SKIP_PIXELS,Bt),R.pixelStorei(R.UNPACK_SKIP_ROWS,$t),R.pixelStorei(R.UNPACK_SKIP_IMAGES,te);let la=P.isDataArrayTexture||P.isData3DTexture,Me=B.isDataArrayTexture||B.isData3DTexture;if(P.isRenderTargetTexture||P.isDepthTexture){let ti=ot.get(P),ha=ot.get(B),In=ot.get(ti.__renderTarget),zi=ot.get(ha.__renderTarget);K.bindFramebuffer(R.READ_FRAMEBUFFER,In.__webglFramebuffer),K.bindFramebuffer(R.DRAW_FRAMEBUFFER,zi.__webglFramebuffer);for(let Hi=0;Hi<kt;Hi++)la&&R.framebufferTextureLayer(R.READ_FRAMEBUFFER,R.COLOR_ATTACHMENT0,ot.get(P).__webglTexture,z,te+Hi),P.isDepthTexture?(Me&&R.framebufferTextureLayer(R.DRAW_FRAMEBUFFER,R.COLOR_ATTACHMENT0,ot.get(B).__webglTexture,z,ye+Hi),R.blitFramebuffer(Bt,$t,gt,Tt,zt,oe,gt,Tt,R.DEPTH_BUFFER_BIT,R.NEAREST)):Me?R.copyTexSubImage3D(Ht,z,zt,oe,ye+Hi,Bt,$t,gt,Tt):R.copyTexSubImage2D(Ht,z,zt,oe,ye+Hi,Bt,$t,gt,Tt);K.bindFramebuffer(R.READ_FRAMEBUFFER,null),K.bindFramebuffer(R.DRAW_FRAMEBUFFER,null)}else Me?P.isDataTexture||P.isData3DTexture?R.texSubImage3D(Ht,z,zt,oe,ye,gt,Tt,kt,fn,he,ve.data):B.isCompressedArrayTexture?R.compressedTexSubImage3D(Ht,z,zt,oe,ye,gt,Tt,kt,fn,ve.data):R.texSubImage3D(Ht,z,zt,oe,ye,gt,Tt,kt,fn,he,ve):P.isDataTexture?R.texSubImage2D(R.TEXTURE_2D,z,zt,oe,gt,Tt,fn,he,ve.data):P.isCompressedTexture?R.compressedTexSubImage2D(R.TEXTURE_2D,z,zt,oe,ve.width,ve.height,fn,ve.data):R.texSubImage2D(R.TEXTURE_2D,z,zt,oe,gt,Tt,fn,he,ve);R.pixelStorei(R.UNPACK_ROW_LENGTH,mi),R.pixelStorei(R.UNPACK_IMAGE_HEIGHT,ue),R.pixelStorei(R.UNPACK_SKIP_PIXELS,Vn),R.pixelStorei(R.UNPACK_SKIP_ROWS,fr),R.pixelStorei(R.UNPACK_SKIP_IMAGES,_n),z===0&&B.generateMipmaps&&R.generateMipmap(Ht),K.unbindTexture()},this.copyTextureToTexture3D=function(P,B,G=null,W=null,z=0){return P.isTexture!==!0&&(wa("WebGLRenderer: copyTextureToTexture3D function signature has changed."),G=arguments[0]||null,W=arguments[1]||null,P=arguments[2],B=arguments[3],z=arguments[4]||0),wa('WebGLRenderer: copyTextureToTexture3D function has been deprecated. Use "copyTextureToTexture" instead.'),this.copyTextureToTexture(P,B,G,W,z)},this.initRenderTarget=function(P){ot.get(P).__webglFramebuffer===void 0&&I.setupRenderTarget(P)},this.initTexture=function(P){P.isCubeTexture?I.setTextureCube(P,0):P.isData3DTexture?I.setTexture3D(P,0):P.isDataArrayTexture||P.isCompressedArrayTexture?I.setTexture2DArray(P,0):I.setTexture2D(P,0),K.unbindTexture()},this.resetState=function(){w=0,E=0,S=null,K.reset(),xe.reset()},typeof __THREE_DEVTOOLS__<"u"&&__THREE_DEVTOOLS__.dispatchEvent(new CustomEvent("observe",{detail:this}))}get coordinateSystem(){return ri}get outputColorSpace(){return this._outputColorSpace}set outputColorSpace(t){this._outputColorSpace=t;let e=this.getContext();e.drawingBufferColorspace=ie._getDrawingBufferColorSpace(t),e.unpackColorSpace=ie._getUnpackColorSpace()}},ul=class s{constructor(t,e=25e-5){this.isFogExp2=!0,this.name="",this.color=new Mt(t),this.density=e}clone(){return new s(this.color,this.density)}toJSON(){return{type:"FogExp2",name:this.name,color:this.color.getHex(),density:this.density}}},Xr=class s{constructor(t,e=1,n=1e3){this.isFog=!0,this.name="",this.color=new Mt(t),this.near=e,this.far=n}clone(){return new s(this.color,this.near,this.far)}toJSON(){return{type:"Fog",name:this.name,color:this.color.getHex(),near:this.near,far:this.far}}},Qi=class extends ae{constructor(){super(),this.isScene=!0,this.type="Scene",this.background=null,this.environment=null,this.fog=null,this.backgroundBlurriness=0,this.backgroundIntensity=1,this.backgroundRotation=new Sn,this.environmentIntensity=1,this.environmentRotation=new Sn,this.overrideMaterial=null,typeof __THREE_DEVTOOLS__<"u"&&__THREE_DEVTOOLS__.dispatchEvent(new CustomEvent("observe",{detail:this}))}copy(t,e){return super.copy(t,e),t.background!==null&&(this.background=t.background.clone()),t.environment!==null&&(this.environment=t.environment.clone()),t.fog!==null&&(this.fog=t.fog.clone()),this.backgroundBlurriness=t.backgroundBlurriness,this.backgroundIntensity=t.backgroundIntensity,this.backgroundRotation.copy(t.backgroundRotation),this.environmentIntensity=t.environmentIntensity,this.environmentRotation.copy(t.environmentRotation),t.overrideMaterial!==null&&(this.overrideMaterial=t.overrideMaterial.clone()),this.matrixAutoUpdate=t.matrixAutoUpdate,this}toJSON(t){let e=super.toJSON(t);return this.fog!==null&&(e.object.fog=this.fog.toJSON()),this.backgroundBlurriness>0&&(e.object.backgroundBlurriness=this.backgroundBlurriness),this.backgroundIntensity!==1&&(e.object.backgroundIntensity=this.backgroundIntensity),e.object.backgroundRotation=this.backgroundRotation.toArray(),this.environmentIntensity!==1&&(e.object.environmentIntensity=this.environmentIntensity),e.object.environmentRotation=this.environmentRotation.toArray(),e}},qr=class{constructor(t,e){this.isInterleavedBuffer=!0,this.array=t,this.stride=e,this.count=t!==void 0?t.length/e:0,this.usage=Ha,this.updateRanges=[],this.version=0,this.uuid=bn()}onUploadCallback(){}set needsUpdate(t){t===!0&&this.version++}setUsage(t){return this.usage=t,this}addUpdateRange(t,e){this.updateRanges.push({start:t,count:e})}clearUpdateRanges(){this.updateRanges.length=0}copy(t){return this.array=new t.array.constructor(t.array),this.count=t.count,this.stride=t.stride,this.usage=t.usage,this}copyAt(t,e,n){t*=this.stride,n*=e.stride;for(let i=0,r=this.stride;i<r;i++)this.array[t+i]=e.array[n+i];return this}set(t,e=0){return this.array.set(t,e),this}clone(t){t.arrayBuffers===void 0&&(t.arrayBuffers={}),this.array.buffer._uuid===void 0&&(this.array.buffer._uuid=bn()),t.arrayBuffers[this.array.buffer._uuid]===void 0&&(t.arrayBuffers[this.array.buffer._uuid]=this.array.slice(0).buffer);let e=new this.array.constructor(t.arrayBuffers[this.array.buffer._uuid]),n=new this.constructor(e,this.stride);return n.setUsage(this.usage),n}onUpload(t){return this.onUploadCallback=t,this}toJSON(t){return t.arrayBuffers===void 0&&(t.arrayBuffers={}),this.array.buffer._uuid===void 0&&(this.array.buffer._uuid=bn()),t.arrayBuffers[this.array.buffer._uuid]===void 0&&(t.arrayBuffers[this.array.buffer._uuid]=Array.from(new Uint32Array(this.array.buffer))),{uuid:this.uuid,buffer:this.array.buffer._uuid,type:this.array.constructor.name,stride:this.stride}}},on=new L,Gs=class s{constructor(t,e,n,i=!1){this.isInterleavedBufferAttribute=!0,this.name="",this.data=t,this.itemSize=e,this.offset=n,this.normalized=i}get count(){return this.data.count}get array(){return this.data.array}set needsUpdate(t){this.data.needsUpdate=t}applyMatrix4(t){for(let e=0,n=this.data.count;e<n;e++)on.fromBufferAttribute(this,e),on.applyMatrix4(t),this.setXYZ(e,on.x,on.y,on.z);return this}applyNormalMatrix(t){for(let e=0,n=this.count;e<n;e++)on.fromBufferAttribute(this,e),on.applyNormalMatrix(t),this.setXYZ(e,on.x,on.y,on.z);return this}transformDirection(t){for(let e=0,n=this.count;e<n;e++)on.fromBufferAttribute(this,e),on.transformDirection(t),this.setXYZ(e,on.x,on.y,on.z);return this}getComponent(t,e){let n=this.array[t*this.data.stride+this.offset+e];return this.normalized&&(n=ln(n,this.array)),n}setComponent(t,e,n){return this.normalized&&(n=jt(n,this.array)),this.data.array[t*this.data.stride+this.offset+e]=n,this}setX(t,e){return this.normalized&&(e=jt(e,this.array)),this.data.array[t*this.data.stride+this.offset]=e,this}setY(t,e){return this.normalized&&(e=jt(e,this.array)),this.data.array[t*this.data.stride+this.offset+1]=e,this}setZ(t,e){return this.normalized&&(e=jt(e,this.array)),this.data.array[t*this.data.stride+this.offset+2]=e,this}setW(t,e){return this.normalized&&(e=jt(e,this.array)),this.data.array[t*this.data.stride+this.offset+3]=e,this}getX(t){let e=this.data.array[t*this.data.stride+this.offset];return this.normalized&&(e=ln(e,this.array)),e}getY(t){let e=this.data.array[t*this.data.stride+this.offset+1];return this.normalized&&(e=ln(e,this.array)),e}getZ(t){let e=this.data.array[t*this.data.stride+this.offset+2];return this.normalized&&(e=ln(e,this.array)),e}getW(t){let e=this.data.array[t*this.data.stride+this.offset+3];return this.normalized&&(e=ln(e,this.array)),e}setXY(t,e,n){return t=t*this.data.stride+this.offset,this.normalized&&(e=jt(e,this.array),n=jt(n,this.array)),this.data.array[t+0]=e,this.data.array[t+1]=n,this}setXYZ(t,e,n,i){return t=t*this.data.stride+this.offset,this.normalized&&(e=jt(e,this.array),n=jt(n,this.array),i=jt(i,this.array)),this.data.array[t+0]=e,this.data.array[t+1]=n,this.data.array[t+2]=i,this}setXYZW(t,e,n,i,r){return t=t*this.data.stride+this.offset,this.normalized&&(e=jt(e,this.array),n=jt(n,this.array),i=jt(i,this.array),r=jt(r,this.array)),this.data.array[t+0]=e,this.data.array[t+1]=n,this.data.array[t+2]=i,this.data.array[t+3]=r,this}clone(t){if(t===void 0){console.log("THREE.InterleavedBufferAttribute.clone(): Cloning an interleaved buffer attribute will de-interleave buffer data.");let e=[];for(let n=0;n<this.count;n++){let i=n*this.data.stride+this.offset;for(let r=0;r<this.itemSize;r++)e.push(this.data.array[i+r])}return new ce(new this.array.constructor(e),this.itemSize,this.normalized)}else return t.interleavedBuffers===void 0&&(t.interleavedBuffers={}),t.interleavedBuffers[this.data.uuid]===void 0&&(t.interleavedBuffers[this.data.uuid]=this.data.clone(t)),new s(t.interleavedBuffers[this.data.uuid],this.itemSize,this.offset,this.normalized)}toJSON(t){if(t===void 0){console.log("THREE.InterleavedBufferAttribute.toJSON(): Serializing an interleaved buffer attribute will de-interleave buffer data.");let e=[];for(let n=0;n<this.count;n++){let i=n*this.data.stride+this.offset;for(let r=0;r<this.itemSize;r++)e.push(this.data.array[i+r])}return{itemSize:this.itemSize,type:this.array.constructor.name,array:e,normalized:this.normalized}}else return t.interleavedBuffers===void 0&&(t.interleavedBuffers={}),t.interleavedBuffers[this.data.uuid]===void 0&&(t.interleavedBuffers[this.data.uuid]=this.data.toJSON(t)),{isInterleavedBufferAttribute:!0,itemSize:this.itemSize,data:this.data.uuid,offset:this.offset,normalized:this.normalized}}},Ka=class extends He{static get type(){return"SpriteMaterial"}constructor(t){super(),this.isSpriteMaterial=!0,this.color=new Mt(16777215),this.map=null,this.alphaMap=null,this.rotation=0,this.sizeAttenuation=!0,this.transparent=!0,this.fog=!0,this.setValues(t)}copy(t){return super.copy(t),this.color.copy(t.color),this.map=t.map,this.alphaMap=t.alphaMap,this.rotation=t.rotation,this.sizeAttenuation=t.sizeAttenuation,this.fog=t.fog,this}},Ar,ma=new L,Rr=new L,Cr=new L,Pr=new nt,ga=new nt,pg=new Wt,jo=new L,xa=new L,Qo=new L,Ep=new nt,nu=new nt,Tp=new nt,dl=class extends ae{constructor(t=new Ka){if(super(),this.isSprite=!0,this.type="Sprite",Ar===void 0){Ar=new Kt;let e=new Float32Array([-.5,-.5,0,0,0,.5,-.5,0,1,0,.5,.5,0,1,1,-.5,.5,0,0,1]),n=new qr(e,5);Ar.setIndex([0,1,2,0,2,3]),Ar.setAttribute("position",new Gs(n,3,0,!1)),Ar.setAttribute("uv",new Gs(n,2,3,!1))}this.geometry=Ar,this.material=t,this.center=new nt(.5,.5)}raycast(t,e){t.camera===null&&console.error('THREE.Sprite: "Raycaster.camera" needs to be set in order to raycast against sprites.'),Rr.setFromMatrixScale(this.matrixWorld),pg.copy(t.camera.matrixWorld),this.modelViewMatrix.multiplyMatrices(t.camera.matrixWorldInverse,this.matrixWorld),Cr.setFromMatrixPosition(this.modelViewMatrix),t.camera.isPerspectiveCamera&&this.material.sizeAttenuation===!1&&Rr.multiplyScalar(-Cr.z);let n=this.material.rotation,i,r;n!==0&&(r=Math.cos(n),i=Math.sin(n));let a=this.center;tc(jo.set(-.5,-.5,0),Cr,a,Rr,i,r),tc(xa.set(.5,-.5,0),Cr,a,Rr,i,r),tc(Qo.set(.5,.5,0),Cr,a,Rr,i,r),Ep.set(0,0),nu.set(1,0),Tp.set(1,1);let o=t.ray.intersectTriangle(jo,xa,Qo,!1,ma);if(o===null&&(tc(xa.set(-.5,.5,0),Cr,a,Rr,i,r),nu.set(0,1),o=t.ray.intersectTriangle(jo,Qo,xa,!1,ma),o===null))return;let c=t.ray.origin.distanceTo(ma);c<t.near||c>t.far||e.push({distance:c,point:ma.clone(),uv:ii.getInterpolation(ma,jo,xa,Qo,Ep,nu,Tp,new nt),face:null,object:this})}copy(t,e){return super.copy(t,e),t.center!==void 0&&this.center.copy(t.center),this.material=t.material,this}};function tc(s,t,e,n,i,r){Pr.subVectors(s,e).addScalar(.5).multiply(n),i!==void 0?(ga.x=r*Pr.x-i*Pr.y,ga.y=i*Pr.x+r*Pr.y):ga.copy(Pr),s.copy(t),s.x+=ga.x,s.y+=ga.y,s.applyMatrix4(pg)}var ec=new L,Ap=new L,fl=class extends ae{constructor(){super(),this._currentLevel=0,this.type="LOD",Object.defineProperties(this,{levels:{enumerable:!0,value:[]},isLOD:{value:!0}}),this.autoUpdate=!0}copy(t){super.copy(t,!1);let e=t.levels;for(let n=0,i=e.length;n<i;n++){let r=e[n];this.addLevel(r.object.clone(),r.distance,r.hysteresis)}return this.autoUpdate=t.autoUpdate,this}addLevel(t,e=0,n=0){e=Math.abs(e);let i=this.levels,r;for(r=0;r<i.length&&!(e<i[r].distance);r++);return i.splice(r,0,{distance:e,hysteresis:n,object:t}),this.add(t),this}removeLevel(t){let e=this.levels;for(let n=0;n<e.length;n++)if(e[n].distance===t){let i=e.splice(n,1);return this.remove(i[0].object),!0}return!1}getCurrentLevel(){return this._currentLevel}getObjectForDistance(t){let e=this.levels;if(e.length>0){let n,i;for(n=1,i=e.length;n<i;n++){let r=e[n].distance;if(e[n].object.visible&&(r-=r*e[n].hysteresis),t<r)break}return e[n-1].object}return null}raycast(t,e){if(this.levels.length>0){ec.setFromMatrixPosition(this.matrixWorld);let i=t.ray.origin.distanceTo(ec);this.getObjectForDistance(i).raycast(t,e)}}update(t){let e=this.levels;if(e.length>1){ec.setFromMatrixPosition(t.matrixWorld),Ap.setFromMatrixPosition(this.matrixWorld);let n=ec.distanceTo(Ap)/t.zoom;e[0].object.visible=!0;let i,r;for(i=1,r=e.length;i<r;i++){let a=e[i].distance;if(e[i].object.visible&&(a-=a*e[i].hysteresis),n>=a)e[i-1].object.visible=!1,e[i].object.visible=!0;else break}for(this._currentLevel=i-1;i<r;i++)e[i].object.visible=!1}}toJSON(t){let e=super.toJSON(t);this.autoUpdate===!1&&(e.object.autoUpdate=!1),e.object.levels=[];let n=this.levels;for(let i=0,r=n.length;i<r;i++){let a=n[i];e.object.levels.push({object:a.object.uuid,distance:a.distance,hysteresis:a.hysteresis})}return e}},Rp=new L,Cp=new re,Pp=new re,j1=new L,Ip=new Wt,nc=new L,iu=new ze,Lp=new Wt,su=new ji,pl=class extends vt{constructor(t,e){super(t,e),this.isSkinnedMesh=!0,this.type="SkinnedMesh",this.bindMode=vu,this.bindMatrix=new Wt,this.bindMatrixInverse=new Wt,this.boundingBox=null,this.boundingSphere=null}computeBoundingBox(){let t=this.geometry;this.boundingBox===null&&(this.boundingBox=new We),this.boundingBox.makeEmpty();let e=t.getAttribute("position");for(let n=0;n<e.count;n++)this.getVertexPosition(n,nc),this.boundingBox.expandByPoint(nc)}computeBoundingSphere(){let t=this.geometry;this.boundingSphere===null&&(this.boundingSphere=new ze),this.boundingSphere.makeEmpty();let e=t.getAttribute("position");for(let n=0;n<e.count;n++)this.getVertexPosition(n,nc),this.boundingSphere.expandByPoint(nc)}copy(t,e){return super.copy(t,e),this.bindMode=t.bindMode,this.bindMatrix.copy(t.bindMatrix),this.bindMatrixInverse.copy(t.bindMatrixInverse),this.skeleton=t.skeleton,t.boundingBox!==null&&(this.boundingBox=t.boundingBox.clone()),t.boundingSphere!==null&&(this.boundingSphere=t.boundingSphere.clone()),this}raycast(t,e){let n=this.material,i=this.matrixWorld;n!==void 0&&(this.boundingSphere===null&&this.computeBoundingSphere(),iu.copy(this.boundingSphere),iu.applyMatrix4(i),t.ray.intersectsSphere(iu)!==!1&&(Lp.copy(i).invert(),su.copy(t.ray).applyMatrix4(Lp),!(this.boundingBox!==null&&su.intersectsBox(this.boundingBox)===!1)&&this._computeIntersections(t,e,su)))}getVertexPosition(t,e){return super.getVertexPosition(t,e),this.applyBoneTransform(t,e),e}bind(t,e){this.skeleton=t,e===void 0&&(this.updateMatrixWorld(!0),this.skeleton.calculateInverses(),e=this.matrixWorld),this.bindMatrix.copy(e),this.bindMatrixInverse.copy(e).invert()}pose(){this.skeleton.pose()}normalizeSkinWeights(){let t=new re,e=this.geometry.attributes.skinWeight;for(let n=0,i=e.count;n<i;n++){t.fromBufferAttribute(e,n);let r=1/t.manhattanLength();r!==1/0?t.multiplyScalar(r):t.set(1,0,0,0),e.setXYZW(n,t.x,t.y,t.z,t.w)}}updateMatrixWorld(t){super.updateMatrixWorld(t),this.bindMode===vu?this.bindMatrixInverse.copy(this.matrixWorld).invert():this.bindMode===Gm?this.bindMatrixInverse.copy(this.bindMatrix).invert():console.warn("THREE.SkinnedMesh: Unrecognized bindMode: "+this.bindMode)}applyBoneTransform(t,e){let n=this.skeleton,i=this.geometry;Cp.fromBufferAttribute(i.attributes.skinIndex,t),Pp.fromBufferAttribute(i.attributes.skinWeight,t),Rp.copy(e).applyMatrix4(this.bindMatrix),e.set(0,0,0);for(let r=0;r<4;r++){let a=Pp.getComponent(r);if(a!==0){let o=Cp.getComponent(r);Ip.multiplyMatrices(n.bones[o].matrixWorld,n.boneInverses[o]),e.addScaledVector(j1.copy(Rp).applyMatrix4(Ip),a)}}return e.applyMatrix4(this.bindMatrixInverse)}},ja=class extends ae{constructor(){super(),this.isBone=!0,this.type="Bone"}},Dn=class extends Ne{constructor(t=null,e=1,n=1,i,r,a,o,c,l=Ge,h=Ge,u,f){super(null,a,o,c,l,h,i,r,u,f),this.isDataTexture=!0,this.image={data:t,width:e,height:n},this.generateMipmaps=!1,this.flipY=!1,this.unpackAlignment=1}},Np=new Wt,Q1=new Wt,ml=class s{constructor(t=[],e=[]){this.uuid=bn(),this.bones=t.slice(0),this.boneInverses=e,this.boneMatrices=null,this.boneTexture=null,this.init()}init(){let t=this.bones,e=this.boneInverses;if(this.boneMatrices=new Float32Array(t.length*16),e.length===0)this.calculateInverses();else if(t.length!==e.length){console.warn("THREE.Skeleton: Number of inverse bone matrices does not match amount of bones."),this.boneInverses=[];for(let n=0,i=this.bones.length;n<i;n++)this.boneInverses.push(new Wt)}}calculateInverses(){this.boneInverses.length=0;for(let t=0,e=this.bones.length;t<e;t++){let n=new Wt;this.bones[t]&&n.copy(this.bones[t].matrixWorld).invert(),this.boneInverses.push(n)}}pose(){for(let t=0,e=this.bones.length;t<e;t++){let n=this.bones[t];n&&n.matrixWorld.copy(this.boneInverses[t]).invert()}for(let t=0,e=this.bones.length;t<e;t++){let n=this.bones[t];n&&(n.parent&&n.parent.isBone?(n.matrix.copy(n.parent.matrixWorld).invert(),n.matrix.multiply(n.matrixWorld)):n.matrix.copy(n.matrixWorld),n.matrix.decompose(n.position,n.quaternion,n.scale))}}update(){let t=this.bones,e=this.boneInverses,n=this.boneMatrices,i=this.boneTexture;for(let r=0,a=t.length;r<a;r++){let o=t[r]?t[r].matrixWorld:Q1;Np.multiplyMatrices(o,e[r]),Np.toArray(n,r*16)}i!==null&&(i.needsUpdate=!0)}clone(){return new s(this.bones,this.boneInverses)}computeBoneTexture(){let t=Math.sqrt(this.bones.length*4);t=Math.ceil(t/4)*4,t=Math.max(t,4);let e=new Float32Array(t*t*4);e.set(this.boneMatrices);let n=new Dn(e,t,t,hn,xn);return n.needsUpdate=!0,this.boneMatrices=e,this.boneTexture=n,this}getBoneByName(t){for(let e=0,n=this.bones.length;e<n;e++){let i=this.bones[e];if(i.name===t)return i}}dispose(){this.boneTexture!==null&&(this.boneTexture.dispose(),this.boneTexture=null)}fromJSON(t,e){this.uuid=t.uuid;for(let n=0,i=t.bones.length;n<i;n++){let r=t.bones[n],a=e[r];a===void 0&&(console.warn("THREE.Skeleton: No bone found with UUID:",r),a=new ja),this.bones.push(a),this.boneInverses.push(new Wt().fromArray(t.boneInverses[n]))}return this.init(),this}toJSON(){let t={metadata:{version:4.6,type:"Skeleton",generator:"Skeleton.toJSON"},bones:[],boneInverses:[]};t.uuid=this.uuid;let e=this.bones,n=this.boneInverses;for(let i=0,r=e.length;i<r;i++){let a=e[i];t.bones.push(a.uuid);let o=n[i];t.boneInverses.push(o.toArray())}return t}},ts=class extends ce{constructor(t,e,n,i=1){super(t,e,n),this.isInstancedBufferAttribute=!0,this.meshPerAttribute=i}copy(t){return super.copy(t),this.meshPerAttribute=t.meshPerAttribute,this}toJSON(){let t=super.toJSON();return t.meshPerAttribute=this.meshPerAttribute,t.isInstancedBufferAttribute=!0,t}},Ir=new Wt,Dp=new Wt,ic=[],Up=new We,tM=new Wt,ya=new vt,_a=new ze,Yr=class extends vt{constructor(t,e,n){super(t,e),this.isInstancedMesh=!0,this.instanceMatrix=new ts(new Float32Array(n*16),16),this.instanceColor=null,this.morphTexture=null,this.count=n,this.boundingBox=null,this.boundingSphere=null;for(let i=0;i<n;i++)this.setMatrixAt(i,tM)}computeBoundingBox(){let t=this.geometry,e=this.count;this.boundingBox===null&&(this.boundingBox=new We),t.boundingBox===null&&t.computeBoundingBox(),this.boundingBox.makeEmpty();for(let n=0;n<e;n++)this.getMatrixAt(n,Ir),Up.copy(t.boundingBox).applyMatrix4(Ir),this.boundingBox.union(Up)}computeBoundingSphere(){let t=this.geometry,e=this.count;this.boundingSphere===null&&(this.boundingSphere=new ze),t.boundingSphere===null&&t.computeBoundingSphere(),this.boundingSphere.makeEmpty();for(let n=0;n<e;n++)this.getMatrixAt(n,Ir),_a.copy(t.boundingSphere).applyMatrix4(Ir),this.boundingSphere.union(_a)}copy(t,e){return super.copy(t,e),this.instanceMatrix.copy(t.instanceMatrix),t.morphTexture!==null&&(this.morphTexture=t.morphTexture.clone()),t.instanceColor!==null&&(this.instanceColor=t.instanceColor.clone()),this.count=t.count,t.boundingBox!==null&&(this.boundingBox=t.boundingBox.clone()),t.boundingSphere!==null&&(this.boundingSphere=t.boundingSphere.clone()),this}getColorAt(t,e){e.fromArray(this.instanceColor.array,t*3)}getMatrixAt(t,e){e.fromArray(this.instanceMatrix.array,t*16)}getMorphAt(t,e){let n=e.morphTargetInfluences,i=this.morphTexture.source.data.data,r=n.length+1,a=t*r+1;for(let o=0;o<n.length;o++)n[o]=i[a+o]}raycast(t,e){let n=this.matrixWorld,i=this.count;if(ya.geometry=this.geometry,ya.material=this.material,ya.material!==void 0&&(this.boundingSphere===null&&this.computeBoundingSphere(),_a.copy(this.boundingSphere),_a.applyMatrix4(n),t.ray.intersectsSphere(_a)!==!1))for(let r=0;r<i;r++){this.getMatrixAt(r,Ir),Dp.multiplyMatrices(n,Ir),ya.matrixWorld=Dp,ya.raycast(t,ic);for(let a=0,o=ic.length;a<o;a++){let c=ic[a];c.instanceId=r,c.object=this,e.push(c)}ic.length=0}}setColorAt(t,e){this.instanceColor===null&&(this.instanceColor=new ts(new Float32Array(this.instanceMatrix.count*3).fill(1),3)),e.toArray(this.instanceColor.array,t*3)}setMatrixAt(t,e){e.toArray(this.instanceMatrix.array,t*16)}setMorphAt(t,e){let n=e.morphTargetInfluences,i=n.length+1;this.morphTexture===null&&(this.morphTexture=new Dn(new Float32Array(i*this.count),i,this.count,lh,xn));let r=this.morphTexture.source.data.data,a=0;for(let l=0;l<n.length;l++)a+=n[l];let o=this.geometry.morphTargetsRelative?1:1-a,c=i*t;r[c]=o,r.set(n,c+1)}updateMorphTargets(){}dispose(){return this.dispatchEvent({type:"dispose"}),this.morphTexture!==null&&(this.morphTexture.dispose(),this.morphTexture=null),this}};function ru(s,t){return s-t}function eM(s,t){return s.z-t.z}function nM(s,t){return t.z-s.z}var zu=class{constructor(){this.index=0,this.pool=[],this.list=[]}push(t,e,n,i){let r=this.pool,a=this.list;this.index>=r.length&&r.push({start:-1,count:-1,z:-1,index:-1});let o=r[this.index];a.push(o),this.index++,o.start=t,o.count=e,o.z=n,o.index=i}reset(){this.list.length=0,this.index=0}},pn=new Wt,iM=new Mt(1,1,1),au=new Hs,sc=new We,vs=new ze,va=new L,Op=new L,sM=new L,ou=new zu,je=new vt,rc=[];function rM(s,t,e=0){let n=t.itemSize;if(s.isInterleavedBufferAttribute||s.array.constructor!==t.array.constructor){let i=s.count;for(let r=0;r<i;r++)for(let a=0;a<n;a++)t.setComponent(r+e,a,s.getComponent(r,a))}else t.array.set(s.array,e*n);t.needsUpdate=!0}function Ms(s,t){if(s.constructor!==t.constructor){let e=Math.min(s.length,t.length);for(let n=0;n<e;n++)t[n]=s[n]}else{let e=Math.min(s.length,t.length);t.set(new s.constructor(s.buffer,0,e))}}var gl=class extends vt{get maxInstanceCount(){return this._maxInstanceCount}get instanceCount(){return this._instanceInfo.length-this._availableInstanceIds.length}get unusedVertexCount(){return this._maxVertexCount-this._nextVertexStart}get unusedIndexCount(){return this._maxIndexCount-this._nextIndexStart}constructor(t,e,n=e*2,i){super(new Kt,i),this.isBatchedMesh=!0,this.perObjectFrustumCulled=!0,this.sortObjects=!0,this.boundingBox=null,this.boundingSphere=null,this.customSort=null,this._instanceInfo=[],this._geometryInfo=[],this._availableInstanceIds=[],this._availableGeometryIds=[],this._nextIndexStart=0,this._nextVertexStart=0,this._geometryCount=0,this._visibilityChanged=!0,this._geometryInitialized=!1,this._maxInstanceCount=t,this._maxVertexCount=e,this._maxIndexCount=n,this._multiDrawCounts=new Int32Array(t),this._multiDrawStarts=new Int32Array(t),this._multiDrawCount=0,this._multiDrawInstances=null,this._matricesTexture=null,this._indirectTexture=null,this._colorsTexture=null,this._initMatricesTexture(),this._initIndirectTexture()}_initMatricesTexture(){let t=Math.sqrt(this._maxInstanceCount*4);t=Math.ceil(t/4)*4,t=Math.max(t,4);let e=new Float32Array(t*t*4),n=new Dn(e,t,t,hn,xn);this._matricesTexture=n}_initIndirectTexture(){let t=Math.sqrt(this._maxInstanceCount);t=Math.ceil(t);let e=new Uint32Array(t*t),n=new Dn(e,t,t,go,Ii);this._indirectTexture=n}_initColorsTexture(){let t=Math.sqrt(this._maxInstanceCount);t=Math.ceil(t);let e=new Float32Array(t*t*4).fill(1),n=new Dn(e,t,t,hn,xn);n.colorSpace=ie.workingColorSpace,this._colorsTexture=n}_initializeGeometry(t){let e=this.geometry,n=this._maxVertexCount,i=this._maxIndexCount;if(this._geometryInitialized===!1){for(let r in t.attributes){let a=t.getAttribute(r),{array:o,itemSize:c,normalized:l}=a,h=new o.constructor(n*c),u=new ce(h,c,l);e.setAttribute(r,u)}if(t.getIndex()!==null){let r=n>65535?new Uint32Array(i):new Uint16Array(i);e.setIndex(new ce(r,1))}this._geometryInitialized=!0}}_validateGeometry(t){let e=this.geometry;if(!!t.getIndex()!=!!e.getIndex())throw new Error('BatchedMesh: All geometries must consistently have "index".');for(let n in e.attributes){if(!t.hasAttribute(n))throw new Error(`BatchedMesh: Added geometry missing "${n}". All geometries must have consistent attributes.`);let i=t.getAttribute(n),r=e.getAttribute(n);if(i.itemSize!==r.itemSize||i.normalized!==r.normalized)throw new Error("BatchedMesh: All attributes must have a consistent itemSize and normalized value.")}}setCustomSort(t){return this.customSort=t,this}computeBoundingBox(){this.boundingBox===null&&(this.boundingBox=new We);let t=this.boundingBox,e=this._instanceInfo;t.makeEmpty();for(let n=0,i=e.length;n<i;n++){if(e[n].active===!1)continue;let r=e[n].geometryIndex;this.getMatrixAt(n,pn),this.getBoundingBoxAt(r,sc).applyMatrix4(pn),t.union(sc)}}computeBoundingSphere(){this.boundingSphere===null&&(this.boundingSphere=new ze);let t=this.boundingSphere,e=this._instanceInfo;t.makeEmpty();for(let n=0,i=e.length;n<i;n++){if(e[n].active===!1)continue;let r=e[n].geometryIndex;this.getMatrixAt(n,pn),this.getBoundingSphereAt(r,vs).applyMatrix4(pn),t.union(vs)}}addInstance(t){if(this._instanceInfo.length>=this.maxInstanceCount&&this._availableInstanceIds.length===0)throw new Error("BatchedMesh: Maximum item count reached.");let n={visible:!0,active:!0,geometryIndex:t},i=null;this._availableInstanceIds.length>0?(this._availableInstanceIds.sort(ru),i=this._availableInstanceIds.shift(),this._instanceInfo[i]=n):(i=this._instanceInfo.length,this._instanceInfo.push(n));let r=this._matricesTexture;pn.identity().toArray(r.image.data,i*16),r.needsUpdate=!0;let a=this._colorsTexture;return a&&(iM.toArray(a.image.data,i*4),a.needsUpdate=!0),this._visibilityChanged=!0,i}addGeometry(t,e=-1,n=-1){this._initializeGeometry(t),this._validateGeometry(t);let i={vertexStart:-1,vertexCount:-1,reservedVertexCount:-1,indexStart:-1,indexCount:-1,reservedIndexCount:-1,start:-1,count:-1,boundingBox:null,boundingSphere:null,active:!0},r=this._geometryInfo;i.vertexStart=this._nextVertexStart,i.reservedVertexCount=e===-1?t.getAttribute("position").count:e;let a=t.getIndex();if(a!==null&&(i.indexStart=this._nextIndexStart,i.reservedIndexCount=n===-1?a.count:n),i.indexStart!==-1&&i.indexStart+i.reservedIndexCount>this._maxIndexCount||i.vertexStart+i.reservedVertexCount>this._maxVertexCount)throw new Error("BatchedMesh: Reserved space request exceeds the maximum buffer size.");let c;return this._availableGeometryIds.length>0?(this._availableGeometryIds.sort(ru),c=this._availableGeometryIds.shift(),r[c]=i):(c=this._geometryCount,this._geometryCount++,r.push(i)),this.setGeometryAt(c,t),this._nextIndexStart=i.indexStart+i.reservedIndexCount,this._nextVertexStart=i.vertexStart+i.reservedVertexCount,c}setGeometryAt(t,e){if(t>=this._geometryCount)throw new Error("BatchedMesh: Maximum geometry count reached.");this._validateGeometry(e);let n=this.geometry,i=n.getIndex()!==null,r=n.getIndex(),a=e.getIndex(),o=this._geometryInfo[t];if(i&&a.count>o.reservedIndexCount||e.attributes.position.count>o.reservedVertexCount)throw new Error("BatchedMesh: Reserved space not large enough for provided geometry.");let c=o.vertexStart,l=o.reservedVertexCount;o.vertexCount=e.getAttribute("position").count;for(let h in n.attributes){let u=e.getAttribute(h),f=n.getAttribute(h);rM(u,f,c);let d=u.itemSize;for(let g=u.count,x=l;g<x;g++){let m=c+g;for(let p=0;p<d;p++)f.setComponent(m,p,0)}f.needsUpdate=!0,f.addUpdateRange(c*d,l*d)}if(i){let h=o.indexStart,u=o.reservedIndexCount;o.indexCount=e.getIndex().count;for(let f=0;f<a.count;f++)r.setX(h+f,c+a.getX(f));for(let f=a.count,d=u;f<d;f++)r.setX(h+f,c);r.needsUpdate=!0,r.addUpdateRange(h,o.reservedIndexCount)}return o.start=i?o.indexStart:o.vertexStart,o.count=i?o.indexCount:o.vertexCount,o.boundingBox=null,e.boundingBox!==null&&(o.boundingBox=e.boundingBox.clone()),o.boundingSphere=null,e.boundingSphere!==null&&(o.boundingSphere=e.boundingSphere.clone()),this._visibilityChanged=!0,t}deleteGeometry(t){let e=this._geometryInfo;if(t>=e.length||e[t].active===!1)return this;let n=this._instanceInfo;for(let i=0,r=n.length;i<r;i++)n[i].geometryIndex===t&&this.deleteInstance(i);return e[t].active=!1,this._availableGeometryIds.push(t),this._visibilityChanged=!0,this}deleteInstance(t){let e=this._instanceInfo;return t>=e.length||e[t].active===!1?this:(e[t].active=!1,this._availableInstanceIds.push(t),this._visibilityChanged=!0,this)}optimize(){let t=0,e=0,n=this._geometryInfo,i=n.map((a,o)=>o).sort((a,o)=>n[a].vertexStart-n[o].vertexStart),r=this.geometry;for(let a=0,o=n.length;a<o;a++){let c=i[a],l=n[c];if(l.active!==!1){if(r.index!==null){if(l.indexStart!==e){let{indexStart:h,vertexStart:u,reservedIndexCount:f}=l,d=r.index,g=d.array,x=t-u;for(let m=h;m<h+f;m++)g[m]=g[m]+x;d.array.copyWithin(e,h,h+f),d.addUpdateRange(e,f),l.indexStart=e}e+=l.reservedIndexCount}if(l.vertexStart!==t){let{vertexStart:h,reservedVertexCount:u}=l,f=r.attributes;for(let d in f){let g=f[d],{array:x,itemSize:m}=g;x.copyWithin(t*m,h*m,(h+u)*m),g.addUpdateRange(t*m,u*m)}l.vertexStart=t}t+=l.reservedVertexCount,l.start=r.index?l.indexStart:l.vertexStart,this._nextIndexStart=r.index?l.indexStart+l.reservedIndexCount:0,this._nextVertexStart=l.vertexStart+l.reservedVertexCount}}return this}getBoundingBoxAt(t,e){if(t>=this._geometryCount)return null;let n=this.geometry,i=this._geometryInfo[t];if(i.boundingBox===null){let r=new We,a=n.index,o=n.attributes.position;for(let c=i.start,l=i.start+i.count;c<l;c++){let h=c;a&&(h=a.getX(h)),r.expandByPoint(va.fromBufferAttribute(o,h))}i.boundingBox=r}return e.copy(i.boundingBox),e}getBoundingSphereAt(t,e){if(t>=this._geometryCount)return null;let n=this.geometry,i=this._geometryInfo[t];if(i.boundingSphere===null){let r=new ze;this.getBoundingBoxAt(t,sc),sc.getCenter(r.center);let a=n.index,o=n.attributes.position,c=0;for(let l=i.start,h=i.start+i.count;l<h;l++){let u=l;a&&(u=a.getX(u)),va.fromBufferAttribute(o,u),c=Math.max(c,r.center.distanceToSquared(va))}r.radius=Math.sqrt(c),i.boundingSphere=r}return e.copy(i.boundingSphere),e}setMatrixAt(t,e){let n=this._instanceInfo,i=this._matricesTexture,r=this._matricesTexture.image.data;return t>=n.length||n[t].active===!1?this:(e.toArray(r,t*16),i.needsUpdate=!0,this)}getMatrixAt(t,e){let n=this._instanceInfo,i=this._matricesTexture.image.data;return t>=n.length||n[t].active===!1?null:e.fromArray(i,t*16)}setColorAt(t,e){this._colorsTexture===null&&this._initColorsTexture();let n=this._colorsTexture,i=this._colorsTexture.image.data,r=this._instanceInfo;return t>=r.length||r[t].active===!1?this:(e.toArray(i,t*4),n.needsUpdate=!0,this)}getColorAt(t,e){let n=this._colorsTexture.image.data,i=this._instanceInfo;return t>=i.length||i[t].active===!1?null:e.fromArray(n,t*4)}setVisibleAt(t,e){let n=this._instanceInfo;return t>=n.length||n[t].active===!1||n[t].visible===e?this:(n[t].visible=e,this._visibilityChanged=!0,this)}getVisibleAt(t){let e=this._instanceInfo;return t>=e.length||e[t].active===!1?!1:e[t].visible}setGeometryIdAt(t,e){let n=this._instanceInfo,i=this._geometryInfo;return t>=n.length||n[t].active===!1||e>=i.length||i[e].active===!1?null:(n[t].geometryIndex=e,this)}getGeometryIdAt(t){let e=this._instanceInfo;return t>=e.length||e[t].active===!1?-1:e[t].geometryIndex}getGeometryRangeAt(t,e={}){if(t<0||t>=this._geometryCount)return null;let n=this._geometryInfo[t];return e.vertexStart=n.vertexStart,e.vertexCount=n.vertexCount,e.reservedVertexCount=n.reservedVertexCount,e.indexStart=n.indexStart,e.indexCount=n.indexCount,e.reservedIndexCount=n.reservedIndexCount,e.start=n.start,e.count=n.count,e}setInstanceCount(t){let e=this._availableInstanceIds,n=this._instanceInfo;for(e.sort(ru);e[e.length-1]===n.length;)n.pop(),e.pop();if(t<n.length)throw new Error(`BatchedMesh: Instance ids outside the range ${t} are being used. Cannot shrink instance count.`);let i=new Int32Array(t),r=new Int32Array(t);Ms(this._multiDrawCounts,i),Ms(this._multiDrawStarts,r),this._multiDrawCounts=i,this._multiDrawStarts=r,this._maxInstanceCount=t;let a=this._indirectTexture,o=this._matricesTexture,c=this._colorsTexture;a.dispose(),this._initIndirectTexture(),Ms(a.image.data,this._indirectTexture.image.data),o.dispose(),this._initMatricesTexture(),Ms(o.image.data,this._matricesTexture.image.data),c&&(c.dispose(),this._initColorsTexture(),Ms(c.image.data,this._colorsTexture.image.data))}setGeometrySize(t,e){let n=[...this._geometryInfo].filter(o=>o.active);if(Math.max(...n.map(o=>o.vertexStart+o.reservedVertexCount))>t)throw new Error(`BatchedMesh: Geometry vertex values are being used outside the range ${e}. Cannot shrink further.`);if(this.geometry.index&&Math.max(...n.map(c=>c.indexStart+c.reservedIndexCount))>e)throw new Error(`BatchedMesh: Geometry index values are being used outside the range ${e}. Cannot shrink further.`);let r=this.geometry;r.dispose(),this._maxVertexCount=t,this._maxIndexCount=e,this._geometryInitialized&&(this._geometryInitialized=!1,this.geometry=new Kt,this._initializeGeometry(r));let a=this.geometry;r.index&&Ms(r.index.array,a.index.array);for(let o in r.attributes)Ms(r.attributes[o].array,a.attributes[o].array)}raycast(t,e){let n=this._instanceInfo,i=this._geometryInfo,r=this.matrixWorld,a=this.geometry;je.material=this.material,je.geometry.index=a.index,je.geometry.attributes=a.attributes,je.geometry.boundingBox===null&&(je.geometry.boundingBox=new We),je.geometry.boundingSphere===null&&(je.geometry.boundingSphere=new ze);for(let o=0,c=n.length;o<c;o++){if(!n[o].visible||!n[o].active)continue;let l=n[o].geometryIndex,h=i[l];je.geometry.setDrawRange(h.start,h.count),this.getMatrixAt(o,je.matrixWorld).premultiply(r),this.getBoundingBoxAt(l,je.geometry.boundingBox),this.getBoundingSphereAt(l,je.geometry.boundingSphere),je.raycast(t,rc);for(let u=0,f=rc.length;u<f;u++){let d=rc[u];d.object=this,d.batchId=o,e.push(d)}rc.length=0}je.material=null,je.geometry.index=null,je.geometry.attributes={},je.geometry.setDrawRange(0,1/0)}copy(t){return super.copy(t),this.geometry=t.geometry.clone(),this.perObjectFrustumCulled=t.perObjectFrustumCulled,this.sortObjects=t.sortObjects,this.boundingBox=t.boundingBox!==null?t.boundingBox.clone():null,this.boundingSphere=t.boundingSphere!==null?t.boundingSphere.clone():null,this._geometryInfo=t._geometryInfo.map(e=>({...e,boundingBox:e.boundingBox!==null?e.boundingBox.clone():null,boundingSphere:e.boundingSphere!==null?e.boundingSphere.clone():null})),this._instanceInfo=t._instanceInfo.map(e=>({...e})),this._maxInstanceCount=t._maxInstanceCount,this._maxVertexCount=t._maxVertexCount,this._maxIndexCount=t._maxIndexCount,this._geometryInitialized=t._geometryInitialized,this._geometryCount=t._geometryCount,this._multiDrawCounts=t._multiDrawCounts.slice(),this._multiDrawStarts=t._multiDrawStarts.slice(),this._matricesTexture=t._matricesTexture.clone(),this._matricesTexture.image.data=this._matricesTexture.image.data.slice(),this._colorsTexture!==null&&(this._colorsTexture=t._colorsTexture.clone(),this._colorsTexture.image.data=this._colorsTexture.image.data.slice()),this}dispose(){return this.geometry.dispose(),this._matricesTexture.dispose(),this._matricesTexture=null,this._indirectTexture.dispose(),this._indirectTexture=null,this._colorsTexture!==null&&(this._colorsTexture.dispose(),this._colorsTexture=null),this}onBeforeRender(t,e,n,i,r){if(!this._visibilityChanged&&!this.perObjectFrustumCulled&&!this.sortObjects)return;let a=i.getIndex(),o=a===null?1:a.array.BYTES_PER_ELEMENT,c=this._instanceInfo,l=this._multiDrawStarts,h=this._multiDrawCounts,u=this._geometryInfo,f=this.perObjectFrustumCulled,d=this._indirectTexture,g=d.image.data;f&&(pn.multiplyMatrices(n.projectionMatrix,n.matrixWorldInverse).multiply(this.matrixWorld),au.setFromProjectionMatrix(pn,t.coordinateSystem));let x=0;if(this.sortObjects){pn.copy(this.matrixWorld).invert(),va.setFromMatrixPosition(n.matrixWorld).applyMatrix4(pn),Op.set(0,0,-1).transformDirection(n.matrixWorld).transformDirection(pn);for(let b=0,M=c.length;b<M;b++)if(c[b].visible&&c[b].active){let y=c[b].geometryIndex;this.getMatrixAt(b,pn),this.getBoundingSphereAt(y,vs).applyMatrix4(pn);let T=!1;if(f&&(T=!au.intersectsSphere(vs)),!T){let w=u[y],E=sM.subVectors(vs.center,va).dot(Op);ou.push(w.start,w.count,E,b)}}let m=ou.list,p=this.customSort;p===null?m.sort(r.transparent?nM:eM):p.call(this,m,n);for(let b=0,M=m.length;b<M;b++){let y=m[b];l[x]=y.start*o,h[x]=y.count,g[x]=y.index,x++}ou.reset()}else for(let m=0,p=c.length;m<p;m++)if(c[m].visible&&c[m].active){let b=c[m].geometryIndex,M=!1;if(f&&(this.getMatrixAt(m,pn),this.getBoundingSphereAt(b,vs).applyMatrix4(pn),M=!au.intersectsSphere(vs)),!M){let y=u[b];l[x]=y.start*o,h[x]=y.count,g[x]=m,x++}}d.needsUpdate=!0,this._multiDrawCount=x,this._visibilityChanged=!1}onBeforeShadow(t,e,n,i,r,a){this.onBeforeRender(t,null,i,r,a)}},Xe=class extends He{static get type(){return"LineBasicMaterial"}constructor(t){super(),this.isLineBasicMaterial=!0,this.color=new Mt(16777215),this.map=null,this.linewidth=1,this.linecap="round",this.linejoin="round",this.fog=!0,this.setValues(t)}copy(t){return super.copy(t),this.color.copy(t.color),this.map=t.map,this.linewidth=t.linewidth,this.linecap=t.linecap,this.linejoin=t.linejoin,this.fog=t.fog,this}},xl=new L,yl=new L,Fp=new Wt,Ma=new ji,ac=new ze,cu=new L,kp=new L,ci=class extends ae{constructor(t=new Kt,e=new Xe){super(),this.isLine=!0,this.type="Line",this.geometry=t,this.material=e,this.updateMorphTargets()}copy(t,e){return super.copy(t,e),this.material=Array.isArray(t.material)?t.material.slice():t.material,this.geometry=t.geometry,this}computeLineDistances(){let t=this.geometry;if(t.index===null){let e=t.attributes.position,n=[0];for(let i=1,r=e.count;i<r;i++)xl.fromBufferAttribute(e,i-1),yl.fromBufferAttribute(e,i),n[i]=n[i-1],n[i]+=xl.distanceTo(yl);t.setAttribute("lineDistance",new Ut(n,1))}else console.warn("THREE.Line.computeLineDistances(): Computation only possible with non-indexed BufferGeometry.");return this}raycast(t,e){let n=this.geometry,i=this.matrixWorld,r=t.params.Line.threshold,a=n.drawRange;if(n.boundingSphere===null&&n.computeBoundingSphere(),ac.copy(n.boundingSphere),ac.applyMatrix4(i),ac.radius+=r,t.ray.intersectsSphere(ac)===!1)return;Fp.copy(i).invert(),Ma.copy(t.ray).applyMatrix4(Fp);let o=r/((this.scale.x+this.scale.y+this.scale.z)/3),c=o*o,l=this.isLineSegments?2:1,h=n.index,f=n.attributes.position;if(h!==null){let d=Math.max(0,a.start),g=Math.min(h.count,a.start+a.count);for(let x=d,m=g-1;x<m;x+=l){let p=h.getX(x),b=h.getX(x+1),M=oc(this,t,Ma,c,p,b);M&&e.push(M)}if(this.isLineLoop){let x=h.getX(g-1),m=h.getX(d),p=oc(this,t,Ma,c,x,m);p&&e.push(p)}}else{let d=Math.max(0,a.start),g=Math.min(f.count,a.start+a.count);for(let x=d,m=g-1;x<m;x+=l){let p=oc(this,t,Ma,c,x,x+1);p&&e.push(p)}if(this.isLineLoop){let x=oc(this,t,Ma,c,g-1,d);x&&e.push(x)}}}updateMorphTargets(){let e=this.geometry.morphAttributes,n=Object.keys(e);if(n.length>0){let i=e[n[0]];if(i!==void 0){this.morphTargetInfluences=[],this.morphTargetDictionary={};for(let r=0,a=i.length;r<a;r++){let o=i[r].name||String(r);this.morphTargetInfluences.push(0),this.morphTargetDictionary[o]=r}}}}};function oc(s,t,e,n,i,r){let a=s.geometry.attributes.position;if(xl.fromBufferAttribute(a,i),yl.fromBufferAttribute(a,r),e.distanceSqToSegment(xl,yl,cu,kp)>n)return;cu.applyMatrix4(s.matrixWorld);let c=t.ray.origin.distanceTo(cu);if(!(c<t.near||c>t.far))return{distance:c,point:kp.clone().applyMatrix4(s.matrixWorld),index:i,face:null,faceIndex:null,barycoord:null,object:s}}var Bp=new L,zp=new L,Fn=class extends ci{constructor(t,e){super(t,e),this.isLineSegments=!0,this.type="LineSegments"}computeLineDistances(){let t=this.geometry;if(t.index===null){let e=t.attributes.position,n=[];for(let i=0,r=e.count;i<r;i+=2)Bp.fromBufferAttribute(e,i),zp.fromBufferAttribute(e,i+1),n[i]=i===0?0:n[i-1],n[i+1]=n[i]+Bp.distanceTo(zp);t.setAttribute("lineDistance",new Ut(n,1))}else console.warn("THREE.LineSegments.computeLineDistances(): Computation only possible with non-indexed BufferGeometry.");return this}},_l=class extends ci{constructor(t,e){super(t,e),this.isLineLoop=!0,this.type="LineLoop"}},Ws=class extends He{static get type(){return"PointsMaterial"}constructor(t){super(),this.isPointsMaterial=!0,this.color=new Mt(16777215),this.map=null,this.alphaMap=null,this.size=1,this.sizeAttenuation=!0,this.fog=!0,this.setValues(t)}copy(t){return super.copy(t),this.color.copy(t.color),this.map=t.map,this.alphaMap=t.alphaMap,this.size=t.size,this.sizeAttenuation=t.sizeAttenuation,this.fog=t.fog,this}},Hp=new Wt,Hu=new ji,cc=new ze,lc=new L,$r=class extends ae{constructor(t=new Kt,e=new Ws){super(),this.isPoints=!0,this.type="Points",this.geometry=t,this.material=e,this.updateMorphTargets()}copy(t,e){return super.copy(t,e),this.material=Array.isArray(t.material)?t.material.slice():t.material,this.geometry=t.geometry,this}raycast(t,e){let n=this.geometry,i=this.matrixWorld,r=t.params.Points.threshold,a=n.drawRange;if(n.boundingSphere===null&&n.computeBoundingSphere(),cc.copy(n.boundingSphere),cc.applyMatrix4(i),cc.radius+=r,t.ray.intersectsSphere(cc)===!1)return;Hp.copy(i).invert(),Hu.copy(t.ray).applyMatrix4(Hp);let o=r/((this.scale.x+this.scale.y+this.scale.z)/3),c=o*o,l=n.index,u=n.attributes.position;if(l!==null){let f=Math.max(0,a.start),d=Math.min(l.count,a.start+a.count);for(let g=f,x=d;g<x;g++){let m=l.getX(g);lc.fromBufferAttribute(u,m),Vp(lc,m,c,i,t,e,this)}}else{let f=Math.max(0,a.start),d=Math.min(u.count,a.start+a.count);for(let g=f,x=d;g<x;g++)lc.fromBufferAttribute(u,g),Vp(lc,g,c,i,t,e,this)}}updateMorphTargets(){let e=this.geometry.morphAttributes,n=Object.keys(e);if(n.length>0){let i=e[n[0]];if(i!==void 0){this.morphTargetInfluences=[],this.morphTargetDictionary={};for(let r=0,a=i.length;r<a;r++){let o=i[r].name||String(r);this.morphTargetInfluences.push(0),this.morphTargetDictionary[o]=r}}}}};function Vp(s,t,e,n,i,r,a){let o=Hu.distanceSqToPoint(s);if(o<e){let c=new L;Hu.closestPointToPoint(s,c),c.applyMatrix4(n);let l=i.ray.origin.distanceTo(c);if(l<i.near||l>i.far)return;r.push({distance:l,distanceToRay:Math.sqrt(o),point:c,index:t,face:null,faceIndex:null,barycoord:null,object:a})}}var Vu=class extends Ne{constructor(t,e,n,i,r,a,o,c,l){super(t,e,n,i,r,a,o,c,l),this.isVideoTexture=!0,this.minFilter=a!==void 0?a:Ue,this.magFilter=r!==void 0?r:Ue,this.generateMipmaps=!1;let h=this;function u(){h.needsUpdate=!0,t.requestVideoFrameCallback(u)}"requestVideoFrameCallback"in t&&t.requestVideoFrameCallback(u)}clone(){return new this.constructor(this.image).copy(this)}update(){let t=this.image;"requestVideoFrameCallback"in t===!1&&t.readyState>=t.HAVE_CURRENT_DATA&&(this.needsUpdate=!0)}},Gu=class extends Ne{constructor(t,e){super({width:t,height:e}),this.isFramebufferTexture=!0,this.magFilter=Ge,this.minFilter=Ge,this.generateMipmaps=!1,this.needsUpdate=!0}},Zr=class extends Ne{constructor(t,e,n,i,r,a,o,c,l,h,u,f){super(null,a,o,c,l,h,i,r,u,f),this.isCompressedTexture=!0,this.image={width:e,height:n},this.mipmaps=t,this.flipY=!1,this.generateMipmaps=!1}},Wu=class extends Zr{constructor(t,e,n,i,r,a){super(t,e,n,r,a),this.isCompressedArrayTexture=!0,this.image.depth=i,this.wrapR=Nn,this.layerUpdates=new Set}addLayerUpdate(t){this.layerUpdates.add(t)}clearLayerUpdates(){this.layerUpdates.clear()}},Xu=class extends Zr{constructor(t,e,n){super(void 0,t[0].width,t[0].height,e,n,Pi),this.isCompressedCubeTexture=!0,this.isCubeTexture=!0,this.image=t}},Xs=class extends Ne{constructor(t,e,n,i,r,a,o,c,l){super(t,e,n,i,r,a,o,c,l),this.isCanvasTexture=!0,this.needsUpdate=!0}},Tn=class{constructor(){this.type="Curve",this.arcLengthDivisions=200}getPoint(){return console.warn("THREE.Curve: .getPoint() not implemented."),null}getPointAt(t,e){let n=this.getUtoTmapping(t);return this.getPoint(n,e)}getPoints(t=5){let e=[];for(let n=0;n<=t;n++)e.push(this.getPoint(n/t));return e}getSpacedPoints(t=5){let e=[];for(let n=0;n<=t;n++)e.push(this.getPointAt(n/t));return e}getLength(){let t=this.getLengths();return t[t.length-1]}getLengths(t=this.arcLengthDivisions){if(this.cacheArcLengths&&this.cacheArcLengths.length===t+1&&!this.needsUpdate)return this.cacheArcLengths;this.needsUpdate=!1;let e=[],n,i=this.getPoint(0),r=0;e.push(0);for(let a=1;a<=t;a++)n=this.getPoint(a/t),r+=n.distanceTo(i),e.push(r),i=n;return this.cacheArcLengths=e,e}updateArcLengths(){this.needsUpdate=!0,this.getLengths()}getUtoTmapping(t,e){let n=this.getLengths(),i=0,r=n.length,a;e?a=e:a=t*n[r-1];let o=0,c=r-1,l;for(;o<=c;)if(i=Math.floor(o+(c-o)/2),l=n[i]-a,l<0)o=i+1;else if(l>0)c=i-1;else{c=i;break}if(i=c,n[i]===a)return i/(r-1);let h=n[i],f=n[i+1]-h,d=(a-h)/f;return(i+d)/(r-1)}getTangent(t,e){let i=t-1e-4,r=t+1e-4;i<0&&(i=0),r>1&&(r=1);let a=this.getPoint(i),o=this.getPoint(r),c=e||(a.isVector2?new nt:new L);return c.copy(o).sub(a).normalize(),c}getTangentAt(t,e){let n=this.getUtoTmapping(t);return this.getTangent(n,e)}computeFrenetFrames(t,e){let n=new L,i=[],r=[],a=[],o=new L,c=new Wt;for(let d=0;d<=t;d++){let g=d/t;i[d]=this.getTangentAt(g,new L)}r[0]=new L,a[0]=new L;let l=Number.MAX_VALUE,h=Math.abs(i[0].x),u=Math.abs(i[0].y),f=Math.abs(i[0].z);h<=l&&(l=h,n.set(1,0,0)),u<=l&&(l=u,n.set(0,1,0)),f<=l&&n.set(0,0,1),o.crossVectors(i[0],n).normalize(),r[0].crossVectors(i[0],o),a[0].crossVectors(i[0],r[0]);for(let d=1;d<=t;d++){if(r[d]=r[d-1].clone(),a[d]=a[d-1].clone(),o.crossVectors(i[d-1],i[d]),o.length()>Number.EPSILON){o.normalize();let g=Math.acos(Te(i[d-1].dot(i[d]),-1,1));r[d].applyMatrix4(c.makeRotationAxis(o,g))}a[d].crossVectors(i[d],r[d])}if(e===!0){let d=Math.acos(Te(r[0].dot(r[t]),-1,1));d/=t,i[0].dot(o.crossVectors(r[0],r[t]))>0&&(d=-d);for(let g=1;g<=t;g++)r[g].applyMatrix4(c.makeRotationAxis(i[g],d*g)),a[g].crossVectors(i[g],r[g])}return{tangents:i,normals:r,binormals:a}}clone(){return new this.constructor().copy(this)}copy(t){return this.arcLengthDivisions=t.arcLengthDivisions,this}toJSON(){let t={metadata:{version:4.6,type:"Curve",generator:"Curve.toJSON"}};return t.arcLengthDivisions=this.arcLengthDivisions,t.type=this.type,t}fromJSON(t){return this.arcLengthDivisions=t.arcLengthDivisions,this}},Jr=class extends Tn{constructor(t=0,e=0,n=1,i=1,r=0,a=Math.PI*2,o=!1,c=0){super(),this.isEllipseCurve=!0,this.type="EllipseCurve",this.aX=t,this.aY=e,this.xRadius=n,this.yRadius=i,this.aStartAngle=r,this.aEndAngle=a,this.aClockwise=o,this.aRotation=c}getPoint(t,e=new nt){let n=e,i=Math.PI*2,r=this.aEndAngle-this.aStartAngle,a=Math.abs(r)<Number.EPSILON;for(;r<0;)r+=i;for(;r>i;)r-=i;r<Number.EPSILON&&(a?r=0:r=i),this.aClockwise===!0&&!a&&(r===i?r=-i:r=r-i);let o=this.aStartAngle+t*r,c=this.aX+this.xRadius*Math.cos(o),l=this.aY+this.yRadius*Math.sin(o);if(this.aRotation!==0){let h=Math.cos(this.aRotation),u=Math.sin(this.aRotation),f=c-this.aX,d=l-this.aY;c=f*h-d*u+this.aX,l=f*u+d*h+this.aY}return n.set(c,l)}copy(t){return super.copy(t),this.aX=t.aX,this.aY=t.aY,this.xRadius=t.xRadius,this.yRadius=t.yRadius,this.aStartAngle=t.aStartAngle,this.aEndAngle=t.aEndAngle,this.aClockwise=t.aClockwise,this.aRotation=t.aRotation,this}toJSON(){let t=super.toJSON();return t.aX=this.aX,t.aY=this.aY,t.xRadius=this.xRadius,t.yRadius=this.yRadius,t.aStartAngle=this.aStartAngle,t.aEndAngle=this.aEndAngle,t.aClockwise=this.aClockwise,t.aRotation=this.aRotation,t}fromJSON(t){return super.fromJSON(t),this.aX=t.aX,this.aY=t.aY,this.xRadius=t.xRadius,this.yRadius=t.yRadius,this.aStartAngle=t.aStartAngle,this.aEndAngle=t.aEndAngle,this.aClockwise=t.aClockwise,this.aRotation=t.aRotation,this}},vl=class extends Jr{constructor(t,e,n,i,r,a){super(t,e,n,n,i,r,a),this.isArcCurve=!0,this.type="ArcCurve"}};function ef(){let s=0,t=0,e=0,n=0;function i(r,a,o,c){s=r,t=o,e=-3*r+3*a-2*o-c,n=2*r-2*a+o+c}return{initCatmullRom:function(r,a,o,c,l){i(a,o,l*(o-r),l*(c-a))},initNonuniformCatmullRom:function(r,a,o,c,l,h,u){let f=(a-r)/l-(o-r)/(l+h)+(o-a)/h,d=(o-a)/h-(c-a)/(h+u)+(c-o)/u;f*=h,d*=h,i(a,o,f,d)},calc:function(r){let a=r*r,o=a*r;return s+t*r+e*a+n*o}}}var hc=new L,lu=new ef,hu=new ef,uu=new ef,Li=class extends Tn{constructor(t=[],e=!1,n="centripetal",i=.5){super(),this.isCatmullRomCurve3=!0,this.type="CatmullRomCurve3",this.points=t,this.closed=e,this.curveType=n,this.tension=i}getPoint(t,e=new L){let n=e,i=this.points,r=i.length,a=(r-(this.closed?0:1))*t,o=Math.floor(a),c=a-o;this.closed?o+=o>0?0:(Math.floor(Math.abs(o)/r)+1)*r:c===0&&o===r-1&&(o=r-2,c=1);let l,h;this.closed||o>0?l=i[(o-1)%r]:(hc.subVectors(i[0],i[1]).add(i[0]),l=hc);let u=i[o%r],f=i[(o+1)%r];if(this.closed||o+2<r?h=i[(o+2)%r]:(hc.subVectors(i[r-1],i[r-2]).add(i[r-1]),h=hc),this.curveType==="centripetal"||this.curveType==="chordal"){let d=this.curveType==="chordal"?.5:.25,g=Math.pow(l.distanceToSquared(u),d),x=Math.pow(u.distanceToSquared(f),d),m=Math.pow(f.distanceToSquared(h),d);x<1e-4&&(x=1),g<1e-4&&(g=x),m<1e-4&&(m=x),lu.initNonuniformCatmullRom(l.x,u.x,f.x,h.x,g,x,m),hu.initNonuniformCatmullRom(l.y,u.y,f.y,h.y,g,x,m),uu.initNonuniformCatmullRom(l.z,u.z,f.z,h.z,g,x,m)}else this.curveType==="catmullrom"&&(lu.initCatmullRom(l.x,u.x,f.x,h.x,this.tension),hu.initCatmullRom(l.y,u.y,f.y,h.y,this.tension),uu.initCatmullRom(l.z,u.z,f.z,h.z,this.tension));return n.set(lu.calc(c),hu.calc(c),uu.calc(c)),n}copy(t){super.copy(t),this.points=[];for(let e=0,n=t.points.length;e<n;e++){let i=t.points[e];this.points.push(i.clone())}return this.closed=t.closed,this.curveType=t.curveType,this.tension=t.tension,this}toJSON(){let t=super.toJSON();t.points=[];for(let e=0,n=this.points.length;e<n;e++){let i=this.points[e];t.points.push(i.toArray())}return t.closed=this.closed,t.curveType=this.curveType,t.tension=this.tension,t}fromJSON(t){super.fromJSON(t),this.points=[];for(let e=0,n=t.points.length;e<n;e++){let i=t.points[e];this.points.push(new L().fromArray(i))}return this.closed=t.closed,this.curveType=t.curveType,this.tension=t.tension,this}};function Gp(s,t,e,n,i){let r=(n-t)*.5,a=(i-e)*.5,o=s*s,c=s*o;return(2*e-2*n+r+a)*c+(-3*e+3*n-2*r-a)*o+r*s+e}function aM(s,t){let e=1-s;return e*e*t}function oM(s,t){return 2*(1-s)*s*t}function cM(s,t){return s*s*t}function Da(s,t,e,n){return aM(s,t)+oM(s,e)+cM(s,n)}function lM(s,t){let e=1-s;return e*e*e*t}function hM(s,t){let e=1-s;return 3*e*e*s*t}function uM(s,t){return 3*(1-s)*s*s*t}function dM(s,t){return s*s*s*t}function Ua(s,t,e,n,i){return lM(s,t)+hM(s,e)+uM(s,n)+dM(s,i)}var Qa=class extends Tn{constructor(t=new nt,e=new nt,n=new nt,i=new nt){super(),this.isCubicBezierCurve=!0,this.type="CubicBezierCurve",this.v0=t,this.v1=e,this.v2=n,this.v3=i}getPoint(t,e=new nt){let n=e,i=this.v0,r=this.v1,a=this.v2,o=this.v3;return n.set(Ua(t,i.x,r.x,a.x,o.x),Ua(t,i.y,r.y,a.y,o.y)),n}copy(t){return super.copy(t),this.v0.copy(t.v0),this.v1.copy(t.v1),this.v2.copy(t.v2),this.v3.copy(t.v3),this}toJSON(){let t=super.toJSON();return t.v0=this.v0.toArray(),t.v1=this.v1.toArray(),t.v2=this.v2.toArray(),t.v3=this.v3.toArray(),t}fromJSON(t){return super.fromJSON(t),this.v0.fromArray(t.v0),this.v1.fromArray(t.v1),this.v2.fromArray(t.v2),this.v3.fromArray(t.v3),this}},Ml=class extends Tn{constructor(t=new L,e=new L,n=new L,i=new L){super(),this.isCubicBezierCurve3=!0,this.type="CubicBezierCurve3",this.v0=t,this.v1=e,this.v2=n,this.v3=i}getPoint(t,e=new L){let n=e,i=this.v0,r=this.v1,a=this.v2,o=this.v3;return n.set(Ua(t,i.x,r.x,a.x,o.x),Ua(t,i.y,r.y,a.y,o.y),Ua(t,i.z,r.z,a.z,o.z)),n}copy(t){return super.copy(t),this.v0.copy(t.v0),this.v1.copy(t.v1),this.v2.copy(t.v2),this.v3.copy(t.v3),this}toJSON(){let t=super.toJSON();return t.v0=this.v0.toArray(),t.v1=this.v1.toArray(),t.v2=this.v2.toArray(),t.v3=this.v3.toArray(),t}fromJSON(t){return super.fromJSON(t),this.v0.fromArray(t.v0),this.v1.fromArray(t.v1),this.v2.fromArray(t.v2),this.v3.fromArray(t.v3),this}},to=class extends Tn{constructor(t=new nt,e=new nt){super(),this.isLineCurve=!0,this.type="LineCurve",this.v1=t,this.v2=e}getPoint(t,e=new nt){let n=e;return t===1?n.copy(this.v2):(n.copy(this.v2).sub(this.v1),n.multiplyScalar(t).add(this.v1)),n}getPointAt(t,e){return this.getPoint(t,e)}getTangent(t,e=new nt){return e.subVectors(this.v2,this.v1).normalize()}getTangentAt(t,e){return this.getTangent(t,e)}copy(t){return super.copy(t),this.v1.copy(t.v1),this.v2.copy(t.v2),this}toJSON(){let t=super.toJSON();return t.v1=this.v1.toArray(),t.v2=this.v2.toArray(),t}fromJSON(t){return super.fromJSON(t),this.v1.fromArray(t.v1),this.v2.fromArray(t.v2),this}},bl=class extends Tn{constructor(t=new L,e=new L){super(),this.isLineCurve3=!0,this.type="LineCurve3",this.v1=t,this.v2=e}getPoint(t,e=new L){let n=e;return t===1?n.copy(this.v2):(n.copy(this.v2).sub(this.v1),n.multiplyScalar(t).add(this.v1)),n}getPointAt(t,e){return this.getPoint(t,e)}getTangent(t,e=new L){return e.subVectors(this.v2,this.v1).normalize()}getTangentAt(t,e){return this.getTangent(t,e)}copy(t){return super.copy(t),this.v1.copy(t.v1),this.v2.copy(t.v2),this}toJSON(){let t=super.toJSON();return t.v1=this.v1.toArray(),t.v2=this.v2.toArray(),t}fromJSON(t){return super.fromJSON(t),this.v1.fromArray(t.v1),this.v2.fromArray(t.v2),this}},eo=class extends Tn{constructor(t=new nt,e=new nt,n=new nt){super(),this.isQuadraticBezierCurve=!0,this.type="QuadraticBezierCurve",this.v0=t,this.v1=e,this.v2=n}getPoint(t,e=new nt){let n=e,i=this.v0,r=this.v1,a=this.v2;return n.set(Da(t,i.x,r.x,a.x),Da(t,i.y,r.y,a.y)),n}copy(t){return super.copy(t),this.v0.copy(t.v0),this.v1.copy(t.v1),this.v2.copy(t.v2),this}toJSON(){let t=super.toJSON();return t.v0=this.v0.toArray(),t.v1=this.v1.toArray(),t.v2=this.v2.toArray(),t}fromJSON(t){return super.fromJSON(t),this.v0.fromArray(t.v0),this.v1.fromArray(t.v1),this.v2.fromArray(t.v2),this}},no=class extends Tn{constructor(t=new L,e=new L,n=new L){super(),this.isQuadraticBezierCurve3=!0,this.type="QuadraticBezierCurve3",this.v0=t,this.v1=e,this.v2=n}getPoint(t,e=new L){let n=e,i=this.v0,r=this.v1,a=this.v2;return n.set(Da(t,i.x,r.x,a.x),Da(t,i.y,r.y,a.y),Da(t,i.z,r.z,a.z)),n}copy(t){return super.copy(t),this.v0.copy(t.v0),this.v1.copy(t.v1),this.v2.copy(t.v2),this}toJSON(){let t=super.toJSON();return t.v0=this.v0.toArray(),t.v1=this.v1.toArray(),t.v2=this.v2.toArray(),t}fromJSON(t){return super.fromJSON(t),this.v0.fromArray(t.v0),this.v1.fromArray(t.v1),this.v2.fromArray(t.v2),this}},qs=class extends Tn{constructor(t=[]){super(),this.isSplineCurve=!0,this.type="SplineCurve",this.points=t}getPoint(t,e=new nt){let n=e,i=this.points,r=(i.length-1)*t,a=Math.floor(r),o=r-a,c=i[a===0?a:a-1],l=i[a],h=i[a>i.length-2?i.length-1:a+1],u=i[a>i.length-3?i.length-1:a+2];return n.set(Gp(o,c.x,l.x,h.x,u.x),Gp(o,c.y,l.y,h.y,u.y)),n}copy(t){super.copy(t),this.points=[];for(let e=0,n=t.points.length;e<n;e++){let i=t.points[e];this.points.push(i.clone())}return this}toJSON(){let t=super.toJSON();t.points=[];for(let e=0,n=this.points.length;e<n;e++){let i=this.points[e];t.points.push(i.toArray())}return t}fromJSON(t){super.fromJSON(t),this.points=[];for(let e=0,n=t.points.length;e<n;e++){let i=t.points[e];this.points.push(new nt().fromArray(i))}return this}},wl=Object.freeze({__proto__:null,ArcCurve:vl,CatmullRomCurve3:Li,CubicBezierCurve:Qa,CubicBezierCurve3:Ml,EllipseCurve:Jr,LineCurve:to,LineCurve3:bl,QuadraticBezierCurve:eo,QuadraticBezierCurve3:no,SplineCurve:qs}),Sl=class extends Tn{constructor(){super(),this.type="CurvePath",this.curves=[],this.autoClose=!1}add(t){this.curves.push(t)}closePath(){let t=this.curves[0].getPoint(0),e=this.curves[this.curves.length-1].getPoint(1);if(!t.equals(e)){let n=t.isVector2===!0?"LineCurve":"LineCurve3";this.curves.push(new wl[n](e,t))}return this}getPoint(t,e){let n=t*this.getLength(),i=this.getCurveLengths(),r=0;for(;r<i.length;){if(i[r]>=n){let a=i[r]-n,o=this.curves[r],c=o.getLength(),l=c===0?0:1-a/c;return o.getPointAt(l,e)}r++}return null}getLength(){let t=this.getCurveLengths();return t[t.length-1]}updateArcLengths(){this.needsUpdate=!0,this.cacheLengths=null,this.getCurveLengths()}getCurveLengths(){if(this.cacheLengths&&this.cacheLengths.length===this.curves.length)return this.cacheLengths;let t=[],e=0;for(let n=0,i=this.curves.length;n<i;n++)e+=this.curves[n].getLength(),t.push(e);return this.cacheLengths=t,t}getSpacedPoints(t=40){let e=[];for(let n=0;n<=t;n++)e.push(this.getPoint(n/t));return this.autoClose&&e.push(e[0]),e}getPoints(t=12){let e=[],n;for(let i=0,r=this.curves;i<r.length;i++){let a=r[i],o=a.isEllipseCurve?t*2:a.isLineCurve||a.isLineCurve3?1:a.isSplineCurve?t*a.points.length:t,c=a.getPoints(o);for(let l=0;l<c.length;l++){let h=c[l];n&&n.equals(h)||(e.push(h),n=h)}}return this.autoClose&&e.length>1&&!e[e.length-1].equals(e[0])&&e.push(e[0]),e}copy(t){super.copy(t),this.curves=[];for(let e=0,n=t.curves.length;e<n;e++){let i=t.curves[e];this.curves.push(i.clone())}return this.autoClose=t.autoClose,this}toJSON(){let t=super.toJSON();t.autoClose=this.autoClose,t.curves=[];for(let e=0,n=this.curves.length;e<n;e++){let i=this.curves[e];t.curves.push(i.toJSON())}return t}fromJSON(t){super.fromJSON(t),this.autoClose=t.autoClose,this.curves=[];for(let e=0,n=t.curves.length;e<n;e++){let i=t.curves[e];this.curves.push(new wl[i.type]().fromJSON(i))}return this}},Ys=class extends Sl{constructor(t){super(),this.type="Path",this.currentPoint=new nt,t&&this.setFromPoints(t)}setFromPoints(t){this.moveTo(t[0].x,t[0].y);for(let e=1,n=t.length;e<n;e++)this.lineTo(t[e].x,t[e].y);return this}moveTo(t,e){return this.currentPoint.set(t,e),this}lineTo(t,e){let n=new to(this.currentPoint.clone(),new nt(t,e));return this.curves.push(n),this.currentPoint.set(t,e),this}quadraticCurveTo(t,e,n,i){let r=new eo(this.currentPoint.clone(),new nt(t,e),new nt(n,i));return this.curves.push(r),this.currentPoint.set(n,i),this}bezierCurveTo(t,e,n,i,r,a){let o=new Qa(this.currentPoint.clone(),new nt(t,e),new nt(n,i),new nt(r,a));return this.curves.push(o),this.currentPoint.set(r,a),this}splineThru(t){let e=[this.currentPoint.clone()].concat(t),n=new qs(e);return this.curves.push(n),this.currentPoint.copy(t[t.length-1]),this}arc(t,e,n,i,r,a){let o=this.currentPoint.x,c=this.currentPoint.y;return this.absarc(t+o,e+c,n,i,r,a),this}absarc(t,e,n,i,r,a){return this.absellipse(t,e,n,n,i,r,a),this}ellipse(t,e,n,i,r,a,o,c){let l=this.currentPoint.x,h=this.currentPoint.y;return this.absellipse(t+l,e+h,n,i,r,a,o,c),this}absellipse(t,e,n,i,r,a,o,c){let l=new Jr(t,e,n,i,r,a,o,c);if(this.curves.length>0){let u=l.getPoint(0);u.equals(this.currentPoint)||this.lineTo(u.x,u.y)}this.curves.push(l);let h=l.getPoint(1);return this.currentPoint.copy(h),this}copy(t){return super.copy(t),this.currentPoint.copy(t.currentPoint),this}toJSON(){let t=super.toJSON();return t.currentPoint=this.currentPoint.toArray(),t}fromJSON(t){return super.fromJSON(t),this.currentPoint.fromArray(t.currentPoint),this}},$n=class s extends Kt{constructor(t=[new nt(0,-.5),new nt(.5,0),new nt(0,.5)],e=12,n=0,i=Math.PI*2){super(),this.type="LatheGeometry",this.parameters={points:t,segments:e,phiStart:n,phiLength:i},e=Math.floor(e),i=Te(i,0,Math.PI*2);let r=[],a=[],o=[],c=[],l=[],h=1/e,u=new L,f=new nt,d=new L,g=new L,x=new L,m=0,p=0;for(let b=0;b<=t.length-1;b++)switch(b){case 0:m=t[b+1].x-t[b].x,p=t[b+1].y-t[b].y,d.x=p*1,d.y=-m,d.z=p*0,x.copy(d),d.normalize(),c.push(d.x,d.y,d.z);break;case t.length-1:c.push(x.x,x.y,x.z);break;default:m=t[b+1].x-t[b].x,p=t[b+1].y-t[b].y,d.x=p*1,d.y=-m,d.z=p*0,g.copy(d),d.x+=x.x,d.y+=x.y,d.z+=x.z,d.normalize(),c.push(d.x,d.y,d.z),x.copy(g)}for(let b=0;b<=e;b++){let M=n+b*h*i,y=Math.sin(M),T=Math.cos(M);for(let w=0;w<=t.length-1;w++){u.x=t[w].x*y,u.y=t[w].y,u.z=t[w].x*T,a.push(u.x,u.y,u.z),f.x=b/e,f.y=w/(t.length-1),o.push(f.x,f.y);let E=c[3*w+0]*y,S=c[3*w+1],_=c[3*w+0]*T;l.push(E,S,_)}}for(let b=0;b<e;b++)for(let M=0;M<t.length-1;M++){let y=M+b*t.length,T=y,w=y+t.length,E=y+t.length+1,S=y+1;r.push(T,w,S),r.push(E,S,w)}this.setIndex(r),this.setAttribute("position",new Ut(a,3)),this.setAttribute("uv",new Ut(o,2)),this.setAttribute("normal",new Ut(l,3))}copy(t){return super.copy(t),this.parameters=Object.assign({},t.parameters),this}static fromJSON(t){return new s(t.points,t.segments,t.phiStart,t.phiLength)}},es=class s extends $n{constructor(t=1,e=1,n=4,i=8){let r=new Ys;r.absarc(0,-e/2,t,Math.PI*1.5,0),r.absarc(0,e/2,t,0,Math.PI*.5),super(r.getPoints(n),i),this.type="CapsuleGeometry",this.parameters={radius:t,length:e,capSegments:n,radialSegments:i}}static fromJSON(t){return new s(t.radius,t.length,t.capSegments,t.radialSegments)}},ns=class s extends Kt{constructor(t=1,e=32,n=0,i=Math.PI*2){super(),this.type="CircleGeometry",this.parameters={radius:t,segments:e,thetaStart:n,thetaLength:i},e=Math.max(3,e);let r=[],a=[],o=[],c=[],l=new L,h=new nt;a.push(0,0,0),o.push(0,0,1),c.push(.5,.5);for(let u=0,f=3;u<=e;u++,f+=3){let d=n+u/e*i;l.x=t*Math.cos(d),l.y=t*Math.sin(d),a.push(l.x,l.y,l.z),o.push(0,0,1),h.x=(a[f]/t+1)/2,h.y=(a[f+1]/t+1)/2,c.push(h.x,h.y)}for(let u=1;u<=e;u++)r.push(u,u+1,0);this.setIndex(r),this.setAttribute("position",new Ut(a,3)),this.setAttribute("normal",new Ut(o,3)),this.setAttribute("uv",new Ut(c,2))}copy(t){return super.copy(t),this.parameters=Object.assign({},t.parameters),this}static fromJSON(t){return new s(t.radius,t.segments,t.thetaStart,t.thetaLength)}},is=class s extends Kt{constructor(t=1,e=1,n=1,i=32,r=1,a=!1,o=0,c=Math.PI*2){super(),this.type="CylinderGeometry",this.parameters={radiusTop:t,radiusBottom:e,height:n,radialSegments:i,heightSegments:r,openEnded:a,thetaStart:o,thetaLength:c};let l=this;i=Math.floor(i),r=Math.floor(r);let h=[],u=[],f=[],d=[],g=0,x=[],m=n/2,p=0;b(),a===!1&&(t>0&&M(!0),e>0&&M(!1)),this.setIndex(h),this.setAttribute("position",new Ut(u,3)),this.setAttribute("normal",new Ut(f,3)),this.setAttribute("uv",new Ut(d,2));function b(){let y=new L,T=new L,w=0,E=(e-t)/n;for(let S=0;S<=r;S++){let _=[],v=S/r,C=v*(e-t)+t;for(let D=0;D<=i;D++){let N=D/i,U=N*c+o,q=Math.sin(U),V=Math.cos(U);T.x=C*q,T.y=-v*n+m,T.z=C*V,u.push(T.x,T.y,T.z),y.set(q,E,V).normalize(),f.push(y.x,y.y,y.z),d.push(N,1-v),_.push(g++)}x.push(_)}for(let S=0;S<i;S++)for(let _=0;_<r;_++){let v=x[_][S],C=x[_+1][S],D=x[_+1][S+1],N=x[_][S+1];(t>0||_!==0)&&(h.push(v,C,N),w+=3),(e>0||_!==r-1)&&(h.push(C,D,N),w+=3)}l.addGroup(p,w,0),p+=w}function M(y){let T=g,w=new nt,E=new L,S=0,_=y===!0?t:e,v=y===!0?1:-1;for(let D=1;D<=i;D++)u.push(0,m*v,0),f.push(0,v,0),d.push(.5,.5),g++;let C=g;for(let D=0;D<=i;D++){let U=D/i*c+o,q=Math.cos(U),V=Math.sin(U);E.x=_*V,E.y=m*v,E.z=_*q,u.push(E.x,E.y,E.z),f.push(0,v,0),w.x=q*.5+.5,w.y=V*.5*v+.5,d.push(w.x,w.y),g++}for(let D=0;D<i;D++){let N=T+D,U=C+D;y===!0?h.push(U,U+1,N):h.push(U+1,U,N),S+=3}l.addGroup(p,S,y===!0?1:2),p+=S}}copy(t){return super.copy(t),this.parameters=Object.assign({},t.parameters),this}static fromJSON(t){return new s(t.radiusTop,t.radiusBottom,t.height,t.radialSegments,t.heightSegments,t.openEnded,t.thetaStart,t.thetaLength)}},El=class s extends is{constructor(t=1,e=1,n=32,i=1,r=!1,a=0,o=Math.PI*2){super(0,t,e,n,i,r,a,o),this.type="ConeGeometry",this.parameters={radius:t,height:e,radialSegments:n,heightSegments:i,openEnded:r,thetaStart:a,thetaLength:o}}static fromJSON(t){return new s(t.radius,t.height,t.radialSegments,t.heightSegments,t.openEnded,t.thetaStart,t.thetaLength)}},ss=class s extends Kt{constructor(t=[],e=[],n=1,i=0){super(),this.type="PolyhedronGeometry",this.parameters={vertices:t,indices:e,radius:n,detail:i};let r=[],a=[];o(i),l(n),h(),this.setAttribute("position",new Ut(r,3)),this.setAttribute("normal",new Ut(r.slice(),3)),this.setAttribute("uv",new Ut(a,2)),i===0?this.computeVertexNormals():this.normalizeNormals();function o(b){let M=new L,y=new L,T=new L;for(let w=0;w<e.length;w+=3)d(e[w+0],M),d(e[w+1],y),d(e[w+2],T),c(M,y,T,b)}function c(b,M,y,T){let w=T+1,E=[];for(let S=0;S<=w;S++){E[S]=[];let _=b.clone().lerp(y,S/w),v=M.clone().lerp(y,S/w),C=w-S;for(let D=0;D<=C;D++)D===0&&S===w?E[S][D]=_:E[S][D]=_.clone().lerp(v,D/C)}for(let S=0;S<w;S++)for(let _=0;_<2*(w-S)-1;_++){let v=Math.floor(_/2);_%2===0?(f(E[S][v+1]),f(E[S+1][v]),f(E[S][v])):(f(E[S][v+1]),f(E[S+1][v+1]),f(E[S+1][v]))}}function l(b){let M=new L;for(let y=0;y<r.length;y+=3)M.x=r[y+0],M.y=r[y+1],M.z=r[y+2],M.normalize().multiplyScalar(b),r[y+0]=M.x,r[y+1]=M.y,r[y+2]=M.z}function h(){let b=new L;for(let M=0;M<r.length;M+=3){b.x=r[M+0],b.y=r[M+1],b.z=r[M+2];let y=m(b)/2/Math.PI+.5,T=p(b)/Math.PI+.5;a.push(y,1-T)}g(),u()}function u(){for(let b=0;b<a.length;b+=6){let M=a[b+0],y=a[b+2],T=a[b+4],w=Math.max(M,y,T),E=Math.min(M,y,T);w>.9&&E<.1&&(M<.2&&(a[b+0]+=1),y<.2&&(a[b+2]+=1),T<.2&&(a[b+4]+=1))}}function f(b){r.push(b.x,b.y,b.z)}function d(b,M){let y=b*3;M.x=t[y+0],M.y=t[y+1],M.z=t[y+2]}function g(){let b=new L,M=new L,y=new L,T=new L,w=new nt,E=new nt,S=new nt;for(let _=0,v=0;_<r.length;_+=9,v+=6){b.set(r[_+0],r[_+1],r[_+2]),M.set(r[_+3],r[_+4],r[_+5]),y.set(r[_+6],r[_+7],r[_+8]),w.set(a[v+0],a[v+1]),E.set(a[v+2],a[v+3]),S.set(a[v+4],a[v+5]),T.copy(b).add(M).add(y).divideScalar(3);let C=m(T);x(w,v+0,b,C),x(E,v+2,M,C),x(S,v+4,y,C)}}function x(b,M,y,T){T<0&&b.x===1&&(a[M]=b.x-1),y.x===0&&y.z===0&&(a[M]=T/2/Math.PI+.5)}function m(b){return Math.atan2(b.z,-b.x)}function p(b){return Math.atan2(-b.y,Math.sqrt(b.x*b.x+b.z*b.z))}}copy(t){return super.copy(t),this.parameters=Object.assign({},t.parameters),this}static fromJSON(t){return new s(t.vertices,t.indices,t.radius,t.details)}},Tl=class s extends ss{constructor(t=1,e=0){let n=(1+Math.sqrt(5))/2,i=1/n,r=[-1,-1,-1,-1,-1,1,-1,1,-1,-1,1,1,1,-1,-1,1,-1,1,1,1,-1,1,1,1,0,-i,-n,0,-i,n,0,i,-n,0,i,n,-i,-n,0,-i,n,0,i,-n,0,i,n,0,-n,0,-i,n,0,-i,-n,0,i,n,0,i],a=[3,11,7,3,7,15,3,15,13,7,19,17,7,17,6,7,6,15,17,4,8,17,8,10,17,10,6,8,0,16,8,16,2,8,2,10,0,12,1,0,1,18,0,18,16,6,10,2,6,2,13,6,13,15,2,16,18,2,18,3,2,3,13,18,1,9,18,9,11,18,11,3,4,14,12,4,12,0,4,0,8,11,9,5,11,5,19,11,19,7,19,5,14,19,14,4,19,4,17,1,12,14,1,14,5,1,5,9];super(r,a,t,e),this.type="DodecahedronGeometry",this.parameters={radius:t,detail:e}}static fromJSON(t){return new s(t.radius,t.detail)}},uc=new L,dc=new L,du=new L,fc=new ii,Al=class extends Kt{constructor(t=null,e=1){if(super(),this.type="EdgesGeometry",this.parameters={geometry:t,thresholdAngle:e},t!==null){let i=Math.pow(10,4),r=Math.cos(Us*e),a=t.getIndex(),o=t.getAttribute("position"),c=a?a.count:o.count,l=[0,0,0],h=["a","b","c"],u=new Array(3),f={},d=[];for(let g=0;g<c;g+=3){a?(l[0]=a.getX(g),l[1]=a.getX(g+1),l[2]=a.getX(g+2)):(l[0]=g,l[1]=g+1,l[2]=g+2);let{a:x,b:m,c:p}=fc;if(x.fromBufferAttribute(o,l[0]),m.fromBufferAttribute(o,l[1]),p.fromBufferAttribute(o,l[2]),fc.getNormal(du),u[0]=`${Math.round(x.x*i)},${Math.round(x.y*i)},${Math.round(x.z*i)}`,u[1]=`${Math.round(m.x*i)},${Math.round(m.y*i)},${Math.round(m.z*i)}`,u[2]=`${Math.round(p.x*i)},${Math.round(p.y*i)},${Math.round(p.z*i)}`,!(u[0]===u[1]||u[1]===u[2]||u[2]===u[0]))for(let b=0;b<3;b++){let M=(b+1)%3,y=u[b],T=u[M],w=fc[h[b]],E=fc[h[M]],S=`${y}_${T}`,_=`${T}_${y}`;_ in f&&f[_]?(du.dot(f[_].normal)<=r&&(d.push(w.x,w.y,w.z),d.push(E.x,E.y,E.z)),f[_]=null):S in f||(f[S]={index0:l[b],index1:l[M],normal:du.clone()})}}for(let g in f)if(f[g]){let{index0:x,index1:m}=f[g];uc.fromBufferAttribute(o,x),dc.fromBufferAttribute(o,m),d.push(uc.x,uc.y,uc.z),d.push(dc.x,dc.y,dc.z)}this.setAttribute("position",new Ut(d,3))}}copy(t){return super.copy(t),this.parameters=Object.assign({},t.parameters),this}},Un=class extends Ys{constructor(t){super(t),this.uuid=bn(),this.type="Shape",this.holes=[]}getPointsHoles(t){let e=[];for(let n=0,i=this.holes.length;n<i;n++)e[n]=this.holes[n].getPoints(t);return e}extractPoints(t){return{shape:this.getPoints(t),holes:this.getPointsHoles(t)}}copy(t){super.copy(t),this.holes=[];for(let e=0,n=t.holes.length;e<n;e++){let i=t.holes[e];this.holes.push(i.clone())}return this}toJSON(){let t=super.toJSON();t.uuid=this.uuid,t.holes=[];for(let e=0,n=this.holes.length;e<n;e++){let i=this.holes[e];t.holes.push(i.toJSON())}return t}fromJSON(t){super.fromJSON(t),this.uuid=t.uuid,this.holes=[];for(let e=0,n=t.holes.length;e<n;e++){let i=t.holes[e];this.holes.push(new Ys().fromJSON(i))}return this}},fM={triangulate:function(s,t,e=2){let n=t&&t.length,i=n?t[0]*e:s.length,r=mg(s,0,i,e,!0),a=[];if(!r||r.next===r.prev)return a;let o,c,l,h,u,f,d;if(n&&(r=yM(s,t,r,e)),s.length>80*e){o=l=s[0],c=h=s[1];for(let g=e;g<i;g+=e)u=s[g],f=s[g+1],u<o&&(o=u),f<c&&(c=f),u>l&&(l=u),f>h&&(h=f);d=Math.max(l-o,h-c),d=d!==0?32767/d:0}return io(r,a,e,o,c,d,0),a}};function mg(s,t,e,n,i){let r,a;if(i===CM(s,t,e,n)>0)for(r=t;r<e;r+=n)a=Wp(r,s[r],s[r+1],a);else for(r=e-n;r>=t;r-=n)a=Wp(r,s[r],s[r+1],a);return a&&ph(a,a.next)&&(ro(a),a=a.next),a}function $s(s,t){if(!s)return s;t||(t=s);let e=s,n;do if(n=!1,!e.steiner&&(ph(e,e.next)||be(e.prev,e,e.next)===0)){if(ro(e),e=t=e.prev,e===e.next)break;n=!0}else e=e.next;while(n||e!==t);return t}function io(s,t,e,n,i,r,a){if(!s)return;!a&&r&&wM(s,n,i,r);let o=s,c,l;for(;s.prev!==s.next;){if(c=s.prev,l=s.next,r?mM(s,n,i,r):pM(s)){t.push(c.i/e|0),t.push(s.i/e|0),t.push(l.i/e|0),ro(s),s=l.next,o=l.next;continue}if(s=l,s===o){a?a===1?(s=gM($s(s),t,e),io(s,t,e,n,i,r,2)):a===2&&xM(s,t,e,n,i,r):io($s(s),t,e,n,i,r,1);break}}}function pM(s){let t=s.prev,e=s,n=s.next;if(be(t,e,n)>=0)return!1;let i=t.x,r=e.x,a=n.x,o=t.y,c=e.y,l=n.y,h=i<r?i<a?i:a:r<a?r:a,u=o<c?o<l?o:l:c<l?c:l,f=i>r?i>a?i:a:r>a?r:a,d=o>c?o>l?o:l:c>l?c:l,g=n.next;for(;g!==t;){if(g.x>=h&&g.x<=f&&g.y>=u&&g.y<=d&&Ur(i,o,r,c,a,l,g.x,g.y)&&be(g.prev,g,g.next)>=0)return!1;g=g.next}return!0}function mM(s,t,e,n){let i=s.prev,r=s,a=s.next;if(be(i,r,a)>=0)return!1;let o=i.x,c=r.x,l=a.x,h=i.y,u=r.y,f=a.y,d=o<c?o<l?o:l:c<l?c:l,g=h<u?h<f?h:f:u<f?u:f,x=o>c?o>l?o:l:c>l?c:l,m=h>u?h>f?h:f:u>f?u:f,p=qu(d,g,t,e,n),b=qu(x,m,t,e,n),M=s.prevZ,y=s.nextZ;for(;M&&M.z>=p&&y&&y.z<=b;){if(M.x>=d&&M.x<=x&&M.y>=g&&M.y<=m&&M!==i&&M!==a&&Ur(o,h,c,u,l,f,M.x,M.y)&&be(M.prev,M,M.next)>=0||(M=M.prevZ,y.x>=d&&y.x<=x&&y.y>=g&&y.y<=m&&y!==i&&y!==a&&Ur(o,h,c,u,l,f,y.x,y.y)&&be(y.prev,y,y.next)>=0))return!1;y=y.nextZ}for(;M&&M.z>=p;){if(M.x>=d&&M.x<=x&&M.y>=g&&M.y<=m&&M!==i&&M!==a&&Ur(o,h,c,u,l,f,M.x,M.y)&&be(M.prev,M,M.next)>=0)return!1;M=M.prevZ}for(;y&&y.z<=b;){if(y.x>=d&&y.x<=x&&y.y>=g&&y.y<=m&&y!==i&&y!==a&&Ur(o,h,c,u,l,f,y.x,y.y)&&be(y.prev,y,y.next)>=0)return!1;y=y.nextZ}return!0}function gM(s,t,e){let n=s;do{let i=n.prev,r=n.next.next;!ph(i,r)&&gg(i,n,n.next,r)&&so(i,r)&&so(r,i)&&(t.push(i.i/e|0),t.push(n.i/e|0),t.push(r.i/e|0),ro(n),ro(n.next),n=s=r),n=n.next}while(n!==s);return $s(n)}function xM(s,t,e,n,i,r){let a=s;do{let o=a.next.next;for(;o!==a.prev;){if(a.i!==o.i&&TM(a,o)){let c=xg(a,o);a=$s(a,a.next),c=$s(c,c.next),io(a,t,e,n,i,r,0),io(c,t,e,n,i,r,0);return}o=o.next}a=a.next}while(a!==s)}function yM(s,t,e,n){let i=[],r,a,o,c,l;for(r=0,a=t.length;r<a;r++)o=t[r]*n,c=r<a-1?t[r+1]*n:s.length,l=mg(s,o,c,n,!1),l===l.next&&(l.steiner=!0),i.push(EM(l));for(i.sort(_M),r=0;r<i.length;r++)e=vM(i[r],e);return e}function _M(s,t){return s.x-t.x}function vM(s,t){let e=MM(s,t);if(!e)return t;let n=xg(e,s);return $s(n,n.next),$s(e,e.next)}function MM(s,t){let e=t,n=-1/0,i,r=s.x,a=s.y;do{if(a<=e.y&&a>=e.next.y&&e.next.y!==e.y){let f=e.x+(a-e.y)*(e.next.x-e.x)/(e.next.y-e.y);if(f<=r&&f>n&&(n=f,i=e.x<e.next.x?e:e.next,f===r))return i}e=e.next}while(e!==t);if(!i)return null;let o=i,c=i.x,l=i.y,h=1/0,u;e=i;do r>=e.x&&e.x>=c&&r!==e.x&&Ur(a<l?r:n,a,c,l,a<l?n:r,a,e.x,e.y)&&(u=Math.abs(a-e.y)/(r-e.x),so(e,s)&&(u<h||u===h&&(e.x>i.x||e.x===i.x&&bM(i,e)))&&(i=e,h=u)),e=e.next;while(e!==o);return i}function bM(s,t){return be(s.prev,s,t.prev)<0&&be(t.next,s,s.next)<0}function wM(s,t,e,n){let i=s;do i.z===0&&(i.z=qu(i.x,i.y,t,e,n)),i.prevZ=i.prev,i.nextZ=i.next,i=i.next;while(i!==s);i.prevZ.nextZ=null,i.prevZ=null,SM(i)}function SM(s){let t,e,n,i,r,a,o,c,l=1;do{for(e=s,s=null,r=null,a=0;e;){for(a++,n=e,o=0,t=0;t<l&&(o++,n=n.nextZ,!!n);t++);for(c=l;o>0||c>0&&n;)o!==0&&(c===0||!n||e.z<=n.z)?(i=e,e=e.nextZ,o--):(i=n,n=n.nextZ,c--),r?r.nextZ=i:s=i,i.prevZ=r,r=i;e=n}r.nextZ=null,l*=2}while(a>1);return s}function qu(s,t,e,n,i){return s=(s-e)*i|0,t=(t-n)*i|0,s=(s|s<<8)&16711935,s=(s|s<<4)&252645135,s=(s|s<<2)&858993459,s=(s|s<<1)&1431655765,t=(t|t<<8)&16711935,t=(t|t<<4)&252645135,t=(t|t<<2)&858993459,t=(t|t<<1)&1431655765,s|t<<1}function EM(s){let t=s,e=s;do(t.x<e.x||t.x===e.x&&t.y<e.y)&&(e=t),t=t.next;while(t!==s);return e}function Ur(s,t,e,n,i,r,a,o){return(i-a)*(t-o)>=(s-a)*(r-o)&&(s-a)*(n-o)>=(e-a)*(t-o)&&(e-a)*(r-o)>=(i-a)*(n-o)}function TM(s,t){return s.next.i!==t.i&&s.prev.i!==t.i&&!AM(s,t)&&(so(s,t)&&so(t,s)&&RM(s,t)&&(be(s.prev,s,t.prev)||be(s,t.prev,t))||ph(s,t)&&be(s.prev,s,s.next)>0&&be(t.prev,t,t.next)>0)}function be(s,t,e){return(t.y-s.y)*(e.x-t.x)-(t.x-s.x)*(e.y-t.y)}function ph(s,t){return s.x===t.x&&s.y===t.y}function gg(s,t,e,n){let i=mc(be(s,t,e)),r=mc(be(s,t,n)),a=mc(be(e,n,s)),o=mc(be(e,n,t));return!!(i!==r&&a!==o||i===0&&pc(s,e,t)||r===0&&pc(s,n,t)||a===0&&pc(e,s,n)||o===0&&pc(e,t,n))}function pc(s,t,e){return t.x<=Math.max(s.x,e.x)&&t.x>=Math.min(s.x,e.x)&&t.y<=Math.max(s.y,e.y)&&t.y>=Math.min(s.y,e.y)}function mc(s){return s>0?1:s<0?-1:0}function AM(s,t){let e=s;do{if(e.i!==s.i&&e.next.i!==s.i&&e.i!==t.i&&e.next.i!==t.i&&gg(e,e.next,s,t))return!0;e=e.next}while(e!==s);return!1}function so(s,t){return be(s.prev,s,s.next)<0?be(s,t,s.next)>=0&&be(s,s.prev,t)>=0:be(s,t,s.prev)<0||be(s,s.next,t)<0}function RM(s,t){let e=s,n=!1,i=(s.x+t.x)/2,r=(s.y+t.y)/2;do e.y>r!=e.next.y>r&&e.next.y!==e.y&&i<(e.next.x-e.x)*(r-e.y)/(e.next.y-e.y)+e.x&&(n=!n),e=e.next;while(e!==s);return n}function xg(s,t){let e=new Yu(s.i,s.x,s.y),n=new Yu(t.i,t.x,t.y),i=s.next,r=t.prev;return s.next=t,t.prev=s,e.next=i,i.prev=e,n.next=e,e.prev=n,r.next=n,n.prev=r,n}function Wp(s,t,e,n){let i=new Yu(s,t,e);return n?(i.next=n.next,i.prev=n,n.next.prev=i,n.next=i):(i.prev=i,i.next=i),i}function ro(s){s.next.prev=s.prev,s.prev.next=s.next,s.prevZ&&(s.prevZ.nextZ=s.nextZ),s.nextZ&&(s.nextZ.prevZ=s.prevZ)}function Yu(s,t,e){this.i=s,this.x=t,this.y=e,this.prev=null,this.next=null,this.z=0,this.prevZ=null,this.nextZ=null,this.steiner=!1}function CM(s,t,e,n){let i=0;for(let r=t,a=e-n;r<e;r+=n)i+=(s[a]-s[r])*(s[r+1]+s[a+1]),a=r;return i}var ai=class s{static area(t){let e=t.length,n=0;for(let i=e-1,r=0;r<e;i=r++)n+=t[i].x*t[r].y-t[r].x*t[i].y;return n*.5}static isClockWise(t){return s.area(t)<0}static triangulateShape(t,e){let n=[],i=[],r=[];Xp(t),qp(n,t);let a=t.length;e.forEach(Xp);for(let c=0;c<e.length;c++)i.push(a),a+=e[c].length,qp(n,e[c]);let o=fM.triangulate(n,i);for(let c=0;c<o.length;c+=3)r.push(o.slice(c,c+3));return r}};function Xp(s){let t=s.length;t>2&&s[t-1].equals(s[0])&&s.pop()}function qp(s,t){for(let e=0;e<t.length;e++)s.push(t[e].x),s.push(t[e].y)}var rs=class s extends Kt{constructor(t=new Un([new nt(.5,.5),new nt(-.5,.5),new nt(-.5,-.5),new nt(.5,-.5)]),e={}){super(),this.type="ExtrudeGeometry",this.parameters={shapes:t,options:e},t=Array.isArray(t)?t:[t];let n=this,i=[],r=[];for(let o=0,c=t.length;o<c;o++){let l=t[o];a(l)}this.setAttribute("position",new Ut(i,3)),this.setAttribute("uv",new Ut(r,2)),this.computeVertexNormals();function a(o){let c=[],l=e.curveSegments!==void 0?e.curveSegments:12,h=e.steps!==void 0?e.steps:1,u=e.depth!==void 0?e.depth:1,f=e.bevelEnabled!==void 0?e.bevelEnabled:!0,d=e.bevelThickness!==void 0?e.bevelThickness:.2,g=e.bevelSize!==void 0?e.bevelSize:d-.1,x=e.bevelOffset!==void 0?e.bevelOffset:0,m=e.bevelSegments!==void 0?e.bevelSegments:3,p=e.extrudePath,b=e.UVGenerator!==void 0?e.UVGenerator:PM,M,y=!1,T,w,E,S;p&&(M=p.getSpacedPoints(h),y=!0,f=!1,T=p.computeFrenetFrames(h,!1),w=new L,E=new L,S=new L),f||(m=0,d=0,g=0,x=0);let _=o.extractPoints(l),v=_.shape,C=_.holes;if(!ai.isClockWise(v)){v=v.reverse();for(let Q=0,ht=C.length;Q<ht;Q++){let R=C[Q];ai.isClockWise(R)&&(C[Q]=R.reverse())}}let N=ai.triangulateShape(v,C),U=v;for(let Q=0,ht=C.length;Q<ht;Q++){let R=C[Q];v=v.concat(R)}function q(Q,ht,R){return ht||console.error("THREE.ExtrudeGeometry: vec does not exist"),Q.clone().addScaledVector(ht,R)}let V=v.length,it=N.length;function X(Q,ht,R){let H,k,$,K=Q.x-ht.x,tt=Q.y-ht.y,ot=R.x-Q.x,I=R.y-Q.y,A=K*K+tt*tt,F=K*I-tt*ot;if(Math.abs(F)>Number.EPSILON){let J=Math.sqrt(A),rt=Math.sqrt(ot*ot+I*I),j=ht.x-tt/J,et=ht.y+K/J,xt=R.x-I/rt,Rt=R.y+ot/rt,Yt=((xt-j)*I-(Rt-et)*ot)/(K*I-tt*ot);H=j+K*Yt-Q.x,k=et+tt*Yt-Q.y;let dt=H*H+k*k;if(dt<=2)return new nt(H,k);$=Math.sqrt(dt/2)}else{let J=!1;K>Number.EPSILON?ot>Number.EPSILON&&(J=!0):K<-Number.EPSILON?ot<-Number.EPSILON&&(J=!0):Math.sign(tt)===Math.sign(I)&&(J=!0),J?(H=-tt,k=K,$=Math.sqrt(A)):(H=K,k=tt,$=Math.sqrt(A/2))}return new nt(H/$,k/$)}let st=[];for(let Q=0,ht=U.length,R=ht-1,H=Q+1;Q<ht;Q++,R++,H++)R===ht&&(R=0),H===ht&&(H=0),st[Q]=X(U[Q],U[R],U[H]);let yt=[],bt,Ct=st.concat();for(let Q=0,ht=C.length;Q<ht;Q++){let R=C[Q];bt=[];for(let H=0,k=R.length,$=k-1,K=H+1;H<k;H++,$++,K++)$===k&&($=0),K===k&&(K=0),bt[H]=X(R[H],R[$],R[K]);yt.push(bt),Ct=Ct.concat(bt)}for(let Q=0;Q<m;Q++){let ht=Q/m,R=d*Math.cos(ht*Math.PI/2),H=g*Math.sin(ht*Math.PI/2)+x;for(let k=0,$=U.length;k<$;k++){let K=q(U[k],st[k],H);pt(K.x,K.y,-R)}for(let k=0,$=C.length;k<$;k++){let K=C[k];bt=yt[k];for(let tt=0,ot=K.length;tt<ot;tt++){let I=q(K[tt],bt[tt],H);pt(I.x,I.y,-R)}}}let Ot=g+x;for(let Q=0;Q<V;Q++){let ht=f?q(v[Q],Ct[Q],Ot):v[Q];y?(E.copy(T.normals[0]).multiplyScalar(ht.x),w.copy(T.binormals[0]).multiplyScalar(ht.y),S.copy(M[0]).add(E).add(w),pt(S.x,S.y,S.z)):pt(ht.x,ht.y,0)}for(let Q=1;Q<=h;Q++)for(let ht=0;ht<V;ht++){let R=f?q(v[ht],Ct[ht],Ot):v[ht];y?(E.copy(T.normals[Q]).multiplyScalar(R.x),w.copy(T.binormals[Q]).multiplyScalar(R.y),S.copy(M[Q]).add(E).add(w),pt(S.x,S.y,S.z)):pt(R.x,R.y,u/h*Q)}for(let Q=m-1;Q>=0;Q--){let ht=Q/m,R=d*Math.cos(ht*Math.PI/2),H=g*Math.sin(ht*Math.PI/2)+x;for(let k=0,$=U.length;k<$;k++){let K=q(U[k],st[k],H);pt(K.x,K.y,u+R)}for(let k=0,$=C.length;k<$;k++){let K=C[k];bt=yt[k];for(let tt=0,ot=K.length;tt<ot;tt++){let I=q(K[tt],bt[tt],H);y?pt(I.x,I.y+M[h-1].y,M[h-1].x+R):pt(I.x,I.y,u+R)}}}Y(),ut();function Y(){let Q=i.length/3;if(f){let ht=0,R=V*ht;for(let H=0;H<it;H++){let k=N[H];Lt(k[2]+R,k[1]+R,k[0]+R)}ht=h+m*2,R=V*ht;for(let H=0;H<it;H++){let k=N[H];Lt(k[0]+R,k[1]+R,k[2]+R)}}else{for(let ht=0;ht<it;ht++){let R=N[ht];Lt(R[2],R[1],R[0])}for(let ht=0;ht<it;ht++){let R=N[ht];Lt(R[0]+V*h,R[1]+V*h,R[2]+V*h)}}n.addGroup(Q,i.length/3-Q,0)}function ut(){let Q=i.length/3,ht=0;Pt(U,ht),ht+=U.length;for(let R=0,H=C.length;R<H;R++){let k=C[R];Pt(k,ht),ht+=k.length}n.addGroup(Q,i.length/3-Q,1)}function Pt(Q,ht){let R=Q.length;for(;--R>=0;){let H=R,k=R-1;k<0&&(k=Q.length-1);for(let $=0,K=h+m*2;$<K;$++){let tt=V*$,ot=V*($+1),I=ht+H+tt,A=ht+k+tt,F=ht+k+ot,J=ht+H+ot;_t(I,A,F,J)}}}function pt(Q,ht,R){c.push(Q),c.push(ht),c.push(R)}function Lt(Q,ht,R){Vt(Q),Vt(ht),Vt(R);let H=i.length/3,k=b.generateTopUV(n,i,H-3,H-2,H-1);qt(k[0]),qt(k[1]),qt(k[2])}function _t(Q,ht,R,H){Vt(Q),Vt(ht),Vt(H),Vt(ht),Vt(R),Vt(H);let k=i.length/3,$=b.generateSideWallUV(n,i,k-6,k-3,k-2,k-1);qt($[0]),qt($[1]),qt($[3]),qt($[1]),qt($[2]),qt($[3])}function Vt(Q){i.push(c[Q*3+0]),i.push(c[Q*3+1]),i.push(c[Q*3+2])}function qt(Q){r.push(Q.x),r.push(Q.y)}}}copy(t){return super.copy(t),this.parameters=Object.assign({},t.parameters),this}toJSON(){let t=super.toJSON(),e=this.parameters.shapes,n=this.parameters.options;return IM(e,n,t)}static fromJSON(t,e){let n=[];for(let r=0,a=t.shapes.length;r<a;r++){let o=e[t.shapes[r]];n.push(o)}let i=t.options.extrudePath;return i!==void 0&&(t.options.extrudePath=new wl[i.type]().fromJSON(i)),new s(n,t.options)}},PM={generateTopUV:function(s,t,e,n,i){let r=t[e*3],a=t[e*3+1],o=t[n*3],c=t[n*3+1],l=t[i*3],h=t[i*3+1];return[new nt(r,a),new nt(o,c),new nt(l,h)]},generateSideWallUV:function(s,t,e,n,i,r){let a=t[e*3],o=t[e*3+1],c=t[e*3+2],l=t[n*3],h=t[n*3+1],u=t[n*3+2],f=t[i*3],d=t[i*3+1],g=t[i*3+2],x=t[r*3],m=t[r*3+1],p=t[r*3+2];return Math.abs(o-h)<Math.abs(a-l)?[new nt(a,1-c),new nt(l,1-u),new nt(f,1-g),new nt(x,1-p)]:[new nt(o,1-c),new nt(h,1-u),new nt(d,1-g),new nt(m,1-p)]}};function IM(s,t,e){if(e.shapes=[],Array.isArray(s))for(let n=0,i=s.length;n<i;n++){let r=s[n];e.shapes.push(r.uuid)}else e.shapes.push(s.uuid);return e.options=Object.assign({},t),t.extrudePath!==void 0&&(e.options.extrudePath=t.extrudePath.toJSON()),e}var Rl=class s extends ss{constructor(t=1,e=0){let n=(1+Math.sqrt(5))/2,i=[-1,n,0,1,n,0,-1,-n,0,1,-n,0,0,-1,n,0,1,n,0,-1,-n,0,1,-n,n,0,-1,n,0,1,-n,0,-1,-n,0,1],r=[0,11,5,0,5,1,0,1,7,0,7,10,0,10,11,1,5,9,5,11,4,11,10,2,10,7,6,7,1,8,3,9,4,3,4,2,3,2,6,3,6,8,3,8,9,4,9,5,2,4,11,6,2,10,8,6,7,9,8,1];super(i,r,t,e),this.type="IcosahedronGeometry",this.parameters={radius:t,detail:e}}static fromJSON(t){return new s(t.radius,t.detail)}},ao=class s extends ss{constructor(t=1,e=0){let n=[1,0,0,-1,0,0,0,1,0,0,-1,0,0,0,1,0,0,-1],i=[0,2,4,0,4,3,0,3,5,0,5,2,1,2,5,1,5,3,1,3,4,1,4,2];super(n,i,t,e),this.type="OctahedronGeometry",this.parameters={radius:t,detail:e}}static fromJSON(t){return new s(t.radius,t.detail)}},Cl=class s extends Kt{constructor(t=.5,e=1,n=32,i=1,r=0,a=Math.PI*2){super(),this.type="RingGeometry",this.parameters={innerRadius:t,outerRadius:e,thetaSegments:n,phiSegments:i,thetaStart:r,thetaLength:a},n=Math.max(3,n),i=Math.max(1,i);let o=[],c=[],l=[],h=[],u=t,f=(e-t)/i,d=new L,g=new nt;for(let x=0;x<=i;x++){for(let m=0;m<=n;m++){let p=r+m/n*a;d.x=u*Math.cos(p),d.y=u*Math.sin(p),c.push(d.x,d.y,d.z),l.push(0,0,1),g.x=(d.x/e+1)/2,g.y=(d.y/e+1)/2,h.push(g.x,g.y)}u+=f}for(let x=0;x<i;x++){let m=x*(n+1);for(let p=0;p<n;p++){let b=p+m,M=b,y=b+n+1,T=b+n+2,w=b+1;o.push(M,y,w),o.push(y,T,w)}}this.setIndex(o),this.setAttribute("position",new Ut(c,3)),this.setAttribute("normal",new Ut(l,3)),this.setAttribute("uv",new Ut(h,2))}copy(t){return super.copy(t),this.parameters=Object.assign({},t.parameters),this}static fromJSON(t){return new s(t.innerRadius,t.outerRadius,t.thetaSegments,t.phiSegments,t.thetaStart,t.thetaLength)}},Pl=class s extends Kt{constructor(t=new Un([new nt(0,.5),new nt(-.5,-.5),new nt(.5,-.5)]),e=12){super(),this.type="ShapeGeometry",this.parameters={shapes:t,curveSegments:e};let n=[],i=[],r=[],a=[],o=0,c=0;if(Array.isArray(t)===!1)l(t);else for(let h=0;h<t.length;h++)l(t[h]),this.addGroup(o,c,h),o+=c,c=0;this.setIndex(n),this.setAttribute("position",new Ut(i,3)),this.setAttribute("normal",new Ut(r,3)),this.setAttribute("uv",new Ut(a,2));function l(h){let u=i.length/3,f=h.extractPoints(e),d=f.shape,g=f.holes;ai.isClockWise(d)===!1&&(d=d.reverse());for(let m=0,p=g.length;m<p;m++){let b=g[m];ai.isClockWise(b)===!0&&(g[m]=b.reverse())}let x=ai.triangulateShape(d,g);for(let m=0,p=g.length;m<p;m++){let b=g[m];d=d.concat(b)}for(let m=0,p=d.length;m<p;m++){let b=d[m];i.push(b.x,b.y,0),r.push(0,0,1),a.push(b.x,b.y)}for(let m=0,p=x.length;m<p;m++){let b=x[m],M=b[0]+u,y=b[1]+u,T=b[2]+u;n.push(M,y,T),c+=3}}}copy(t){return super.copy(t),this.parameters=Object.assign({},t.parameters),this}toJSON(){let t=super.toJSON(),e=this.parameters.shapes;return LM(e,t)}static fromJSON(t,e){let n=[];for(let i=0,r=t.shapes.length;i<r;i++){let a=e[t.shapes[i]];n.push(a)}return new s(n,t.curveSegments)}};function LM(s,t){if(t.shapes=[],Array.isArray(s))for(let e=0,n=s.length;e<n;e++){let i=s[e];t.shapes.push(i.uuid)}else t.shapes.push(s.uuid);return t}var yn=class s extends Kt{constructor(t=1,e=32,n=16,i=0,r=Math.PI*2,a=0,o=Math.PI){super(),this.type="SphereGeometry",this.parameters={radius:t,widthSegments:e,heightSegments:n,phiStart:i,phiLength:r,thetaStart:a,thetaLength:o},e=Math.max(3,Math.floor(e)),n=Math.max(2,Math.floor(n));let c=Math.min(a+o,Math.PI),l=0,h=[],u=new L,f=new L,d=[],g=[],x=[],m=[];for(let p=0;p<=n;p++){let b=[],M=p/n,y=0;p===0&&a===0?y=.5/e:p===n&&c===Math.PI&&(y=-.5/e);for(let T=0;T<=e;T++){let w=T/e;u.x=-t*Math.cos(i+w*r)*Math.sin(a+M*o),u.y=t*Math.cos(a+M*o),u.z=t*Math.sin(i+w*r)*Math.sin(a+M*o),g.push(u.x,u.y,u.z),f.copy(u).normalize(),x.push(f.x,f.y,f.z),m.push(w+y,1-M),b.push(l++)}h.push(b)}for(let p=0;p<n;p++)for(let b=0;b<e;b++){let M=h[p][b+1],y=h[p][b],T=h[p+1][b],w=h[p+1][b+1];(p!==0||a>0)&&d.push(M,y,w),(p!==n-1||c<Math.PI)&&d.push(y,T,w)}this.setIndex(d),this.setAttribute("position",new Ut(g,3)),this.setAttribute("normal",new Ut(x,3)),this.setAttribute("uv",new Ut(m,2))}copy(t){return super.copy(t),this.parameters=Object.assign({},t.parameters),this}static fromJSON(t){return new s(t.radius,t.widthSegments,t.heightSegments,t.phiStart,t.phiLength,t.thetaStart,t.thetaLength)}},Il=class s extends ss{constructor(t=1,e=0){let n=[1,1,1,-1,-1,1,-1,1,-1,1,-1,-1],i=[2,1,0,0,3,2,1,3,0,2,3,1];super(n,i,t,e),this.type="TetrahedronGeometry",this.parameters={radius:t,detail:e}}static fromJSON(t){return new s(t.radius,t.detail)}},Ni=class s extends Kt{constructor(t=1,e=.4,n=12,i=48,r=Math.PI*2){super(),this.type="TorusGeometry",this.parameters={radius:t,tube:e,radialSegments:n,tubularSegments:i,arc:r},n=Math.floor(n),i=Math.floor(i);let a=[],o=[],c=[],l=[],h=new L,u=new L,f=new L;for(let d=0;d<=n;d++)for(let g=0;g<=i;g++){let x=g/i*r,m=d/n*Math.PI*2;u.x=(t+e*Math.cos(m))*Math.cos(x),u.y=(t+e*Math.cos(m))*Math.sin(x),u.z=e*Math.sin(m),o.push(u.x,u.y,u.z),h.x=t*Math.cos(x),h.y=t*Math.sin(x),f.subVectors(u,h).normalize(),c.push(f.x,f.y,f.z),l.push(g/i),l.push(d/n)}for(let d=1;d<=n;d++)for(let g=1;g<=i;g++){let x=(i+1)*d+g-1,m=(i+1)*(d-1)+g-1,p=(i+1)*(d-1)+g,b=(i+1)*d+g;a.push(x,m,b),a.push(m,p,b)}this.setIndex(a),this.setAttribute("position",new Ut(o,3)),this.setAttribute("normal",new Ut(c,3)),this.setAttribute("uv",new Ut(l,2))}copy(t){return super.copy(t),this.parameters=Object.assign({},t.parameters),this}static fromJSON(t){return new s(t.radius,t.tube,t.radialSegments,t.tubularSegments,t.arc)}},Ll=class s extends Kt{constructor(t=1,e=.4,n=64,i=8,r=2,a=3){super(),this.type="TorusKnotGeometry",this.parameters={radius:t,tube:e,tubularSegments:n,radialSegments:i,p:r,q:a},n=Math.floor(n),i=Math.floor(i);let o=[],c=[],l=[],h=[],u=new L,f=new L,d=new L,g=new L,x=new L,m=new L,p=new L;for(let M=0;M<=n;++M){let y=M/n*r*Math.PI*2;b(y,r,a,t,d),b(y+.01,r,a,t,g),m.subVectors(g,d),p.addVectors(g,d),x.crossVectors(m,p),p.crossVectors(x,m),x.normalize(),p.normalize();for(let T=0;T<=i;++T){let w=T/i*Math.PI*2,E=-e*Math.cos(w),S=e*Math.sin(w);u.x=d.x+(E*p.x+S*x.x),u.y=d.y+(E*p.y+S*x.y),u.z=d.z+(E*p.z+S*x.z),c.push(u.x,u.y,u.z),f.subVectors(u,d).normalize(),l.push(f.x,f.y,f.z),h.push(M/n),h.push(T/i)}}for(let M=1;M<=n;M++)for(let y=1;y<=i;y++){let T=(i+1)*(M-1)+(y-1),w=(i+1)*M+(y-1),E=(i+1)*M+y,S=(i+1)*(M-1)+y;o.push(T,w,S),o.push(w,E,S)}this.setIndex(o),this.setAttribute("position",new Ut(c,3)),this.setAttribute("normal",new Ut(l,3)),this.setAttribute("uv",new Ut(h,2));function b(M,y,T,w,E){let S=Math.cos(M),_=Math.sin(M),v=T/y*M,C=Math.cos(v);E.x=w*(2+C)*.5*S,E.y=w*(2+C)*_*.5,E.z=w*Math.sin(v)*.5}}copy(t){return super.copy(t),this.parameters=Object.assign({},t.parameters),this}static fromJSON(t){return new s(t.radius,t.tube,t.tubularSegments,t.radialSegments,t.p,t.q)}},as=class s extends Kt{constructor(t=new no(new L(-1,-1,0),new L(-1,1,0),new L(1,1,0)),e=64,n=1,i=8,r=!1){super(),this.type="TubeGeometry",this.parameters={path:t,tubularSegments:e,radius:n,radialSegments:i,closed:r};let a=t.computeFrenetFrames(e,r);this.tangents=a.tangents,this.normals=a.normals,this.binormals=a.binormals;let o=new L,c=new L,l=new nt,h=new L,u=[],f=[],d=[],g=[];x(),this.setIndex(g),this.setAttribute("position",new Ut(u,3)),this.setAttribute("normal",new Ut(f,3)),this.setAttribute("uv",new Ut(d,2));function x(){for(let M=0;M<e;M++)m(M);m(r===!1?e:0),b(),p()}function m(M){h=t.getPointAt(M/e,h);let y=a.normals[M],T=a.binormals[M];for(let w=0;w<=i;w++){let E=w/i*Math.PI*2,S=Math.sin(E),_=-Math.cos(E);c.x=_*y.x+S*T.x,c.y=_*y.y+S*T.y,c.z=_*y.z+S*T.z,c.normalize(),f.push(c.x,c.y,c.z),o.x=h.x+n*c.x,o.y=h.y+n*c.y,o.z=h.z+n*c.z,u.push(o.x,o.y,o.z)}}function p(){for(let M=1;M<=e;M++)for(let y=1;y<=i;y++){let T=(i+1)*(M-1)+(y-1),w=(i+1)*M+(y-1),E=(i+1)*M+y,S=(i+1)*(M-1)+y;g.push(T,w,S),g.push(w,E,S)}}function b(){for(let M=0;M<=e;M++)for(let y=0;y<=i;y++)l.x=M/e,l.y=y/i,d.push(l.x,l.y)}}copy(t){return super.copy(t),this.parameters=Object.assign({},t.parameters),this}toJSON(){let t=super.toJSON();return t.path=this.parameters.path.toJSON(),t}static fromJSON(t){return new s(new wl[t.path.type]().fromJSON(t.path),t.tubularSegments,t.radius,t.radialSegments,t.closed)}},Nl=class extends Kt{constructor(t=null){if(super(),this.type="WireframeGeometry",this.parameters={geometry:t},t!==null){let e=[],n=new Set,i=new L,r=new L;if(t.index!==null){let a=t.attributes.position,o=t.index,c=t.groups;c.length===0&&(c=[{start:0,count:o.count,materialIndex:0}]);for(let l=0,h=c.length;l<h;++l){let u=c[l],f=u.start,d=u.count;for(let g=f,x=f+d;g<x;g+=3)for(let m=0;m<3;m++){let p=o.getX(g+m),b=o.getX(g+(m+1)%3);i.fromBufferAttribute(a,p),r.fromBufferAttribute(a,b),Yp(i,r,n)===!0&&(e.push(i.x,i.y,i.z),e.push(r.x,r.y,r.z))}}}else{let a=t.attributes.position;for(let o=0,c=a.count/3;o<c;o++)for(let l=0;l<3;l++){let h=3*o+l,u=3*o+(l+1)%3;i.fromBufferAttribute(a,h),r.fromBufferAttribute(a,u),Yp(i,r,n)===!0&&(e.push(i.x,i.y,i.z),e.push(r.x,r.y,r.z))}}this.setAttribute("position",new Ut(e,3))}}copy(t){return super.copy(t),this.parameters=Object.assign({},t.parameters),this}};function Yp(s,t,e){let n=`${s.x},${s.y},${s.z}-${t.x},${t.y},${t.z}`,i=`${t.x},${t.y},${t.z}-${s.x},${s.y},${s.z}`;return e.has(n)===!0||e.has(i)===!0?!1:(e.add(n),e.add(i),!0)}var $p=Object.freeze({__proto__:null,BoxGeometry:Yn,CapsuleGeometry:es,CircleGeometry:ns,ConeGeometry:El,CylinderGeometry:is,DodecahedronGeometry:Tl,EdgesGeometry:Al,ExtrudeGeometry:rs,IcosahedronGeometry:Rl,LatheGeometry:$n,OctahedronGeometry:ao,PlaneGeometry:En,PolyhedronGeometry:ss,RingGeometry:Cl,ShapeGeometry:Pl,SphereGeometry:yn,TetrahedronGeometry:Il,TorusGeometry:Ni,TorusKnotGeometry:Ll,TubeGeometry:as,WireframeGeometry:Nl}),Dl=class extends He{static get type(){return"ShadowMaterial"}constructor(t){super(),this.isShadowMaterial=!0,this.color=new Mt(0),this.transparent=!0,this.fog=!0,this.setValues(t)}copy(t){return super.copy(t),this.color.copy(t.color),this.fog=t.fog,this}},Ul=class extends un{static get type(){return"RawShaderMaterial"}constructor(t){super(t),this.isRawShaderMaterial=!0}},qe=class extends He{static get type(){return"MeshStandardMaterial"}constructor(t){super(),this.isMeshStandardMaterial=!0,this.defines={STANDARD:""},this.color=new Mt(16777215),this.roughness=1,this.metalness=0,this.map=null,this.lightMap=null,this.lightMapIntensity=1,this.aoMap=null,this.aoMapIntensity=1,this.emissive=new Mt(0),this.emissiveIntensity=1,this.emissiveMap=null,this.bumpMap=null,this.bumpScale=1,this.normalMap=null,this.normalMapType=cs,this.normalScale=new nt(1,1),this.displacementMap=null,this.displacementScale=1,this.displacementBias=0,this.roughnessMap=null,this.metalnessMap=null,this.alphaMap=null,this.envMap=null,this.envMapRotation=new Sn,this.envMapIntensity=1,this.wireframe=!1,this.wireframeLinewidth=1,this.wireframeLinecap="round",this.wireframeLinejoin="round",this.flatShading=!1,this.fog=!0,this.setValues(t)}copy(t){return super.copy(t),this.defines={STANDARD:""},this.color.copy(t.color),this.roughness=t.roughness,this.metalness=t.metalness,this.map=t.map,this.lightMap=t.lightMap,this.lightMapIntensity=t.lightMapIntensity,this.aoMap=t.aoMap,this.aoMapIntensity=t.aoMapIntensity,this.emissive.copy(t.emissive),this.emissiveMap=t.emissiveMap,this.emissiveIntensity=t.emissiveIntensity,this.bumpMap=t.bumpMap,this.bumpScale=t.bumpScale,this.normalMap=t.normalMap,this.normalMapType=t.normalMapType,this.normalScale.copy(t.normalScale),this.displacementMap=t.displacementMap,this.displacementScale=t.displacementScale,this.displacementBias=t.displacementBias,this.roughnessMap=t.roughnessMap,this.metalnessMap=t.metalnessMap,this.alphaMap=t.alphaMap,this.envMap=t.envMap,this.envMapRotation.copy(t.envMapRotation),this.envMapIntensity=t.envMapIntensity,this.wireframe=t.wireframe,this.wireframeLinewidth=t.wireframeLinewidth,this.wireframeLinecap=t.wireframeLinecap,this.wireframeLinejoin=t.wireframeLinejoin,this.flatShading=t.flatShading,this.fog=t.fog,this}},os=class extends qe{static get type(){return"MeshPhysicalMaterial"}constructor(t){super(),this.isMeshPhysicalMaterial=!0,this.defines={STANDARD:"",PHYSICAL:""},this.anisotropyRotation=0,this.anisotropyMap=null,this.clearcoatMap=null,this.clearcoatRoughness=0,this.clearcoatRoughnessMap=null,this.clearcoatNormalScale=new nt(1,1),this.clearcoatNormalMap=null,this.ior=1.5,Object.defineProperty(this,"reflectivity",{get:function(){return Te(2.5*(this.ior-1)/(this.ior+1),0,1)},set:function(e){this.ior=(1+.4*e)/(1-.4*e)}}),this.iridescenceMap=null,this.iridescenceIOR=1.3,this.iridescenceThicknessRange=[100,400],this.iridescenceThicknessMap=null,this.sheenColor=new Mt(0),this.sheenColorMap=null,this.sheenRoughness=1,this.sheenRoughnessMap=null,this.transmissionMap=null,this.thickness=0,this.thicknessMap=null,this.attenuationDistance=1/0,this.attenuationColor=new Mt(1,1,1),this.specularIntensity=1,this.specularIntensityMap=null,this.specularColor=new Mt(1,1,1),this.specularColorMap=null,this._anisotropy=0,this._clearcoat=0,this._dispersion=0,this._iridescence=0,this._sheen=0,this._transmission=0,this.setValues(t)}get anisotropy(){return this._anisotropy}set anisotropy(t){this._anisotropy>0!=t>0&&this.version++,this._anisotropy=t}get clearcoat(){return this._clearcoat}set clearcoat(t){this._clearcoat>0!=t>0&&this.version++,this._clearcoat=t}get iridescence(){return this._iridescence}set iridescence(t){this._iridescence>0!=t>0&&this.version++,this._iridescence=t}get dispersion(){return this._dispersion}set dispersion(t){this._dispersion>0!=t>0&&this.version++,this._dispersion=t}get sheen(){return this._sheen}set sheen(t){this._sheen>0!=t>0&&this.version++,this._sheen=t}get transmission(){return this._transmission}set transmission(t){this._transmission>0!=t>0&&this.version++,this._transmission=t}copy(t){return super.copy(t),this.defines={STANDARD:"",PHYSICAL:""},this.anisotropy=t.anisotropy,this.anisotropyRotation=t.anisotropyRotation,this.anisotropyMap=t.anisotropyMap,this.clearcoat=t.clearcoat,this.clearcoatMap=t.clearcoatMap,this.clearcoatRoughness=t.clearcoatRoughness,this.clearcoatRoughnessMap=t.clearcoatRoughnessMap,this.clearcoatNormalMap=t.clearcoatNormalMap,this.clearcoatNormalScale.copy(t.clearcoatNormalScale),this.dispersion=t.dispersion,this.ior=t.ior,this.iridescence=t.iridescence,this.iridescenceMap=t.iridescenceMap,this.iridescenceIOR=t.iridescenceIOR,this.iridescenceThicknessRange=[...t.iridescenceThicknessRange],this.iridescenceThicknessMap=t.iridescenceThicknessMap,this.sheen=t.sheen,this.sheenColor.copy(t.sheenColor),this.sheenColorMap=t.sheenColorMap,this.sheenRoughness=t.sheenRoughness,this.sheenRoughnessMap=t.sheenRoughnessMap,this.transmission=t.transmission,this.transmissionMap=t.transmissionMap,this.thickness=t.thickness,this.thicknessMap=t.thicknessMap,this.attenuationDistance=t.attenuationDistance,this.attenuationColor.copy(t.attenuationColor),this.specularIntensity=t.specularIntensity,this.specularIntensityMap=t.specularIntensityMap,this.specularColor.copy(t.specularColor),this.specularColorMap=t.specularColorMap,this}},Ol=class extends He{static get type(){return"MeshPhongMaterial"}constructor(t){super(),this.isMeshPhongMaterial=!0,this.color=new Mt(16777215),this.specular=new Mt(1118481),this.shininess=30,this.map=null,this.lightMap=null,this.lightMapIntensity=1,this.aoMap=null,this.aoMapIntensity=1,this.emissive=new Mt(0),this.emissiveIntensity=1,this.emissiveMap=null,this.bumpMap=null,this.bumpScale=1,this.normalMap=null,this.normalMapType=cs,this.normalScale=new nt(1,1),this.displacementMap=null,this.displacementScale=1,this.displacementBias=0,this.specularMap=null,this.alphaMap=null,this.envMap=null,this.envMapRotation=new Sn,this.combine=mo,this.reflectivity=1,this.refractionRatio=.98,this.wireframe=!1,this.wireframeLinewidth=1,this.wireframeLinecap="round",this.wireframeLinejoin="round",this.flatShading=!1,this.fog=!0,this.setValues(t)}copy(t){return super.copy(t),this.color.copy(t.color),this.specular.copy(t.specular),this.shininess=t.shininess,this.map=t.map,this.lightMap=t.lightMap,this.lightMapIntensity=t.lightMapIntensity,this.aoMap=t.aoMap,this.aoMapIntensity=t.aoMapIntensity,this.emissive.copy(t.emissive),this.emissiveMap=t.emissiveMap,this.emissiveIntensity=t.emissiveIntensity,this.bumpMap=t.bumpMap,this.bumpScale=t.bumpScale,this.normalMap=t.normalMap,this.normalMapType=t.normalMapType,this.normalScale.copy(t.normalScale),this.displacementMap=t.displacementMap,this.displacementScale=t.displacementScale,this.displacementBias=t.displacementBias,this.specularMap=t.specularMap,this.alphaMap=t.alphaMap,this.envMap=t.envMap,this.envMapRotation.copy(t.envMapRotation),this.combine=t.combine,this.reflectivity=t.reflectivity,this.refractionRatio=t.refractionRatio,this.wireframe=t.wireframe,this.wireframeLinewidth=t.wireframeLinewidth,this.wireframeLinecap=t.wireframeLinecap,this.wireframeLinejoin=t.wireframeLinejoin,this.flatShading=t.flatShading,this.fog=t.fog,this}},Fl=class extends He{static get type(){return"MeshToonMaterial"}constructor(t){super(),this.isMeshToonMaterial=!0,this.defines={TOON:""},this.color=new Mt(16777215),this.map=null,this.gradientMap=null,this.lightMap=null,this.lightMapIntensity=1,this.aoMap=null,this.aoMapIntensity=1,this.emissive=new Mt(0),this.emissiveIntensity=1,this.emissiveMap=null,this.bumpMap=null,this.bumpScale=1,this.normalMap=null,this.normalMapType=cs,this.normalScale=new nt(1,1),this.displacementMap=null,this.displacementScale=1,this.displacementBias=0,this.alphaMap=null,this.wireframe=!1,this.wireframeLinewidth=1,this.wireframeLinecap="round",this.wireframeLinejoin="round",this.fog=!0,this.setValues(t)}copy(t){return super.copy(t),this.color.copy(t.color),this.map=t.map,this.gradientMap=t.gradientMap,this.lightMap=t.lightMap,this.lightMapIntensity=t.lightMapIntensity,this.aoMap=t.aoMap,this.aoMapIntensity=t.aoMapIntensity,this.emissive.copy(t.emissive),this.emissiveMap=t.emissiveMap,this.emissiveIntensity=t.emissiveIntensity,this.bumpMap=t.bumpMap,this.bumpScale=t.bumpScale,this.normalMap=t.normalMap,this.normalMapType=t.normalMapType,this.normalScale.copy(t.normalScale),this.displacementMap=t.displacementMap,this.displacementScale=t.displacementScale,this.displacementBias=t.displacementBias,this.alphaMap=t.alphaMap,this.wireframe=t.wireframe,this.wireframeLinewidth=t.wireframeLinewidth,this.wireframeLinecap=t.wireframeLinecap,this.wireframeLinejoin=t.wireframeLinejoin,this.fog=t.fog,this}},kl=class extends He{static get type(){return"MeshNormalMaterial"}constructor(t){super(),this.isMeshNormalMaterial=!0,this.bumpMap=null,this.bumpScale=1,this.normalMap=null,this.normalMapType=cs,this.normalScale=new nt(1,1),this.displacementMap=null,this.displacementScale=1,this.displacementBias=0,this.wireframe=!1,this.wireframeLinewidth=1,this.flatShading=!1,this.setValues(t)}copy(t){return super.copy(t),this.bumpMap=t.bumpMap,this.bumpScale=t.bumpScale,this.normalMap=t.normalMap,this.normalMapType=t.normalMapType,this.normalScale.copy(t.normalScale),this.displacementMap=t.displacementMap,this.displacementScale=t.displacementScale,this.displacementBias=t.displacementBias,this.wireframe=t.wireframe,this.wireframeLinewidth=t.wireframeLinewidth,this.flatShading=t.flatShading,this}},Bl=class extends He{static get type(){return"MeshLambertMaterial"}constructor(t){super(),this.isMeshLambertMaterial=!0,this.color=new Mt(16777215),this.map=null,this.lightMap=null,this.lightMapIntensity=1,this.aoMap=null,this.aoMapIntensity=1,this.emissive=new Mt(0),this.emissiveIntensity=1,this.emissiveMap=null,this.bumpMap=null,this.bumpScale=1,this.normalMap=null,this.normalMapType=cs,this.normalScale=new nt(1,1),this.displacementMap=null,this.displacementScale=1,this.displacementBias=0,this.specularMap=null,this.alphaMap=null,this.envMap=null,this.envMapRotation=new Sn,this.combine=mo,this.reflectivity=1,this.refractionRatio=.98,this.wireframe=!1,this.wireframeLinewidth=1,this.wireframeLinecap="round",this.wireframeLinejoin="round",this.flatShading=!1,this.fog=!0,this.setValues(t)}copy(t){return super.copy(t),this.color.copy(t.color),this.map=t.map,this.lightMap=t.lightMap,this.lightMapIntensity=t.lightMapIntensity,this.aoMap=t.aoMap,this.aoMapIntensity=t.aoMapIntensity,this.emissive.copy(t.emissive),this.emissiveMap=t.emissiveMap,this.emissiveIntensity=t.emissiveIntensity,this.bumpMap=t.bumpMap,this.bumpScale=t.bumpScale,this.normalMap=t.normalMap,this.normalMapType=t.normalMapType,this.normalScale.copy(t.normalScale),this.displacementMap=t.displacementMap,this.displacementScale=t.displacementScale,this.displacementBias=t.displacementBias,this.specularMap=t.specularMap,this.alphaMap=t.alphaMap,this.envMap=t.envMap,this.envMapRotation.copy(t.envMapRotation),this.combine=t.combine,this.reflectivity=t.reflectivity,this.refractionRatio=t.refractionRatio,this.wireframe=t.wireframe,this.wireframeLinewidth=t.wireframeLinewidth,this.wireframeLinecap=t.wireframeLinecap,this.wireframeLinejoin=t.wireframeLinejoin,this.flatShading=t.flatShading,this.fog=t.fog,this}},zl=class extends He{static get type(){return"MeshMatcapMaterial"}constructor(t){super(),this.isMeshMatcapMaterial=!0,this.defines={MATCAP:""},this.color=new Mt(16777215),this.matcap=null,this.map=null,this.bumpMap=null,this.bumpScale=1,this.normalMap=null,this.normalMapType=cs,this.normalScale=new nt(1,1),this.displacementMap=null,this.displacementScale=1,this.displacementBias=0,this.alphaMap=null,this.flatShading=!1,this.fog=!0,this.setValues(t)}copy(t){return super.copy(t),this.defines={MATCAP:""},this.color.copy(t.color),this.matcap=t.matcap,this.map=t.map,this.bumpMap=t.bumpMap,this.bumpScale=t.bumpScale,this.normalMap=t.normalMap,this.normalMapType=t.normalMapType,this.normalScale.copy(t.normalScale),this.displacementMap=t.displacementMap,this.displacementScale=t.displacementScale,this.displacementBias=t.displacementBias,this.alphaMap=t.alphaMap,this.flatShading=t.flatShading,this.fog=t.fog,this}},Hl=class extends Xe{static get type(){return"LineDashedMaterial"}constructor(t){super(),this.isLineDashedMaterial=!0,this.scale=1,this.dashSize=3,this.gapSize=1,this.setValues(t)}copy(t){return super.copy(t),this.scale=t.scale,this.dashSize=t.dashSize,this.gapSize=t.gapSize,this}};function Ls(s,t,e){return!s||!e&&s.constructor===t?s:typeof t.BYTES_PER_ELEMENT=="number"?new t(s):Array.prototype.slice.call(s)}function yg(s){return ArrayBuffer.isView(s)&&!(s instanceof DataView)}function _g(s){function t(i,r){return s[i]-s[r]}let e=s.length,n=new Array(e);for(let i=0;i!==e;++i)n[i]=i;return n.sort(t),n}function $u(s,t,e){let n=s.length,i=new s.constructor(n);for(let r=0,a=0;a!==n;++r){let o=e[r]*t;for(let c=0;c!==t;++c)i[a++]=s[o+c]}return i}function nf(s,t,e,n){let i=1,r=s[0];for(;r!==void 0&&r[n]===void 0;)r=s[i++];if(r===void 0)return;let a=r[n];if(a!==void 0)if(Array.isArray(a))do a=r[n],a!==void 0&&(t.push(r.time),e.push.apply(e,a)),r=s[i++];while(r!==void 0);else if(a.toArray!==void 0)do a=r[n],a!==void 0&&(t.push(r.time),a.toArray(e,e.length)),r=s[i++];while(r!==void 0);else do a=r[n],a!==void 0&&(t.push(r.time),e.push(a)),r=s[i++];while(r!==void 0)}function NM(s,t,e,n,i=30){let r=s.clone();r.name=t;let a=[];for(let c=0;c<r.tracks.length;++c){let l=r.tracks[c],h=l.getValueSize(),u=[],f=[];for(let d=0;d<l.times.length;++d){let g=l.times[d]*i;if(!(g<e||g>=n)){u.push(l.times[d]);for(let x=0;x<h;++x)f.push(l.values[d*h+x])}}u.length!==0&&(l.times=Ls(u,l.times.constructor),l.values=Ls(f,l.values.constructor),a.push(l))}r.tracks=a;let o=1/0;for(let c=0;c<r.tracks.length;++c)o>r.tracks[c].times[0]&&(o=r.tracks[c].times[0]);for(let c=0;c<r.tracks.length;++c)r.tracks[c].shift(-1*o);return r.resetDuration(),r}function DM(s,t=0,e=s,n=30){n<=0&&(n=30);let i=e.tracks.length,r=t/n;for(let a=0;a<i;++a){let o=e.tracks[a],c=o.ValueTypeName;if(c==="bool"||c==="string")continue;let l=s.tracks.find(function(p){return p.name===o.name&&p.ValueTypeName===c});if(l===void 0)continue;let h=0,u=o.getValueSize();o.createInterpolant.isInterpolantFactoryMethodGLTFCubicSpline&&(h=u/3);let f=0,d=l.getValueSize();l.createInterpolant.isInterpolantFactoryMethodGLTFCubicSpline&&(f=d/3);let g=o.times.length-1,x;if(r<=o.times[0]){let p=h,b=u-h;x=o.values.slice(p,b)}else if(r>=o.times[g]){let p=g*u+h,b=p+u-h;x=o.values.slice(p,b)}else{let p=o.createInterpolant(),b=h,M=u-h;p.evaluate(r),x=p.resultBuffer.slice(b,M)}c==="quaternion"&&new Qe().fromArray(x).normalize().conjugate().toArray(x);let m=l.times.length;for(let p=0;p<m;++p){let b=p*d+f;if(c==="quaternion")Qe.multiplyQuaternionsFlat(l.values,b,x,0,l.values,b);else{let M=d-f*2;for(let y=0;y<M;++y)l.values[b+y]-=x[y]}}}return s.blendMode=Kd,s}var UM={convertArray:Ls,isTypedArray:yg,getKeyframeOrder:_g,sortedArray:$u,flattenJSON:nf,subclip:NM,makeClipAdditive:DM},Zs=class{constructor(t,e,n,i){this.parameterPositions=t,this._cachedIndex=0,this.resultBuffer=i!==void 0?i:new e.constructor(n),this.sampleValues=e,this.valueSize=n,this.settings=null,this.DefaultSettings_={}}evaluate(t){let e=this.parameterPositions,n=this._cachedIndex,i=e[n],r=e[n-1];t:{e:{let a;n:{i:if(!(t<i)){for(let o=n+2;;){if(i===void 0){if(t<r)break i;return n=e.length,this._cachedIndex=n,this.copySampleValue_(n-1)}if(n===o)break;if(r=i,i=e[++n],t<i)break e}a=e.length;break n}if(!(t>=r)){let o=e[1];t<o&&(n=2,r=o);for(let c=n-2;;){if(r===void 0)return this._cachedIndex=0,this.copySampleValue_(0);if(n===c)break;if(i=r,r=e[--n-1],t>=r)break e}a=n,n=0;break n}break t}for(;n<a;){let o=n+a>>>1;t<e[o]?a=o:n=o+1}if(i=e[n],r=e[n-1],r===void 0)return this._cachedIndex=0,this.copySampleValue_(0);if(i===void 0)return n=e.length,this._cachedIndex=n,this.copySampleValue_(n-1)}this._cachedIndex=n,this.intervalChanged_(n,r,i)}return this.interpolate_(n,r,t,i)}getSettings_(){return this.settings||this.DefaultSettings_}copySampleValue_(t){let e=this.resultBuffer,n=this.sampleValues,i=this.valueSize,r=t*i;for(let a=0;a!==i;++a)e[a]=n[r+a];return e}interpolate_(){throw new Error("call to abstract method")}intervalChanged_(){}},Vl=class extends Zs{constructor(t,e,n,i){super(t,e,n,i),this._weightPrev=-0,this._offsetPrev=-0,this._weightNext=-0,this._offsetNext=-0,this.DefaultSettings_={endingStart:Ps,endingEnd:Ps}}intervalChanged_(t,e,n){let i=this.parameterPositions,r=t-2,a=t+1,o=i[r],c=i[a];if(o===void 0)switch(this.getSettings_().endingStart){case Is:r=t,o=2*e-n;break;case za:r=i.length-2,o=e+i[r]-i[r+1];break;default:r=t,o=n}if(c===void 0)switch(this.getSettings_().endingEnd){case Is:a=t,c=2*n-e;break;case za:a=1,c=n+i[1]-i[0];break;default:a=t-1,c=e}let l=(n-e)*.5,h=this.valueSize;this._weightPrev=l/(e-o),this._weightNext=l/(c-n),this._offsetPrev=r*h,this._offsetNext=a*h}interpolate_(t,e,n,i){let r=this.resultBuffer,a=this.sampleValues,o=this.valueSize,c=t*o,l=c-o,h=this._offsetPrev,u=this._offsetNext,f=this._weightPrev,d=this._weightNext,g=(n-e)/(i-e),x=g*g,m=x*g,p=-f*m+2*f*x-f*g,b=(1+f)*m+(-1.5-2*f)*x+(-.5+f)*g+1,M=(-1-d)*m+(1.5+d)*x+.5*g,y=d*m-d*x;for(let T=0;T!==o;++T)r[T]=p*a[h+T]+b*a[l+T]+M*a[c+T]+y*a[u+T];return r}},oo=class extends Zs{constructor(t,e,n,i){super(t,e,n,i)}interpolate_(t,e,n,i){let r=this.resultBuffer,a=this.sampleValues,o=this.valueSize,c=t*o,l=c-o,h=(n-e)/(i-e),u=1-h;for(let f=0;f!==o;++f)r[f]=a[l+f]*u+a[c+f]*h;return r}},Gl=class extends Zs{constructor(t,e,n,i){super(t,e,n,i)}interpolate_(t){return this.copySampleValue_(t-1)}},An=class{constructor(t,e,n,i){if(t===void 0)throw new Error("THREE.KeyframeTrack: track name is undefined");if(e===void 0||e.length===0)throw new Error("THREE.KeyframeTrack: no keyframes in track named "+t);this.name=t,this.times=Ls(e,this.TimeBufferType),this.values=Ls(n,this.ValueBufferType),this.setInterpolation(i||this.DefaultInterpolation)}static toJSON(t){let e=t.constructor,n;if(e.toJSON!==this.toJSON)n=e.toJSON(t);else{n={name:t.name,times:Ls(t.times,Array),values:Ls(t.values,Array)};let i=t.getInterpolation();i!==t.DefaultInterpolation&&(n.interpolation=i)}return n.type=t.ValueTypeName,n}InterpolantFactoryMethodDiscrete(t){return new Gl(this.times,this.values,this.getValueSize(),t)}InterpolantFactoryMethodLinear(t){return new oo(this.times,this.values,this.getValueSize(),t)}InterpolantFactoryMethodSmooth(t){return new Vl(this.times,this.values,this.getValueSize(),t)}setInterpolation(t){let e;switch(t){case Ba:e=this.InterpolantFactoryMethodDiscrete;break;case rl:e=this.InterpolantFactoryMethodLinear;break;case wc:e=this.InterpolantFactoryMethodSmooth;break}if(e===void 0){let n="unsupported interpolation for "+this.ValueTypeName+" keyframe track named "+this.name;if(this.createInterpolant===void 0)if(t!==this.DefaultInterpolation)this.setInterpolation(this.DefaultInterpolation);else throw new Error(n);return console.warn("THREE.KeyframeTrack:",n),this}return this.createInterpolant=e,this}getInterpolation(){switch(this.createInterpolant){case this.InterpolantFactoryMethodDiscrete:return Ba;case this.InterpolantFactoryMethodLinear:return rl;case this.InterpolantFactoryMethodSmooth:return wc}}getValueSize(){return this.values.length/this.times.length}shift(t){if(t!==0){let e=this.times;for(let n=0,i=e.length;n!==i;++n)e[n]+=t}return this}scale(t){if(t!==1){let e=this.times;for(let n=0,i=e.length;n!==i;++n)e[n]*=t}return this}trim(t,e){let n=this.times,i=n.length,r=0,a=i-1;for(;r!==i&&n[r]<t;)++r;for(;a!==-1&&n[a]>e;)--a;if(++a,r!==0||a!==i){r>=a&&(a=Math.max(a,1),r=a-1);let o=this.getValueSize();this.times=n.slice(r,a),this.values=this.values.slice(r*o,a*o)}return this}validate(){let t=!0,e=this.getValueSize();e-Math.floor(e)!==0&&(console.error("THREE.KeyframeTrack: Invalid value size in track.",this),t=!1);let n=this.times,i=this.values,r=n.length;r===0&&(console.error("THREE.KeyframeTrack: Track is empty.",this),t=!1);let a=null;for(let o=0;o!==r;o++){let c=n[o];if(typeof c=="number"&&isNaN(c)){console.error("THREE.KeyframeTrack: Time is not a valid number.",this,o,c),t=!1;break}if(a!==null&&a>c){console.error("THREE.KeyframeTrack: Out of order keys.",this,o,c,a),t=!1;break}a=c}if(i!==void 0&&yg(i))for(let o=0,c=i.length;o!==c;++o){let l=i[o];if(isNaN(l)){console.error("THREE.KeyframeTrack: Value is not a valid number.",this,o,l),t=!1;break}}return t}optimize(){let t=this.times.slice(),e=this.values.slice(),n=this.getValueSize(),i=this.getInterpolation()===wc,r=t.length-1,a=1;for(let o=1;o<r;++o){let c=!1,l=t[o],h=t[o+1];if(l!==h&&(o!==1||l!==t[0]))if(i)c=!0;else{let u=o*n,f=u-n,d=u+n;for(let g=0;g!==n;++g){let x=e[u+g];if(x!==e[f+g]||x!==e[d+g]){c=!0;break}}}if(c){if(o!==a){t[a]=t[o];let u=o*n,f=a*n;for(let d=0;d!==n;++d)e[f+d]=e[u+d]}++a}}if(r>0){t[a]=t[r];for(let o=r*n,c=a*n,l=0;l!==n;++l)e[c+l]=e[o+l];++a}return a!==t.length?(this.times=t.slice(0,a),this.values=e.slice(0,a*n)):(this.times=t,this.values=e),this}clone(){let t=this.times.slice(),e=this.values.slice(),n=this.constructor,i=new n(this.name,t,e);return i.createInterpolant=this.createInterpolant,i}};An.prototype.TimeBufferType=Float32Array;An.prototype.ValueBufferType=Float32Array;An.prototype.DefaultInterpolation=rl;var Di=class extends An{constructor(t,e,n){super(t,e,n)}};Di.prototype.ValueTypeName="bool";Di.prototype.ValueBufferType=Array;Di.prototype.DefaultInterpolation=Ba;Di.prototype.InterpolantFactoryMethodLinear=void 0;Di.prototype.InterpolantFactoryMethodSmooth=void 0;var co=class extends An{};co.prototype.ValueTypeName="color";var Js=class extends An{};Js.prototype.ValueTypeName="number";var Wl=class extends Zs{constructor(t,e,n,i){super(t,e,n,i)}interpolate_(t,e,n,i){let r=this.resultBuffer,a=this.sampleValues,o=this.valueSize,c=(n-e)/(i-e),l=t*o;for(let h=l+o;l!==h;l+=4)Qe.slerpFlat(r,0,a,l-o,a,l,c);return r}},Ks=class extends An{InterpolantFactoryMethodLinear(t){return new Wl(this.times,this.values,this.getValueSize(),t)}};Ks.prototype.ValueTypeName="quaternion";Ks.prototype.InterpolantFactoryMethodSmooth=void 0;var Ui=class extends An{constructor(t,e,n){super(t,e,n)}};Ui.prototype.ValueTypeName="string";Ui.prototype.ValueBufferType=Array;Ui.prototype.DefaultInterpolation=Ba;Ui.prototype.InterpolantFactoryMethodLinear=void 0;Ui.prototype.InterpolantFactoryMethodSmooth=void 0;var js=class extends An{};js.prototype.ValueTypeName="vector";var Qs=class{constructor(t="",e=-1,n=[],i=dh){this.name=t,this.tracks=n,this.duration=e,this.blendMode=i,this.uuid=bn(),this.duration<0&&this.resetDuration()}static parse(t){let e=[],n=t.tracks,i=1/(t.fps||1);for(let a=0,o=n.length;a!==o;++a)e.push(FM(n[a]).scale(i));let r=new this(t.name,t.duration,e,t.blendMode);return r.uuid=t.uuid,r}static toJSON(t){let e=[],n=t.tracks,i={name:t.name,duration:t.duration,tracks:e,uuid:t.uuid,blendMode:t.blendMode};for(let r=0,a=n.length;r!==a;++r)e.push(An.toJSON(n[r]));return i}static CreateFromMorphTargetSequence(t,e,n,i){let r=e.length,a=[];for(let o=0;o<r;o++){let c=[],l=[];c.push((o+r-1)%r,o,(o+1)%r),l.push(0,1,0);let h=_g(c);c=$u(c,1,h),l=$u(l,1,h),!i&&c[0]===0&&(c.push(r),l.push(l[0])),a.push(new Js(".morphTargetInfluences["+e[o].name+"]",c,l).scale(1/n))}return new this(t,-1,a)}static findByName(t,e){let n=t;if(!Array.isArray(t)){let i=t;n=i.geometry&&i.geometry.animations||i.animations}for(let i=0;i<n.length;i++)if(n[i].name===e)return n[i];return null}static CreateClipsFromMorphTargetSequences(t,e,n){let i={},r=/^([\w-]*?)([\d]+)$/;for(let o=0,c=t.length;o<c;o++){let l=t[o],h=l.name.match(r);if(h&&h.length>1){let u=h[1],f=i[u];f||(i[u]=f=[]),f.push(l)}}let a=[];for(let o in i)a.push(this.CreateFromMorphTargetSequence(o,i[o],e,n));return a}static parseAnimation(t,e){if(!t)return console.error("THREE.AnimationClip: No animation in JSONLoader data."),null;let n=function(u,f,d,g,x){if(d.length!==0){let m=[],p=[];nf(d,m,p,g),m.length!==0&&x.push(new u(f,m,p))}},i=[],r=t.name||"default",a=t.fps||30,o=t.blendMode,c=t.length||-1,l=t.hierarchy||[];for(let u=0;u<l.length;u++){let f=l[u].keys;if(!(!f||f.length===0))if(f[0].morphTargets){let d={},g;for(g=0;g<f.length;g++)if(f[g].morphTargets)for(let x=0;x<f[g].morphTargets.length;x++)d[f[g].morphTargets[x]]=-1;for(let x in d){let m=[],p=[];for(let b=0;b!==f[g].morphTargets.length;++b){let M=f[g];m.push(M.time),p.push(M.morphTarget===x?1:0)}i.push(new Js(".morphTargetInfluence["+x+"]",m,p))}c=d.length*a}else{let d=".bones["+e[u].name+"]";n(js,d+".position",f,"pos",i),n(Ks,d+".quaternion",f,"rot",i),n(js,d+".scale",f,"scl",i)}}return i.length===0?null:new this(r,c,i,o)}resetDuration(){let t=this.tracks,e=0;for(let n=0,i=t.length;n!==i;++n){let r=this.tracks[n];e=Math.max(e,r.times[r.times.length-1])}return this.duration=e,this}trim(){for(let t=0;t<this.tracks.length;t++)this.tracks[t].trim(0,this.duration);return this}validate(){let t=!0;for(let e=0;e<this.tracks.length;e++)t=t&&this.tracks[e].validate();return t}optimize(){for(let t=0;t<this.tracks.length;t++)this.tracks[t].optimize();return this}clone(){let t=[];for(let e=0;e<this.tracks.length;e++)t.push(this.tracks[e].clone());return new this.constructor(this.name,this.duration,t,this.blendMode)}toJSON(){return this.constructor.toJSON(this)}};function OM(s){switch(s.toLowerCase()){case"scalar":case"double":case"float":case"number":case"integer":return Js;case"vector":case"vector2":case"vector3":case"vector4":return js;case"color":return co;case"quaternion":return Ks;case"bool":case"boolean":return Di;case"string":return Ui}throw new Error("THREE.KeyframeTrack: Unsupported typeName: "+s)}function FM(s){if(s.type===void 0)throw new Error("THREE.KeyframeTrack: track type undefined, can not parse");let t=OM(s.type);if(s.times===void 0){let e=[],n=[];nf(s.keys,e,n,"value"),s.times=e,s.values=n}return t.parse!==void 0?t.parse(s):new t(s.name,s.times,s.values,s.interpolation)}var Ei={enabled:!1,files:{},add:function(s,t){this.enabled!==!1&&(this.files[s]=t)},get:function(s){if(this.enabled!==!1)return this.files[s]},remove:function(s){delete this.files[s]},clear:function(){this.files={}}},lo=class{constructor(t,e,n){let i=this,r=!1,a=0,o=0,c,l=[];this.onStart=void 0,this.onLoad=t,this.onProgress=e,this.onError=n,this.itemStart=function(h){o++,r===!1&&i.onStart!==void 0&&i.onStart(h,a,o),r=!0},this.itemEnd=function(h){a++,i.onProgress!==void 0&&i.onProgress(h,a,o),a===o&&(r=!1,i.onLoad!==void 0&&i.onLoad())},this.itemError=function(h){i.onError!==void 0&&i.onError(h)},this.resolveURL=function(h){return c?c(h):h},this.setURLModifier=function(h){return c=h,this},this.addHandler=function(h,u){return l.push(h,u),this},this.removeHandler=function(h){let u=l.indexOf(h);return u!==-1&&l.splice(u,2),this},this.getHandler=function(h){for(let u=0,f=l.length;u<f;u+=2){let d=l[u],g=l[u+1];if(d.global&&(d.lastIndex=0),d.test(h))return g}return null}}},vg=new lo,tn=class{constructor(t){this.manager=t!==void 0?t:vg,this.crossOrigin="anonymous",this.withCredentials=!1,this.path="",this.resourcePath="",this.requestHeader={}}load(){}loadAsync(t,e){let n=this;return new Promise(function(i,r){n.load(t,i,e,r)})}parse(){}setCrossOrigin(t){return this.crossOrigin=t,this}setWithCredentials(t){return this.withCredentials=t,this}setPath(t){return this.path=t,this}setResourcePath(t){return this.resourcePath=t,this}setRequestHeader(t){return this.requestHeader=t,this}};tn.DEFAULT_MATERIAL_NAME="__DEFAULT";var Mi={},Zu=class extends Error{constructor(t,e){super(t),this.response=e}},Zn=class extends tn{constructor(t){super(t)}load(t,e,n,i){t===void 0&&(t=""),this.path!==void 0&&(t=this.path+t),t=this.manager.resolveURL(t);let r=Ei.get(t);if(r!==void 0)return this.manager.itemStart(t),setTimeout(()=>{e&&e(r),this.manager.itemEnd(t)},0),r;if(Mi[t]!==void 0){Mi[t].push({onLoad:e,onProgress:n,onError:i});return}Mi[t]=[],Mi[t].push({onLoad:e,onProgress:n,onError:i});let a=new Request(t,{headers:new Headers(this.requestHeader),credentials:this.withCredentials?"include":"same-origin"}),o=this.mimeType,c=this.responseType;fetch(a).then(l=>{if(l.status===200||l.status===0){if(l.status===0&&console.warn("THREE.FileLoader: HTTP Status 0 received."),typeof ReadableStream>"u"||l.body===void 0||l.body.getReader===void 0)return l;let h=Mi[t],u=l.body.getReader(),f=l.headers.get("X-File-Size")||l.headers.get("Content-Length"),d=f?parseInt(f):0,g=d!==0,x=0,m=new ReadableStream({start(p){b();function b(){u.read().then(({done:M,value:y})=>{if(M)p.close();else{x+=y.byteLength;let T=new ProgressEvent("progress",{lengthComputable:g,loaded:x,total:d});for(let w=0,E=h.length;w<E;w++){let S=h[w];S.onProgress&&S.onProgress(T)}p.enqueue(y),b()}},M=>{p.error(M)})}}});return new Response(m)}else throw new Zu(`fetch for "${l.url}" responded with ${l.status}: ${l.statusText}`,l)}).then(l=>{switch(c){case"arraybuffer":return l.arrayBuffer();case"blob":return l.blob();case"document":return l.text().then(h=>new DOMParser().parseFromString(h,o));case"json":return l.json();default:if(o===void 0)return l.text();{let u=/charset="?([^;"\s]*)"?/i.exec(o),f=u&&u[1]?u[1].toLowerCase():void 0,d=new TextDecoder(f);return l.arrayBuffer().then(g=>d.decode(g))}}}).then(l=>{Ei.add(t,l);let h=Mi[t];delete Mi[t];for(let u=0,f=h.length;u<f;u++){let d=h[u];d.onLoad&&d.onLoad(l)}}).catch(l=>{let h=Mi[t];if(h===void 0)throw this.manager.itemError(t),l;delete Mi[t];for(let u=0,f=h.length;u<f;u++){let d=h[u];d.onError&&d.onError(l)}this.manager.itemError(t)}).finally(()=>{this.manager.itemEnd(t)}),this.manager.itemStart(t)}setResponseType(t){return this.responseType=t,this}setMimeType(t){return this.mimeType=t,this}},Ju=class extends tn{constructor(t){super(t)}load(t,e,n,i){let r=this,a=new Zn(this.manager);a.setPath(this.path),a.setRequestHeader(this.requestHeader),a.setWithCredentials(this.withCredentials),a.load(t,function(o){try{e(r.parse(JSON.parse(o)))}catch(c){i?i(c):console.error(c),r.manager.itemError(t)}},n,i)}parse(t){let e=[];for(let n=0;n<t.length;n++){let i=Qs.parse(t[n]);e.push(i)}return e}},Ku=class extends tn{constructor(t){super(t)}load(t,e,n,i){let r=this,a=[],o=new Zr,c=new Zn(this.manager);c.setPath(this.path),c.setResponseType("arraybuffer"),c.setRequestHeader(this.requestHeader),c.setWithCredentials(r.withCredentials);let l=0;function h(u){c.load(t[u],function(f){let d=r.parse(f,!0);a[u]={width:d.width,height:d.height,format:d.format,mipmaps:d.mipmaps},l+=1,l===6&&(d.mipmapCount===1&&(o.minFilter=Ue),o.image=a,o.format=d.format,o.needsUpdate=!0,e&&e(o))},n,i)}if(Array.isArray(t))for(let u=0,f=t.length;u<f;++u)h(u);else c.load(t,function(u){let f=r.parse(u,!0);if(f.isCubemap){let d=f.mipmaps.length/f.mipmapCount;for(let g=0;g<d;g++){a[g]={mipmaps:[]};for(let x=0;x<f.mipmapCount;x++)a[g].mipmaps.push(f.mipmaps[g*f.mipmapCount+x]),a[g].format=f.format,a[g].width=f.width,a[g].height=f.height}o.image=a}else o.image.width=f.width,o.image.height=f.height,o.mipmaps=f.mipmaps;f.mipmapCount===1&&(o.minFilter=Ue),o.format=f.format,o.needsUpdate=!0,e&&e(o)},n,i);return o}},tr=class extends tn{constructor(t){super(t)}load(t,e,n,i){this.path!==void 0&&(t=this.path+t),t=this.manager.resolveURL(t);let r=this,a=Ei.get(t);if(a!==void 0)return r.manager.itemStart(t),setTimeout(function(){e&&e(a),r.manager.itemEnd(t)},0),a;let o=Ga("img");function c(){h(),Ei.add(t,this),e&&e(this),r.manager.itemEnd(t)}function l(u){h(),i&&i(u),r.manager.itemError(t),r.manager.itemEnd(t)}function h(){o.removeEventListener("load",c,!1),o.removeEventListener("error",l,!1)}return o.addEventListener("load",c,!1),o.addEventListener("error",l,!1),t.slice(0,5)!=="data:"&&this.crossOrigin!==void 0&&(o.crossOrigin=this.crossOrigin),r.manager.itemStart(t),o.src=t,o}},ju=class extends tn{constructor(t){super(t)}load(t,e,n,i){let r=new zs;r.colorSpace=Le;let a=new tr(this.manager);a.setCrossOrigin(this.crossOrigin),a.setPath(this.path);let o=0;function c(l){a.load(t[l],function(h){r.images[l]=h,o++,o===6&&(r.needsUpdate=!0,e&&e(r))},void 0,i)}for(let l=0;l<t.length;++l)c(l);return r}},Qu=class extends tn{constructor(t){super(t)}load(t,e,n,i){let r=this,a=new Dn,o=new Zn(this.manager);return o.setResponseType("arraybuffer"),o.setRequestHeader(this.requestHeader),o.setPath(this.path),o.setWithCredentials(r.withCredentials),o.load(t,function(c){let l;try{l=r.parse(c)}catch(h){if(i!==void 0)i(h);else{console.error(h);return}}l.image!==void 0?a.image=l.image:l.data!==void 0&&(a.image.width=l.width,a.image.height=l.height,a.image.data=l.data),a.wrapS=l.wrapS!==void 0?l.wrapS:Nn,a.wrapT=l.wrapT!==void 0?l.wrapT:Nn,a.magFilter=l.magFilter!==void 0?l.magFilter:Ue,a.minFilter=l.minFilter!==void 0?l.minFilter:Ue,a.anisotropy=l.anisotropy!==void 0?l.anisotropy:1,l.colorSpace!==void 0&&(a.colorSpace=l.colorSpace),l.flipY!==void 0&&(a.flipY=l.flipY),l.format!==void 0&&(a.format=l.format),l.type!==void 0&&(a.type=l.type),l.mipmaps!==void 0&&(a.mipmaps=l.mipmaps,a.minFilter=si),l.mipmapCount===1&&(a.minFilter=Ue),l.generateMipmaps!==void 0&&(a.generateMipmaps=l.generateMipmaps),a.needsUpdate=!0,e&&e(a,l)},n,i),a}},ho=class extends tn{constructor(t){super(t)}load(t,e,n,i){let r=new Ne,a=new tr(this.manager);return a.setCrossOrigin(this.crossOrigin),a.setPath(this.path),a.load(t,function(o){r.image=o,r.needsUpdate=!0,e!==void 0&&e(r)},n,i),r}},li=class extends ae{constructor(t,e=1){super(),this.isLight=!0,this.type="Light",this.color=new Mt(t),this.intensity=e}dispose(){}copy(t,e){return super.copy(t,e),this.color.copy(t.color),this.intensity=t.intensity,this}toJSON(t){let e=super.toJSON(t);return e.object.color=this.color.getHex(),e.object.intensity=this.intensity,this.groundColor!==void 0&&(e.object.groundColor=this.groundColor.getHex()),this.distance!==void 0&&(e.object.distance=this.distance),this.angle!==void 0&&(e.object.angle=this.angle),this.decay!==void 0&&(e.object.decay=this.decay),this.penumbra!==void 0&&(e.object.penumbra=this.penumbra),this.shadow!==void 0&&(e.object.shadow=this.shadow.toJSON()),this.target!==void 0&&(e.object.target=this.target.uuid),e}},Kr=class extends li{constructor(t,e,n){super(t,n),this.isHemisphereLight=!0,this.type="HemisphereLight",this.position.copy(ae.DEFAULT_UP),this.updateMatrix(),this.groundColor=new Mt(e)}copy(t,e){return super.copy(t,e),this.groundColor.copy(t.groundColor),this}},fu=new Wt,Zp=new L,Jp=new L,uo=class{constructor(t){this.camera=t,this.intensity=1,this.bias=0,this.normalBias=0,this.radius=1,this.blurSamples=8,this.mapSize=new nt(512,512),this.map=null,this.mapPass=null,this.matrix=new Wt,this.autoUpdate=!0,this.needsUpdate=!1,this._frustum=new Hs,this._frameExtents=new nt(1,1),this._viewportCount=1,this._viewports=[new re(0,0,1,1)]}getViewportCount(){return this._viewportCount}getFrustum(){return this._frustum}updateMatrices(t){let e=this.camera,n=this.matrix;Zp.setFromMatrixPosition(t.matrixWorld),e.position.copy(Zp),Jp.setFromMatrixPosition(t.target.matrixWorld),e.lookAt(Jp),e.updateMatrixWorld(),fu.multiplyMatrices(e.projectionMatrix,e.matrixWorldInverse),this._frustum.setFromProjectionMatrix(fu),n.set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1),n.multiply(fu)}getViewport(t){return this._viewports[t]}getFrameExtents(){return this._frameExtents}dispose(){this.map&&this.map.dispose(),this.mapPass&&this.mapPass.dispose()}copy(t){return this.camera=t.camera.clone(),this.intensity=t.intensity,this.bias=t.bias,this.radius=t.radius,this.mapSize.copy(t.mapSize),this}clone(){return new this.constructor().copy(this)}toJSON(){let t={};return this.intensity!==1&&(t.intensity=this.intensity),this.bias!==0&&(t.bias=this.bias),this.normalBias!==0&&(t.normalBias=this.normalBias),this.radius!==1&&(t.radius=this.radius),(this.mapSize.x!==512||this.mapSize.y!==512)&&(t.mapSize=this.mapSize.toArray()),t.camera=this.camera.toJSON(!1).object,delete t.camera.matrix,t}},td=class extends uo{constructor(){super(new Pe(50,1,.5,500)),this.isSpotLightShadow=!0,this.focus=1}updateMatrices(t){let e=this.camera,n=Br*2*t.angle*this.focus,i=this.mapSize.width/this.mapSize.height,r=t.distance||e.far;(n!==e.fov||i!==e.aspect||r!==e.far)&&(e.fov=n,e.aspect=i,e.far=r,e.updateProjectionMatrix()),super.updateMatrices(t)}copy(t){return super.copy(t),this.focus=t.focus,this}},Xl=class extends li{constructor(t,e,n=0,i=Math.PI/3,r=0,a=2){super(t,e),this.isSpotLight=!0,this.type="SpotLight",this.position.copy(ae.DEFAULT_UP),this.updateMatrix(),this.target=new ae,this.distance=n,this.angle=i,this.penumbra=r,this.decay=a,this.map=null,this.shadow=new td}get power(){return this.intensity*Math.PI}set power(t){this.intensity=t/Math.PI}dispose(){this.shadow.dispose()}copy(t,e){return super.copy(t,e),this.distance=t.distance,this.angle=t.angle,this.penumbra=t.penumbra,this.decay=t.decay,this.target=t.target.clone(),this.shadow=t.shadow.clone(),this}},Kp=new Wt,ba=new L,pu=new L,ed=class extends uo{constructor(){super(new Pe(90,1,.5,500)),this.isPointLightShadow=!0,this._frameExtents=new nt(4,2),this._viewportCount=6,this._viewports=[new re(2,1,1,1),new re(0,1,1,1),new re(3,1,1,1),new re(1,1,1,1),new re(3,0,1,1),new re(1,0,1,1)],this._cubeDirections=[new L(1,0,0),new L(-1,0,0),new L(0,0,1),new L(0,0,-1),new L(0,1,0),new L(0,-1,0)],this._cubeUps=[new L(0,1,0),new L(0,1,0),new L(0,1,0),new L(0,1,0),new L(0,0,1),new L(0,0,-1)]}updateMatrices(t,e=0){let n=this.camera,i=this.matrix,r=t.distance||n.far;r!==n.far&&(n.far=r,n.updateProjectionMatrix()),ba.setFromMatrixPosition(t.matrixWorld),n.position.copy(ba),pu.copy(n.position),pu.add(this._cubeDirections[e]),n.up.copy(this._cubeUps[e]),n.lookAt(pu),n.updateMatrixWorld(),i.makeTranslation(-ba.x,-ba.y,-ba.z),Kp.multiplyMatrices(n.projectionMatrix,n.matrixWorldInverse),this._frustum.setFromProjectionMatrix(Kp)}},jr=class extends li{constructor(t,e,n=0,i=2){super(t,e),this.isPointLight=!0,this.type="PointLight",this.distance=n,this.decay=i,this.shadow=new ed}get power(){return this.intensity*4*Math.PI}set power(t){this.intensity=t/(4*Math.PI)}dispose(){this.shadow.dispose()}copy(t,e){return super.copy(t,e),this.distance=t.distance,this.decay=t.decay,this.shadow=t.shadow.clone(),this}},nd=class extends uo{constructor(){super(new Wr(-5,5,5,-5,.5,500)),this.isDirectionalLightShadow=!0}},er=class extends li{constructor(t,e){super(t,e),this.isDirectionalLight=!0,this.type="DirectionalLight",this.position.copy(ae.DEFAULT_UP),this.updateMatrix(),this.target=new ae,this.shadow=new nd}dispose(){this.shadow.dispose()}copy(t){return super.copy(t),this.target=t.target.clone(),this.shadow=t.shadow.clone(),this}},ql=class extends li{constructor(t,e){super(t,e),this.isAmbientLight=!0,this.type="AmbientLight"}},Yl=class extends li{constructor(t,e,n=10,i=10){super(t,e),this.isRectAreaLight=!0,this.type="RectAreaLight",this.width=n,this.height=i}get power(){return this.intensity*this.width*this.height*Math.PI}set power(t){this.intensity=t/(this.width*this.height*Math.PI)}copy(t){return super.copy(t),this.width=t.width,this.height=t.height,this}toJSON(t){let e=super.toJSON(t);return e.object.width=this.width,e.object.height=this.height,e}},$l=class{constructor(){this.isSphericalHarmonics3=!0,this.coefficients=[];for(let t=0;t<9;t++)this.coefficients.push(new L)}set(t){for(let e=0;e<9;e++)this.coefficients[e].copy(t[e]);return this}zero(){for(let t=0;t<9;t++)this.coefficients[t].set(0,0,0);return this}getAt(t,e){let n=t.x,i=t.y,r=t.z,a=this.coefficients;return e.copy(a[0]).multiplyScalar(.282095),e.addScaledVector(a[1],.488603*i),e.addScaledVector(a[2],.488603*r),e.addScaledVector(a[3],.488603*n),e.addScaledVector(a[4],1.092548*(n*i)),e.addScaledVector(a[5],1.092548*(i*r)),e.addScaledVector(a[6],.315392*(3*r*r-1)),e.addScaledVector(a[7],1.092548*(n*r)),e.addScaledVector(a[8],.546274*(n*n-i*i)),e}getIrradianceAt(t,e){let n=t.x,i=t.y,r=t.z,a=this.coefficients;return e.copy(a[0]).multiplyScalar(.886227),e.addScaledVector(a[1],2*.511664*i),e.addScaledVector(a[2],2*.511664*r),e.addScaledVector(a[3],2*.511664*n),e.addScaledVector(a[4],2*.429043*n*i),e.addScaledVector(a[5],2*.429043*i*r),e.addScaledVector(a[6],.743125*r*r-.247708),e.addScaledVector(a[7],2*.429043*n*r),e.addScaledVector(a[8],.429043*(n*n-i*i)),e}add(t){for(let e=0;e<9;e++)this.coefficients[e].add(t.coefficients[e]);return this}addScaledSH(t,e){for(let n=0;n<9;n++)this.coefficients[n].addScaledVector(t.coefficients[n],e);return this}scale(t){for(let e=0;e<9;e++)this.coefficients[e].multiplyScalar(t);return this}lerp(t,e){for(let n=0;n<9;n++)this.coefficients[n].lerp(t.coefficients[n],e);return this}equals(t){for(let e=0;e<9;e++)if(!this.coefficients[e].equals(t.coefficients[e]))return!1;return!0}copy(t){return this.set(t.coefficients)}clone(){return new this.constructor().copy(this)}fromArray(t,e=0){let n=this.coefficients;for(let i=0;i<9;i++)n[i].fromArray(t,e+i*3);return this}toArray(t=[],e=0){let n=this.coefficients;for(let i=0;i<9;i++)n[i].toArray(t,e+i*3);return t}static getBasisAt(t,e){let n=t.x,i=t.y,r=t.z;e[0]=.282095,e[1]=.488603*i,e[2]=.488603*r,e[3]=.488603*n,e[4]=1.092548*n*i,e[5]=1.092548*i*r,e[6]=.315392*(3*r*r-1),e[7]=1.092548*n*r,e[8]=.546274*(n*n-i*i)}},Zl=class extends li{constructor(t=new $l,e=1){super(void 0,e),this.isLightProbe=!0,this.sh=t}copy(t){return super.copy(t),this.sh.copy(t.sh),this}fromJSON(t){return this.intensity=t.intensity,this.sh.fromArray(t.sh),this}toJSON(t){let e=super.toJSON(t);return e.object.sh=this.sh.toArray(),e}},Jl=class s extends tn{constructor(t){super(t),this.textures={}}load(t,e,n,i){let r=this,a=new Zn(r.manager);a.setPath(r.path),a.setRequestHeader(r.requestHeader),a.setWithCredentials(r.withCredentials),a.load(t,function(o){try{e(r.parse(JSON.parse(o)))}catch(c){i?i(c):console.error(c),r.manager.itemError(t)}},n,i)}parse(t){let e=this.textures;function n(r){return e[r]===void 0&&console.warn("THREE.MaterialLoader: Undefined texture",r),e[r]}let i=this.createMaterialFromType(t.type);if(t.uuid!==void 0&&(i.uuid=t.uuid),t.name!==void 0&&(i.name=t.name),t.color!==void 0&&i.color!==void 0&&i.color.setHex(t.color),t.roughness!==void 0&&(i.roughness=t.roughness),t.metalness!==void 0&&(i.metalness=t.metalness),t.sheen!==void 0&&(i.sheen=t.sheen),t.sheenColor!==void 0&&(i.sheenColor=new Mt().setHex(t.sheenColor)),t.sheenRoughness!==void 0&&(i.sheenRoughness=t.sheenRoughness),t.emissive!==void 0&&i.emissive!==void 0&&i.emissive.setHex(t.emissive),t.specular!==void 0&&i.specular!==void 0&&i.specular.setHex(t.specular),t.specularIntensity!==void 0&&(i.specularIntensity=t.specularIntensity),t.specularColor!==void 0&&i.specularColor!==void 0&&i.specularColor.setHex(t.specularColor),t.shininess!==void 0&&(i.shininess=t.shininess),t.clearcoat!==void 0&&(i.clearcoat=t.clearcoat),t.clearcoatRoughness!==void 0&&(i.clearcoatRoughness=t.clearcoatRoughness),t.dispersion!==void 0&&(i.dispersion=t.dispersion),t.iridescence!==void 0&&(i.iridescence=t.iridescence),t.iridescenceIOR!==void 0&&(i.iridescenceIOR=t.iridescenceIOR),t.iridescenceThicknessRange!==void 0&&(i.iridescenceThicknessRange=t.iridescenceThicknessRange),t.transmission!==void 0&&(i.transmission=t.transmission),t.thickness!==void 0&&(i.thickness=t.thickness),t.attenuationDistance!==void 0&&(i.attenuationDistance=t.attenuationDistance),t.attenuationColor!==void 0&&i.attenuationColor!==void 0&&i.attenuationColor.setHex(t.attenuationColor),t.anisotropy!==void 0&&(i.anisotropy=t.anisotropy),t.anisotropyRotation!==void 0&&(i.anisotropyRotation=t.anisotropyRotation),t.fog!==void 0&&(i.fog=t.fog),t.flatShading!==void 0&&(i.flatShading=t.flatShading),t.blending!==void 0&&(i.blending=t.blending),t.combine!==void 0&&(i.combine=t.combine),t.side!==void 0&&(i.side=t.side),t.shadowSide!==void 0&&(i.shadowSide=t.shadowSide),t.opacity!==void 0&&(i.opacity=t.opacity),t.transparent!==void 0&&(i.transparent=t.transparent),t.alphaTest!==void 0&&(i.alphaTest=t.alphaTest),t.alphaHash!==void 0&&(i.alphaHash=t.alphaHash),t.depthFunc!==void 0&&(i.depthFunc=t.depthFunc),t.depthTest!==void 0&&(i.depthTest=t.depthTest),t.depthWrite!==void 0&&(i.depthWrite=t.depthWrite),t.colorWrite!==void 0&&(i.colorWrite=t.colorWrite),t.blendSrc!==void 0&&(i.blendSrc=t.blendSrc),t.blendDst!==void 0&&(i.blendDst=t.blendDst),t.blendEquation!==void 0&&(i.blendEquation=t.blendEquation),t.blendSrcAlpha!==void 0&&(i.blendSrcAlpha=t.blendSrcAlpha),t.blendDstAlpha!==void 0&&(i.blendDstAlpha=t.blendDstAlpha),t.blendEquationAlpha!==void 0&&(i.blendEquationAlpha=t.blendEquationAlpha),t.blendColor!==void 0&&i.blendColor!==void 0&&i.blendColor.setHex(t.blendColor),t.blendAlpha!==void 0&&(i.blendAlpha=t.blendAlpha),t.stencilWriteMask!==void 0&&(i.stencilWriteMask=t.stencilWriteMask),t.stencilFunc!==void 0&&(i.stencilFunc=t.stencilFunc),t.stencilRef!==void 0&&(i.stencilRef=t.stencilRef),t.stencilFuncMask!==void 0&&(i.stencilFuncMask=t.stencilFuncMask),t.stencilFail!==void 0&&(i.stencilFail=t.stencilFail),t.stencilZFail!==void 0&&(i.stencilZFail=t.stencilZFail),t.stencilZPass!==void 0&&(i.stencilZPass=t.stencilZPass),t.stencilWrite!==void 0&&(i.stencilWrite=t.stencilWrite),t.wireframe!==void 0&&(i.wireframe=t.wireframe),t.wireframeLinewidth!==void 0&&(i.wireframeLinewidth=t.wireframeLinewidth),t.wireframeLinecap!==void 0&&(i.wireframeLinecap=t.wireframeLinecap),t.wireframeLinejoin!==void 0&&(i.wireframeLinejoin=t.wireframeLinejoin),t.rotation!==void 0&&(i.rotation=t.rotation),t.linewidth!==void 0&&(i.linewidth=t.linewidth),t.dashSize!==void 0&&(i.dashSize=t.dashSize),t.gapSize!==void 0&&(i.gapSize=t.gapSize),t.scale!==void 0&&(i.scale=t.scale),t.polygonOffset!==void 0&&(i.polygonOffset=t.polygonOffset),t.polygonOffsetFactor!==void 0&&(i.polygonOffsetFactor=t.polygonOffsetFactor),t.polygonOffsetUnits!==void 0&&(i.polygonOffsetUnits=t.polygonOffsetUnits),t.dithering!==void 0&&(i.dithering=t.dithering),t.alphaToCoverage!==void 0&&(i.alphaToCoverage=t.alphaToCoverage),t.premultipliedAlpha!==void 0&&(i.premultipliedAlpha=t.premultipliedAlpha),t.forceSinglePass!==void 0&&(i.forceSinglePass=t.forceSinglePass),t.visible!==void 0&&(i.visible=t.visible),t.toneMapped!==void 0&&(i.toneMapped=t.toneMapped),t.userData!==void 0&&(i.userData=t.userData),t.vertexColors!==void 0&&(typeof t.vertexColors=="number"?i.vertexColors=t.vertexColors>0:i.vertexColors=t.vertexColors),t.uniforms!==void 0)for(let r in t.uniforms){let a=t.uniforms[r];switch(i.uniforms[r]={},a.type){case"t":i.uniforms[r].value=n(a.value);break;case"c":i.uniforms[r].value=new Mt().setHex(a.value);break;case"v2":i.uniforms[r].value=new nt().fromArray(a.value);break;case"v3":i.uniforms[r].value=new L().fromArray(a.value);break;case"v4":i.uniforms[r].value=new re().fromArray(a.value);break;case"m3":i.uniforms[r].value=new Jt().fromArray(a.value);break;case"m4":i.uniforms[r].value=new Wt().fromArray(a.value);break;default:i.uniforms[r].value=a.value}}if(t.defines!==void 0&&(i.defines=t.defines),t.vertexShader!==void 0&&(i.vertexShader=t.vertexShader),t.fragmentShader!==void 0&&(i.fragmentShader=t.fragmentShader),t.glslVersion!==void 0&&(i.glslVersion=t.glslVersion),t.extensions!==void 0)for(let r in t.extensions)i.extensions[r]=t.extensions[r];if(t.lights!==void 0&&(i.lights=t.lights),t.clipping!==void 0&&(i.clipping=t.clipping),t.size!==void 0&&(i.size=t.size),t.sizeAttenuation!==void 0&&(i.sizeAttenuation=t.sizeAttenuation),t.map!==void 0&&(i.map=n(t.map)),t.matcap!==void 0&&(i.matcap=n(t.matcap)),t.alphaMap!==void 0&&(i.alphaMap=n(t.alphaMap)),t.bumpMap!==void 0&&(i.bumpMap=n(t.bumpMap)),t.bumpScale!==void 0&&(i.bumpScale=t.bumpScale),t.normalMap!==void 0&&(i.normalMap=n(t.normalMap)),t.normalMapType!==void 0&&(i.normalMapType=t.normalMapType),t.normalScale!==void 0){let r=t.normalScale;Array.isArray(r)===!1&&(r=[r,r]),i.normalScale=new nt().fromArray(r)}return t.displacementMap!==void 0&&(i.displacementMap=n(t.displacementMap)),t.displacementScale!==void 0&&(i.displacementScale=t.displacementScale),t.displacementBias!==void 0&&(i.displacementBias=t.displacementBias),t.roughnessMap!==void 0&&(i.roughnessMap=n(t.roughnessMap)),t.metalnessMap!==void 0&&(i.metalnessMap=n(t.metalnessMap)),t.emissiveMap!==void 0&&(i.emissiveMap=n(t.emissiveMap)),t.emissiveIntensity!==void 0&&(i.emissiveIntensity=t.emissiveIntensity),t.specularMap!==void 0&&(i.specularMap=n(t.specularMap)),t.specularIntensityMap!==void 0&&(i.specularIntensityMap=n(t.specularIntensityMap)),t.specularColorMap!==void 0&&(i.specularColorMap=n(t.specularColorMap)),t.envMap!==void 0&&(i.envMap=n(t.envMap)),t.envMapRotation!==void 0&&i.envMapRotation.fromArray(t.envMapRotation),t.envMapIntensity!==void 0&&(i.envMapIntensity=t.envMapIntensity),t.reflectivity!==void 0&&(i.reflectivity=t.reflectivity),t.refractionRatio!==void 0&&(i.refractionRatio=t.refractionRatio),t.lightMap!==void 0&&(i.lightMap=n(t.lightMap)),t.lightMapIntensity!==void 0&&(i.lightMapIntensity=t.lightMapIntensity),t.aoMap!==void 0&&(i.aoMap=n(t.aoMap)),t.aoMapIntensity!==void 0&&(i.aoMapIntensity=t.aoMapIntensity),t.gradientMap!==void 0&&(i.gradientMap=n(t.gradientMap)),t.clearcoatMap!==void 0&&(i.clearcoatMap=n(t.clearcoatMap)),t.clearcoatRoughnessMap!==void 0&&(i.clearcoatRoughnessMap=n(t.clearcoatRoughnessMap)),t.clearcoatNormalMap!==void 0&&(i.clearcoatNormalMap=n(t.clearcoatNormalMap)),t.clearcoatNormalScale!==void 0&&(i.clearcoatNormalScale=new nt().fromArray(t.clearcoatNormalScale)),t.iridescenceMap!==void 0&&(i.iridescenceMap=n(t.iridescenceMap)),t.iridescenceThicknessMap!==void 0&&(i.iridescenceThicknessMap=n(t.iridescenceThicknessMap)),t.transmissionMap!==void 0&&(i.transmissionMap=n(t.transmissionMap)),t.thicknessMap!==void 0&&(i.thicknessMap=n(t.thicknessMap)),t.anisotropyMap!==void 0&&(i.anisotropyMap=n(t.anisotropyMap)),t.sheenColorMap!==void 0&&(i.sheenColorMap=n(t.sheenColorMap)),t.sheenRoughnessMap!==void 0&&(i.sheenRoughnessMap=n(t.sheenRoughnessMap)),i}setTextures(t){return this.textures=t,this}createMaterialFromType(t){return s.createMaterialFromType(t)}static createMaterialFromType(t){let e={ShadowMaterial:Dl,SpriteMaterial:Ka,RawShaderMaterial:Ul,ShaderMaterial:un,PointsMaterial:Ws,MeshPhysicalMaterial:os,MeshStandardMaterial:qe,MeshPhongMaterial:Ol,MeshToonMaterial:Fl,MeshNormalMaterial:kl,MeshLambertMaterial:Bl,MeshDepthMaterial:$a,MeshDistanceMaterial:Za,MeshBasicMaterial:Ae,MeshMatcapMaterial:zl,LineDashedMaterial:Hl,LineBasicMaterial:Xe,Material:He};return new e[t]}},fo=class{static decodeText(t){if(console.warn("THREE.LoaderUtils: decodeText() has been deprecated with r165 and will be removed with r175. Use TextDecoder instead."),typeof TextDecoder<"u")return new TextDecoder().decode(t);let e="";for(let n=0,i=t.length;n<i;n++)e+=String.fromCharCode(t[n]);try{return decodeURIComponent(escape(e))}catch{return e}}static extractUrlBase(t){let e=t.lastIndexOf("/");return e===-1?"./":t.slice(0,e+1)}static resolveURL(t,e){return typeof t!="string"||t===""?"":(/^https?:\/\//i.test(e)&&/^\//.test(t)&&(e=e.replace(/(^https?:\/\/[^\/]+).*/i,"$1")),/^(https?:)?\/\//i.test(t)||/^data:.*,.*$/i.test(t)||/^blob:.*$/i.test(t)?t:e+t)}},Kl=class extends Kt{constructor(){super(),this.isInstancedBufferGeometry=!0,this.type="InstancedBufferGeometry",this.instanceCount=1/0}copy(t){return super.copy(t),this.instanceCount=t.instanceCount,this}toJSON(){let t=super.toJSON();return t.instanceCount=this.instanceCount,t.isInstancedBufferGeometry=!0,t}},jl=class extends tn{constructor(t){super(t)}load(t,e,n,i){let r=this,a=new Zn(r.manager);a.setPath(r.path),a.setRequestHeader(r.requestHeader),a.setWithCredentials(r.withCredentials),a.load(t,function(o){try{e(r.parse(JSON.parse(o)))}catch(c){i?i(c):console.error(c),r.manager.itemError(t)}},n,i)}parse(t){let e={},n={};function i(d,g){if(e[g]!==void 0)return e[g];let m=d.interleavedBuffers[g],p=r(d,m.buffer),b=Nr(m.type,p),M=new qr(b,m.stride);return M.uuid=m.uuid,e[g]=M,M}function r(d,g){if(n[g]!==void 0)return n[g];let m=d.arrayBuffers[g],p=new Uint32Array(m).buffer;return n[g]=p,p}let a=t.isInstancedBufferGeometry?new Kl:new Kt,o=t.data.index;if(o!==void 0){let d=Nr(o.type,o.array);a.setIndex(new ce(d,1))}let c=t.data.attributes;for(let d in c){let g=c[d],x;if(g.isInterleavedBufferAttribute){let m=i(t.data,g.data);x=new Gs(m,g.itemSize,g.offset,g.normalized)}else{let m=Nr(g.type,g.array),p=g.isInstancedBufferAttribute?ts:ce;x=new p(m,g.itemSize,g.normalized)}g.name!==void 0&&(x.name=g.name),g.usage!==void 0&&x.setUsage(g.usage),a.setAttribute(d,x)}let l=t.data.morphAttributes;if(l)for(let d in l){let g=l[d],x=[];for(let m=0,p=g.length;m<p;m++){let b=g[m],M;if(b.isInterleavedBufferAttribute){let y=i(t.data,b.data);M=new Gs(y,b.itemSize,b.offset,b.normalized)}else{let y=Nr(b.type,b.array);M=new ce(y,b.itemSize,b.normalized)}b.name!==void 0&&(M.name=b.name),x.push(M)}a.morphAttributes[d]=x}t.data.morphTargetsRelative&&(a.morphTargetsRelative=!0);let u=t.data.groups||t.data.drawcalls||t.data.offsets;if(u!==void 0)for(let d=0,g=u.length;d!==g;++d){let x=u[d];a.addGroup(x.start,x.count,x.materialIndex)}let f=t.data.boundingSphere;if(f!==void 0){let d=new L;f.center!==void 0&&d.fromArray(f.center),a.boundingSphere=new ze(d,f.radius)}return t.name&&(a.name=t.name),t.userData&&(a.userData=t.userData),a}},id=class extends tn{constructor(t){super(t)}load(t,e,n,i){let r=this,a=this.path===""?fo.extractUrlBase(t):this.path;this.resourcePath=this.resourcePath||a;let o=new Zn(this.manager);o.setPath(this.path),o.setRequestHeader(this.requestHeader),o.setWithCredentials(this.withCredentials),o.load(t,function(c){let l=null;try{l=JSON.parse(c)}catch(u){i!==void 0&&i(u),console.error("THREE:ObjectLoader: Can't parse "+t+".",u.message);return}let h=l.metadata;if(h===void 0||h.type===void 0||h.type.toLowerCase()==="geometry"){i!==void 0&&i(new Error("THREE.ObjectLoader: Can't load "+t)),console.error("THREE.ObjectLoader: Can't load "+t);return}r.parse(l,e)},n,i)}async loadAsync(t,e){let n=this,i=this.path===""?fo.extractUrlBase(t):this.path;this.resourcePath=this.resourcePath||i;let r=new Zn(this.manager);r.setPath(this.path),r.setRequestHeader(this.requestHeader),r.setWithCredentials(this.withCredentials);let a=await r.loadAsync(t,e),o=JSON.parse(a),c=o.metadata;if(c===void 0||c.type===void 0||c.type.toLowerCase()==="geometry")throw new Error("THREE.ObjectLoader: Can't load "+t);return await n.parseAsync(o)}parse(t,e){let n=this.parseAnimations(t.animations),i=this.parseShapes(t.shapes),r=this.parseGeometries(t.geometries,i),a=this.parseImages(t.images,function(){e!==void 0&&e(l)}),o=this.parseTextures(t.textures,a),c=this.parseMaterials(t.materials,o),l=this.parseObject(t.object,r,c,o,n),h=this.parseSkeletons(t.skeletons,l);if(this.bindSkeletons(l,h),this.bindLightTargets(l),e!==void 0){let u=!1;for(let f in a)if(a[f].data instanceof HTMLImageElement){u=!0;break}u===!1&&e(l)}return l}async parseAsync(t){let e=this.parseAnimations(t.animations),n=this.parseShapes(t.shapes),i=this.parseGeometries(t.geometries,n),r=await this.parseImagesAsync(t.images),a=this.parseTextures(t.textures,r),o=this.parseMaterials(t.materials,a),c=this.parseObject(t.object,i,o,a,e),l=this.parseSkeletons(t.skeletons,c);return this.bindSkeletons(c,l),this.bindLightTargets(c),c}parseShapes(t){let e={};if(t!==void 0)for(let n=0,i=t.length;n<i;n++){let r=new Un().fromJSON(t[n]);e[r.uuid]=r}return e}parseSkeletons(t,e){let n={},i={};if(e.traverse(function(r){r.isBone&&(i[r.uuid]=r)}),t!==void 0)for(let r=0,a=t.length;r<a;r++){let o=new ml().fromJSON(t[r],i);n[o.uuid]=o}return n}parseGeometries(t,e){let n={};if(t!==void 0){let i=new jl;for(let r=0,a=t.length;r<a;r++){let o,c=t[r];switch(c.type){case"BufferGeometry":case"InstancedBufferGeometry":o=i.parse(c);break;default:c.type in $p?o=$p[c.type].fromJSON(c,e):console.warn(`THREE.ObjectLoader: Unsupported geometry type "${c.type}"`)}o.uuid=c.uuid,c.name!==void 0&&(o.name=c.name),c.userData!==void 0&&(o.userData=c.userData),n[c.uuid]=o}}return n}parseMaterials(t,e){let n={},i={};if(t!==void 0){let r=new Jl;r.setTextures(e);for(let a=0,o=t.length;a<o;a++){let c=t[a];n[c.uuid]===void 0&&(n[c.uuid]=r.parse(c)),i[c.uuid]=n[c.uuid]}}return i}parseAnimations(t){let e={};if(t!==void 0)for(let n=0;n<t.length;n++){let i=t[n],r=Qs.parse(i);e[r.uuid]=r}return e}parseImages(t,e){let n=this,i={},r;function a(c){return n.manager.itemStart(c),r.load(c,function(){n.manager.itemEnd(c)},void 0,function(){n.manager.itemError(c),n.manager.itemEnd(c)})}function o(c){if(typeof c=="string"){let l=c,h=/^(\/\/)|([a-z]+:(\/\/)?)/i.test(l)?l:n.resourcePath+l;return a(h)}else return c.data?{data:Nr(c.type,c.data),width:c.width,height:c.height}:null}if(t!==void 0&&t.length>0){let c=new lo(e);r=new tr(c),r.setCrossOrigin(this.crossOrigin);for(let l=0,h=t.length;l<h;l++){let u=t[l],f=u.url;if(Array.isArray(f)){let d=[];for(let g=0,x=f.length;g<x;g++){let m=f[g],p=o(m);p!==null&&(p instanceof HTMLImageElement?d.push(p):d.push(new Dn(p.data,p.width,p.height)))}i[u.uuid]=new Si(d)}else{let d=o(u.url);i[u.uuid]=new Si(d)}}}return i}async parseImagesAsync(t){let e=this,n={},i;async function r(a){if(typeof a=="string"){let o=a,c=/^(\/\/)|([a-z]+:(\/\/)?)/i.test(o)?o:e.resourcePath+o;return await i.loadAsync(c)}else return a.data?{data:Nr(a.type,a.data),width:a.width,height:a.height}:null}if(t!==void 0&&t.length>0){i=new tr(this.manager),i.setCrossOrigin(this.crossOrigin);for(let a=0,o=t.length;a<o;a++){let c=t[a],l=c.url;if(Array.isArray(l)){let h=[];for(let u=0,f=l.length;u<f;u++){let d=l[u],g=await r(d);g!==null&&(g instanceof HTMLImageElement?h.push(g):h.push(new Dn(g.data,g.width,g.height)))}n[c.uuid]=new Si(h)}else{let h=await r(c.url);n[c.uuid]=new Si(h)}}}return n}parseTextures(t,e){function n(r,a){return typeof r=="number"?r:(console.warn("THREE.ObjectLoader.parseTexture: Constant should be in numeric form.",r),a[r])}let i={};if(t!==void 0)for(let r=0,a=t.length;r<a;r++){let o=t[r];o.image===void 0&&console.warn('THREE.ObjectLoader: No "image" specified for',o.uuid),e[o.image]===void 0&&console.warn("THREE.ObjectLoader: Undefined image",o.image);let c=e[o.image],l=c.data,h;Array.isArray(l)?(h=new zs,l.length===6&&(h.needsUpdate=!0)):(l&&l.data?h=new Dn:h=new Ne,l&&(h.needsUpdate=!0)),h.source=c,h.uuid=o.uuid,o.name!==void 0&&(h.name=o.name),o.mapping!==void 0&&(h.mapping=n(o.mapping,kM)),o.channel!==void 0&&(h.channel=o.channel),o.offset!==void 0&&h.offset.fromArray(o.offset),o.repeat!==void 0&&h.repeat.fromArray(o.repeat),o.center!==void 0&&h.center.fromArray(o.center),o.rotation!==void 0&&(h.rotation=o.rotation),o.wrap!==void 0&&(h.wrapS=n(o.wrap[0],jp),h.wrapT=n(o.wrap[1],jp)),o.format!==void 0&&(h.format=o.format),o.internalFormat!==void 0&&(h.internalFormat=o.internalFormat),o.type!==void 0&&(h.type=o.type),o.colorSpace!==void 0&&(h.colorSpace=o.colorSpace),o.minFilter!==void 0&&(h.minFilter=n(o.minFilter,Qp)),o.magFilter!==void 0&&(h.magFilter=n(o.magFilter,Qp)),o.anisotropy!==void 0&&(h.anisotropy=o.anisotropy),o.flipY!==void 0&&(h.flipY=o.flipY),o.generateMipmaps!==void 0&&(h.generateMipmaps=o.generateMipmaps),o.premultiplyAlpha!==void 0&&(h.premultiplyAlpha=o.premultiplyAlpha),o.unpackAlignment!==void 0&&(h.unpackAlignment=o.unpackAlignment),o.compareFunction!==void 0&&(h.compareFunction=o.compareFunction),o.userData!==void 0&&(h.userData=o.userData),i[o.uuid]=h}return i}parseObject(t,e,n,i,r){let a;function o(f){return e[f]===void 0&&console.warn("THREE.ObjectLoader: Undefined geometry",f),e[f]}function c(f){if(f!==void 0){if(Array.isArray(f)){let d=[];for(let g=0,x=f.length;g<x;g++){let m=f[g];n[m]===void 0&&console.warn("THREE.ObjectLoader: Undefined material",m),d.push(n[m])}return d}return n[f]===void 0&&console.warn("THREE.ObjectLoader: Undefined material",f),n[f]}}function l(f){return i[f]===void 0&&console.warn("THREE.ObjectLoader: Undefined texture",f),i[f]}let h,u;switch(t.type){case"Scene":a=new Qi,t.background!==void 0&&(Number.isInteger(t.background)?a.background=new Mt(t.background):a.background=l(t.background)),t.environment!==void 0&&(a.environment=l(t.environment)),t.fog!==void 0&&(t.fog.type==="Fog"?a.fog=new Xr(t.fog.color,t.fog.near,t.fog.far):t.fog.type==="FogExp2"&&(a.fog=new ul(t.fog.color,t.fog.density)),t.fog.name!==""&&(a.fog.name=t.fog.name)),t.backgroundBlurriness!==void 0&&(a.backgroundBlurriness=t.backgroundBlurriness),t.backgroundIntensity!==void 0&&(a.backgroundIntensity=t.backgroundIntensity),t.backgroundRotation!==void 0&&a.backgroundRotation.fromArray(t.backgroundRotation),t.environmentIntensity!==void 0&&(a.environmentIntensity=t.environmentIntensity),t.environmentRotation!==void 0&&a.environmentRotation.fromArray(t.environmentRotation);break;case"PerspectiveCamera":a=new Pe(t.fov,t.aspect,t.near,t.far),t.focus!==void 0&&(a.focus=t.focus),t.zoom!==void 0&&(a.zoom=t.zoom),t.filmGauge!==void 0&&(a.filmGauge=t.filmGauge),t.filmOffset!==void 0&&(a.filmOffset=t.filmOffset),t.view!==void 0&&(a.view=Object.assign({},t.view));break;case"OrthographicCamera":a=new Wr(t.left,t.right,t.top,t.bottom,t.near,t.far),t.zoom!==void 0&&(a.zoom=t.zoom),t.view!==void 0&&(a.view=Object.assign({},t.view));break;case"AmbientLight":a=new ql(t.color,t.intensity);break;case"DirectionalLight":a=new er(t.color,t.intensity),a.target=t.target||"";break;case"PointLight":a=new jr(t.color,t.intensity,t.distance,t.decay);break;case"RectAreaLight":a=new Yl(t.color,t.intensity,t.width,t.height);break;case"SpotLight":a=new Xl(t.color,t.intensity,t.distance,t.angle,t.penumbra,t.decay),a.target=t.target||"";break;case"HemisphereLight":a=new Kr(t.color,t.groundColor,t.intensity);break;case"LightProbe":a=new Zl().fromJSON(t);break;case"SkinnedMesh":h=o(t.geometry),u=c(t.material),a=new pl(h,u),t.bindMode!==void 0&&(a.bindMode=t.bindMode),t.bindMatrix!==void 0&&a.bindMatrix.fromArray(t.bindMatrix),t.skeleton!==void 0&&(a.skeleton=t.skeleton);break;case"Mesh":h=o(t.geometry),u=c(t.material),a=new vt(h,u);break;case"InstancedMesh":h=o(t.geometry),u=c(t.material);let f=t.count,d=t.instanceMatrix,g=t.instanceColor;a=new Yr(h,u,f),a.instanceMatrix=new ts(new Float32Array(d.array),16),g!==void 0&&(a.instanceColor=new ts(new Float32Array(g.array),g.itemSize));break;case"BatchedMesh":h=o(t.geometry),u=c(t.material),a=new gl(t.maxInstanceCount,t.maxVertexCount,t.maxIndexCount,u),a.geometry=h,a.perObjectFrustumCulled=t.perObjectFrustumCulled,a.sortObjects=t.sortObjects,a._drawRanges=t.drawRanges,a._reservedRanges=t.reservedRanges,a._visibility=t.visibility,a._active=t.active,a._bounds=t.bounds.map(x=>{let m=new We;m.min.fromArray(x.boxMin),m.max.fromArray(x.boxMax);let p=new ze;return p.radius=x.sphereRadius,p.center.fromArray(x.sphereCenter),{boxInitialized:x.boxInitialized,box:m,sphereInitialized:x.sphereInitialized,sphere:p}}),a._maxInstanceCount=t.maxInstanceCount,a._maxVertexCount=t.maxVertexCount,a._maxIndexCount=t.maxIndexCount,a._geometryInitialized=t.geometryInitialized,a._geometryCount=t.geometryCount,a._matricesTexture=l(t.matricesTexture.uuid),t.colorsTexture!==void 0&&(a._colorsTexture=l(t.colorsTexture.uuid));break;case"LOD":a=new fl;break;case"Line":a=new ci(o(t.geometry),c(t.material));break;case"LineLoop":a=new _l(o(t.geometry),c(t.material));break;case"LineSegments":a=new Fn(o(t.geometry),c(t.material));break;case"PointCloud":case"Points":a=new $r(o(t.geometry),c(t.material));break;case"Sprite":a=new dl(c(t.material));break;case"Group":a=new le;break;case"Bone":a=new ja;break;default:a=new ae}if(a.uuid=t.uuid,t.name!==void 0&&(a.name=t.name),t.matrix!==void 0?(a.matrix.fromArray(t.matrix),t.matrixAutoUpdate!==void 0&&(a.matrixAutoUpdate=t.matrixAutoUpdate),a.matrixAutoUpdate&&a.matrix.decompose(a.position,a.quaternion,a.scale)):(t.position!==void 0&&a.position.fromArray(t.position),t.rotation!==void 0&&a.rotation.fromArray(t.rotation),t.quaternion!==void 0&&a.quaternion.fromArray(t.quaternion),t.scale!==void 0&&a.scale.fromArray(t.scale)),t.up!==void 0&&a.up.fromArray(t.up),t.castShadow!==void 0&&(a.castShadow=t.castShadow),t.receiveShadow!==void 0&&(a.receiveShadow=t.receiveShadow),t.shadow&&(t.shadow.intensity!==void 0&&(a.shadow.intensity=t.shadow.intensity),t.shadow.bias!==void 0&&(a.shadow.bias=t.shadow.bias),t.shadow.normalBias!==void 0&&(a.shadow.normalBias=t.shadow.normalBias),t.shadow.radius!==void 0&&(a.shadow.radius=t.shadow.radius),t.shadow.mapSize!==void 0&&a.shadow.mapSize.fromArray(t.shadow.mapSize),t.shadow.camera!==void 0&&(a.shadow.camera=this.parseObject(t.shadow.camera))),t.visible!==void 0&&(a.visible=t.visible),t.frustumCulled!==void 0&&(a.frustumCulled=t.frustumCulled),t.renderOrder!==void 0&&(a.renderOrder=t.renderOrder),t.userData!==void 0&&(a.userData=t.userData),t.layers!==void 0&&(a.layers.mask=t.layers),t.children!==void 0){let f=t.children;for(let d=0;d<f.length;d++)a.add(this.parseObject(f[d],e,n,i,r))}if(t.animations!==void 0){let f=t.animations;for(let d=0;d<f.length;d++){let g=f[d];a.animations.push(r[g])}}if(t.type==="LOD"){t.autoUpdate!==void 0&&(a.autoUpdate=t.autoUpdate);let f=t.levels;for(let d=0;d<f.length;d++){let g=f[d],x=a.getObjectByProperty("uuid",g.object);x!==void 0&&a.addLevel(x,g.distance,g.hysteresis)}}return a}bindSkeletons(t,e){Object.keys(e).length!==0&&t.traverse(function(n){if(n.isSkinnedMesh===!0&&n.skeleton!==void 0){let i=e[n.skeleton];i===void 0?console.warn("THREE.ObjectLoader: No skeleton found with UUID:",n.skeleton):n.bind(i,n.bindMatrix)}})}bindLightTargets(t){t.traverse(function(e){if(e.isDirectionalLight||e.isSpotLight){let n=e.target,i=t.getObjectByProperty("uuid",n);i!==void 0?e.target=i:e.target=new ae}})}},kM={UVMapping:rh,CubeReflectionMapping:Pi,CubeRefractionMapping:Ji,EquirectangularReflectionMapping:Oa,EquirectangularRefractionMapping:Fa,CubeUVReflectionMapping:Qr},jp={RepeatWrapping:Ki,ClampToEdgeWrapping:Nn,MirroredRepeatWrapping:ka},Qp={NearestFilter:Ge,NearestMipmapNearestFilter:Hd,NearestMipmapLinearFilter:Lr,LinearFilter:Ue,LinearMipmapNearestFilter:Ta,LinearMipmapLinearFilter:si},sd=class extends tn{constructor(t){super(t),this.isImageBitmapLoader=!0,typeof createImageBitmap>"u"&&console.warn("THREE.ImageBitmapLoader: createImageBitmap() not supported."),typeof fetch>"u"&&console.warn("THREE.ImageBitmapLoader: fetch() not supported."),this.options={premultiplyAlpha:"none"}}setOptions(t){return this.options=t,this}load(t,e,n,i){t===void 0&&(t=""),this.path!==void 0&&(t=this.path+t),t=this.manager.resolveURL(t);let r=this,a=Ei.get(t);if(a!==void 0){if(r.manager.itemStart(t),a.then){a.then(l=>{e&&e(l),r.manager.itemEnd(t)}).catch(l=>{i&&i(l)});return}return setTimeout(function(){e&&e(a),r.manager.itemEnd(t)},0),a}let o={};o.credentials=this.crossOrigin==="anonymous"?"same-origin":"include",o.headers=this.requestHeader;let c=fetch(t,o).then(function(l){return l.blob()}).then(function(l){return createImageBitmap(l,Object.assign(r.options,{colorSpaceConversion:"none"}))}).then(function(l){return Ei.add(t,l),e&&e(l),r.manager.itemEnd(t),l}).catch(function(l){i&&i(l),Ei.remove(t),r.manager.itemError(t),r.manager.itemEnd(t)});Ei.add(t,c),r.manager.itemStart(t)}},gc,po=class{static getContext(){return gc===void 0&&(gc=new(window.AudioContext||window.webkitAudioContext)),gc}static setContext(t){gc=t}},rd=class extends tn{constructor(t){super(t)}load(t,e,n,i){let r=this,a=new Zn(this.manager);a.setResponseType("arraybuffer"),a.setPath(this.path),a.setRequestHeader(this.requestHeader),a.setWithCredentials(this.withCredentials),a.load(t,function(c){try{let l=c.slice(0);po.getContext().decodeAudioData(l,function(u){e(u)}).catch(o)}catch(l){o(l)}},n,i);function o(c){i?i(c):console.error(c),r.manager.itemError(t)}}},tm=new Wt,em=new Wt,bs=new Wt,ad=class{constructor(){this.type="StereoCamera",this.aspect=1,this.eyeSep=.064,this.cameraL=new Pe,this.cameraL.layers.enable(1),this.cameraL.matrixAutoUpdate=!1,this.cameraR=new Pe,this.cameraR.layers.enable(2),this.cameraR.matrixAutoUpdate=!1,this._cache={focus:null,fov:null,aspect:null,near:null,far:null,zoom:null,eyeSep:null}}update(t){let e=this._cache;if(e.focus!==t.focus||e.fov!==t.fov||e.aspect!==t.aspect*this.aspect||e.near!==t.near||e.far!==t.far||e.zoom!==t.zoom||e.eyeSep!==this.eyeSep){e.focus=t.focus,e.fov=t.fov,e.aspect=t.aspect*this.aspect,e.near=t.near,e.far=t.far,e.zoom=t.zoom,e.eyeSep=this.eyeSep,bs.copy(t.projectionMatrix);let i=e.eyeSep/2,r=i*e.near/e.focus,a=e.near*Math.tan(Us*e.fov*.5)/e.zoom,o,c;em.elements[12]=-i,tm.elements[12]=i,o=-a*e.aspect+r,c=a*e.aspect+r,bs.elements[0]=2*e.near/(c-o),bs.elements[8]=(c+o)/(c-o),this.cameraL.projectionMatrix.copy(bs),o=-a*e.aspect-r,c=a*e.aspect-r,bs.elements[0]=2*e.near/(c-o),bs.elements[8]=(c+o)/(c-o),this.cameraR.projectionMatrix.copy(bs)}this.cameraL.matrixWorld.copy(t.matrixWorld).multiply(em),this.cameraR.matrixWorld.copy(t.matrixWorld).multiply(tm)}},Ql=class{constructor(t=!0){this.autoStart=t,this.startTime=0,this.oldTime=0,this.elapsedTime=0,this.running=!1}start(){this.startTime=nm(),this.oldTime=this.startTime,this.elapsedTime=0,this.running=!0}stop(){this.getElapsedTime(),this.running=!1,this.autoStart=!1}getElapsedTime(){return this.getDelta(),this.elapsedTime}getDelta(){let t=0;if(this.autoStart&&!this.running)return this.start(),0;if(this.running){let e=nm();t=(e-this.oldTime)/1e3,this.oldTime=e,this.elapsedTime+=t}return t}};function nm(){return performance.now()}var ws=new L,im=new Qe,BM=new L,Ss=new L,od=class extends ae{constructor(){super(),this.type="AudioListener",this.context=po.getContext(),this.gain=this.context.createGain(),this.gain.connect(this.context.destination),this.filter=null,this.timeDelta=0,this._clock=new Ql}getInput(){return this.gain}removeFilter(){return this.filter!==null&&(this.gain.disconnect(this.filter),this.filter.disconnect(this.context.destination),this.gain.connect(this.context.destination),this.filter=null),this}getFilter(){return this.filter}setFilter(t){return this.filter!==null?(this.gain.disconnect(this.filter),this.filter.disconnect(this.context.destination)):this.gain.disconnect(this.context.destination),this.filter=t,this.gain.connect(this.filter),this.filter.connect(this.context.destination),this}getMasterVolume(){return this.gain.gain.value}setMasterVolume(t){return this.gain.gain.setTargetAtTime(t,this.context.currentTime,.01),this}updateMatrixWorld(t){super.updateMatrixWorld(t);let e=this.context.listener,n=this.up;if(this.timeDelta=this._clock.getDelta(),this.matrixWorld.decompose(ws,im,BM),Ss.set(0,0,-1).applyQuaternion(im),e.positionX){let i=this.context.currentTime+this.timeDelta;e.positionX.linearRampToValueAtTime(ws.x,i),e.positionY.linearRampToValueAtTime(ws.y,i),e.positionZ.linearRampToValueAtTime(ws.z,i),e.forwardX.linearRampToValueAtTime(Ss.x,i),e.forwardY.linearRampToValueAtTime(Ss.y,i),e.forwardZ.linearRampToValueAtTime(Ss.z,i),e.upX.linearRampToValueAtTime(n.x,i),e.upY.linearRampToValueAtTime(n.y,i),e.upZ.linearRampToValueAtTime(n.z,i)}else e.setPosition(ws.x,ws.y,ws.z),e.setOrientation(Ss.x,Ss.y,Ss.z,n.x,n.y,n.z)}},th=class extends ae{constructor(t){super(),this.type="Audio",this.listener=t,this.context=t.context,this.gain=this.context.createGain(),this.gain.connect(t.getInput()),this.autoplay=!1,this.buffer=null,this.detune=0,this.loop=!1,this.loopStart=0,this.loopEnd=0,this.offset=0,this.duration=void 0,this.playbackRate=1,this.isPlaying=!1,this.hasPlaybackControl=!0,this.source=null,this.sourceType="empty",this._startedAt=0,this._progress=0,this._connected=!1,this.filters=[]}getOutput(){return this.gain}setNodeSource(t){return this.hasPlaybackControl=!1,this.sourceType="audioNode",this.source=t,this.connect(),this}setMediaElementSource(t){return this.hasPlaybackControl=!1,this.sourceType="mediaNode",this.source=this.context.createMediaElementSource(t),this.connect(),this}setMediaStreamSource(t){return this.hasPlaybackControl=!1,this.sourceType="mediaStreamNode",this.source=this.context.createMediaStreamSource(t),this.connect(),this}setBuffer(t){return this.buffer=t,this.sourceType="buffer",this.autoplay&&this.play(),this}play(t=0){if(this.isPlaying===!0){console.warn("THREE.Audio: Audio is already playing.");return}if(this.hasPlaybackControl===!1){console.warn("THREE.Audio: this Audio has no playback control.");return}this._startedAt=this.context.currentTime+t;let e=this.context.createBufferSource();return e.buffer=this.buffer,e.loop=this.loop,e.loopStart=this.loopStart,e.loopEnd=this.loopEnd,e.onended=this.onEnded.bind(this),e.start(this._startedAt,this._progress+this.offset,this.duration),this.isPlaying=!0,this.source=e,this.setDetune(this.detune),this.setPlaybackRate(this.playbackRate),this.connect()}pause(){if(this.hasPlaybackControl===!1){console.warn("THREE.Audio: this Audio has no playback control.");return}return this.isPlaying===!0&&(this._progress+=Math.max(this.context.currentTime-this._startedAt,0)*this.playbackRate,this.loop===!0&&(this._progress=this._progress%(this.duration||this.buffer.duration)),this.source.stop(),this.source.onended=null,this.isPlaying=!1),this}stop(t=0){if(this.hasPlaybackControl===!1){console.warn("THREE.Audio: this Audio has no playback control.");return}return this._progress=0,this.source!==null&&(this.source.stop(this.context.currentTime+t),this.source.onended=null),this.isPlaying=!1,this}connect(){if(this.filters.length>0){this.source.connect(this.filters[0]);for(let t=1,e=this.filters.length;t<e;t++)this.filters[t-1].connect(this.filters[t]);this.filters[this.filters.length-1].connect(this.getOutput())}else this.source.connect(this.getOutput());return this._connected=!0,this}disconnect(){if(this._connected!==!1){if(this.filters.length>0){this.source.disconnect(this.filters[0]);for(let t=1,e=this.filters.length;t<e;t++)this.filters[t-1].disconnect(this.filters[t]);this.filters[this.filters.length-1].disconnect(this.getOutput())}else this.source.disconnect(this.getOutput());return this._connected=!1,this}}getFilters(){return this.filters}setFilters(t){return t||(t=[]),this._connected===!0?(this.disconnect(),this.filters=t.slice(),this.connect()):this.filters=t.slice(),this}setDetune(t){return this.detune=t,this.isPlaying===!0&&this.source.detune!==void 0&&this.source.detune.setTargetAtTime(this.detune,this.context.currentTime,.01),this}getDetune(){return this.detune}getFilter(){return this.getFilters()[0]}setFilter(t){return this.setFilters(t?[t]:[])}setPlaybackRate(t){if(this.hasPlaybackControl===!1){console.warn("THREE.Audio: this Audio has no playback control.");return}return this.playbackRate=t,this.isPlaying===!0&&this.source.playbackRate.setTargetAtTime(this.playbackRate,this.context.currentTime,.01),this}getPlaybackRate(){return this.playbackRate}onEnded(){this.isPlaying=!1}getLoop(){return this.hasPlaybackControl===!1?(console.warn("THREE.Audio: this Audio has no playback control."),!1):this.loop}setLoop(t){if(this.hasPlaybackControl===!1){console.warn("THREE.Audio: this Audio has no playback control.");return}return this.loop=t,this.isPlaying===!0&&(this.source.loop=this.loop),this}setLoopStart(t){return this.loopStart=t,this}setLoopEnd(t){return this.loopEnd=t,this}getVolume(){return this.gain.gain.value}setVolume(t){return this.gain.gain.setTargetAtTime(t,this.context.currentTime,.01),this}},Es=new L,sm=new Qe,zM=new L,Ts=new L,cd=class extends th{constructor(t){super(t),this.panner=this.context.createPanner(),this.panner.panningModel="HRTF",this.panner.connect(this.gain)}connect(){super.connect(),this.panner.connect(this.gain)}disconnect(){super.disconnect(),this.panner.disconnect(this.gain)}getOutput(){return this.panner}getRefDistance(){return this.panner.refDistance}setRefDistance(t){return this.panner.refDistance=t,this}getRolloffFactor(){return this.panner.rolloffFactor}setRolloffFactor(t){return this.panner.rolloffFactor=t,this}getDistanceModel(){return this.panner.distanceModel}setDistanceModel(t){return this.panner.distanceModel=t,this}getMaxDistance(){return this.panner.maxDistance}setMaxDistance(t){return this.panner.maxDistance=t,this}setDirectionalCone(t,e,n){return this.panner.coneInnerAngle=t,this.panner.coneOuterAngle=e,this.panner.coneOuterGain=n,this}updateMatrixWorld(t){if(super.updateMatrixWorld(t),this.hasPlaybackControl===!0&&this.isPlaying===!1)return;this.matrixWorld.decompose(Es,sm,zM),Ts.set(0,0,1).applyQuaternion(sm);let e=this.panner;if(e.positionX){let n=this.context.currentTime+this.listener.timeDelta;e.positionX.linearRampToValueAtTime(Es.x,n),e.positionY.linearRampToValueAtTime(Es.y,n),e.positionZ.linearRampToValueAtTime(Es.z,n),e.orientationX.linearRampToValueAtTime(Ts.x,n),e.orientationY.linearRampToValueAtTime(Ts.y,n),e.orientationZ.linearRampToValueAtTime(Ts.z,n)}else e.setPosition(Es.x,Es.y,Es.z),e.setOrientation(Ts.x,Ts.y,Ts.z)}},ld=class{constructor(t,e=2048){this.analyser=t.context.createAnalyser(),this.analyser.fftSize=e,this.data=new Uint8Array(this.analyser.frequencyBinCount),t.getOutput().connect(this.analyser)}getFrequencyData(){return this.analyser.getByteFrequencyData(this.data),this.data}getAverageFrequency(){let t=0,e=this.getFrequencyData();for(let n=0;n<e.length;n++)t+=e[n];return t/e.length}},eh=class{constructor(t,e,n){this.binding=t,this.valueSize=n;let i,r,a;switch(e){case"quaternion":i=this._slerp,r=this._slerpAdditive,a=this._setAdditiveIdentityQuaternion,this.buffer=new Float64Array(n*6),this._workIndex=5;break;case"string":case"bool":i=this._select,r=this._select,a=this._setAdditiveIdentityOther,this.buffer=new Array(n*5);break;default:i=this._lerp,r=this._lerpAdditive,a=this._setAdditiveIdentityNumeric,this.buffer=new Float64Array(n*5)}this._mixBufferRegion=i,this._mixBufferRegionAdditive=r,this._setIdentity=a,this._origIndex=3,this._addIndex=4,this.cumulativeWeight=0,this.cumulativeWeightAdditive=0,this.useCount=0,this.referenceCount=0}accumulate(t,e){let n=this.buffer,i=this.valueSize,r=t*i+i,a=this.cumulativeWeight;if(a===0){for(let o=0;o!==i;++o)n[r+o]=n[o];a=e}else{a+=e;let o=e/a;this._mixBufferRegion(n,r,0,o,i)}this.cumulativeWeight=a}accumulateAdditive(t){let e=this.buffer,n=this.valueSize,i=n*this._addIndex;this.cumulativeWeightAdditive===0&&this._setIdentity(),this._mixBufferRegionAdditive(e,i,0,t,n),this.cumulativeWeightAdditive+=t}apply(t){let e=this.valueSize,n=this.buffer,i=t*e+e,r=this.cumulativeWeight,a=this.cumulativeWeightAdditive,o=this.binding;if(this.cumulativeWeight=0,this.cumulativeWeightAdditive=0,r<1){let c=e*this._origIndex;this._mixBufferRegion(n,i,c,1-r,e)}a>0&&this._mixBufferRegionAdditive(n,i,this._addIndex*e,1,e);for(let c=e,l=e+e;c!==l;++c)if(n[c]!==n[c+e]){o.setValue(n,i);break}}saveOriginalState(){let t=this.binding,e=this.buffer,n=this.valueSize,i=n*this._origIndex;t.getValue(e,i);for(let r=n,a=i;r!==a;++r)e[r]=e[i+r%n];this._setIdentity(),this.cumulativeWeight=0,this.cumulativeWeightAdditive=0}restoreOriginalState(){let t=this.valueSize*3;this.binding.setValue(this.buffer,t)}_setAdditiveIdentityNumeric(){let t=this._addIndex*this.valueSize,e=t+this.valueSize;for(let n=t;n<e;n++)this.buffer[n]=0}_setAdditiveIdentityQuaternion(){this._setAdditiveIdentityNumeric(),this.buffer[this._addIndex*this.valueSize+3]=1}_setAdditiveIdentityOther(){let t=this._origIndex*this.valueSize,e=this._addIndex*this.valueSize;for(let n=0;n<this.valueSize;n++)this.buffer[e+n]=this.buffer[t+n]}_select(t,e,n,i,r){if(i>=.5)for(let a=0;a!==r;++a)t[e+a]=t[n+a]}_slerp(t,e,n,i){Qe.slerpFlat(t,e,t,e,t,n,i)}_slerpAdditive(t,e,n,i,r){let a=this._workIndex*r;Qe.multiplyQuaternionsFlat(t,a,t,e,t,n),Qe.slerpFlat(t,e,t,e,t,a,i)}_lerp(t,e,n,i,r){let a=1-i;for(let o=0;o!==r;++o){let c=e+o;t[c]=t[c]*a+t[n+o]*i}}_lerpAdditive(t,e,n,i,r){for(let a=0;a!==r;++a){let o=e+a;t[o]=t[o]+t[n+a]*i}}},sf="\\[\\]\\.:\\/",HM=new RegExp("["+sf+"]","g"),rf="[^"+sf+"]",VM="[^"+sf.replace("\\.","")+"]",GM=/((?:WC+[\/:])*)/.source.replace("WC",rf),WM=/(WCOD+)?/.source.replace("WCOD",VM),XM=/(?:\.(WC+)(?:\[(.+)\])?)?/.source.replace("WC",rf),qM=/\.(WC+)(?:\[(.+)\])?/.source.replace("WC",rf),YM=new RegExp("^"+GM+WM+XM+qM+"$"),$M=["material","materials","bones","map"],hd=class{constructor(t,e,n){let i=n||me.parseTrackName(e);this._targetGroup=t,this._bindings=t.subscribe_(e,i)}getValue(t,e){this.bind();let n=this._targetGroup.nCachedObjects_,i=this._bindings[n];i!==void 0&&i.getValue(t,e)}setValue(t,e){let n=this._bindings;for(let i=this._targetGroup.nCachedObjects_,r=n.length;i!==r;++i)n[i].setValue(t,e)}bind(){let t=this._bindings;for(let e=this._targetGroup.nCachedObjects_,n=t.length;e!==n;++e)t[e].bind()}unbind(){let t=this._bindings;for(let e=this._targetGroup.nCachedObjects_,n=t.length;e!==n;++e)t[e].unbind()}},me=class s{constructor(t,e,n){this.path=e,this.parsedPath=n||s.parseTrackName(e),this.node=s.findNode(t,this.parsedPath.nodeName),this.rootNode=t,this.getValue=this._getValue_unbound,this.setValue=this._setValue_unbound}static create(t,e,n){return t&&t.isAnimationObjectGroup?new s.Composite(t,e,n):new s(t,e,n)}static sanitizeNodeName(t){return t.replace(/\s/g,"_").replace(HM,"")}static parseTrackName(t){let e=YM.exec(t);if(e===null)throw new Error("PropertyBinding: Cannot parse trackName: "+t);let n={nodeName:e[2],objectName:e[3],objectIndex:e[4],propertyName:e[5],propertyIndex:e[6]},i=n.nodeName&&n.nodeName.lastIndexOf(".");if(i!==void 0&&i!==-1){let r=n.nodeName.substring(i+1);$M.indexOf(r)!==-1&&(n.nodeName=n.nodeName.substring(0,i),n.objectName=r)}if(n.propertyName===null||n.propertyName.length===0)throw new Error("PropertyBinding: can not parse propertyName from trackName: "+t);return n}static findNode(t,e){if(e===void 0||e===""||e==="."||e===-1||e===t.name||e===t.uuid)return t;if(t.skeleton){let n=t.skeleton.getBoneByName(e);if(n!==void 0)return n}if(t.children){let n=function(r){for(let a=0;a<r.length;a++){let o=r[a];if(o.name===e||o.uuid===e)return o;let c=n(o.children);if(c)return c}return null},i=n(t.children);if(i)return i}return null}_getValue_unavailable(){}_setValue_unavailable(){}_getValue_direct(t,e){t[e]=this.targetObject[this.propertyName]}_getValue_array(t,e){let n=this.resolvedProperty;for(let i=0,r=n.length;i!==r;++i)t[e++]=n[i]}_getValue_arrayElement(t,e){t[e]=this.resolvedProperty[this.propertyIndex]}_getValue_toArray(t,e){this.resolvedProperty.toArray(t,e)}_setValue_direct(t,e){this.targetObject[this.propertyName]=t[e]}_setValue_direct_setNeedsUpdate(t,e){this.targetObject[this.propertyName]=t[e],this.targetObject.needsUpdate=!0}_setValue_direct_setMatrixWorldNeedsUpdate(t,e){this.targetObject[this.propertyName]=t[e],this.targetObject.matrixWorldNeedsUpdate=!0}_setValue_array(t,e){let n=this.resolvedProperty;for(let i=0,r=n.length;i!==r;++i)n[i]=t[e++]}_setValue_array_setNeedsUpdate(t,e){let n=this.resolvedProperty;for(let i=0,r=n.length;i!==r;++i)n[i]=t[e++];this.targetObject.needsUpdate=!0}_setValue_array_setMatrixWorldNeedsUpdate(t,e){let n=this.resolvedProperty;for(let i=0,r=n.length;i!==r;++i)n[i]=t[e++];this.targetObject.matrixWorldNeedsUpdate=!0}_setValue_arrayElement(t,e){this.resolvedProperty[this.propertyIndex]=t[e]}_setValue_arrayElement_setNeedsUpdate(t,e){this.resolvedProperty[this.propertyIndex]=t[e],this.targetObject.needsUpdate=!0}_setValue_arrayElement_setMatrixWorldNeedsUpdate(t,e){this.resolvedProperty[this.propertyIndex]=t[e],this.targetObject.matrixWorldNeedsUpdate=!0}_setValue_fromArray(t,e){this.resolvedProperty.fromArray(t,e)}_setValue_fromArray_setNeedsUpdate(t,e){this.resolvedProperty.fromArray(t,e),this.targetObject.needsUpdate=!0}_setValue_fromArray_setMatrixWorldNeedsUpdate(t,e){this.resolvedProperty.fromArray(t,e),this.targetObject.matrixWorldNeedsUpdate=!0}_getValue_unbound(t,e){this.bind(),this.getValue(t,e)}_setValue_unbound(t,e){this.bind(),this.setValue(t,e)}bind(){let t=this.node,e=this.parsedPath,n=e.objectName,i=e.propertyName,r=e.propertyIndex;if(t||(t=s.findNode(this.rootNode,e.nodeName),this.node=t),this.getValue=this._getValue_unavailable,this.setValue=this._setValue_unavailable,!t){console.warn("THREE.PropertyBinding: No target node found for track: "+this.path+".");return}if(n){let l=e.objectIndex;switch(n){case"materials":if(!t.material){console.error("THREE.PropertyBinding: Can not bind to material as node does not have a material.",this);return}if(!t.material.materials){console.error("THREE.PropertyBinding: Can not bind to material.materials as node.material does not have a materials array.",this);return}t=t.material.materials;break;case"bones":if(!t.skeleton){console.error("THREE.PropertyBinding: Can not bind to bones as node does not have a skeleton.",this);return}t=t.skeleton.bones;for(let h=0;h<t.length;h++)if(t[h].name===l){l=h;break}break;case"map":if("map"in t){t=t.map;break}if(!t.material){console.error("THREE.PropertyBinding: Can not bind to material as node does not have a material.",this);return}if(!t.material.map){console.error("THREE.PropertyBinding: Can not bind to material.map as node.material does not have a map.",this);return}t=t.material.map;break;default:if(t[n]===void 0){console.error("THREE.PropertyBinding: Can not bind to objectName of node undefined.",this);return}t=t[n]}if(l!==void 0){if(t[l]===void 0){console.error("THREE.PropertyBinding: Trying to bind to objectIndex of objectName, but is undefined.",this,t);return}t=t[l]}}let a=t[i];if(a===void 0){let l=e.nodeName;console.error("THREE.PropertyBinding: Trying to update property for track: "+l+"."+i+" but it wasn't found.",t);return}let o=this.Versioning.None;this.targetObject=t,t.needsUpdate!==void 0?o=this.Versioning.NeedsUpdate:t.matrixWorldNeedsUpdate!==void 0&&(o=this.Versioning.MatrixWorldNeedsUpdate);let c=this.BindingType.Direct;if(r!==void 0){if(i==="morphTargetInfluences"){if(!t.geometry){console.error("THREE.PropertyBinding: Can not bind to morphTargetInfluences because node does not have a geometry.",this);return}if(!t.geometry.morphAttributes){console.error("THREE.PropertyBinding: Can not bind to morphTargetInfluences because node does not have a geometry.morphAttributes.",this);return}t.morphTargetDictionary[r]!==void 0&&(r=t.morphTargetDictionary[r])}c=this.BindingType.ArrayElement,this.resolvedProperty=a,this.propertyIndex=r}else a.fromArray!==void 0&&a.toArray!==void 0?(c=this.BindingType.HasFromToArray,this.resolvedProperty=a):Array.isArray(a)?(c=this.BindingType.EntireArray,this.resolvedProperty=a):this.propertyName=i;this.getValue=this.GetterByBindingType[c],this.setValue=this.SetterByBindingTypeAndVersioning[c][o]}unbind(){this.node=null,this.getValue=this._getValue_unbound,this.setValue=this._setValue_unbound}};me.Composite=hd;me.prototype.BindingType={Direct:0,EntireArray:1,ArrayElement:2,HasFromToArray:3};me.prototype.Versioning={None:0,NeedsUpdate:1,MatrixWorldNeedsUpdate:2};me.prototype.GetterByBindingType=[me.prototype._getValue_direct,me.prototype._getValue_array,me.prototype._getValue_arrayElement,me.prototype._getValue_toArray];me.prototype.SetterByBindingTypeAndVersioning=[[me.prototype._setValue_direct,me.prototype._setValue_direct_setNeedsUpdate,me.prototype._setValue_direct_setMatrixWorldNeedsUpdate],[me.prototype._setValue_array,me.prototype._setValue_array_setNeedsUpdate,me.prototype._setValue_array_setMatrixWorldNeedsUpdate],[me.prototype._setValue_arrayElement,me.prototype._setValue_arrayElement_setNeedsUpdate,me.prototype._setValue_arrayElement_setMatrixWorldNeedsUpdate],[me.prototype._setValue_fromArray,me.prototype._setValue_fromArray_setNeedsUpdate,me.prototype._setValue_fromArray_setMatrixWorldNeedsUpdate]];var ud=class{constructor(){this.isAnimationObjectGroup=!0,this.uuid=bn(),this._objects=Array.prototype.slice.call(arguments),this.nCachedObjects_=0;let t={};this._indicesByUUID=t;for(let n=0,i=arguments.length;n!==i;++n)t[arguments[n].uuid]=n;this._paths=[],this._parsedPaths=[],this._bindings=[],this._bindingsIndicesByPath={};let e=this;this.stats={objects:{get total(){return e._objects.length},get inUse(){return this.total-e.nCachedObjects_}},get bindingsPerObject(){return e._bindings.length}}}add(){let t=this._objects,e=this._indicesByUUID,n=this._paths,i=this._parsedPaths,r=this._bindings,a=r.length,o,c=t.length,l=this.nCachedObjects_;for(let h=0,u=arguments.length;h!==u;++h){let f=arguments[h],d=f.uuid,g=e[d];if(g===void 0){g=c++,e[d]=g,t.push(f);for(let x=0,m=a;x!==m;++x)r[x].push(new me(f,n[x],i[x]))}else if(g<l){o=t[g];let x=--l,m=t[x];e[m.uuid]=g,t[g]=m,e[d]=x,t[x]=f;for(let p=0,b=a;p!==b;++p){let M=r[p],y=M[x],T=M[g];M[g]=y,T===void 0&&(T=new me(f,n[p],i[p])),M[x]=T}}else t[g]!==o&&console.error("THREE.AnimationObjectGroup: Different objects with the same UUID detected. Clean the caches or recreate your infrastructure when reloading scenes.")}this.nCachedObjects_=l}remove(){let t=this._objects,e=this._indicesByUUID,n=this._bindings,i=n.length,r=this.nCachedObjects_;for(let a=0,o=arguments.length;a!==o;++a){let c=arguments[a],l=c.uuid,h=e[l];if(h!==void 0&&h>=r){let u=r++,f=t[u];e[f.uuid]=h,t[h]=f,e[l]=u,t[u]=c;for(let d=0,g=i;d!==g;++d){let x=n[d],m=x[u],p=x[h];x[h]=m,x[u]=p}}}this.nCachedObjects_=r}uncache(){let t=this._objects,e=this._indicesByUUID,n=this._bindings,i=n.length,r=this.nCachedObjects_,a=t.length;for(let o=0,c=arguments.length;o!==c;++o){let l=arguments[o],h=l.uuid,u=e[h];if(u!==void 0)if(delete e[h],u<r){let f=--r,d=t[f],g=--a,x=t[g];e[d.uuid]=u,t[u]=d,e[x.uuid]=f,t[f]=x,t.pop();for(let m=0,p=i;m!==p;++m){let b=n[m],M=b[f],y=b[g];b[u]=M,b[f]=y,b.pop()}}else{let f=--a,d=t[f];f>0&&(e[d.uuid]=u),t[u]=d,t.pop();for(let g=0,x=i;g!==x;++g){let m=n[g];m[u]=m[f],m.pop()}}}this.nCachedObjects_=r}subscribe_(t,e){let n=this._bindingsIndicesByPath,i=n[t],r=this._bindings;if(i!==void 0)return r[i];let a=this._paths,o=this._parsedPaths,c=this._objects,l=c.length,h=this.nCachedObjects_,u=new Array(l);i=r.length,n[t]=i,a.push(t),o.push(e),r.push(u);for(let f=h,d=c.length;f!==d;++f){let g=c[f];u[f]=new me(g,t,e)}return u}unsubscribe_(t){let e=this._bindingsIndicesByPath,n=e[t];if(n!==void 0){let i=this._paths,r=this._parsedPaths,a=this._bindings,o=a.length-1,c=a[o],l=t[o];e[l]=n,a[n]=c,a.pop(),r[n]=r[o],r.pop(),i[n]=i[o],i.pop()}}},nh=class{constructor(t,e,n=null,i=e.blendMode){this._mixer=t,this._clip=e,this._localRoot=n,this.blendMode=i;let r=e.tracks,a=r.length,o=new Array(a),c={endingStart:Ps,endingEnd:Ps};for(let l=0;l!==a;++l){let h=r[l].createInterpolant(null);o[l]=h,h.settings=c}this._interpolantSettings=c,this._interpolants=o,this._propertyBindings=new Array(a),this._cacheIndex=null,this._byClipCacheIndex=null,this._timeScaleInterpolant=null,this._weightInterpolant=null,this.loop=Xm,this._loopCount=-1,this._startTime=null,this.time=0,this.timeScale=1,this._effectiveTimeScale=1,this.weight=1,this._effectiveWeight=1,this.repetitions=1/0,this.paused=!1,this.enabled=!0,this.clampWhenFinished=!1,this.zeroSlopeAtStart=!0,this.zeroSlopeAtEnd=!0}play(){return this._mixer._activateAction(this),this}stop(){return this._mixer._deactivateAction(this),this.reset()}reset(){return this.paused=!1,this.enabled=!0,this.time=0,this._loopCount=-1,this._startTime=null,this.stopFading().stopWarping()}isRunning(){return this.enabled&&!this.paused&&this.timeScale!==0&&this._startTime===null&&this._mixer._isActiveAction(this)}isScheduled(){return this._mixer._isActiveAction(this)}startAt(t){return this._startTime=t,this}setLoop(t,e){return this.loop=t,this.repetitions=e,this}setEffectiveWeight(t){return this.weight=t,this._effectiveWeight=this.enabled?t:0,this.stopFading()}getEffectiveWeight(){return this._effectiveWeight}fadeIn(t){return this._scheduleFading(t,0,1)}fadeOut(t){return this._scheduleFading(t,1,0)}crossFadeFrom(t,e,n){if(t.fadeOut(e),this.fadeIn(e),n){let i=this._clip.duration,r=t._clip.duration,a=r/i,o=i/r;t.warp(1,a,e),this.warp(o,1,e)}return this}crossFadeTo(t,e,n){return t.crossFadeFrom(this,e,n)}stopFading(){let t=this._weightInterpolant;return t!==null&&(this._weightInterpolant=null,this._mixer._takeBackControlInterpolant(t)),this}setEffectiveTimeScale(t){return this.timeScale=t,this._effectiveTimeScale=this.paused?0:t,this.stopWarping()}getEffectiveTimeScale(){return this._effectiveTimeScale}setDuration(t){return this.timeScale=this._clip.duration/t,this.stopWarping()}syncWith(t){return this.time=t.time,this.timeScale=t.timeScale,this.stopWarping()}halt(t){return this.warp(this._effectiveTimeScale,0,t)}warp(t,e,n){let i=this._mixer,r=i.time,a=this.timeScale,o=this._timeScaleInterpolant;o===null&&(o=i._lendControlInterpolant(),this._timeScaleInterpolant=o);let c=o.parameterPositions,l=o.sampleValues;return c[0]=r,c[1]=r+n,l[0]=t/a,l[1]=e/a,this}stopWarping(){let t=this._timeScaleInterpolant;return t!==null&&(this._timeScaleInterpolant=null,this._mixer._takeBackControlInterpolant(t)),this}getMixer(){return this._mixer}getClip(){return this._clip}getRoot(){return this._localRoot||this._mixer._root}_update(t,e,n,i){if(!this.enabled){this._updateWeight(t);return}let r=this._startTime;if(r!==null){let c=(t-r)*n;c<0||n===0?e=0:(this._startTime=null,e=n*c)}e*=this._updateTimeScale(t);let a=this._updateTime(e),o=this._updateWeight(t);if(o>0){let c=this._interpolants,l=this._propertyBindings;switch(this.blendMode){case Kd:for(let h=0,u=c.length;h!==u;++h)c[h].evaluate(a),l[h].accumulateAdditive(o);break;case dh:default:for(let h=0,u=c.length;h!==u;++h)c[h].evaluate(a),l[h].accumulate(i,o)}}}_updateWeight(t){let e=0;if(this.enabled){e=this.weight;let n=this._weightInterpolant;if(n!==null){let i=n.evaluate(t)[0];e*=i,t>n.parameterPositions[1]&&(this.stopFading(),i===0&&(this.enabled=!1))}}return this._effectiveWeight=e,e}_updateTimeScale(t){let e=0;if(!this.paused){e=this.timeScale;let n=this._timeScaleInterpolant;if(n!==null){let i=n.evaluate(t)[0];e*=i,t>n.parameterPositions[1]&&(this.stopWarping(),e===0?this.paused=!0:this.timeScale=e)}}return this._effectiveTimeScale=e,e}_updateTime(t){let e=this._clip.duration,n=this.loop,i=this.time+t,r=this._loopCount,a=n===qm;if(t===0)return r===-1?i:a&&(r&1)===1?e-i:i;if(n===Wm){r===-1&&(this._loopCount=0,this._setEndings(!0,!0,!1));t:{if(i>=e)i=e;else if(i<0)i=0;else{this.time=i;break t}this.clampWhenFinished?this.paused=!0:this.enabled=!1,this.time=i,this._mixer.dispatchEvent({type:"finished",action:this,direction:t<0?-1:1})}}else{if(r===-1&&(t>=0?(r=0,this._setEndings(!0,this.repetitions===0,a)):this._setEndings(this.repetitions===0,!0,a)),i>=e||i<0){let o=Math.floor(i/e);i-=e*o,r+=Math.abs(o);let c=this.repetitions-r;if(c<=0)this.clampWhenFinished?this.paused=!0:this.enabled=!1,i=t>0?e:0,this.time=i,this._mixer.dispatchEvent({type:"finished",action:this,direction:t>0?1:-1});else{if(c===1){let l=t<0;this._setEndings(l,!l,a)}else this._setEndings(!1,!1,a);this._loopCount=r,this.time=i,this._mixer.dispatchEvent({type:"loop",action:this,loopDelta:o})}}else this.time=i;if(a&&(r&1)===1)return e-i}return i}_setEndings(t,e,n){let i=this._interpolantSettings;n?(i.endingStart=Is,i.endingEnd=Is):(t?i.endingStart=this.zeroSlopeAtStart?Is:Ps:i.endingStart=za,e?i.endingEnd=this.zeroSlopeAtEnd?Is:Ps:i.endingEnd=za)}_scheduleFading(t,e,n){let i=this._mixer,r=i.time,a=this._weightInterpolant;a===null&&(a=i._lendControlInterpolant(),this._weightInterpolant=a);let o=a.parameterPositions,c=a.sampleValues;return o[0]=r,c[0]=e,o[1]=r+t,c[1]=n,this}},ZM=new Float32Array(1),dd=class extends On{constructor(t){super(),this._root=t,this._initMemoryManager(),this._accuIndex=0,this.time=0,this.timeScale=1}_bindAction(t,e){let n=t._localRoot||this._root,i=t._clip.tracks,r=i.length,a=t._propertyBindings,o=t._interpolants,c=n.uuid,l=this._bindingsByRootAndName,h=l[c];h===void 0&&(h={},l[c]=h);for(let u=0;u!==r;++u){let f=i[u],d=f.name,g=h[d];if(g!==void 0)++g.referenceCount,a[u]=g;else{if(g=a[u],g!==void 0){g._cacheIndex===null&&(++g.referenceCount,this._addInactiveBinding(g,c,d));continue}let x=e&&e._propertyBindings[u].binding.parsedPath;g=new eh(me.create(n,d,x),f.ValueTypeName,f.getValueSize()),++g.referenceCount,this._addInactiveBinding(g,c,d),a[u]=g}o[u].resultBuffer=g.buffer}}_activateAction(t){if(!this._isActiveAction(t)){if(t._cacheIndex===null){let n=(t._localRoot||this._root).uuid,i=t._clip.uuid,r=this._actionsByClip[i];this._bindAction(t,r&&r.knownActions[0]),this._addInactiveAction(t,i,n)}let e=t._propertyBindings;for(let n=0,i=e.length;n!==i;++n){let r=e[n];r.useCount++===0&&(this._lendBinding(r),r.saveOriginalState())}this._lendAction(t)}}_deactivateAction(t){if(this._isActiveAction(t)){let e=t._propertyBindings;for(let n=0,i=e.length;n!==i;++n){let r=e[n];--r.useCount===0&&(r.restoreOriginalState(),this._takeBackBinding(r))}this._takeBackAction(t)}}_initMemoryManager(){this._actions=[],this._nActiveActions=0,this._actionsByClip={},this._bindings=[],this._nActiveBindings=0,this._bindingsByRootAndName={},this._controlInterpolants=[],this._nActiveControlInterpolants=0;let t=this;this.stats={actions:{get total(){return t._actions.length},get inUse(){return t._nActiveActions}},bindings:{get total(){return t._bindings.length},get inUse(){return t._nActiveBindings}},controlInterpolants:{get total(){return t._controlInterpolants.length},get inUse(){return t._nActiveControlInterpolants}}}}_isActiveAction(t){let e=t._cacheIndex;return e!==null&&e<this._nActiveActions}_addInactiveAction(t,e,n){let i=this._actions,r=this._actionsByClip,a=r[e];if(a===void 0)a={knownActions:[t],actionByRoot:{}},t._byClipCacheIndex=0,r[e]=a;else{let o=a.knownActions;t._byClipCacheIndex=o.length,o.push(t)}t._cacheIndex=i.length,i.push(t),a.actionByRoot[n]=t}_removeInactiveAction(t){let e=this._actions,n=e[e.length-1],i=t._cacheIndex;n._cacheIndex=i,e[i]=n,e.pop(),t._cacheIndex=null;let r=t._clip.uuid,a=this._actionsByClip,o=a[r],c=o.knownActions,l=c[c.length-1],h=t._byClipCacheIndex;l._byClipCacheIndex=h,c[h]=l,c.pop(),t._byClipCacheIndex=null;let u=o.actionByRoot,f=(t._localRoot||this._root).uuid;delete u[f],c.length===0&&delete a[r],this._removeInactiveBindingsForAction(t)}_removeInactiveBindingsForAction(t){let e=t._propertyBindings;for(let n=0,i=e.length;n!==i;++n){let r=e[n];--r.referenceCount===0&&this._removeInactiveBinding(r)}}_lendAction(t){let e=this._actions,n=t._cacheIndex,i=this._nActiveActions++,r=e[i];t._cacheIndex=i,e[i]=t,r._cacheIndex=n,e[n]=r}_takeBackAction(t){let e=this._actions,n=t._cacheIndex,i=--this._nActiveActions,r=e[i];t._cacheIndex=i,e[i]=t,r._cacheIndex=n,e[n]=r}_addInactiveBinding(t,e,n){let i=this._bindingsByRootAndName,r=this._bindings,a=i[e];a===void 0&&(a={},i[e]=a),a[n]=t,t._cacheIndex=r.length,r.push(t)}_removeInactiveBinding(t){let e=this._bindings,n=t.binding,i=n.rootNode.uuid,r=n.path,a=this._bindingsByRootAndName,o=a[i],c=e[e.length-1],l=t._cacheIndex;c._cacheIndex=l,e[l]=c,e.pop(),delete o[r],Object.keys(o).length===0&&delete a[i]}_lendBinding(t){let e=this._bindings,n=t._cacheIndex,i=this._nActiveBindings++,r=e[i];t._cacheIndex=i,e[i]=t,r._cacheIndex=n,e[n]=r}_takeBackBinding(t){let e=this._bindings,n=t._cacheIndex,i=--this._nActiveBindings,r=e[i];t._cacheIndex=i,e[i]=t,r._cacheIndex=n,e[n]=r}_lendControlInterpolant(){let t=this._controlInterpolants,e=this._nActiveControlInterpolants++,n=t[e];return n===void 0&&(n=new oo(new Float32Array(2),new Float32Array(2),1,ZM),n.__cacheIndex=e,t[e]=n),n}_takeBackControlInterpolant(t){let e=this._controlInterpolants,n=t.__cacheIndex,i=--this._nActiveControlInterpolants,r=e[i];t.__cacheIndex=i,e[i]=t,r.__cacheIndex=n,e[n]=r}clipAction(t,e,n){let i=e||this._root,r=i.uuid,a=typeof t=="string"?Qs.findByName(i,t):t,o=a!==null?a.uuid:t,c=this._actionsByClip[o],l=null;if(n===void 0&&(a!==null?n=a.blendMode:n=dh),c!==void 0){let u=c.actionByRoot[r];if(u!==void 0&&u.blendMode===n)return u;l=c.knownActions[0],a===null&&(a=l._clip)}if(a===null)return null;let h=new nh(this,a,e,n);return this._bindAction(h,l),this._addInactiveAction(h,o,r),h}existingAction(t,e){let n=e||this._root,i=n.uuid,r=typeof t=="string"?Qs.findByName(n,t):t,a=r?r.uuid:t,o=this._actionsByClip[a];return o!==void 0&&o.actionByRoot[i]||null}stopAllAction(){let t=this._actions,e=this._nActiveActions;for(let n=e-1;n>=0;--n)t[n].stop();return this}update(t){t*=this.timeScale;let e=this._actions,n=this._nActiveActions,i=this.time+=t,r=Math.sign(t),a=this._accuIndex^=1;for(let l=0;l!==n;++l)e[l]._update(i,t,r,a);let o=this._bindings,c=this._nActiveBindings;for(let l=0;l!==c;++l)o[l].apply(a);return this}setTime(t){this.time=0;for(let e=0;e<this._actions.length;e++)this._actions[e].time=0;return this.update(t)}getRoot(){return this._root}uncacheClip(t){let e=this._actions,n=t.uuid,i=this._actionsByClip,r=i[n];if(r!==void 0){let a=r.knownActions;for(let o=0,c=a.length;o!==c;++o){let l=a[o];this._deactivateAction(l);let h=l._cacheIndex,u=e[e.length-1];l._cacheIndex=null,l._byClipCacheIndex=null,u._cacheIndex=h,e[h]=u,e.pop(),this._removeInactiveBindingsForAction(l)}delete i[n]}}uncacheRoot(t){let e=t.uuid,n=this._actionsByClip;for(let a in n){let o=n[a].actionByRoot,c=o[e];c!==void 0&&(this._deactivateAction(c),this._removeInactiveAction(c))}let i=this._bindingsByRootAndName,r=i[e];if(r!==void 0)for(let a in r){let o=r[a];o.restoreOriginalState(),this._removeInactiveBinding(o)}}uncacheAction(t,e){let n=this.existingAction(t,e);n!==null&&(this._deactivateAction(n),this._removeInactiveAction(n))}},fd=class s{constructor(t){this.value=t}clone(){return new s(this.value.clone===void 0?this.value:this.value.clone())}},JM=0,pd=class extends On{constructor(){super(),this.isUniformsGroup=!0,Object.defineProperty(this,"id",{value:JM++}),this.name="",this.usage=Ha,this.uniforms=[]}add(t){return this.uniforms.push(t),this}remove(t){let e=this.uniforms.indexOf(t);return e!==-1&&this.uniforms.splice(e,1),this}setName(t){return this.name=t,this}setUsage(t){return this.usage=t,this}dispose(){return this.dispatchEvent({type:"dispose"}),this}copy(t){this.name=t.name,this.usage=t.usage;let e=t.uniforms;this.uniforms.length=0;for(let n=0,i=e.length;n<i;n++){let r=Array.isArray(e[n])?e[n]:[e[n]];for(let a=0;a<r.length;a++)this.uniforms.push(r[a].clone())}return this}clone(){return new this.constructor().copy(this)}},md=class extends qr{constructor(t,e,n=1){super(t,e),this.isInstancedInterleavedBuffer=!0,this.meshPerAttribute=n}copy(t){return super.copy(t),this.meshPerAttribute=t.meshPerAttribute,this}clone(t){let e=super.clone(t);return e.meshPerAttribute=this.meshPerAttribute,e}toJSON(t){let e=super.toJSON(t);return e.isInstancedInterleavedBuffer=!0,e.meshPerAttribute=this.meshPerAttribute,e}},gd=class{constructor(t,e,n,i,r){this.isGLBufferAttribute=!0,this.name="",this.buffer=t,this.type=e,this.itemSize=n,this.elementSize=i,this.count=r,this.version=0}set needsUpdate(t){t===!0&&this.version++}setBuffer(t){return this.buffer=t,this}setType(t,e){return this.type=t,this.elementSize=e,this}setItemSize(t){return this.itemSize=t,this}setCount(t){return this.count=t,this}},rm=new Wt,xd=class{constructor(t,e,n=0,i=1/0){this.ray=new ji(t,e),this.near=n,this.far=i,this.camera=null,this.layers=new Hr,this.params={Mesh:{},Line:{threshold:1},LOD:{},Points:{threshold:1},Sprite:{}}}set(t,e){this.ray.set(t,e)}setFromCamera(t,e){e.isPerspectiveCamera?(this.ray.origin.setFromMatrixPosition(e.matrixWorld),this.ray.direction.set(t.x,t.y,.5).unproject(e).sub(this.ray.origin).normalize(),this.camera=e):e.isOrthographicCamera?(this.ray.origin.set(t.x,t.y,(e.near+e.far)/(e.near-e.far)).unproject(e),this.ray.direction.set(0,0,-1).transformDirection(e.matrixWorld),this.camera=e):console.error("THREE.Raycaster: Unsupported camera type: "+e.type)}setFromXRController(t){return rm.identity().extractRotation(t.matrixWorld),this.ray.origin.setFromMatrixPosition(t.matrixWorld),this.ray.direction.set(0,0,-1).applyMatrix4(rm),this}intersectObject(t,e=!0,n=[]){return yd(t,this,n,e),n.sort(am),n}intersectObjects(t,e=!0,n=[]){for(let i=0,r=t.length;i<r;i++)yd(t[i],this,n,e);return n.sort(am),n}};function am(s,t){return s.distance-t.distance}function yd(s,t,e,n){let i=!0;if(s.layers.test(t.layers)&&s.raycast(t,e)===!1&&(i=!1),i===!0&&n===!0){let r=s.children;for(let a=0,o=r.length;a<o;a++)yd(r[a],t,e,!0)}}var _d=class{constructor(t=1,e=0,n=0){return this.radius=t,this.phi=e,this.theta=n,this}set(t,e,n){return this.radius=t,this.phi=e,this.theta=n,this}copy(t){return this.radius=t.radius,this.phi=t.phi,this.theta=t.theta,this}makeSafe(){return this.phi=Math.max(1e-6,Math.min(Math.PI-1e-6,this.phi)),this}setFromVector3(t){return this.setFromCartesianCoords(t.x,t.y,t.z)}setFromCartesianCoords(t,e,n){return this.radius=Math.sqrt(t*t+e*e+n*n),this.radius===0?(this.theta=0,this.phi=0):(this.theta=Math.atan2(t,n),this.phi=Math.acos(Te(e/this.radius,-1,1))),this}clone(){return new this.constructor().copy(this)}},vd=class{constructor(t=1,e=0,n=0){return this.radius=t,this.theta=e,this.y=n,this}set(t,e,n){return this.radius=t,this.theta=e,this.y=n,this}copy(t){return this.radius=t.radius,this.theta=t.theta,this.y=t.y,this}setFromVector3(t){return this.setFromCartesianCoords(t.x,t.y,t.z)}setFromCartesianCoords(t,e,n){return this.radius=Math.sqrt(t*t+n*n),this.theta=Math.atan2(t,n),this.y=e,this}clone(){return new this.constructor().copy(this)}},Md=class s{constructor(t,e,n,i){s.prototype.isMatrix2=!0,this.elements=[1,0,0,1],t!==void 0&&this.set(t,e,n,i)}identity(){return this.set(1,0,0,1),this}fromArray(t,e=0){for(let n=0;n<4;n++)this.elements[n]=t[n+e];return this}set(t,e,n,i){let r=this.elements;return r[0]=t,r[2]=e,r[1]=n,r[3]=i,this}},om=new nt,bd=class{constructor(t=new nt(1/0,1/0),e=new nt(-1/0,-1/0)){this.isBox2=!0,this.min=t,this.max=e}set(t,e){return this.min.copy(t),this.max.copy(e),this}setFromPoints(t){this.makeEmpty();for(let e=0,n=t.length;e<n;e++)this.expandByPoint(t[e]);return this}setFromCenterAndSize(t,e){let n=om.copy(e).multiplyScalar(.5);return this.min.copy(t).sub(n),this.max.copy(t).add(n),this}clone(){return new this.constructor().copy(this)}copy(t){return this.min.copy(t.min),this.max.copy(t.max),this}makeEmpty(){return this.min.x=this.min.y=1/0,this.max.x=this.max.y=-1/0,this}isEmpty(){return this.max.x<this.min.x||this.max.y<this.min.y}getCenter(t){return this.isEmpty()?t.set(0,0):t.addVectors(this.min,this.max).multiplyScalar(.5)}getSize(t){return this.isEmpty()?t.set(0,0):t.subVectors(this.max,this.min)}expandByPoint(t){return this.min.min(t),this.max.max(t),this}expandByVector(t){return this.min.sub(t),this.max.add(t),this}expandByScalar(t){return this.min.addScalar(-t),this.max.addScalar(t),this}containsPoint(t){return t.x>=this.min.x&&t.x<=this.max.x&&t.y>=this.min.y&&t.y<=this.max.y}containsBox(t){return this.min.x<=t.min.x&&t.max.x<=this.max.x&&this.min.y<=t.min.y&&t.max.y<=this.max.y}getParameter(t,e){return e.set((t.x-this.min.x)/(this.max.x-this.min.x),(t.y-this.min.y)/(this.max.y-this.min.y))}intersectsBox(t){return t.max.x>=this.min.x&&t.min.x<=this.max.x&&t.max.y>=this.min.y&&t.min.y<=this.max.y}clampPoint(t,e){return e.copy(t).clamp(this.min,this.max)}distanceToPoint(t){return this.clampPoint(t,om).distanceTo(t)}intersect(t){return this.min.max(t.min),this.max.min(t.max),this.isEmpty()&&this.makeEmpty(),this}union(t){return this.min.min(t.min),this.max.max(t.max),this}translate(t){return this.min.add(t),this.max.add(t),this}equals(t){return t.min.equals(this.min)&&t.max.equals(this.max)}},cm=new L,xc=new L,wd=class{constructor(t=new L,e=new L){this.start=t,this.end=e}set(t,e){return this.start.copy(t),this.end.copy(e),this}copy(t){return this.start.copy(t.start),this.end.copy(t.end),this}getCenter(t){return t.addVectors(this.start,this.end).multiplyScalar(.5)}delta(t){return t.subVectors(this.end,this.start)}distanceSq(){return this.start.distanceToSquared(this.end)}distance(){return this.start.distanceTo(this.end)}at(t,e){return this.delta(e).multiplyScalar(t).add(this.start)}closestPointToPointParameter(t,e){cm.subVectors(t,this.start),xc.subVectors(this.end,this.start);let n=xc.dot(xc),r=xc.dot(cm)/n;return e&&(r=Te(r,0,1)),r}closestPointToPoint(t,e,n){let i=this.closestPointToPointParameter(t,e);return this.delta(n).multiplyScalar(i).add(this.start)}applyMatrix4(t){return this.start.applyMatrix4(t),this.end.applyMatrix4(t),this}equals(t){return t.start.equals(this.start)&&t.end.equals(this.end)}clone(){return new this.constructor().copy(this)}},lm=new L,Sd=class extends ae{constructor(t,e){super(),this.light=t,this.matrixAutoUpdate=!1,this.color=e,this.type="SpotLightHelper";let n=new Kt,i=[0,0,0,0,0,1,0,0,0,1,0,1,0,0,0,-1,0,1,0,0,0,0,1,1,0,0,0,0,-1,1];for(let a=0,o=1,c=32;a<c;a++,o++){let l=a/c*Math.PI*2,h=o/c*Math.PI*2;i.push(Math.cos(l),Math.sin(l),1,Math.cos(h),Math.sin(h),1)}n.setAttribute("position",new Ut(i,3));let r=new Xe({fog:!1,toneMapped:!1});this.cone=new Fn(n,r),this.add(this.cone),this.update()}dispose(){this.cone.geometry.dispose(),this.cone.material.dispose()}update(){this.light.updateWorldMatrix(!0,!1),this.light.target.updateWorldMatrix(!0,!1),this.parent?(this.parent.updateWorldMatrix(!0),this.matrix.copy(this.parent.matrixWorld).invert().multiply(this.light.matrixWorld)):this.matrix.copy(this.light.matrixWorld),this.matrixWorld.copy(this.light.matrixWorld);let t=this.light.distance?this.light.distance:1e3,e=t*Math.tan(this.light.angle);this.cone.scale.set(e,e,t),lm.setFromMatrixPosition(this.light.target.matrixWorld),this.cone.lookAt(lm),this.color!==void 0?this.cone.material.color.set(this.color):this.cone.material.color.copy(this.light.color)}},$i=new L,yc=new Wt,mu=new Wt,Ed=class extends Fn{constructor(t){let e=Mg(t),n=new Kt,i=[],r=[],a=new Mt(0,0,1),o=new Mt(0,1,0);for(let l=0;l<e.length;l++){let h=e[l];h.parent&&h.parent.isBone&&(i.push(0,0,0),i.push(0,0,0),r.push(a.r,a.g,a.b),r.push(o.r,o.g,o.b))}n.setAttribute("position",new Ut(i,3)),n.setAttribute("color",new Ut(r,3));let c=new Xe({vertexColors:!0,depthTest:!1,depthWrite:!1,toneMapped:!1,transparent:!0});super(n,c),this.isSkeletonHelper=!0,this.type="SkeletonHelper",this.root=t,this.bones=e,this.matrix=t.matrixWorld,this.matrixAutoUpdate=!1}updateMatrixWorld(t){let e=this.bones,n=this.geometry,i=n.getAttribute("position");mu.copy(this.root.matrixWorld).invert();for(let r=0,a=0;r<e.length;r++){let o=e[r];o.parent&&o.parent.isBone&&(yc.multiplyMatrices(mu,o.matrixWorld),$i.setFromMatrixPosition(yc),i.setXYZ(a,$i.x,$i.y,$i.z),yc.multiplyMatrices(mu,o.parent.matrixWorld),$i.setFromMatrixPosition(yc),i.setXYZ(a+1,$i.x,$i.y,$i.z),a+=2)}n.getAttribute("position").needsUpdate=!0,super.updateMatrixWorld(t)}dispose(){this.geometry.dispose(),this.material.dispose()}};function Mg(s){let t=[];s.isBone===!0&&t.push(s);for(let e=0;e<s.children.length;e++)t.push.apply(t,Mg(s.children[e]));return t}var Td=class extends vt{constructor(t,e,n){let i=new yn(e,4,2),r=new Ae({wireframe:!0,fog:!1,toneMapped:!1});super(i,r),this.light=t,this.color=n,this.type="PointLightHelper",this.matrix=this.light.matrixWorld,this.matrixAutoUpdate=!1,this.update()}dispose(){this.geometry.dispose(),this.material.dispose()}update(){this.light.updateWorldMatrix(!0,!1),this.color!==void 0?this.material.color.set(this.color):this.material.color.copy(this.light.color)}},KM=new L,hm=new Mt,um=new Mt,Ad=class extends ae{constructor(t,e,n){super(),this.light=t,this.matrix=t.matrixWorld,this.matrixAutoUpdate=!1,this.color=n,this.type="HemisphereLightHelper";let i=new ao(e);i.rotateY(Math.PI*.5),this.material=new Ae({wireframe:!0,fog:!1,toneMapped:!1}),this.color===void 0&&(this.material.vertexColors=!0);let r=i.getAttribute("position"),a=new Float32Array(r.count*3);i.setAttribute("color",new ce(a,3)),this.add(new vt(i,this.material)),this.update()}dispose(){this.children[0].geometry.dispose(),this.children[0].material.dispose()}update(){let t=this.children[0];if(this.color!==void 0)this.material.color.set(this.color);else{let e=t.geometry.getAttribute("color");hm.copy(this.light.color),um.copy(this.light.groundColor);for(let n=0,i=e.count;n<i;n++){let r=n<i/2?hm:um;e.setXYZ(n,r.r,r.g,r.b)}e.needsUpdate=!0}this.light.updateWorldMatrix(!0,!1),t.lookAt(KM.setFromMatrixPosition(this.light.matrixWorld).negate())}},Rd=class extends Fn{constructor(t=10,e=10,n=4473924,i=8947848){n=new Mt(n),i=new Mt(i);let r=e/2,a=t/e,o=t/2,c=[],l=[];for(let f=0,d=0,g=-o;f<=e;f++,g+=a){c.push(-o,0,g,o,0,g),c.push(g,0,-o,g,0,o);let x=f===r?n:i;x.toArray(l,d),d+=3,x.toArray(l,d),d+=3,x.toArray(l,d),d+=3,x.toArray(l,d),d+=3}let h=new Kt;h.setAttribute("position",new Ut(c,3)),h.setAttribute("color",new Ut(l,3));let u=new Xe({vertexColors:!0,toneMapped:!1});super(h,u),this.type="GridHelper"}dispose(){this.geometry.dispose(),this.material.dispose()}},Cd=class extends Fn{constructor(t=10,e=16,n=8,i=64,r=4473924,a=8947848){r=new Mt(r),a=new Mt(a);let o=[],c=[];if(e>1)for(let u=0;u<e;u++){let f=u/e*(Math.PI*2),d=Math.sin(f)*t,g=Math.cos(f)*t;o.push(0,0,0),o.push(d,0,g);let x=u&1?r:a;c.push(x.r,x.g,x.b),c.push(x.r,x.g,x.b)}for(let u=0;u<n;u++){let f=u&1?r:a,d=t-t/n*u;for(let g=0;g<i;g++){let x=g/i*(Math.PI*2),m=Math.sin(x)*d,p=Math.cos(x)*d;o.push(m,0,p),c.push(f.r,f.g,f.b),x=(g+1)/i*(Math.PI*2),m=Math.sin(x)*d,p=Math.cos(x)*d,o.push(m,0,p),c.push(f.r,f.g,f.b)}}let l=new Kt;l.setAttribute("position",new Ut(o,3)),l.setAttribute("color",new Ut(c,3));let h=new Xe({vertexColors:!0,toneMapped:!1});super(l,h),this.type="PolarGridHelper"}dispose(){this.geometry.dispose(),this.material.dispose()}},dm=new L,_c=new L,fm=new L,Pd=class extends ae{constructor(t,e,n){super(),this.light=t,this.matrix=t.matrixWorld,this.matrixAutoUpdate=!1,this.color=n,this.type="DirectionalLightHelper",e===void 0&&(e=1);let i=new Kt;i.setAttribute("position",new Ut([-e,e,0,e,e,0,e,-e,0,-e,-e,0,-e,e,0],3));let r=new Xe({fog:!1,toneMapped:!1});this.lightPlane=new ci(i,r),this.add(this.lightPlane),i=new Kt,i.setAttribute("position",new Ut([0,0,0,0,0,1],3)),this.targetLine=new ci(i,r),this.add(this.targetLine),this.update()}dispose(){this.lightPlane.geometry.dispose(),this.lightPlane.material.dispose(),this.targetLine.geometry.dispose(),this.targetLine.material.dispose()}update(){this.light.updateWorldMatrix(!0,!1),this.light.target.updateWorldMatrix(!0,!1),dm.setFromMatrixPosition(this.light.matrixWorld),_c.setFromMatrixPosition(this.light.target.matrixWorld),fm.subVectors(_c,dm),this.lightPlane.lookAt(_c),this.color!==void 0?(this.lightPlane.material.color.set(this.color),this.targetLine.material.color.set(this.color)):(this.lightPlane.material.color.copy(this.light.color),this.targetLine.material.color.copy(this.light.color)),this.targetLine.lookAt(_c),this.targetLine.scale.z=fm.length()}},vc=new L,Ee=new Gr,Id=class extends Fn{constructor(t){let e=new Kt,n=new Xe({color:16777215,vertexColors:!0,toneMapped:!1}),i=[],r=[],a={};o("n1","n2"),o("n2","n4"),o("n4","n3"),o("n3","n1"),o("f1","f2"),o("f2","f4"),o("f4","f3"),o("f3","f1"),o("n1","f1"),o("n2","f2"),o("n3","f3"),o("n4","f4"),o("p","n1"),o("p","n2"),o("p","n3"),o("p","n4"),o("u1","u2"),o("u2","u3"),o("u3","u1"),o("c","t"),o("p","c"),o("cn1","cn2"),o("cn3","cn4"),o("cf1","cf2"),o("cf3","cf4");function o(g,x){c(g),c(x)}function c(g){i.push(0,0,0),r.push(0,0,0),a[g]===void 0&&(a[g]=[]),a[g].push(i.length/3-1)}e.setAttribute("position",new Ut(i,3)),e.setAttribute("color",new Ut(r,3)),super(e,n),this.type="CameraHelper",this.camera=t,this.camera.updateProjectionMatrix&&this.camera.updateProjectionMatrix(),this.matrix=t.matrixWorld,this.matrixAutoUpdate=!1,this.pointMap=a,this.update();let l=new Mt(16755200),h=new Mt(16711680),u=new Mt(43775),f=new Mt(16777215),d=new Mt(3355443);this.setColors(l,h,u,f,d)}setColors(t,e,n,i,r){let o=this.geometry.getAttribute("color");o.setXYZ(0,t.r,t.g,t.b),o.setXYZ(1,t.r,t.g,t.b),o.setXYZ(2,t.r,t.g,t.b),o.setXYZ(3,t.r,t.g,t.b),o.setXYZ(4,t.r,t.g,t.b),o.setXYZ(5,t.r,t.g,t.b),o.setXYZ(6,t.r,t.g,t.b),o.setXYZ(7,t.r,t.g,t.b),o.setXYZ(8,t.r,t.g,t.b),o.setXYZ(9,t.r,t.g,t.b),o.setXYZ(10,t.r,t.g,t.b),o.setXYZ(11,t.r,t.g,t.b),o.setXYZ(12,t.r,t.g,t.b),o.setXYZ(13,t.r,t.g,t.b),o.setXYZ(14,t.r,t.g,t.b),o.setXYZ(15,t.r,t.g,t.b),o.setXYZ(16,t.r,t.g,t.b),o.setXYZ(17,t.r,t.g,t.b),o.setXYZ(18,t.r,t.g,t.b),o.setXYZ(19,t.r,t.g,t.b),o.setXYZ(20,t.r,t.g,t.b),o.setXYZ(21,t.r,t.g,t.b),o.setXYZ(22,t.r,t.g,t.b),o.setXYZ(23,t.r,t.g,t.b),o.setXYZ(24,e.r,e.g,e.b),o.setXYZ(25,e.r,e.g,e.b),o.setXYZ(26,e.r,e.g,e.b),o.setXYZ(27,e.r,e.g,e.b),o.setXYZ(28,e.r,e.g,e.b),o.setXYZ(29,e.r,e.g,e.b),o.setXYZ(30,e.r,e.g,e.b),o.setXYZ(31,e.r,e.g,e.b),o.setXYZ(32,n.r,n.g,n.b),o.setXYZ(33,n.r,n.g,n.b),o.setXYZ(34,n.r,n.g,n.b),o.setXYZ(35,n.r,n.g,n.b),o.setXYZ(36,n.r,n.g,n.b),o.setXYZ(37,n.r,n.g,n.b),o.setXYZ(38,i.r,i.g,i.b),o.setXYZ(39,i.r,i.g,i.b),o.setXYZ(40,r.r,r.g,r.b),o.setXYZ(41,r.r,r.g,r.b),o.setXYZ(42,r.r,r.g,r.b),o.setXYZ(43,r.r,r.g,r.b),o.setXYZ(44,r.r,r.g,r.b),o.setXYZ(45,r.r,r.g,r.b),o.setXYZ(46,r.r,r.g,r.b),o.setXYZ(47,r.r,r.g,r.b),o.setXYZ(48,r.r,r.g,r.b),o.setXYZ(49,r.r,r.g,r.b),o.needsUpdate=!0}update(){let t=this.geometry,e=this.pointMap,n=1,i=1;Ee.projectionMatrixInverse.copy(this.camera.projectionMatrixInverse),Ce("c",e,t,Ee,0,0,-1),Ce("t",e,t,Ee,0,0,1),Ce("n1",e,t,Ee,-n,-i,-1),Ce("n2",e,t,Ee,n,-i,-1),Ce("n3",e,t,Ee,-n,i,-1),Ce("n4",e,t,Ee,n,i,-1),Ce("f1",e,t,Ee,-n,-i,1),Ce("f2",e,t,Ee,n,-i,1),Ce("f3",e,t,Ee,-n,i,1),Ce("f4",e,t,Ee,n,i,1),Ce("u1",e,t,Ee,n*.7,i*1.1,-1),Ce("u2",e,t,Ee,-n*.7,i*1.1,-1),Ce("u3",e,t,Ee,0,i*2,-1),Ce("cf1",e,t,Ee,-n,0,1),Ce("cf2",e,t,Ee,n,0,1),Ce("cf3",e,t,Ee,0,-i,1),Ce("cf4",e,t,Ee,0,i,1),Ce("cn1",e,t,Ee,-n,0,-1),Ce("cn2",e,t,Ee,n,0,-1),Ce("cn3",e,t,Ee,0,-i,-1),Ce("cn4",e,t,Ee,0,i,-1),t.getAttribute("position").needsUpdate=!0}dispose(){this.geometry.dispose(),this.material.dispose()}};function Ce(s,t,e,n,i,r,a){vc.set(i,r,a).unproject(n);let o=t[s];if(o!==void 0){let c=e.getAttribute("position");for(let l=0,h=o.length;l<h;l++)c.setXYZ(o[l],vc.x,vc.y,vc.z)}}var Mc=new We,Ld=class extends Fn{constructor(t,e=16776960){let n=new Uint16Array([0,1,1,2,2,3,3,0,4,5,5,6,6,7,7,4,0,4,1,5,2,6,3,7]),i=new Float32Array(24),r=new Kt;r.setIndex(new ce(n,1)),r.setAttribute("position",new ce(i,3)),super(r,new Xe({color:e,toneMapped:!1})),this.object=t,this.type="BoxHelper",this.matrixAutoUpdate=!1,this.update()}update(t){if(t!==void 0&&console.warn("THREE.BoxHelper: .update() has no longer arguments."),this.object!==void 0&&Mc.setFromObject(this.object),Mc.isEmpty())return;let e=Mc.min,n=Mc.max,i=this.geometry.attributes.position,r=i.array;r[0]=n.x,r[1]=n.y,r[2]=n.z,r[3]=e.x,r[4]=n.y,r[5]=n.z,r[6]=e.x,r[7]=e.y,r[8]=n.z,r[9]=n.x,r[10]=e.y,r[11]=n.z,r[12]=n.x,r[13]=n.y,r[14]=e.z,r[15]=e.x,r[16]=n.y,r[17]=e.z,r[18]=e.x,r[19]=e.y,r[20]=e.z,r[21]=n.x,r[22]=e.y,r[23]=e.z,i.needsUpdate=!0,this.geometry.computeBoundingSphere()}setFromObject(t){return this.object=t,this.update(),this}copy(t,e){return super.copy(t,e),this.object=t.object,this}dispose(){this.geometry.dispose(),this.material.dispose()}},Nd=class extends Fn{constructor(t,e=16776960){let n=new Uint16Array([0,1,1,2,2,3,3,0,4,5,5,6,6,7,7,4,0,4,1,5,2,6,3,7]),i=[1,1,1,-1,1,1,-1,-1,1,1,-1,1,1,1,-1,-1,1,-1,-1,-1,-1,1,-1,-1],r=new Kt;r.setIndex(new ce(n,1)),r.setAttribute("position",new Ut(i,3)),super(r,new Xe({color:e,toneMapped:!1})),this.box=t,this.type="Box3Helper",this.geometry.computeBoundingSphere()}updateMatrixWorld(t){let e=this.box;e.isEmpty()||(e.getCenter(this.position),e.getSize(this.scale),this.scale.multiplyScalar(.5),super.updateMatrixWorld(t))}dispose(){this.geometry.dispose(),this.material.dispose()}},Dd=class extends ci{constructor(t,e=1,n=16776960){let i=n,r=[1,-1,0,-1,1,0,-1,-1,0,1,1,0,-1,1,0,-1,-1,0,1,-1,0,1,1,0],a=new Kt;a.setAttribute("position",new Ut(r,3)),a.computeBoundingSphere(),super(a,new Xe({color:i,toneMapped:!1})),this.type="PlaneHelper",this.plane=t,this.size=e;let o=[1,1,0,-1,1,0,-1,-1,0,1,1,0,-1,-1,0,1,-1,0],c=new Kt;c.setAttribute("position",new Ut(o,3)),c.computeBoundingSphere(),this.add(new vt(c,new Ae({color:i,opacity:.2,transparent:!0,depthWrite:!1,toneMapped:!1})))}updateMatrixWorld(t){this.position.set(0,0,0),this.scale.set(.5*this.size,.5*this.size,1),this.lookAt(this.plane.normal),this.translateZ(-this.plane.constant),super.updateMatrixWorld(t)}dispose(){this.geometry.dispose(),this.material.dispose(),this.children[0].geometry.dispose(),this.children[0].material.dispose()}},pm=new L,bc,gu,Ud=class extends ae{constructor(t=new L(0,0,1),e=new L(0,0,0),n=1,i=16776960,r=n*.2,a=r*.2){super(),this.type="ArrowHelper",bc===void 0&&(bc=new Kt,bc.setAttribute("position",new Ut([0,0,0,0,1,0],3)),gu=new is(0,.5,1,5,1),gu.translate(0,-.5,0)),this.position.copy(e),this.line=new ci(bc,new Xe({color:i,toneMapped:!1})),this.line.matrixAutoUpdate=!1,this.add(this.line),this.cone=new vt(gu,new Ae({color:i,toneMapped:!1})),this.cone.matrixAutoUpdate=!1,this.add(this.cone),this.setDirection(t),this.setLength(n,r,a)}setDirection(t){if(t.y>.99999)this.quaternion.set(0,0,0,1);else if(t.y<-.99999)this.quaternion.set(1,0,0,0);else{pm.set(t.z,0,-t.x).normalize();let e=Math.acos(t.y);this.quaternion.setFromAxisAngle(pm,e)}}setLength(t,e=t*.2,n=e*.2){this.line.scale.set(1,Math.max(1e-4,t-e),1),this.line.updateMatrix(),this.cone.scale.set(n,e,n),this.cone.position.y=t,this.cone.updateMatrix()}setColor(t){this.line.material.color.set(t),this.cone.material.color.set(t)}copy(t){return super.copy(t,!1),this.line.copy(t.line),this.cone.copy(t.cone),this}dispose(){this.line.geometry.dispose(),this.line.material.dispose(),this.cone.geometry.dispose(),this.cone.material.dispose()}},Od=class extends Fn{constructor(t=1){let e=[0,0,0,t,0,0,0,0,0,0,t,0,0,0,0,0,0,t],n=[1,0,0,1,.6,0,0,1,0,.6,1,0,0,0,1,0,.6,1],i=new Kt;i.setAttribute("position",new Ut(e,3)),i.setAttribute("color",new Ut(n,3));let r=new Xe({vertexColors:!0,toneMapped:!1});super(i,r),this.type="AxesHelper"}setColors(t,e,n){let i=new Mt,r=this.geometry.attributes.color.array;return i.set(t),i.toArray(r,0),i.toArray(r,3),i.set(e),i.toArray(r,6),i.toArray(r,9),i.set(n),i.toArray(r,12),i.toArray(r,15),this.geometry.attributes.color.needsUpdate=!0,this}dispose(){this.geometry.dispose(),this.material.dispose()}},Fd=class{constructor(){this.type="ShapePath",this.color=new Mt,this.subPaths=[],this.currentPath=null}moveTo(t,e){return this.currentPath=new Ys,this.subPaths.push(this.currentPath),this.currentPath.moveTo(t,e),this}lineTo(t,e){return this.currentPath.lineTo(t,e),this}quadraticCurveTo(t,e,n,i){return this.currentPath.quadraticCurveTo(t,e,n,i),this}bezierCurveTo(t,e,n,i,r,a){return this.currentPath.bezierCurveTo(t,e,n,i,r,a),this}splineThru(t){return this.currentPath.splineThru(t),this}toShapes(t){function e(p){let b=[];for(let M=0,y=p.length;M<y;M++){let T=p[M],w=new Un;w.curves=T.curves,b.push(w)}return b}function n(p,b){let M=b.length,y=!1;for(let T=M-1,w=0;w<M;T=w++){let E=b[T],S=b[w],_=S.x-E.x,v=S.y-E.y;if(Math.abs(v)>Number.EPSILON){if(v<0&&(E=b[w],_=-_,S=b[T],v=-v),p.y<E.y||p.y>S.y)continue;if(p.y===E.y){if(p.x===E.x)return!0}else{let C=v*(p.x-E.x)-_*(p.y-E.y);if(C===0)return!0;if(C<0)continue;y=!y}}else{if(p.y!==E.y)continue;if(S.x<=p.x&&p.x<=E.x||E.x<=p.x&&p.x<=S.x)return!0}}return y}let i=ai.isClockWise,r=this.subPaths;if(r.length===0)return[];let a,o,c,l=[];if(r.length===1)return o=r[0],c=new Un,c.curves=o.curves,l.push(c),l;let h=!i(r[0].getPoints());h=t?!h:h;let u=[],f=[],d=[],g=0,x;f[g]=void 0,d[g]=[];for(let p=0,b=r.length;p<b;p++)o=r[p],x=o.getPoints(),a=i(x),a=t?!a:a,a?(!h&&f[g]&&g++,f[g]={s:new Un,p:x},f[g].s.curves=o.curves,h&&g++,d[g]=[]):d[g].push({h:o,p:x[0]});if(!f[0])return e(r);if(f.length>1){let p=!1,b=0;for(let M=0,y=f.length;M<y;M++)u[M]=[];for(let M=0,y=f.length;M<y;M++){let T=d[M];for(let w=0;w<T.length;w++){let E=T[w],S=!0;for(let _=0;_<f.length;_++)n(E.p,f[_].p)&&(M!==_&&b++,S?(S=!1,u[_].push(E)):p=!0);S&&u[M].push(E)}}b>0&&p===!1&&(d=u)}let m;for(let p=0,b=f.length;p<b;p++){c=f[p].s,l.push(c),m=d[p];for(let M=0,y=m.length;M<y;M++)c.holes.push(m[M].h)}return l}},kd=class extends On{constructor(t,e=null){super(),this.object=t,this.domElement=e,this.enabled=!0,this.state=-1,this.keys={},this.mouseButtons={LEFT:null,MIDDLE:null,RIGHT:null},this.touches={ONE:null,TWO:null}}connect(){}disconnect(){}dispose(){}update(){}},Bd=class extends wn{constructor(t=1,e=1,n=1,i={}){console.warn('THREE.WebGLMultipleRenderTargets has been deprecated and will be removed in r172. Use THREE.WebGLRenderTarget and set the "count" parameter to enable MRT.'),super(t,e,{...i,count:n}),this.isWebGLMultipleRenderTargets=!0}get texture(){return this.textures}};typeof __THREE_DEVTOOLS__<"u"&&__THREE_DEVTOOLS__.dispatchEvent(new CustomEvent("register",{detail:{revision:"170"}}));typeof window<"u"&&(window.__THREE__?console.warn("WARNING: Multiple instances of Three.js being imported."):window.__THREE__="170");var yo=new L;function kn(s,t,e,n,i,r){let a=2*Math.PI*i/4,o=Math.max(r-2*i,0),c=Math.PI/4;yo.copy(t),yo[n]=0,yo.normalize();let l=.5*a/(a+o),h=1-yo.angleTo(s)/c;return Math.sign(yo[e])===1?h*l:o/(a+o)+l+l*(1-h)}var en=class extends Yn{constructor(t=1,e=1,n=1,i=2,r=.1){if(i=i*2+1,r=Math.min(t/2,e/2,n/2,r),super(1,1,1,i,i,i),i===1)return;let a=this.toNonIndexed();this.index=null,this.attributes.position=a.attributes.position,this.attributes.normal=a.attributes.normal,this.attributes.uv=a.attributes.uv;let o=new L,c=new L,l=new L(t,e,n).divideScalar(2).subScalar(r),h=this.attributes.position.array,u=this.attributes.normal.array,f=this.attributes.uv.array,d=h.length/6,g=new L,x=.5/i;for(let m=0,p=0;m<h.length;m+=3,p+=2)switch(o.fromArray(h,m),c.copy(o),c.x-=Math.sign(c.x)*x,c.y-=Math.sign(c.y)*x,c.z-=Math.sign(c.z)*x,c.normalize(),h[m+0]=l.x*Math.sign(o.x)+c.x*r,h[m+1]=l.y*Math.sign(o.y)+c.y*r,h[m+2]=l.z*Math.sign(o.z)+c.z*r,u[m+0]=c.x,u[m+1]=c.y,u[m+2]=c.z,Math.floor(m/d)){case 0:g.set(1,0,0),f[p+0]=kn(g,c,"z","y",r,n),f[p+1]=1-kn(g,c,"y","z",r,e);break;case 1:g.set(-1,0,0),f[p+0]=1-kn(g,c,"z","y",r,n),f[p+1]=1-kn(g,c,"y","z",r,e);break;case 2:g.set(0,1,0),f[p+0]=1-kn(g,c,"x","z",r,t),f[p+1]=kn(g,c,"z","x",r,n);break;case 3:g.set(0,-1,0),f[p+0]=1-kn(g,c,"x","z",r,t),f[p+1]=1-kn(g,c,"z","x",r,n);break;case 4:g.set(0,0,1),f[p+0]=1-kn(g,c,"x","y",r,t),f[p+1]=1-kn(g,c,"y","x",r,e);break;case 5:g.set(0,0,-1),f[p+0]=kn(g,c,"x","y",r,t),f[p+1]=1-kn(g,c,"y","x",r,e);break}}};var gh=class extends Qi{constructor(){super();let t=new Yn;t.deleteAttribute("uv");let e=new qe({side:Oe}),n=new qe,i=new jr(16777215,900,28,2);i.position.set(.418,16.199,.3),this.add(i);let r=new vt(t,e);r.position.set(-.757,13.219,.717),r.scale.set(31.713,28.305,28.591),this.add(r);let a=new vt(t,n);a.position.set(-10.906,2.009,1.846),a.rotation.set(0,-.195,0),a.scale.set(2.328,7.905,4.651),this.add(a);let o=new vt(t,n);o.position.set(-5.607,-.754,-.758),o.rotation.set(0,.994,0),o.scale.set(1.97,1.534,3.955),this.add(o);let c=new vt(t,n);c.position.set(6.167,.857,7.803),c.rotation.set(0,.561,0),c.scale.set(3.927,6.285,3.687),this.add(c);let l=new vt(t,n);l.position.set(-2.017,.018,6.124),l.rotation.set(0,.333,0),l.scale.set(2.002,4.566,2.064),this.add(l);let h=new vt(t,n);h.position.set(2.291,-.756,-2.621),h.rotation.set(0,-.286,0),h.scale.set(1.546,1.552,1.496),this.add(h);let u=new vt(t,n);u.position.set(-2.193,-.369,-5.547),u.rotation.set(0,.516,0),u.scale.set(3.875,3.487,2.986),this.add(u);let f=new vt(t,na(50));f.position.set(-16.116,14.37,8.208),f.scale.set(.1,2.428,2.739),this.add(f);let d=new vt(t,na(50));d.position.set(-16.109,18.021,-8.207),d.scale.set(.1,2.425,2.751),this.add(d);let g=new vt(t,na(17));g.position.set(14.904,12.198,-1.832),g.scale.set(.15,4.265,6.331),this.add(g);let x=new vt(t,na(43));x.position.set(-.462,8.89,14.52),x.scale.set(4.38,5.441,.088),this.add(x);let m=new vt(t,na(20));m.position.set(3.235,11.486,-12.541),m.scale.set(2.5,2,.1),this.add(m);let p=new vt(t,na(100));p.position.set(0,20,0),p.scale.set(1,.1,1),this.add(p)}dispose(){let t=new Set;this.traverse(e=>{e.isMesh&&(t.add(e.geometry),t.add(e.material))});for(let e of t)e.dispose()}};function na(s){let t=new Ae;return t.color.setScalar(s),t}var hi={lav:10256361,lavSheen:13483263,face:1775431,navy:1843267,navyDark:1382452,cyan:4580334,cream:15854299,shoe:2040374,pack:2895422,white:16184560};function _o(s,t=16777215,e=.88){return new os({color:s,roughness:e,metalness:0,sheen:1,sheenRoughness:.55,sheenColor:new Mt(t),clearcoat:0})}function af(s,t=.7){return new qe({color:s,roughness:t,metalness:0})}var ir=(s,t,e,n=20)=>new vt(new es(s,t,8,n),e),sr=(s,t,e=32)=>new vt(new yn(s,e,e),t),ia=(s,t,e,n=Math.PI*2)=>new vt(new Ni(s,t,12,40,n),e),jM=[[0,-.6],[.3,-.585],[.5,-.51],[.65,-.37],[.73,-.18],[.75,0],[.73,.18],[.66,.34],[.55,.47],[.4,.57],[.22,.63],[0,.65]],Eg=.92;function xh(s,t=60){return new qs(s.map(([n,i])=>new nt(n,i))).getPoints(t).map(n=>new nt(Math.max(0,n.x),n.y))}function QM(){return xh(jM,70)}function cf(s,t){for(let e=1;e<s.length;e++){let n=s[e-1],i=s[e];if((t-n.y)*(t-i.y)<=0&&n.y!==i.y)return n.x+(i.x-n.x)*(t-n.y)/(i.y-n.y)}return 0}function yh(s,t,e,n=0){let i=cf(s,e);return new L(t,e,Math.sqrt(Math.max(i*i-t*t,0))*Eg+n)}var vo=2.7;function bg(s,t,e,n,i,r=36,a=0){let o=new En(2,2,r,r),c=o.attributes.position;for(let l=0;l<c.count;l++){let h=c.getX(l),u=c.getY(l),f=Math.max(Math.abs(h),Math.abs(u)),d=Math.pow(Math.abs(h)**vo+Math.abs(u)**vo,1/vo)||1,g=h*f/d*t+a,x=u*f/d*e+n,m=yh(s,g,x,i);c.setXYZ(l,m.x,m.y,m.z)}return o.computeVertexNormals(),o}function tb(s,t,e,n,i,r=64){let a=[];for(let o=0;o<r;o++){let c=o/r*Math.PI*2,l=Math.cos(c),h=Math.sin(c);a.push(yh(s,Math.sign(l)*Math.abs(l)**(2/vo)*t,Math.sign(h)*Math.abs(h)**(2/vo)*e+n,i))}return new Li(a,!0)}function wg(s,t,e=40,n=16){let i=new as(s,e,1,n,!1),r=i.attributes.position;for(let a=0;a<=e;a++){let o=s.getPointAt(a/e),c=t(a/e);for(let l=0;l<=n;l++){let h=a*(n+1)+l;if(h>=r.count)continue;let u=new L().fromBufferAttribute(r,h).sub(o).multiplyScalar(c).add(o);r.setXYZ(h,u.x,u.y,u.z)}}return i.computeVertexNormals(),i}var Sg=(s,t,e=.82)=>n=>{let i=s+(t-s)*Math.min(n/e,1);return n<=e?i:i*Math.sqrt(Math.max(0,1-((n-e)/(1-e))**2))},of=s=>s.map(t=>new L(...t));function eb(){let s=document.createElement("canvas");s.width=s.height=64;let t=s.getContext("2d"),e=t.createRadialGradient(32,32,0,32,32,32);e.addColorStop(0,"rgba(90,240,250,.55)"),e.addColorStop(.5,"rgba(70,225,240,.18)"),e.addColorStop(1,"rgba(70,225,240,0)"),t.fillStyle=e,t.fillRect(0,0,64,64);let n=new Xs(s);return n.colorSpace=Le,n}function Tg(){let s=new le;s.name="neo";let t=_o(hi.lav,hi.lavSheen,.9),e=_o(hi.navy,5989544,.95),n=_o(hi.navyDark,4870800,.95),i=new qe({color:hi.face,roughness:.82,metalness:0,envMapIntensity:.25}),r=new Ae({color:hi.cyan,toneMapped:!1}),a=af(hi.cream,.8),o=_o(hi.shoe,4014694,.9),c=_o(hi.pack,5593720,.95),l=af(7039096,.9),h=(R,H,k,$,K,tt,ot=1)=>{let I=new le;for(let A=0;A<$;A++){let F=ia(R,H,tt);F.rotation.x=Math.PI/2,F.scale.set(1,ot,1),F.position.y=k-A*K,I.add(F)}return I},u=[],f=xh([[0,.26],[.2,.24],[.245,.1],[.25,-.08],[.235,-.26],[.2,-.4],[.15,-.5],[.125,-.55],[0,-.57]],30);for(let R of[-1,1]){let H=new le;H.position.set(.22*R,1.04,0);let k=new vt(new $n(f,28),e);k.scale.set(1,1.29,.95),H.add(k),H.add(h(.118,.042,-.7,2,.05,n));let $=new le;$.position.set(0,-.98,.06);let K=new vt(new en(.4,.12,.62,4,.055),a);K.position.y=-.1,$.add(K);let tt=sr(.22,o,24);tt.scale.set(.88,.66,1.32),tt.position.set(0,-.02,.04),$.add(tt);let ot=ir(.15,.08,o,18);ot.position.set(0,.08,-.07),$.add(ot);let I=sr(.18,a,20);I.scale.set(1,.52,.72),I.position.set(0,-.065,.27),$.add(I);for(let A of[0,1,2,3]){let F=new vt(new en(.15,.024,.028,2,.01),a);F.position.set(0,[.105,.122,.13,.133][A],.2-A*.06),F.rotation.x=-.25,$.add(F)}for(let A of[-1,1]){let F=ia(.11,.016,a,Math.PI*.8);F.position.set(.168*A,-.02,-.03),F.rotation.set(0,Math.PI/2,Math.PI*1.1),$.add(F)}H.add($),s.add(H),u.push(H)}let d=new le;d.position.y=1.42,s.add(d);let g=xh([[0,-.44],[.46,-.44],[.6,-.37],[.65,-.22],[.66,-.06],[.64,.1],[.59,.26],[.49,.39],[.34,.47],[.16,.52],[0,.53]],40),x=new vt(new $n(g,40),e);x.scale.z=.84,d.add(x),d.add(h(.55,.055,-.37,2,.065,n,.84));let m=ia(.5,.15,e);m.rotation.x=Math.PI/2+.2,m.scale.set(1.06,.9,1),m.position.set(0,.34,-.04),d.add(m);let p=sr(.46,e,28);p.scale.set(1.08,.8,.6),p.position.set(0,.62,-.3),d.add(p);let b=sr(.34,e,24);b.scale.set(1.1,.7,.55),b.position.set(0,.86,-.38),d.add(b);for(let R of[-1,1]){let H=ir(.018,.26,n,8);H.position.set(.1*R,.17,.5),H.rotation.set(.18,0,.06*R),d.add(H);let k=ir(.027,.05,n,8);k.position.set(.115*R,0,.52),d.add(k)}let M=g.filter(R=>R.y>-.32&&R.y<.02).map(R=>new nt(R.x+.03,R.y)),y=new vt(new $n(M,16,-.6,1.2),e);y.scale.z=.84,d.add(y);let T=new vt(new Ni(cf(g,.01)+.03,.022,8,24,.9),n);T.rotation.set(Math.PI/2,0,Math.PI/2-.45),T.scale.set(1,.84,1),T.position.y=.01,d.add(T);for(let R of[-1,1]){let H=cf(g,-.15)+.035,k=ir(.022,.2,n,8);k.position.set(Math.sin(.6)*H*R,-.15,Math.cos(.6)*H*.84),k.rotation.set(0,.6*R,.28*R),d.add(k)}let w=new le;w.position.set(.26,.12,.49),w.rotation.y=.42;let E=ia(.066,.021,af(hi.white,.9),Math.PI*1.55);E.rotation.z=Math.PI*.225,w.add(E);let S=sr(.024,r,16);S.position.set(.083,-.02,.005),S.scale.z=.5,w.add(S),d.add(w);let _=new vt(new en(.78,.82,.36,5,.17),c);_.position.set(0,0,-.6),d.add(_);let v=new vt(new en(.52,.32,.12,4,.06),c);v.position.set(0,-.2,-.8),d.add(v);for(let R of[-1,1]){let H=new Li(of([[.27*R,-.25,-.48],[.3*R,.25,-.46],[.32*R,.52,-.2],[.38*R,.44,.16],[.45*R,.2,.36],[.52*R,-.1,.33],[.57*R,-.3,.22]])),k=new vt(new as(H,40,.05,8,!1),c);d.add(k)}let C={},D=xh([[0,.06],[.13,.05],[.17,-.04],[.18,-.2],[.17,-.36],[.14,-.47],[0,-.49]],24);for(let[R,H]of[["L",-1],["R",1]]){let k=new le;k.position.set(.52*H,.3,0);let $=new vt(new $n(D,20),e);k.add($),k.add(h(.105,.036,-.48,3,.042,n));let K=sr(.1,n,16);K.scale.y=.9,K.position.y=-.53,k.add(K);let tt=new le;tt.position.y=-.67,tt.scale.setScalar(1.2),k.add(tt);let ot=sr(.12,t,22);ot.scale.set(1.05,.95,.62),ot.position.y=.03,tt.add(ot),[[-.07,.085,.16],[-.024,.1,.05],[.024,.095,-.05],[.068,.075,-.17]].forEach(([A,F,J])=>{let rt=ir(.036,F,t,10);rt.position.set(A*H,-.09-F*.45,0),rt.rotation.z=J*H,tt.add(rt)});let I=ir(.04,.07,t,10);I.position.set(-.115*H,-.01,.03),I.rotation.z=1*H,tt.add(I),k.rotation.z=.18*H,d.add(k),C[R]=k,k.userData.hand=tt}let N=new le;N.position.y=2.24,s.add(N);let U=new le;U.scale.setScalar(1),U.position.y=.06,N.add(U);let q=QM(),V=new vt(new $n(q,56),t);V.scale.z=Eg,U.add(V);let it=new Li(of([[0,.34,0],[-.04,.55,.02],[-.14,.68,.06],[-.26,.71,.09],[-.35,.64,.1]])),X=new vt(wg(it,Sg(.36,.19,.72),40,20),t);U.add(X);let st=new Li(of([[.05,.48,-.16],[.13,.64,-.22],[.24,.68,-.22]])),yt=new vt(wg(st,Sg(.17,.1,.55),20,16),t);U.add(yt);let bt=-.08,Ct=.58,Ot=.42,Y=new vt(bg(q,Ct,Ot,bt,.004),i);U.add(Y);let ut=new vt(new as(tb(q,Ct+.015,Ot+.015,bt,-.005),96,.05,12,!0),t);U.add(ut);let Pt=[],pt=[],Lt=[],_t=new Ae({map:eb(),transparent:!0,depthWrite:!1,toneMapped:!1,blending:Os});for(let R of[-1,1]){let H=yh(q,.235*R,bt+.05,.012),k=ir(.068,.16,r,14);k.position.copy(H),k.scale.z=.35,k.rotation.y=.3*R,U.add(k),Pt.push(k);let $=ia(.075,.022,r,Math.PI);$.position.copy(H),$.position.y-=.02,$.rotation.y=.3*R,$.visible=!1,U.add($),pt.push($);let K=new vt(bg(q,.15,.21,bt+.05,.008,12,.235*R),_t);U.add(K),Lt.push(K)}let Vt=yh(q,0,bt-.19,.012),qt=ia(.07,.016,r,Math.PI);qt.position.copy(Vt),qt.rotation.z=Math.PI,U.add(qt);let Q=new vt(new ns(.068,24,Math.PI,Math.PI),new Ae({color:3127750,toneMapped:!1}));Q.position.copy(Vt),Q.position.z-=.002,Q.visible=!1,U.add(Q),s.traverse(R=>{R.isMesh&&(R.castShadow=!0,R.receiveShadow=!0)}),[Y,ut,...Pt,...pt,...Lt,qt,Q].forEach(R=>{R.castShadow=!1,R.receiveShadow=!1}),V.receiveShadow=!1,s.scale.setScalar(.925);let ht=new le;return ht.name="neo",ht.add(s),ht.userData={head:N,body:d,arms:C,legs:u,eyes:Pt,smile:qt,skull:V,happy:pt,halos:Lt,mouth:Q,eyeY:Pt[0].position.y,mouthY:Vt.y,bodyY:1.42,headY:2.24,sitDrop:.76},ht}function Ag(s,t,e,n){let{eyes:i,smile:r,happy:a,mouth:o}=s;t.blinkT-=n;let c=1;t.blinkT<0&&(c=Math.max(.1,Math.abs(t.blinkT+.08)/.08),t.blinkT<-.16&&(t.blinkT=2+Math.random()*2.5));let l=t.cheer>0||t.clap>0;i.forEach((u,f)=>{u.visible=!l,u.scale.y=c*(t.puzzled?f?1.05:.55:1)}),a.forEach(u=>{u.visible=l}),(s.halos||[]).forEach(u=>{u.visible=!l});let h=t.talk?Math.abs(Math.sin(e*13)):0;t.puzzled?(r.rotation.z=0,r.scale.set(.75,.6,1),r.position.y=s.mouthY-.05,o.visible=!1):(r.rotation.z=Math.PI,r.position.y=s.mouthY,r.scale.set(l?1.35:1,l?1.35:1,1),o.visible=l||h>.15,o.scale.set(l?1.3:1,l?1.3:.25+h*.9,1))}var rr={lav:10323692,lavLight:13220853,lavPale:15327995,violet:8150212,deep:6180506,cyan:3658726,ink:1315627,hoodie:1776164,white:16777215,gold:16171844},Rg={linear:s=>s,out:s=>1-Math.pow(1-s,3),inOut:s=>s<.5?4*s*s*s:1-Math.pow(-2*s+2,3)/2,back:s=>1+2.70158*Math.pow(s-1,3)+1.70158*Math.pow(s-1,2),bounce:s=>s<1/2.75?7.5625*s*s:s<2/2.75?7.5625*(s-=1.5/2.75)*s+.75:s<2.5/2.75?7.5625*(s-=2.25/2.75)*s+.9375:7.5625*(s-=2.625/2.75)*s+.984375};function De(s,t={}){return new os({color:s,roughness:t.r??.45,metalness:0,clearcoat:t.cc??.4,clearcoatRoughness:.35,emissive:t.em??0,emissiveIntensity:t.ei??1,...t.extra||{}})}function Cg(s,t,e){return new vt(new es(s,t,8,20),e)}function Mo(s,t,e=32){return new vt(new yn(s,e,e),t)}function sa(s){return s.traverse(t=>{t.isMesh&&(t.castShadow=!0,t.receiveShadow=!0)}),s}function _h(s,t,e){let n=document.createElement("canvas");n.width=s,n.height=t,e(n.getContext("2d"),s,t);let i=new Xs(n);return i.colorSpace=Le,i.anisotropy=4,i}function nb(){return _h(256,256,(s,t,e)=>{s.fillStyle="#b77a3a",s.fillRect(0,0,t,e);for(let n=0;n<8;n++)for(let i=0;i<8;i++){let r=n*32,a=i*32,o=(n+i)%2,c=s.createLinearGradient(a,r,o?a+32:a,o?r:r+32);c.addColorStop(0,"#9a5f27"),c.addColorStop(.5,"#d79a52"),c.addColorStop(1,"#9a5f27"),s.fillStyle=c,s.beginPath(),s.roundRect(a+2,r+3,28,26,8),s.fill()}})}function ib(){let s=new le;s.name="basket";let t=nb();t.wrapS=t.wrapT=Ki,t.repeat.set(3,1.2);let e=new qe({map:t,roughness:.75}),n=new vt(new en(1,.6,.7,4,.08),e);n.position.y=.3,s.add(n);let i=new vt(new en(1.06,.1,.76,3,.04),new qe({color:9328166,roughness:.6}));i.position.y=.62,s.add(i);let r=new vt(new Ni(.38,.045,10,32,Math.PI),new qe({color:9328166,roughness:.6}));r.position.y=.64,s.add(r);let a=new vt(new yn(.42,20,12,0,Math.PI*2,0,Math.PI/2),De(12166898,{r:.8,cc:0}));return a.scale.set(1.05,.35,.72),a.position.y=.6,s.add(a),sa(s)}function sb(){let s=new le;s.name="apple";let t=new yn(.3,40,40),e=t.attributes.position;for(let r=0;r<e.count;r++){let a=e.getY(r),o=Math.hypot(e.getX(r),e.getZ(r)),c=1-.25*Math.exp(-o*o*30)*Math.sign(a);e.setY(r,a*c*(a<0?.88:1))}t.computeVertexNormals(),s.add(new vt(t,De(14689835,{r:.25,cc:1})));let n=Cg(.02,.14,new qe({color:5978654}));n.position.y=.3,n.rotation.z=.2,s.add(n);let i=new vt(new yn(.09,16,8),De(4042842,{r:.5}));return i.scale.set(1.4,.25,.7),i.position.set(.1,.33,0),i.rotation.z=-.5,s.add(i),sa(s)}function rb(){return _h(256,256,(s,t,e)=>{s.fillStyle="#ffffff",s.fillRect(0,0,t,e),s.fillStyle="rgba(141,114,226,.45)";for(let n=0;n<8;n++)s.fillRect(n*32,0,16,e),s.fillRect(0,n*32,t,16)})}function ab(){let s=rb();s.wrapS=s.wrapT=Ki,s.repeat.set(2,2);let t=new En(2.6,1.9,24,18),e=t.attributes.position;for(let r=0;r<e.count;r++)e.setZ(r,.03*Math.sin(e.getX(r)*3)*Math.cos(e.getY(r)*4));t.computeVertexNormals();let n=new vt(t,new qe({map:s,roughness:.9,side:gn}));n.rotation.x=-Math.PI/2,n.receiveShadow=!0,n.name="blanket";let i=new le;return i.add(n),i}function Pg(s=.3,t=.14,e=5){let n=new Un;for(let i=0;i<e*2;i++){let r=i/(e*2)*Math.PI*2+Math.PI/2,a=i%2?t:s,o=Math.cos(r)*a,c=Math.sin(r)*a;i?n.lineTo(o,c):n.moveTo(o,c)}return n.closePath(),n}function ob(s=.3){let t=new Un;for(let e=0;e<3;e++){let n=e/3*Math.PI*2-Math.PI/2+Math.PI,i=Math.cos(n)*s,r=Math.sin(n)*s;e?t.lineTo(i,r):t.moveTo(i,r)}return t.closePath(),t}var uf={depth:.1,bevelEnabled:!0,bevelThickness:.05,bevelSize:.045,bevelSegments:5};function lf(s,t){let e;s==="circle"?e=new is(.3,.3,.16,48).rotateX(Math.PI/2):s==="triangle"?e=new rs(ob(.36),uf).center().rotateZ(-Math.PI/2):e=new rs(Pg(.38,.17),uf).center();let n=new vt(e,De(t,{r:.2,cc:1}));n.castShadow=!0;let i=new le;return i.add(n),i.name="token-"+s,i}function cb(){return _h(256,256,(s,t,e)=>{let n=s.createLinearGradient(0,0,t,e);n.addColorStop(0,"#8f72e0"),n.addColorStop(1,"#6a54b8"),s.fillStyle=n,s.fillRect(0,0,t,e),s.fillStyle="rgba(255,255,255,.16)";for(let i=0;i<6;i++)for(let r=0;r<6;r++)s.beginPath(),s.arc(22+i*43,22+r*43,7,0,7),s.fill();s.fillStyle="#37d3e6",s.beginPath();for(let i=0;i<10;i++){let r=i/10*Math.PI*2-Math.PI/2,a=i%2?34:78;s.lineTo(128+Math.cos(r)*a,132+Math.sin(r)*a)}s.closePath(),s.fill()})}var hf=null;function lb(s){let t=new le,e=new vt(new en(1.3,1.3,.08,4,.06),De(16777215,{r:.3,cc:.6}));t.add(e);let n=new vt(new En(1.12,1.12),new Ae({map:s,toneMapped:!1}));n.position.z=.045,t.add(n);let i=new vt(new en(1.36,1.36,.06,4,.07),De(rr.violet,{r:.3}));i.position.z=-.02,t.add(i),hf=hf||cb();let r=new vt(new En(1.16,1.16),new Ae({map:hf,toneMapped:!1}));r.rotation.y=Math.PI,r.position.z=-.056,t.add(r);let a=new vt(new en(1.5,1.5,.04,4,.1),new Ae({color:rr.gold,toneMapped:!1}));return a.position.z=-.05,a.visible=!1,t.add(a),t.userData.ring=a,sa(t),n.castShadow=!1,r.castShadow=!1,a.castShadow=!1,t}function Ig(s,t={}){let e=new Ja({canvas:s,antialias:!0,alpha:!1,powerPreference:"high-performance"});e.setPixelRatio(Math.min(window.devicePixelRatio||1,t.maxDpr||1.75)),e.outputColorSpace=Le,e.toneMapping=sh,e.toneMappingExposure=.82,e.shadowMap.enabled=!0,e.shadowMap.type=ih;let n=new Qi,i=new Vs(e);n.environment=i.fromScene(new gh,.04).texture,n.fog=new Xr(15130107,18,46);let r=new vt(new yn(60,32,16),new un({side:Oe,depthWrite:!1,fog:!1,uniforms:{top:{value:new Mt(12561911)},bot:{value:new Mt(15986687)}},vertexShader:"varying vec3 vP; void main(){ vP=(modelMatrix*vec4(position,1.)).xyz; gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.); }",fragmentShader:"uniform vec3 top; uniform vec3 bot; varying vec3 vP; void main(){ float h=clamp(normalize(vP).y*1.6+.1,0.,1.); gl_FragColor=vec4(mix(bot,top,h),1.); }"}));n.add(r),n.add(new Kr(15986687,10455776,.85));let a=new er(16774892,2.6);a.position.set(5,10,7),a.castShadow=!0,a.shadow.mapSize.set(1024,1024),Object.assign(a.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:1,far:30}),a.shadow.bias=-5e-4,a.shadow.radius=4,n.add(a);let o=new er(12578815,.8);o.position.set(-6,4,-5),n.add(o);let c=new vt(new ns(40,64),De(12561136,{r:1,cc:0}));c.rotation.x=-Math.PI/2,c.receiveShadow=!0,n.add(c);let l=[De(12824818,{r:1,cc:0}),De(11771373,{r:1,cc:0}),De(13483509,{r:1,cc:0})];[[-12,-14,9,2.4,0],[6,-16,11,3,1],[18,-12,8,2,2],[-22,-8,7,1.8,1],[0,-22,14,4.2,2]].forEach(([R,H,k,$,K])=>{let tt=Mo(k,l[K],40);tt.scale.y=$/k,tt.position.set(R,0,H),tt.receiveShadow=!0,n.add(tt)});let h=De(10849240,{r:.8,cc:0}),u=[De(10190822,{r:.7,cc:.2}),De(11771120,{r:.7,cc:.2}),De(9071580,{r:.7,cc:.2})];function f(R,H,k){let $=new le,K=Cg(.18,1.6,h);return K.position.y=.9,$.add(K),[[0,2.3,0,1.1],[-.7,1.9,.2,.8],[.7,2,-.1,.85],[0,2.9,-.2,.75],[.3,2.5,.6,.7]].forEach(([tt,ot,I,A],F)=>{let J=Mo(A,u[F%3],24);J.position.set(tt,ot,I),$.add(J)}),$.position.set(R,0,H),$.scale.setScalar(k),sa($),n.add($),$}let d=[f(-9,-6,1.3),f(-12.5,-9,1.6),f(10,-7,1.4),f(13.5,-10,1.7),f(-5.5,-12,1.2),f(6.5,-13,1.25)],g=De(9401312,{r:.6,cc:.3}),x=De(3655382,{r:.4,cc:.6});function m(R,H,k){let $=new le;[[0,.4,0,.6],[-.55,.3,.1,.45],[.55,.32,0,.48]].forEach(([K,tt,ot,I])=>{let A=Mo(I,g,24);A.position.set(K,tt,ot),$.add(A)}),$.position.set(R,0,H),$.scale.setScalar(k),sa($),n.add($)}m(-7,-2.5,1.2),m(7.5,-3,1.1),m(-4,-7,.9),m(4.5,-8,1);function p(R,H,k){let $=new le;for(let K=0;K<6;K++){let tt=new vt(new yn(.18,16,8),x);tt.scale.set(.6,2.4,.3);let ot=K/6*Math.PI*2;tt.position.set(Math.cos(ot)*.18,.4,Math.sin(ot)*.18),tt.rotation.set(Math.sin(ot)*.5,0,-Math.cos(ot)*.5),$.add(tt)}$.position.set(R,0,H),$.scale.setScalar(k),sa($),n.add($)}p(-6.2,1.2,1.2),p(6.4,1.5,1.1),p(-8.5,-.5,1.4);let b=De(16777215,{r:.9,cc:0}),M=[];function y(R,H,k,$){let K=new le;[[0,0,0,.9],[-.9,-.2,0,.65],[.9,-.15,0,.7],[.3,.4,0,.6]].forEach(([tt,ot,I,A])=>{let F=Mo(A,b,20);F.position.set(tt,ot,I),K.add(F)}),K.position.set(R,H,k),K.scale.set($,$*.8,$*.6),n.add(K),M.push(K)}y(-8,7.5,-14,1.4),y(7,8.5,-16,1.7),y(15,6.5,-12,1.1),y(-16,8.8,-18,1.8);let T=new le;n.add(T);let w=[De(rr.violet,{r:.15,cc:1}),De(rr.cyan,{r:.15,cc:1}),De(12033269,{r:.2,cc:1})],E=[];[[-5.8,4.2,-2,"s",.32,0],[5.4,4.8,-3,"c",.3,1],[-4.2,2.2,-4,"c",.24,1],[6.8,2.4,-1.5,"s",.22,2],[-7.2,5.6,-5,"s",.2,2],[4.2,6,-6,"st",.35,0],[-2.8,6.2,-6,"st",.28,1]].forEach(([R,H,k,$,K,tt])=>{let ot;$==="s"?ot=Mo(1,w[tt]):$==="c"?ot=new vt(new en(1.4,1.4,1.4,4,.3),w[tt]):ot=new vt(new rs(Pg(1,.45),{...uf,depth:.3}).center(),w[tt]),ot.scale.setScalar(K),ot.position.set(R,H,k),ot.castShadow=!0,ot.userData.base=ot.position.clone(),ot.userData.ph=Math.random()*6,T.add(ot),E.push(ot)});let S=new Kt,_=140,v=new Float32Array(_*3);for(let R=0;R<_;R++)v[R*3]=(Math.random()-.5)*22,v[R*3+1]=Math.random()*9+.5,v[R*3+2]=(Math.random()-.5)*12-3;S.setAttribute("position",new ce(v,3));let C=_h(64,64,R=>{let H=R.createRadialGradient(32,32,0,32,32,32);H.addColorStop(0,"rgba(255,255,255,1)"),H.addColorStop(.3,"rgba(190,240,255,.8)"),H.addColorStop(1,"rgba(190,240,255,0)"),R.fillStyle=H,R.fillRect(0,0,64,64)}),D=new $r(S,new Ws({size:.22,map:C,transparent:!0,depthWrite:!1,blending:Os,opacity:.8}));n.add(D);let N=Tg();n.add(N);let U=ib();U.visible=!1,n.add(U);let q=sb();q.visible=!1,n.add(q);let V=ab();V.visible=!1,n.add(V);let it={first:lf("circle",rr.violet),next:lf("triangle",4674921),last:lf("star",rr.cyan)};Object.values(it).forEach(R=>{R.visible=!1,n.add(R)});let X=hb(n),st=new Pe(36,16/9,.1,120);st.position.set(0,2.6,11);let yt=new L(0,1.6,0);st.lookAt(yt);let bt=[],Ct=0,Ot=!1;function Y(R,H,k=1,$="inOut",K=0){return new Promise(tt=>{let ot={};for(let I in H)ot[I]=ut(R,I);bt.push({obj:R,to:H,from:null,fromInit:ot,dur:k,e:Rg[$]||Rg.inOut,start:Ct+K,res:tt})})}function ut(R,H){return H.split(".").reduce((k,$)=>k[$],R)}function Pt(R,H,k){let $=H.split("."),K=$.pop();$.reduce((tt,ot)=>tt[ot],R)[K]=k}let pt=R=>new Promise(H=>bt.push({dur:R,start:Ct,res:H,wait:!0})),Lt=N.userData,_t={wave:0,talk:0,walk:0,hop:0,blinkT:2,puzzled:0,cheer:0,point:null,clap:0,nose:0,sit:0},Vt={THREE:mh,scene:n,camera:st,renderer:e,neo:N,basket:U,apple:q,blanket:V,tokens:it,confetti:X,tween:Y,wait:pt,C:rr,setTalking(R){_t.talk=R?1:0},wave(R=2){_t.wave=R},cheer(R=2){_t.cheer=R},walk(R){_t.walk=R?1:0},point(R){_t.point=R},clap(R=2){_t.clap=R},nose(R=2){_t.nose=R},sit(R){_t.sit=R?1:0},puzzled(R){_t.puzzled=R?1:0},async hop(){await Y(N,{"position.y":N.position.y+.6},.22,"out"),await Y(N,{"position.y":N.position.y-.6},.3,"bounce")},async flyIn(R,H){N.position.copy(H),N.visible=!0,N.rotation.y=0,await Y(N,{"position.x":R.x,"position.y":R.y,"position.z":R.z},1.1,"out")},holdBasket(R){U.visible=R;let H=Lt.arms.L.userData.hand;if(R){let k=Lt.arms.L;k.rotation.z=.25,k.rotation.x=-.5,H.add(U),U.scale.setScalar(.6),U.position.set(0,-.62,.1),U.rotation.set(.5,0,-.25),U.userData.follow=!0}else U.userData.follow=!1,n.add(U),U.scale.setScalar(1),U.rotation.set(0,0,0)},setCam(R,H,k=1.4){return k?Promise.all([Y(st,{"position.x":R[0],"position.y":R[1],"position.z":R[2]},k,"inOut"),Y(yt,{x:H[0],y:H[1],z:H[2]},k,"inOut")]):(st.position.set(...R),yt.set(...H),Promise.resolve())},stageToWorld(R,H,k){st.lookAt(yt),st.updateMatrixWorld(!0);let K=new L(R/1280*2-1,-(H/720)*2+1,.5).unproject(st).sub(st.position).normalize();return st.position.clone().add(K.multiplyScalar(k))},worldToStage(R){st.lookAt(yt),st.updateMatrixWorld(!0);let H=R.clone().project(st);return{x:(H.x+1)/2*1280,y:(1-H.y)/2*720}},card(R){let H=lb(R);return n.add(H),H},loadTex(R){return new Promise(H=>new ho().load(R,k=>{k.colorSpace=Le,H(k)}))},reset(){bt=bt.filter(H=>H.keep),Object.assign(_t,{wave:0,talk:0,walk:0,puzzled:0,cheer:0,point:null,clap:0,nose:0,sit:0}),[U,q,V,...Object.values(it)].forEach(H=>{H.visible=!1,H.parent!==n&&n.add(H),H.scale.setScalar(1),H.rotation.set(0,0,0),H.userData.follow=!1,H.userData.bob=0,H.userData.spin=0});let R=Lt.arms;R.L.rotation.set(0,0,-.18),R.R.rotation.set(0,0,.18),N.visible=!0,N.rotation.set(0,0,0),N.scale.setScalar(1),X.stop(),qt.forEach(H=>n.remove(H)),qt.length=0},track(R){return qt.push(R),R},set paused(R){Ot=R},get paused(){return Ot},resize(R,H){e.setSize(R,H,!1),st.aspect=R/H,st.updateProjectionMatrix()}},qt=[],Q=performance.now();function ht(R){let H=Math.min(.1,(R-Q)/1e3);if(Q=R,!Ot){Ct+=H;let k=Ct;bt=bt.filter(et=>{if(k<et.start)return!0;let xt=Math.min(1,(k-et.start)/et.dur);if(!et.wait){et.from||(et.from=Object.fromEntries(Object.keys(et.to).map(Yt=>[Yt,ut(et.obj,Yt)])));let Rt=et.e(xt);for(let Yt in et.to)Pt(et.obj,Yt,et.from[Yt]+(et.to[Yt]-et.from[Yt])*Rt)}return xt>=1?(et.res(),!1):!0});let{head:$,body:K,arms:tt,legs:ot,eyes:I,smile:A}=Lt,F=Math.sin(k*2.2);if(K.position.y=Lt.bodyY+F*.015,$.position.y=Lt.headY+F*.02,$.rotation.z=Math.sin(k*1.1)*.05+(_t.puzzled?.22:0),$.rotation.x=_t.puzzled?-.08:Math.sin(k*.9)*.03,Ag(Lt,_t,k,H),_t.wave>0&&(_t.wave-=H,tt.R.rotation.z=2.5+Math.sin(k*9)*.35,tt.R.rotation.x=0,_t.wave<=0&&(tt.R.rotation.z=.18)),_t.cheer>0){_t.cheer-=H;let et=2.6+Math.sin(k*10)*.2;tt.R.rotation.z=et,tt.L.rotation.z=-et,N.position.y=Math.abs(Math.sin(k*6))*.35,_t.cheer<=0&&(tt.R.rotation.z=.18,tt.L.rotation.z=U.userData.follow?.5:-.18,N.position.y=0)}if(_t.clap>0){_t.clap-=H;let et=Math.abs(Math.sin(k*9));tt.R.rotation.x=-1.35,tt.L.rotation.x=-1.35,tt.R.rotation.z=-.15+et*.55,tt.L.rotation.z=.15-et*.55,_t.clap<=0&&(tt.R.rotation.set(0,0,.18),tt.L.rotation.set(0,0,-.18))}else _t.nose>0&&(_t.nose-=H,tt.R.rotation.x+=(-2.45-tt.R.rotation.x)*.2,tt.R.rotation.z+=(-.62-tt.R.rotation.z)*.2,$.rotation.x=-.05,_t.nose<=0&&tt.R.rotation.set(0,0,.18));if(_t.point&&_t.cheer<=0){let et=_t.point==="left"?-1.5:-.4,xt=_t.point==="left"?-.25:-1.3;tt.L.rotation.z+=(et-tt.L.rotation.z)*.15,tt.L.rotation.x+=(xt-tt.L.rotation.x)*.15}else!_t.point&&_t.cheer<=0&&!U.userData.follow&&_t.clap<=0&&(tt.L.rotation.z+=(-.18-tt.L.rotation.z)*.15,tt.L.rotation.x*=.85);if(_t.walk)ot[0].rotation.x=Math.sin(k*8)*.5,ot[1].rotation.x=-Math.sin(k*8)*.5,tt.R.rotation.x=-Math.sin(k*8)*.4,N.position.y=Math.abs(Math.sin(k*8))*.06;else{let et=_t.sit?-1.45:0;ot.forEach(xt=>xt.rotation.x+=(et-xt.rotation.x)*.15)}[...Object.values(it),q,U].forEach(et=>{et.userData.spin&&(et.rotation.y+=H*et.userData.spin),et.userData.bob&&(et.position.y=et.userData.bobBase+Math.sin(k*2+(et.userData.ph||0))*et.userData.bob)}),qt.forEach(et=>{et.userData.bob&&(et.position.y=et.userData.bobBase+Math.sin(k*1.6+(et.userData.ph||0))*et.userData.bob,et.rotation.y=(et.userData.rotBase||0)+Math.sin(k*.9+(et.userData.ph||0))*.12)}),E.forEach(et=>{et.position.y=et.userData.base.y+Math.sin(k*1.2+et.userData.ph)*.25,et.rotation.x+=H*.3,et.rotation.y+=H*.45}),M.forEach((et,xt)=>{et.position.x+=H*(.12+xt*.03),et.position.x>22&&(et.position.x=-22)}),D.rotation.y=Math.sin(k*.1)*.1,D.material.opacity=.55+Math.sin(k*2)*.2,X.update(H),st.lookAt(yt);let J=Math.sin(k*.35)*.03,rt=Math.cos(k*.3)*.02,j=st.userData.off||[0,0];st.position.x+=J-j[0],st.position.y+=rt-j[1],st.userData.off=[J,rt]}e.render(n,st),requestAnimationFrame(ht)}return requestAnimationFrame(ht),Vt}function hb(s){let e=new En(.12,.07),n=new Ae({side:gn,vertexColors:!1}),i=new Yr(e,new Ae({side:gn}),260),r=[8150212,3658726,16171844,12033269,16777215,16748465].map(l=>new Mt(l)),a=[],o=new ae;for(let l=0;l<260;l++)i.setColorAt(l,r[l%r.length]),a.push({p:new L,v:new L,r:new L,w:new L});i.visible=!1,s.add(i);let c=0;return{burst(l=new L(0,3,0),h=260){i.visible=!0,c=4,a.forEach((u,f)=>{u.p.copy(l),u.v.set((Math.random()-.5)*7,Math.random()*6+3,(Math.random()-.5)*4),u.r.set(Math.random()*6,Math.random()*6,0),u.w.set(Math.random()*8,Math.random()*8,Math.random()*8)})},stop(){i.visible=!1,c=0},update(l){if(!(c<=0)){if(c-=l,c<=0){i.visible=!1;return}a.forEach((h,u)=>{h.v.y-=9*l,h.v.multiplyScalar(.985),h.p.addScaledVector(h.v,l),h.r.addScaledVector(h.w,l),o.position.copy(h.p),o.rotation.set(h.r.x,h.r.y,h.r.z),o.updateMatrix(),i.setMatrixAt(u,o.matrix)}),i.instanceMatrix.needsUpdate=!0}}}}var vh=class{constructor(){this.api=null,this.t0=Date.now();let t=window,e=0;try{for(;t&&e++<12;){if(t.API){this.api=t.API;break}if(t.parent===t)break;t=t.parent}!this.api&&window.opener&&(this.api=window.opener.API||null)}catch{this.api=null}if(this.ok=!1,this.completed=!1,this.api){let n=!1;try{n=this.api.LMSInitialize("")}catch{}this.ok=n===!0||n==="true";let i=this.get("cmi.core.lesson_status");this.completed=i==="completed"||i==="passed",(!i||i==="not attempted")&&this.set("cmi.core.lesson_status","incomplete"),this.commit(),addEventListener("pagehide",()=>this.finish()),addEventListener("beforeunload",()=>this.finish())}}get(t){try{return this.api?this.api.LMSGetValue(t):""}catch{return""}}set(t,e){try{this.api&&this.api.LMSSetValue(t,String(e))}catch{}}commit(){try{this.api&&this.api.LMSCommit("")}catch{}}load(){try{let t=this.api?this.get("cmi.suspend_data"):localStorage.getItem("storysteps_el1");return t?JSON.parse(t):null}catch{return null}}save({loc:t,data:e}){let n=JSON.stringify({loc:t,data:e}).slice(0,4e3);if(this.api){if(this.done)return;this.set("cmi.core.lesson_location",t),this.set("cmi.suspend_data",n),this.commit()}else try{localStorage.setItem("storysteps_el1",n)}catch{}}score(t,e){this.set("cmi.core.score.min",0),this.set("cmi.core.score.max",e),this.set("cmi.core.score.raw",t),this.commit()}complete(){this.completed=!0,this.set("cmi.core.lesson_status","completed"),this.commit()}sessionTime(){let t=Math.round((Date.now()-this.t0)/1e3),e=Math.floor(t/3600);t-=e*3600;let n=Math.floor(t/60);t-=n*60;let i=(r,a=2)=>String(r).padStart(a,"0");return`${i(e,4)}:${i(n)}:${i(t)}`}finish(){if(this.api&&!this.done){this.set("cmi.core.session_time",this.sessionTime()),this.set("cmi.core.exit",this.completed?"":"suspend"),this.commit(),this.done=!0;try{this.api.LMSFinish("")}catch{}}}};function Lg(s){let t=s.THREE,e=(T,w={})=>new t.MeshPhysicalMaterial({color:T,roughness:w.r??.5,clearcoat:w.cc??.3,clearcoatRoughness:.4,emissive:w.em??0,side:w.side??t.FrontSide}),n=(T,w,E,S,_=.06)=>{let v=new t.Mesh(new en(T,w,E,3,_),S);return v.castShadow=v.receiveShadow=!0,v},i=(T,w,E,S,_=32)=>{let v=new t.Mesh(new t.CylinderGeometry(T,w,E,_),S);return v.castShadow=v.receiveShadow=!0,v},r=(T,w,E,S,_)=>(w.position.set(E,S,_),T.add(w),w),a=()=>{let T=s.track(new t.Group);return s.scene.add(T),T},o=s.tween,c=s.wait,l=async(T,w,E=1,S=.7)=>{let _=T.position.clone(),v={y:Math.max(_.y,w.y)+E};await Promise.all([o(T.position,{x:(_.x+w.x)/2,z:(_.z+w.z)/2},S/2,"linear"),o(T.position,v,S/2,"out")]),await Promise.all([o(T.position,{x:w.x,z:w.z},S/2,"linear"),o(T.position,{y:w.y},S/2,"bounce")])};function h(T,w,E){let S=new t.Group,_=e(14272507,{r:.6}),v=e(10849240,{r:.6});return r(S,n(1.9,.12,1.1,_,.05),0,.86,0),[[-.8,-.42],[.8,-.42],[-.8,.42],[.8,.42]].forEach(([C,D])=>r(S,i(.05,.05,.82,v,12),C,.42,D)),S.position.set(w,0,E),T.add(S),S}function u(){let T=e(14263132,{r:.7,cc:.1}),w=e(16178350,{r:.8,cc:0}),E=()=>{let _=new t.Group;return r(_,n(.62,.1,.56,T,.05),0,0,0),r(_,n(.56,.105,.5,w,.04),0,.002,0),_},S=n(.6,.04,.54,e(16763187,{r:.35,cc:.6}),.015);return{bottom:E(),cheese:S,top:E()}}function f(T,w,E){let S=new t.Group;r(S,n(2.6,1.9,1.7,e(15854847,{r:.7}),.1),0,.95,0);let _=new t.Mesh(new t.ConeGeometry(2.05,1.2,4),e(8150212,{r:.5,cc:.6}));return _.rotation.y=Math.PI/4,_.scale.z=.75,_.castShadow=!0,r(S,_,0,2.48,0),r(S,n(.62,1.15,.08,e(6180506,{r:.6}),.05),.55,.58,.86),r(S,n(.55,.5,.06,e(3658726,{r:.2,cc:1,em:801348}),.04),-.65,1.15,.86),S.position.set(w,0,E),T.add(S),S}function d(T,w,E){let S=new t.Group,_=e(8150212,{r:.4,cc:.7});r(S,i(.09,.09,2,_,16),-.75,1,0),r(S,i(.09,.09,2,_,16),.75,1,0);let v=new t.Mesh(new t.TorusGeometry(.75,.08,12,32,Math.PI),_);v.castShadow=!0,r(S,v,0,2,0);let C=document.createElement("canvas");C.width=256,C.height=96;let D=C.getContext("2d");D.fillStyle="#ffffff",D.beginPath(),D.roundRect(4,4,248,88,28),D.fill(),D.fillStyle="#5e4e9a",D.font="bold 56px Poppins, Arial",D.textAlign="center",D.textBaseline="middle",D.fillText("Park",128,50);let N=new t.CanvasTexture(C);return N.colorSpace=t.SRGBColorSpace,r(S,new t.Mesh(new t.PlaneGeometry(.9,.34),new t.MeshBasicMaterial({map:N,transparent:!0})),0,2.38,.05),S.position.set(w,0,E),T.add(S),S}function g(T,w,E,S){let _=new t.Mesh(new t.PlaneGeometry(E-w,1.05),e(16183807,{r:.9,cc:0}));_.rotation.x=-Math.PI/2,_.receiveShadow=!0,r(T,_,(w+E)/2,.012,S);for(let v=w+.4;v<E;v+=.9){let C=new t.Mesh(new t.CircleGeometry(.14,20),e(14273787,{r:.9,cc:0}));C.rotation.x=-Math.PI/2,r(T,C,v,.016,S+(Math.round(v*3)%2?.28:-.28))}}function x(T){let w=a(),E=new t.MeshBasicMaterial({color:16743080,transparent:!0,toneMapped:!1});for(let S=0;S<4;S++){let _=new t.Shape;_.moveTo(0,-.12),_.bezierCurveTo(-.2,.02,-.1,.18,0,.08),_.bezierCurveTo(.1,.18,.2,.02,0,-.12);let v=new t.Mesh(new t.ShapeGeometry(_),E);v.position.copy(T).add(new t.Vector3((S-1.5)*.25,0,0)),v.scale.setScalar(.01),w.add(v),o(v.scale,{x:1.4,y:1.4,z:1.4},.4,"back",S*.12),o(v.position,{y:v.position.y+1.2},1.6,"out",S*.12)}o(E,{opacity:0},.6,"linear",1.3)}let m=s.neo,p=(T,w=.35)=>o(m.rotation,{y:T},w,"inOut");function b({blanketStep:T=!1,startAtPark:w=!1}={}){let E=a(),S=f(E,-5.6,-1.6),_=h(E,-3.95,.55);g(E,-3,6,1.25),d(E,1.2,-.55);let v=s.basket;v.visible=!0,v.scale.setScalar(.85),v.position.set(-4.4,.92,.55),v.rotation.set(0,.2,0);let C=s.apple;C.visible=!0,C.scale.setScalar(.8),C.position.set(-3.55,1.16,.75);let D=u(),N=new t.Group;N.add(D.bottom),r(N,D.cheese,0,.07,0),r(N,D.top,0,.14,0),N.position.set(-3.45,.97,.3),N.rotation.y=.3,N.scale.setScalar(.7),E.add(N);let U=s.blanket;U.visible=!0,U.position.set(4.45,.025,-.05);let q=1.35;U.scale.set(T?.01:q,1,T?.2:q),w?(v.visible=!1,C.visible=!1,N.visible=!1,m.position.set(2.6,0,1.05),m.rotation.y=-.25):(m.position.set(-2.55,0,1),m.rotation.y=-.35);let V=(it,X=0)=>s.setCam([it+.15,3.1,13.2],[it-.1,2.45,0],X);return{camAt:V,house:S,async intro(){await V(w?3.4:-3.2,0)},async pack(){await p(-1.15),s.point("left");let it=v.position.clone().add(new t.Vector3(0,.42,0));await l(C,it.clone().add(new t.Vector3(.1,0,0)),.9,.75),s.tween(C.scale,{x:.01,y:.01,z:.01},.2),await l(N,it.clone().add(new t.Vector3(-.1,0,0)),.9,.75),s.tween(N.scale,{x:.01,y:.01,z:.01},.2),await c(.25),s.point(null),await p(-.4,.3),await o(v.position,{x:-2.95,y:1.2,z:1},.35,"out"),s.holdBasket(!0),await p(-.25,.2)},async walk(it=3.1){await p(Math.PI/2,.35),s.walk(!0),await Promise.all([o(m.position,{x:3,z:1.05},it,"linear"),V(3.4,it)]),s.walk(!1),m.position.y=0,await p(-.25,.4)},async spread(){s.point("front"),await Promise.all([o(U.scale,{x:q},.8,"out"),o(U.scale,{z:q},.55,"back",.3)]),await c(.3),s.point(null)},async eat(){await p(Math.PI/2,.3),s.walk(!0),await o(m.position,{x:3.95,z:.3},.6,"linear"),s.walk(!1),m.position.y=0,s.holdBasket(!1),v.scale.setScalar(.85),v.position.set(4.85,.03,.75),v.rotation.set(0,-.4,0),await p(-.15,.3),s.sit(!0),await o(m.position,{y:-(m.userData.sitDrop||.6)},.4,"out");let it=m.userData.arms.R.userData.hand;C.visible=!0,it.add(C),C.position.set(0,-.12,.18),C.scale.setScalar(.55);for(let X=0;X<2;X++)s.nose(.75),await c(.55),C.scale.multiplyScalar(.82),x(m.position.clone().add(new t.Vector3(.2,2.9,.4))),await c(.45);s.scene.add(C),C.visible=!1},async eatEmpty(){await p(Math.PI/2,.3),s.walk(!0),await o(m.position,{x:3.95,z:.3},.7,"linear"),s.walk(!1),m.position.y=0,await p(-.15,.3),s.sit(!0),await o(m.position,{y:-(m.userData.sitDrop||.6)},.4,"out"),s.nose(.7),await c(.8),s.nose(.6),await c(.7)},async standUp(){s.sit(!1),await o(m.position,{y:0},.35,"out")},done(){s.sit(!1),m.position.y=0,s.holdBasket(!1)}}}function M(){let T=a();h(T,-1,.6);let w=r(T,i(.6,.5,.06,e(16777215,{r:.25,cc:.8}),40),-1,.95,.65),E=u();return[E.bottom,E.cheese,E.top].forEach(_=>{_.scale.setScalar(1.15),T.add(_),_.visible=!1}),E.bottom.position.set(-1,3.6,.65),E.cheese.position.set(-1,3.8,.65),E.top.position.set(-1,3.9,.65),m.position.set(.75,0,.85),m.rotation.y=-.8,{camAt:(_=0)=>s.setCam([-.1,3,11.5],[-.1,2.35,0],_),parts:E,async bread(){E.bottom.visible=!0,s.point("left"),await o(E.bottom.position,{y:1.04},.7,"bounce"),s.point(null)},async cheese(){E.cheese.visible=!0,E.cheese.rotation.y=.5,s.point("left"),await Promise.all([o(E.cheese.position,{y:1.13},.6,"bounce"),o(E.cheese.rotation,{y:.12},.6,"out")]),s.point(null)},async close(){let _=E.top;_.visible=!0,_.rotation.z=Math.PI,s.point("left"),await Promise.all([o(_.position,{y:1.22},.75,"bounce"),o(_.rotation,{z:0},.6,"inOut")]),s.point(null),s.hop(),x(new t.Vector3(-1,1.7,.9))},hide(){T.visible=!1}}}function y(){let T=a(),w=-.35,E=e(10120010,{r:.95,cc:0}),S=e(4861984,{r:1,cc:0});r(T,i(.95,1.02,.14,E,40),w,.07,.75);let _=new t.Mesh(new t.CircleGeometry(.3,32),S);_.rotation.x=-Math.PI/2,r(T,_,w,.146,.8),_.scale.setScalar(.01);let v=new t.Mesh(new t.SphereGeometry(.34,24,12,0,Math.PI*2,0,Math.PI/2),E);v.castShadow=!0,r(T,v,w+.55,.13,1),v.scale.setScalar(.01);let C=new t.Group;r(C,i(.035,.035,1,e(10849240,{r:.5}),12),0,.55,0),r(C,n(.3,.36,.05,e(12108502,{r:.3,cc:.8}),.05),0,-.08,0),C.position.set(w+.15,1.3,.95),C.rotation.z=.35,C.visible=!1,T.add(C);let D=new t.Mesh(new t.SphereGeometry(.1,16,12),e(14263361,{r:.5}));D.scale.set(1,1.35,1),D.castShadow=!0,D.visible=!1,T.add(D);let N=e(3658726,{r:.35,cc:.8}),U=new t.Group;r(U,i(.24,.28,.44,N),0,0,0);let q=r(U,i(.035,.055,.55,N,16),-.36,.12,0);q.rotation.z=1;let V=new t.Mesh(new t.TorusGeometry(.17,.035,10,24,Math.PI),N);V.position.set(.02,.22,0),U.add(V),U.position.set(w+.95,1.55,.95),U.visible=!1,T.add(U);let it=[],X=new t.MeshBasicMaterial({color:5945599,transparent:!0,opacity:.9});for(let Ct=0;Ct<7;Ct++){let Ot=new t.Mesh(new t.SphereGeometry(.05,10,8),X);Ot.scale.y=1.5,Ot.visible=!1,T.add(Ot),it.push(Ot)}let st=new t.Group;r(st,i(.035,.04,.9,e(5025642,{r:.6}),12),0,.45,0),[[.14,.55],[-.14,-.55]].forEach(([Ct,Ot])=>{let Y=new t.Mesh(new t.SphereGeometry(.13,16,8),e(6079098));Y.scale.set(1.6,.35,.7),Y.position.set(Ct,.38,0),Y.rotation.z=Ot,st.add(Y)});let yt=new t.Group;yt.position.y=.95,st.add(yt);for(let Ct=0;Ct<6;Ct++){let Ot=Ct/6*Math.PI*2,Y=new t.Mesh(new t.SphereGeometry(.14,16,12),e(16748226,{r:.4,cc:.5}));Y.scale.set(1,1,.45),Y.position.set(Math.cos(Ot)*.18,Math.sin(Ot)*.18,0),yt.add(Y)}return r(yt,new t.Mesh(new t.SphereGeometry(.11,16,12),e(16763187,{r:.4,cc:.6})),0,0,.05),st.position.set(w,.14,.8),st.scale.setScalar(.01),T.add(st),m.position.set(1.35,0,1),m.rotation.y=-.95,{camAt:(Ct=0)=>s.setCam([.25,3,10.2],[.25,1.6,0],Ct),cx:w,async dig(){C.visible=!0,C.scale.setScalar(.01),await o(C.scale,{x:1,y:1,z:1},.35,"back"),s.point("left");for(let Ct=1;Ct<=3;Ct++){await o(C.position,{y:.75},.28,"in");let Ot=.34*Ct;o(_.scale,{x:Ot,y:Ot,z:Ot},.3,"out"),o(v.scale,{x:Ot,y:Ot,z:Ot},.35,"back"),await o(C.position,{y:1.3},.35,"out")}s.point(null),await o(C.position,{x:w+.7,y:.9,z:1.15},.4,"inOut"),C.rotation.z=-.25},async plant(){C.visible=!1,D.visible=!0,D.scale.set(2.2,2.8,2.2),D.position.set(1,1.75,1.15),s.point("left"),await l(D,new t.Vector3(w,.3,.88),1,.9),s.point(null),await c(.35)},async water(){U.visible=!0,U.scale.setScalar(.01),await o(U.scale,{x:1,y:1,z:1},.35,"back"),s.point("left"),await o(U.rotation,{z:.55},.35,"inOut");let Ct=new t.Vector3(w+.3,1.55,.95);it.forEach((Ot,Y)=>{Ot.visible=!0,Ot.position.copy(Ct).add(new t.Vector3((Y%3-1)*.07,0,Y%2*.06)),o(Ot.position,{y:.2,x:w+(Y%3-1)*.12},.55,"in",Y*.12).then(()=>{Ot.visible=!1})}),await c(.7),o(_.scale,{x:.01,y:.01,z:.01},.4),o(v.scale,{x:.5,y:.3,z:.5},.4),D.visible=!1,await c(.4),await o(st.scale,{x:1,y:1,z:1},.9,"back"),s.point(null),await o(U.rotation,{z:0},.3),x(new t.Vector3(w,1.6,1)),s.cheer(1.2),await c(.4)},hide(){T.visible=!1,s.point(null)}}}return{picnic:b,sandwich:M,garden:y}}var de=(s,t=document)=>t.querySelector(s),Bn=de("#stage"),Ng=de("#screens"),ge=de("#bubble"),ui=de("#caption"),Mh=de("#hand"),$e={t4n:["NAR","Tap Next."],w1b:["NAR","Let's get ready for our story!"],hw1:["NAR","Here is how to move through the course."],hw2:["NAR","Tap Next to go on."],hw3:["NAR","Tap Back to go to the screen before."],hw4:["NAR","Tap Replay to see a screen again."],hw5:["NAR","Tap Pause to stop. Tap it again to play."],hw6:["NAR","Tap CC to see the words."],hw7:["NEO","Need help? Tap Ask Neo!"],hw8:["NAR","Look for the hand. It shows you where to tap. Tap Next."],gl0:["NAR","Here is what you will learn today."],gl1:["NAR","Say what happens first, next and last."],gl2:["NAR","Put story pictures in order."],gl3:["NAR","Tell your own story in steps."],gl4:["NEO","Let's learn together! Tap Next."],t1:["NAR","Stories, songs and patterns."],t2:["NAR","Story Steps: First, Next and Last!"],t3:["NEO","Let's get ready for a picnic!"],t4:["NAR","Tap Start."],w1:["NAR","Welcome to Story Steps!"],w2:["NEO","Hi! I am Neo. I love stories!"],w3:["NAR","Adult: choose a level. Nursery or K, or Grades 1 to 2."],w4:["NEO","Today: a picnic story!"],w5:["NAR","Tap Let's go!"],r1:["NAR","Remember a story? Stories have steps!"],r2:["NEO","Think of a story you know. What happened?"],r3:["NAR","Here are our story words: first, next, last."],r4:["NAR","Tap the words in order."],rtry:["NEO","Hmm. What comes at the start?"],rtry2:["NEO","Hmm. What comes in the middle?"],rtry3:["NEO","Hmm. What comes at the end?"],rshow:["NAR","First is the start. Last is the end. Next is in the middle."],rok:["NEO","Yes! First, next, last!"],rtell:["NAR","Then tell an adult your story. Tell an adult: first, next, last."],cfirst:["NEO","First!"],cnext:["NEO","Next!"],clast:["NEO","Last!"],lvlnk:["NAR","Nursery or K."],lvlg12:["NAR","Grades 1 to 2."],hhint:["NEO","Look at the pictures again. What do you remember?"],hsimple:["NEO","Steps happen in order. First is the start, next is the middle, last is the end."],hex:["NEO","Brushing teeth: first put paste on the brush, next brush your teeth, last rinse."],hadult:["NEO","Ask an adult to help you."]},ur={t4n:1.18,hw1:2.3,hw2:1.57,hw3:2.17,hw4:2.17,hw5:2.98,hw6:2.06,hw7:1.78,hw8:3.53,gl0:2.14,gl1:2.59,gl2:2.01,gl3:1.91,gl4:1.91,w1b:1.91,cfirst:.89,clast:.89,cnext:.89,hadult:1.62,hex:4.65,hhint:2.64,hsimple:5.12,lvlg12:1.54,lvlnk:1.57,r1:2.69,r2:2.3,r3:3.16,r4:1.59,rok:1.7,rshow:4.34,rtell:4.55,rtry:1.7,rtry2:1.57,rtry3:1.59,t1:2.22,t2:2.74,t3:1.7,t4:1.2,w1:1.88,w2:2.12,w3:4.31,w4:1.65,w5:1.33};Object.assign($e,{hlisten:["NEO","Listen to the question again. Look at each picture before you tap."],hwatch:["NEO","Watch again. Look where Neo points."],wback:["NEO","Welcome back! Let's carry on."],wnext:["NAR","Watch again, or tap Next."],tcheck:["NAR","Then tap Check."],s3a:["NAR","Story time: the picnic!"],s3b:["NAR","First, Neo packs the basket. Pack the basket."],s3c:["NAR","Next, Neo walks to the park. Walk to the park."],s3g:["NAR","Next, Neo spreads the blanket. Spread the blanket."],s3d:["NAR","Last, Neo eats the picnic. Eat the picnic."],s3e:["NEO","Yum! A story has steps in order."],s4a:["NAR","Watch: a mixed-up picnic!"],s4b:["NAR","Neo tries: eat the picnic, pack the basket, walk to the park."],s4c:["NEO","Oops! My picnic is still at home!"],s4d:["NAR","A mixed-up order does not work."],s4e:["NEO","Pack first. Eat last."],s5a:["NAR","Which order makes sense?"],s5b:["NAR","Story 1: pack, walk, eat."],s5c:["NAR","Story 2: walk, eat, pack."],s5d:["NAR","Tap the story that makes sense."],s5ok:["NEO","Yes! Pack, walk, then eat. We need food before we eat!"],s5try:["NEO","Hmm. Can Neo eat before packing?"],s5show:["NAR","Story 1 makes sense. Pack first, so there is food to eat."],s5why:["NAR","Why can't we swap pack and eat? Tell an adult."],s5brk:["NAR","Adult: this is a good place for a break."],s6a:["NAR","Your turn! Put the picnic in order."],s6b:["NAR","Walk to the park. Eat the picnic. Pack the basket."],s6c:["NAR","Put each picture in a box: first, next, last."],s6d:["NAR","Tap a picture, then a box."],s6e:["NAR","Adult: you may drag. Your child chooses."],s6ok:["NEO","Pack, walk, eat. In order! Yum!"],s6ok12:["NEO","Pack, walk, spread the blanket, eat. In order! Yum!"],s6try:["NEO","Hmm. What do we do before we walk?"],s6show:["NAR","First pack, next walk, last eat."],s6show12:["NAR","First pack, next walk, next spread the blanket, last eat."],s6g12:["NAR","Grades 1 to 2: four pictures. Spread the blanket comes before you eat. Why does the order matter?"],s7a:["NAR","Label first, next, last."],s7b:["NEO","I make a sandwich for the picnic. Put out the bread. Add the cheese. Close the sandwich."],s7c:["NAR","Here are the words: next, last, first."],s7d:["NAR","Tap a word, then a picture."],s7ok:["NEO","Yes! First bread, next cheese, last close!"],s7try:["NEO","Hmm. Which picture starts the sandwich?"],s7show:["NAR","First: bread. Next: cheese. Last: close."],s7why:["NAR","What must happen before the last step? Tell an adult."],s8a:["NAR","Clear or vague?"],s8b:["NAR","Neo hears: put it in."],s8c:["NEO","Put what? In where?"],s8d:["NAR","That is vague. It does not say what, or where."],s8e:["NAR","Now Neo hears: put the apple in the basket."],s8f:["NEO","Got it! That is clear."],s8g:["NAR","A clear instruction says the action, the object, and the place."],h8:["NEO","Say the steps out loud with an adult, then try again."],s9a:["NAR","Choose the clear instruction."],s9b:["NAR","Neo wants the teddy on the blanket."],s9c:["NAR","Which instruction is clear? Put it down? Or, put the teddy on the blanket?"],s9d:["NAR","Neo wants the basket by the tree. Put the basket by the tree? Or, put it over there?"],s9ok:["NEO","Yes! It says what and where."],s9try:["NEO","Hmm. Does it say what and where?"],s9show:["NAR","The clear one names the thing and the place."],s9e:["NAR","Great choosing! Tap Next."],s9why:["NAR","Say a clear instruction for the apple. Tell an adult."],s10a:["NAR","Listen and do: two steps!"],s10b:["NEO","First, tap the apple. Next, tap the basket."],s10c:["NAR","Listen, then tap."],s10d:["NEO","Round two. First, tap the blanket. Next, tap the teddy."],s10ok:["NEO","You followed two steps!"],s10try:["NEO","Listen again: first, then next."],s10show:["NAR","First the apple, next the basket."],s10show2:["NAR","First the blanket, next the teddy."],s10e:["NAR","Now do it! Clap, then touch your nose. Then tap Next."],s11a:["NAR","Quiz time! Three picture questions."],s11b:["NAR","One. Put three new morning pictures in order. Tap them: first, next, last."],s11bnk:["NAR","One. Put two morning pictures in order. Tap them: first, then last."],s11c:["NAR","Two. Point to the first and the last picture. Tap the first, then the last."],s11d:["NAR","Three. Make \u201CPut it there\u201D clearer. Put the cup on the table? Or, put it there, please?"],s11ok:["NEO","Yes! You got it!"],s11try:["NEO","Not yet. Try again!"],s11show1:["NAR","Wake up, get dressed, then go. You must be dressed before you go out."],s11show1nk:["NAR","Wake up first, then go out."],s11show2:["NAR","First is the start. Last is the end."],s11show3:["NAR","It names the action, the object and the place."],s11e:["NAR","All done! Tap Next."],s11why:["NAR","Why is it clearer? Tell an adult."],s12a:["NEO","Hooray! Story steps star!"],s12b:["NAR","Your project: My Story-to-Steps Strip. Make a three-picture \u201Cgetting ready for a picnic\u201D sequence. Give one precise instruction so another person can follow it. 60 min project plus 30 min assessment."],s12c:["NAR","No screen? Use the print-and-act cards."],s12d:["NAR","Quick try, about 1 minute: tell an adult three steps for brushing teeth. Say first, next and last. This is a warm-up, not the project. The adult listens; the child says the steps."],s12e:["NEO","Bye-bye, friend! Tap Finish."],s12done:["NEO","Well done! See you next time."]});Object.assign(ur,{hlisten:4,hwatch:2.19,wback:1.85,wnext:1.93,tcheck:1.33,s3a:2.01,s3b:3.37,s3c:3.34,s3g:3.58,s3d:3.29,s3e:2.06,s4a:1.93,s4b:4.36,s4c:2.01,s4d:2.06,s4e:1.57,s5a:1.62,s5b:2.3,s5c:2.32,s5d:1.91,s5ok:3.19,s5try:1.99,s5show:4.02,s5why:3,s5brk:2.59,s6a:2.32,s6b:3.6,s6c:3.45,s6d:2.12,s6e:2.98,s6ok:1.85,s6ok12:2.98,s6try:1.99,s6show:2.25,s6show12:3.76,s6g12:6.35,s7a:2.09,s7b:5.25,s7c:2.77,s7d:1.91,s7ok:2.46,s7try:2.19,s7show:3.37,s7why:3.19,s8a:1.33,s8b:1.85,s8c:1.36,s8d:2.93,s8e:2.98,s8f:1.41,s8g:4.02,h8:3.37,s9a:1.78,s9b:2.32,s9c:4.75,s9d:5.67,s9ok:1.67,s9try:1.67,s9show:2.48,s9e:2.12,s9why:3.37,s10a:2.06,s10b:2.61,s10c:1.67,s10d:3.55,s10ok:1.49,s10try:1.99,s10show:2.32,s10show2:2.32,s10e:3.47,s11a:2.53,s11b:5.09,s11bnk:4.52,s11c:4.86,s11d:5.04,s11ok:1.33,s11try:1.46,s11show1:4.52,s11show1nk:2.06,s11show2:2.77,s11show3:3.06,s11e:1.75,s11why:2.38,s12a:1.8,s12b:13.66,s12c:2.93,s12d:12.46,s12e:1.78,s12done:1.8});Object.assign($e,{s3n1:["NAR","Now you! Tap what Neo did first."],s3n2:["NAR","Tap what Neo did next."],s3n3:["NAR","Tap what Neo did last."],s7s0:["NEO","I make a sandwich for the picnic. Watch!"],s7s1:["NAR","First, Neo puts out the bread."],s7s2:["NAR","Next, Neo adds the cheese."],s7s3:["NAR","Last, Neo closes the sandwich."]});Object.assign(ur,{s3n1:2.48,s3n2:1.83,s3n3:1.83,s7s0:2.59,s7s1:2.17,s7s2:1.99,s7s3:2.43});Object.assign($e,{hv1:["NAR","Quick tour! These buttons help you."],hv2:["NAR","Next goes on."],hv3:["NAR","Back goes back."],hv4:["NAR","Replay plays it again."],hv5:["NAR","Pause stops. Tap it again to play."],hv6:["NAR","The CC button shows the words."],hv7:["NEO","Stuck? Tap Ask Neo!"],hv8:["NAR","Follow the hand. Tap Next."],hvskip:["NAR","You have seen the tour. Tap Skip, or watch again."],gl0:["NAR","Today you will learn to:"],s4q:["NAR","Tap what Neo must do first."],s4try:["NEO","Hmm. Is there any food yet?"],s4ok:["NEO","Yes! Pack first."],s8f:["NEO","Got it!"],s8q:["NAR","Which one helps Neo? Tap it."],s8try:["NEO","Hmm. Which one says what and where?"],s8ok:["NEO","Yes! That one is clear."],s6d12:["NAR","Put each picture in its box. Then tap Check."],s7d12:["NAR","Put each word under its picture."],s6g12:["NAR","Four pictures this time. The blanket goes down before we eat."],s9c12:["NAR","Which one is clear? Put it down? Put the teddy down? Or, put the teddy on the blanket?"],s9d12:["NAR","Neo wants the basket by the tree. Put the basket by the tree? Put it over there? Or, put the basket over there?"],s10a3:["NAR","Listen and do: three steps!"],s10b3:["NEO","First, tap the apple. Next, tap the basket. Last, tap the teddy."],s10d3:["NEO","Round two. First, tap the blanket. Next, tap the teddy. Last, tap the apple."],s10ok3:["NEO","You followed three steps!"],s10try3:["NEO","Listen again: first, next, then last."],s10show3:["NAR","First the apple, next the basket, last the teddy."],s10show4:["NAR","First the blanket, next the teddy, last the apple."],s10c3:["NAR","This time, just listen. Then tap."],s11a:["NAR","Quiz time! Watch a new story about Neo."],wstory:["NEO","Welcome back! Let's watch the story again."],s11s1:["NAR","Neo digs a hole."],s11s2:["NAR","Neo drops a seed in the hole."],s11s3:["NAR","Neo waters the seed. A flower grows!"],s11q1nk:["NAR","Which did Neo do first? Tap it."],s11q2nk:["NAR","Which did Neo do last? Tap it."],s11q3nk:["NAR","Which one is clear? Put the seed in the hole? Or, put it in there?"],s11q1:["NAR","Put the story in order. Tap first, next, then last."],s11q2:["NAR","Oh no, Neo mixed it up! Tap the step that should be first."],s11q3:["NAR","Which one is clear? Put it in there? Put the seed down? Or, put the seed in the hole?"],s11show1nk:["NAR","Neo dug the hole first."],s11show2nk:["NAR","Neo watered the seed last."],s11show1:["NAR","First dig, next drop in the seed, last water it."],s11show2:["NAR","Dig first. The seed needs a hole."],s12b:["NAR","Your project: make a three-picture story strip about getting ready for a picnic. Then give one clear instruction."],s12d:["NAR","Quick try: tell an adult three steps for brushing teeth. Say first, next and last."],hnav1:["NEO","Look for the hand. Tap where it points."],hnav2:["NEO","When I stop talking, tap Next."],hnav3:["NEO","The button that glows is the one to tap."],h1a:["NEO","An adult picks a level. Then tap Let\u2019s go."],h2b:["NEO","First is the start. Next is the middle. Last is the end."],h2c:["NEO","Shoes: first socks, next shoes, last tie the laces."],h3a:["NEO","Think about the picnic. What did I do at the start?"],h3b:["NEO","Tap the picture that came at the start of the story."],h3c:["NEO","A bath: first fill the tub, next get in, last dry off."],h4a:["NEO","Can I eat before the food is packed?"],h4b:["NEO","Mixed-up steps do not work. Pack the food first."],h4c:["NEO","Shoes before socks? Ouch! Socks go on first."],h5b:["NEO","Pick the story where I pack before I eat."],h5c:["NEO","We pour the milk, then drink it. Not the other way!"],h6b:["NEO","Tap a picture. Then tap the box it goes in."],h6c:["NEO","Getting up: first wake up, next get dressed, last eat breakfast."],h7b:["NEO","Tap a word. Then tap a picture. Start with first."],h7c:["NEO","Juice: first cut the orange, next squeeze it, last drink it."],h8a:["NEO","Does it say what, and where?"],h8b:["NEO","Clear words say what to move and where to put it."],h8c:["NEO","Put it there is vague. Put the book on the shelf is clear."],h9b:["NEO","Pick the one that names the thing and the place."],h9c:["NEO","Put the cup on the table names the cup and the table."],h10b:["NEO","Tap the first thing you hear. Then tap the next one."],h10c:["NEO","Touch your head, then touch your toes. Two steps!"],h11b:["NEO","Think about my garden story. What happened at the start?"],h11c:["NEO","Remember: first is the start, last is the end."]});var ub={r2:2500,rtell:3e3,s5why:3e3,s7why:3e3,s9why:3e3,s11why:3e3,s8c:1200,s4c:600,s10e:2500,s12d:4e3,s12c:800};Object.assign($e,{st1:["NAR","Part one: remember."],st2:["NAR","Part two: watch."],st3:["NAR","Part three: practise."],st4:["NAR","Part four: use it."],st5:["NAR","Part five: check."]});Object.assign(ur,{cfirst:.92,clast:.75,cnext:.77,gl0:2.32,gl1:3.33,gl2:2.39,gl3:2.86,gl4:2.39,h10b:5.21,h10c:4.27,h11b:4.64,h11c:4.27,h1a:4.27,h2b:5.67,h2c:4.27,h3a:4.44,h3b:4.16,h3c:5.68,h4a:2.98,h4b:4.27,h4c:3.8,h5b:3.79,h5c:4.02,h6b:4.74,h6c:5.2,h7b:4.74,h7c:5.2,h8:5.21,h8a:2.86,h8b:5.21,h8c:5.42,h9b:4.7,h9c:4.77,hadult:2.81,hex:6.61,hhint:4.27,hlisten:5.67,hnav1:3.69,hnav2:2.86,hnav3:3.79,hsimple:7.55,hv1:2.86,hv2:1.46,hv3:1.46,hv4:1.92,hv5:3.33,hv6:3.33,hv7:2.09,hv8:2.39,hvskip:4.74,hw1:3.66,hw2:2.16,hw3:3.34,hw4:3.33,hw5:4.27,hw6:2.86,hw7:2.39,hw8:5.32,hwatch:2.86,lvlg12:1.92,lvlnk:1.46,r1:2.86,r2:3.8,r3:3.8,r4:2.39,rok:2.07,rshow:6.14,rtell:5.67,rtry:2.86,rtry2:2.77,rtry3:2.86,s10a:2.39,s10a3:2.39,s10b:3.8,s10b3:5.67,s10c:1.4,s10c3:2.86,s10d:4.74,s10d3:6.61,s10e:5.21,s10ok:1.93,s10ok3:1.93,s10show:2.86,s10show2:2.82,s10show3:4.27,s10show4:4.27,s10try:2.39,s10try3:2.84,s11a:3.8,s11b:6.15,s11bnk:5.67,s11c:7.09,s11d:8.02,s11e:1.93,s11ok:1.81,s11q1:4.74,s11q1nk:3.33,s11q2:6.14,s11q2nk:3.33,s11q3:8.01,s11q3nk:6.86,s11s1:1.93,s11s2:3.33,s11s3:3.33,s11show1:4.74,s11show1nk:2.39,s11show2:3.33,s11show2nk:2.39,s11show3:4.27,s11try:1.93,s11why:3.33,s12a:2.57,s12b:8.49,s12c:2.86,s12d:7.08,s12done:2.86,s12e:2.05,s3a:2.06,s3b:3.8,s3c:4.74,s3d:3.8,s3e:3.33,s3g:3.8,s3n1:3.33,s3n2:2.31,s3n3:2.39,s4a:1.93,s4b:5.67,s4c:3.61,s4d:2.86,s4e:1.97,s4ok:1.73,s4q:2.69,s4try:3.44,s5a:1.92,s5b:2.46,s5brk:3.9,s5c:2.39,s5d:2.85,s5ok:5.21,s5show:5.67,s5try:2.86,s5why:4.61,s6a:3.33,s6b:4.59,s6c:4.27,s6d:2.86,s6d12:4.27,s6e:3.33,s6g12:5.21,s6ok:3.34,s6ok12:4.27,s6show:2.91,s6show12:4.74,s6try:3.8,s7a:1.93,s7b:8.02,s7c:3.33,s7d:2.86,s7d12:2.86,s7ok:3.33,s7s0:3.8,s7s1:2.86,s7s2:2.37,s7s3:2.39,s7show:5.29,s7try:3.05,s7why:4.63,s8a:1.6,s8b:2.39,s8c:1.92,s8d:4.61,s8e:4.16,s8f:.77,s8g:5.21,s8ok:2.39,s8q:2.86,s8try:3.33,s9a:1.92,s9b:3.31,s9c:6.61,s9c12:8.08,s9d:8.16,s9d12:10.84,s9e:1.95,s9ok:2.86,s9show:4.27,s9try:3.33,s9why:4.7,st1:1.45,st2:1.59,st3:1.44,st4:1.93,st5:1.46,t1:2.03,t2:2.86,t3:2.48,t4:.99,t4n:.99,tcheck:1.46,w1:1.93,w1b:2.86,w2:3.88,w3:5.68,w4:2.17,w5:1.46,wback:2.39,wnext:2.39,wstory:3.33});Object.assign(ur,{cfirst:.92,clast:.72,cnext:.77,gl4:2.42,h10b:4.42,h10c:3.95,h11b:4.19,h11c:3.78,h1a:3.77,h2b:5.28,h2c:4.56,h3a:4.16,h3b:3.41,h3c:5.45,h4a:2.44,h4b:3.92,h4c:5.23,h5b:3.1,h5c:4.3,h6b:4.16,h6c:4.6,h7b:4.15,h7c:4.6,h8:4.15,h8a:2.25,h8b:4.21,h8c:4.95,h9b:3.32,h9c:4.55,hadult:2.19,hex:5.47,hhint:3.66,hlisten:4.82,hnav1:3.36,hnav2:2.5,hnav3:3.1,hsimple:6.22,hv7:2.73,hw7:2.87,hwatch:2.67,r2:3.36,rok:3.06,rtry:2.51,rtry2:2.53,rtry3:2.53,s10b:3.49,s10b3:5.55,s10d:4.56,s10d3:6.63,s10ok:1.7,s10ok3:1.88,s10try:2.72,s10try3:3.47,s11ok:2.11,s11try:1.9,s12a:2.8,s12done:2.63,s12e:2.59,s3e:2.95,s4c:3.36,s4e:2.39,s4ok:2.32,s4try:2.21,s5ok:5.06,s5try:3.79,s6ok:3.59,s6ok12:4.36,s6try:3.36,s7b:7.08,s7ok:3.74,s7s0:3.36,s7try:3.12,s8c:2.19,s8f:.75,s8ok:2.75,s8try:3.23,s9ok:2.73,s9try:2.95,t3:2.03,w2:4.26,w4:2.45,wback:2.23,wstory:2.95});var Th=/[?&]qa=1/.test(location.search),db=Th&&+(location.search.match(/[?&]fast=(\d+)/)||[0,1])[1]||1,Dg={};function fb(s){return Dg[s]||(Dg[s]=Object.assign(new Audio(`audio/${s}.mp3`),{preload:"auto"}))}Object.keys($e).forEach(fb);var Sh=new Audio,zn=new Audio,Og=Promise.resolve();function Ao(s,t,e){return s===zn&&Ve&&!e?Promise.resolve():(s.src=`audio/${t}.mp3`,s.currentTime=0,s.play())}var cr=null,yf={},pb=["tap","pop","wrong","tada","chime","whoosh","sting","page","boing","plop","star","yum"],Fg=!1;function Mf(){let s=innerWidth,t=innerHeight,e=Math.min(s/1280,t/720);Bn.style.transform=`translate(${(s-1280*e)/2}px,${(t-720*e)/2}px) scale(${e})`;let n=t>s&&s<700;de("#rotate").classList.toggle("hide",!n||Fg)}addEventListener("resize",Mf);Mf();de("#rotateOk").onclick=()=>{Fg=!0,Mf()};var at=Ig(de("#gl"),{maxDpr:1.6});at.resize(1280,720);var us=(s,t,e)=>new at.THREE.Vector3(s,t,e),Ro=Lg(at),Kn={id:0,alive:()=>!1},di=!1,Fi=!1,ls=class extends Error{};function dn(s){if(!s.alive())throw new ls}function lt(s,t=Kn){return new Promise((e,n)=>{let i=0,r=40,a=setInterval(()=>{if(!t.alive()){clearInterval(a),n(new ls);return}!di&&!Fi&&(i+=r),i>=s&&(clearInterval(a),e())},r)})}var Ve=null,or=!1;function ft(s,t=Kn){let e=mb(s,t);return e.catch(()=>{}),e}function mb(s,t){return new Promise((e,n)=>{if(!t.alive())return n(new ls);let[i,r]=$e[s],a=Sh;ui.textContent="",ui.dataset.t=r;let o=!1,c=()=>{o||(ui.textContent=or?r:"",i==="NEO"&&at.setTalking(!0))},l=f=>{if(o)return;if(o=!0,at.setTalking(!1),a.onended=null,a.onerror=null,a.onplaying=null,Ve=null,ui.textContent="",ui.dataset.t="",f){a.pause(),n(new ls);return}let d=ub[s];d?lt(d,t).then(e,()=>n(new ls)):e()};Ve={a,fin:l,r:t};let h=!1,u=()=>{h||(h=!0,c(),lt(1e3+r.split(" ").length*380,t).then(()=>l(!1),()=>l(!0)))};if(Th){c(),lt((ur[s]||2)*1e3/db,t).then(()=>l(!1),()=>l(!0));return}Og.then(()=>{o||(hr||zn.pause(),a.onended=null,a.onerror=null,a.src=`audio/${s}.mp3`,a.onplaying=c,a.onended=()=>l(!1),a.onerror=u,!di&&!Fi&&a.play().catch(u))})})}function mt(s,t=.7){if(cr&&yf[s]){let n=cr.createBufferSource(),i=cr.createGain();i.gain.value=t,n.buffer=yf[s],n.connect(i).connect(cr.destination),n.start();return}let e=new Audio(`audio/sfx_${s}.mp3`);e.volume=t,e.play().catch(()=>{})}function ki(){Ve&&Ve.fin(!0),hr||zn.pause(),ui.textContent=""}function It(s){let t=document.createElement("div");return t.innerHTML=s.trim(),t.firstChild}var Ft=s=>{s.classList.remove("out"),requestAnimationFrame(()=>requestAnimationFrame(()=>{s.classList.contains("out")||s.classList.add("in")}))},sn=s=>{s.classList.remove("in"),s.classList.add("out")};function rn(s){s.querySelectorAll(".word").forEach((t,e)=>setTimeout(()=>t.classList.add("in"),120+e*140))}function an(s){return s.split(" ").map(t=>`<span class="word">${t}</span>`).join(" ")}var bh=0,wh=0;function Ah(){at.camera.updateMatrixWorld();let s=at.neo,t=s.position.y;if(t<=.001)return{body:ar(s),head:ar(s.userData.head)};let e=(r,a)=>({left:Math.min(r.left,a.left),top:Math.min(r.top,a.top),right:Math.max(r.right,a.right),bottom:Math.max(r.bottom,a.bottom)}),n=ar(s),i=ar(s.userData.head);for(let r of[0,Math.max(t,.36)])s.position.y=r,n=e(n,ar(s)),i=e(i,ar(s.userData.head));return s.position.y=t,s.updateWorldMatrix(!0,!0),{body:n,head:i}}function ar(s){let t=at.THREE;return(n=>{let i=new t.Box3;n.updateWorldMatrix(!0,!0),n.traverseVisible(l=>{l.isMesh&&l.geometry&&(l.geometry.boundingBox||l.geometry.computeBoundingBox(),i.union(l.geometry.boundingBox.clone().applyMatrix4(l.matrixWorld)))}),i.isEmpty()&&i.setFromObject(n);let r=1e9,a=1e9,o=-1e9,c=-1e9;for(let l of[i.min.x,i.max.x])for(let h of[i.min.y,i.max.y])for(let u of[i.min.z,i.max.z]){let f=at.worldToStage(new t.Vector3(l,h,u));r=Math.min(r,f.x),a=Math.min(a,f.y),o=Math.max(o,f.x),c=Math.max(c,f.y)}return{left:r,top:a,right:o,bottom:c}})(s)}function df(s){let t=Bn.getBoundingClientRect(),e=t.width/1280,n=s.getBoundingClientRect();return{left:(n.left-t.left)/e,top:(n.top-t.top)/e,right:(n.right-t.left)/e,bottom:(n.bottom-t.top)/e}}function nn(s,t,e=8){let n=Math.min(s.right,t.right)-Math.max(s.left,t.left)+e,i=Math.min(s.bottom,t.bottom)-Math.max(s.top,t.top)+e;return n>0&&i>0?n*i:0}function kg(){let s=o=>{for(let c=o;c&&c!==Bn;c=c.parentElement){let l=getComputedStyle(c);if(l.visibility==="hidden"||+l.opacity<.05)return!1}return!0},t=o=>{let c=document.createRange();c.selectNodeContents(o);let l=c.getBoundingClientRect(),h=Bn.getBoundingClientRect(),u=h.width/1280;return l.width?{left:(l.left-h.left)/u,top:(l.top-h.top)/u,right:(l.right-h.left)/u,bottom:(l.bottom-h.top)/u}:df(o)},e=[...document.querySelectorAll(".scr .h1")].filter(s).map(t).filter(o=>o.right>o.left),n=[...document.querySelectorAll(".scr > *:not(.h1)")].filter(o=>o.offsetParent!==null&&!o.closest(".out")),i=o=>o.right>o.left&&o.bottom>o.top,r=n.filter(s).map(df).filter(i),a=n.filter(o=>!s(o)).map(df).filter(i);return Object.values(at.tokens).forEach(o=>{o.visible&&o.scale.x>.3&&r.push(ar(o))}),{heads:e,boxes:r,soon:a}}function bf(s,t,e,n="side",i=!1){let r=parseFloat(ge.style.left),a=parseFloat(ge.style.top),o=ge.className;ge.querySelector("span").textContent=s,ge.className="bubble "+t,ge.style.right="auto",ge.style.bottom="auto",ge.style.left="0px",ge.style.top="0px";let c=ge.offsetWidth,l=ge.offsetHeight,{body:h,head:u}=Ah(),f=(u.top+u.bottom)/2,d=(u.left+u.right)/2,g=34,{heads:x,boxes:m,soon:p}=kg(),b=[0,-30,-60,60,120,180,240,300].map(w=>f-l*.55+w).filter((w,E)=>E<3||w+l<=h.bottom+10),M={right:b.map(w=>({cls:"side",x:h.right+g,y:w})),left:b.map(w=>({cls:"sideR",x:h.left-g-c,y:w})),above:[.5,.3,.15,.7].map(w=>({cls:"top",x:d-c*w,y:h.top-g-l})),below:[.5,.3,.7].map(w=>({cls:"bot",x:d-c*w,y:h.bottom+12}))},y=null;t:for(let w of e)for(let E of M[w]){let S=Math.max(12,Math.min(1268-c,E.x)),_=Math.max(70,Math.min(640-l,E.y)),v={left:S,top:_,right:S+c,bottom:_+l},C=nn(v,h)*4+nn(v,u)*20+x.reduce((D,N)=>D+nn(v,N,24)*3,0)+m.reduce((D,N)=>D+nn(v,N)*2,0)+p.reduce((D,N)=>D+nn(v,N),0);if((!y||C<y.cost)&&(y={cost:C,x:S,y:_,cls:E.cls}),C===0)break t}if(Th){let w=(C,D)=>({left:C,top:D,right:C+c,bottom:D+l}),E={x:d,y:f},S=w(Math.min(E.x+80,900),Math.max(E.y-70,270)),_=n==="neo"?w(E.x+30-c,E.y-105-l):S;n==="neo"&&x.some(C=>nn(_,C,10))&&(_=S);let v=w(y.x,y.y);(window.__bub||=[]).push({scr:oa[Rn]?.id,t:s,again:i,oldHead:Math.round(nn(_,u,0)),oldBody:Math.round(nn(_,h,0)),newHead:Math.round(nn(v,u,0)),newBody:Math.round(nn(v,h,0)),newHeading:Math.round(x.reduce((C,D)=>C+nn(v,D,0),0)),newContent:Math.round(m.reduce((C,D)=>C+nn(v,D,0),0)),pos:y.cls,inStage:v.left>=0&&v.right<=1280&&v.top>=0&&v.bottom<=720})}if(i&&Math.abs(y.x-r)<2&&Math.abs(y.y-a)<2){ge.className=o,ge.style.left=r+"px",ge.style.top=a+"px";return}ge.className="bubble "+y.cls+" "+t,ge.style.left=y.x+"px",ge.style.top=y.y+"px",y.cls==="top"||y.cls==="bot"?ge.style.setProperty("--tx",Math.max(24,Math.min(c-52,d-y.x-14))+"px"):ge.style.setProperty("--ty",Math.max(16,Math.min(l-44,f-y.y-14))+"px");let T=++bh;clearInterval(wh),i?ge.classList.add("in"):requestAnimationFrame(()=>{T===bh&&ge.classList.add("in")}),wh=setInterval(()=>{if(T!==bh){clearInterval(wh);return}ge.classList.contains("in")&&!Bg()&&bf(s,t,e,n,!0)},300)}function Bg(){let s=parseFloat(ge.style.left),t=parseFloat(ge.style.top),e={left:s,top:t,right:s+ge.offsetWidth,bottom:t+ge.offsetHeight},{body:n,head:i}=Ah(),r=kg();return!(nn(e,i,0)||nn(e,n,0)||r.heads.some(a=>nn(e,a,0))||r.boxes.some(a=>nn(e,a,0)))}function Ye(s,t=""){bf(s,t,["right","left","above","below"],"neo")}function Oi(s,t=""){bf(s,t,["right","left","above","below"])}function _e(){bh++,clearInterval(wh),ge.classList.remove("in")}var ra=null;function Re(s,t=.62,e=.6){we(),ra=s,s.classList.add("cueGlow");let n=Bn.getBoundingClientRect(),i=n.width/1280,r=s.getBoundingClientRect();Mh.style.left=(r.left-n.left)/i+r.width/i*t+"px",Mh.style.top=(r.top-n.top)/i+r.height/i*e+"px",Mh.classList.remove("hide")}function we(){Mh.classList.add("hide"),ra&&ra.classList.remove("cueGlow"),ra=null}function zg(s){let t=Bn.getBoundingClientRect(),e=t.width/1280,n=s.getBoundingClientRect();return{x:(n.left-t.left+n.width/2)/e,y:(n.top-t.top+n.height/2)/e}}function wo(s,t,e,n){s.position.copy(at.stageToWorld(t,e,n))}var Zt={level:"NK",visited:{}},jn=new vh,oa=[{id:"title",time:"30 Min",st:0,build:_b},{id:"how",time:"1 Min",st:0,build:vb},{id:"goals",time:"1 Min",st:0,build:Mb},{id:"s01",time:"1 Min",st:1,build:bb,hint:"h1a",simple:"hnav1"},{id:"s02",time:"2 Min",st:1,build:wb,hint:"rtry",simple:"h2b",ex:"h2c"},{id:"s03",time:"2.5 Min",st:2,build:Tb,hint:"h3a",simple:"h3b",ex:"h3c"},{id:"s04",time:"2 Min",st:2,build:Ab,hint:"h4a",simple:"h4b",ex:"h4c"},{id:"s05",time:"2.5 Min",st:2,build:Rb,hint:"s5try",simple:"h5b",ex:"h5c"},{id:"s06",time:"4 Min",st:3,build:Cb,hint:"s6try",simple:"h6b",ex:"h6c"},{id:"s07",time:"4 Min",st:3,build:Pb,hint:"s7try",simple:"h7b",ex:"h7c"},{id:"s08",time:"2 Min",st:4,build:Ib,hint:"h8a",simple:"h8b",ex:"h8c"},{id:"s09",time:"2.5 Min",st:4,build:Lb,hint:"s9try",simple:"h9b",ex:"h9c"},{id:"s10",time:"2.5 Min",st:4,build:Nb,hint:"s10try",simple:"h10b",ex:"h10c"},{id:"s11",time:"3 Min",st:5,build:Db,hint:"hlisten",simple:"h11b",ex:"h11c"},{id:"s12",time:"2 Min",st:5,build:Ub}],_f=[null,["Remember","Think back"],["Watch","Watch and learn"],["Practise","Your turn"],["Use it","Use what you learned"],["Check","Show what you know"]],ff=0,vf=!1;function gb(s){let t=de("#stages");t.classList.toggle("hide",!s),s&&(t.innerHTML=`<span class="sl">Part ${s} of 5 \xB7 ${_f[s][0]}</span><div class="sb">${[1,2,3,4,5].map(e=>`<i class="${e<s?"done":e===s?"cur":""}"></i>`).join("")}</div>`)}async function xb(s,t,e){let n=It(`<div class="stageBan pop"><small>Part ${t} of 5</small><b>${_f[t][0]}</b><span>${_f[t][1]}</span></div>`);s.append(n),Ft(n),mt("chime",.45),await ft("st"+t,e),await lt(250,e),sn(n),await lt(380,e),n.remove()}function So(s){Zt.cp={s:oa[Rn].id,p:s},jn.save({loc:Rn,data:Zt})}function yb(s,t,e){at.renderer.render(at.scene,at.camera);let n=at.renderer.domElement,i=n.width/1280,r=document.createElement("canvas");r.width=r.height=360;let a=r.getContext("2d");return a.fillStyle="#fff",a.fillRect(0,0,360,360),a.drawImage(n,(s-e/2)*i,(t-e/2)*i,e*i,e*i,0,0,360,360),r.toDataURL("image/jpeg",.88)}var Rh=s=>Bi(oa.findIndex(t=>t.id===s)),Rn=0,Hg={hint:"hhint",simple:"hsimple",ex:"hex",adult:"hadult"};async function Bi(s,t=!1){let e=++Kn.id,n={id:e,alive:()=>Kn.id===e},i=Kn;if(Kn=n,i.id=-1,ki(),we(),_e(),Tf(!0),document.querySelectorAll(".spot").forEach(c=>c.classList.remove("spot")),di=!1,at.paused=!1,de("#pauseBtn").classList.remove("paused"),t||(de("#fade").classList.add("on"),mt("whoosh",.45),await new Promise(c=>setTimeout(c,480))),!n.alive())return;Rn=s;let r=oa[s];Ng.innerHTML="",at.reset(),de("#timeFlag").textContent=r.time,de("#timeFlag").classList.toggle("hide",!r.time),gb(r.st),de("#prevBtn").disabled=s===0,Hg={hint:r.hint||"hnav1",simple:r.simple||"hnav2",ex:r.ex||"hnav3",adult:"hadult"};let a=t&&Zt.cp&&Zt.cp.s===r.id&&Zt.cp.p||0;Zt.cp={s:r.id,p:a};let o=It('<div class="scr"></div>');Ng.appendChild(o),Zt.visited[r.id]=1,jn.save({loc:s,data:Zt}),setTimeout(()=>de("#fade").classList.remove("on"),t?0:60);try{r.st&&r.st!==ff?(ff=r.st,await xb(o,r.st,n)):ff=r.st,vf&&(vf=!1,Ye($e.wback[1]),await ft("wback",n),_e()),await r.build(o,n,a)}catch(c){c instanceof ls||console.error(c)}}async function _b(s,t){await at.setCam([0,4.2,15],[0,2,0],0),at.neo.position.set(3.1,0,.6),at.neo.rotation.y=-.42,at.holdBasket(!0),at.blanket.visible=!0,at.blanket.position.set(1.6,.02,2.2),at.blanket.rotation.y=.3,at.apple.visible=!0,at.apple.position.set(1.3,.02,2.8),at.apple.scale.setScalar(1.2);let e=It('<div class="kicker pop" style="left:110px;top:150px">Stories, songs and patterns</div>'),n=It(`<div class="h1" style="left:110px;top:225px;width:620px;font-size:68px">${an("Story Steps:")}<br>${an("First, Next and Last")}</div>`),i=It('<button class="btn big pop" style="position:absolute;left:110px;top:470px">Next <svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg></button>');s.append(e,n,i),i.onclick=()=>{i.classList.contains("in")&&(mt("tap"),we(),Rh("how"))},at.setCam([0,2.6,11],[0,1.6,0],3.2),mt("sting",.45),Ft(e),await lt(300,t),rn(n),at.wave(2.4),await ft("t2",t),Ye("Let's get ready for a picnic!"),at.hop(),await ft("t3",t),await lt(300,t),_e(),Ft(i),mt("chime",.5),await lt(220,t),Re(i),await ft("t4n",t)}var pf=[{k:"hv2",label:"Next",ic:'<span class="howIc cy"><svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg></span>'},{k:"hv3",label:"Back",sel:"#prevBtn",ic:'<span class="howIc"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span>'},{k:"hv4",label:"Replay",sel:"#replayBtn",ic:'<span class="howIc"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v5h5"/></svg></span>'},{k:"hv5",label:"Pause",sel:"#pauseBtn",ic:'<span class="howIc"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></span>'},{k:"hv6",label:"CC",sel:"#ccBtn",ic:'<span class="howIc">CC</span>'},{k:"hv7",label:"Ask Neo",sel:"#askBtn",ic:'<span class="howIc ask">?</span>'}];async function vb(s,t){await Pn(),Cn();let e=It(`<div class="h1" style="left:110px;top:84px;width:760px">${an("Quick tour")}</div>`),n=It(`<div class="glass pop" style="left:110px;top:172px;width:690px;height:254px"><div class="howGrid">${pf.map(l=>`<div class="howTile">${l.ic}<span>${l.label}</span></div>`).join("")}</div></div>`);s.append(e,n);let i=[...n.querySelectorAll(".howTile")],r=fi(s,110,450),a=null;Zt.seenHow&&(a=It(`<button class="btn mid alt pop" style="position:absolute;left:430px;top:548px">Skip tour ${Vg}</button>`),s.append(a),a.onclick=()=>{a.classList.contains("in")&&(mt("tap"),we(),Rh("goals"))});let o=null,c=()=>document.querySelectorAll(".spot").forEach(l=>l.classList.remove("spot"));try{rn(e),a&&(Ft(a),await lt(200,t),Re(a),await ft("hvskip",t),we()),at.wave(2.2),await ft("hv1",t),Ft(n),await lt(250,t);for(let l=0;l<pf.length;l++){let h=pf[l];c(),o&&o.classList.remove("lit"),await r.set($e[h.k][1],t),o=i[l],o.classList.add("in","lit"),mt("pop",.4),h.sel&&de(h.sel).classList.add("spot"),h.k==="hv7"&&at.hop(),await ft(h.k,t),await lt(120,t)}c(),o.classList.remove("lit"),r.hide(),Zt.seenHow=1,jn.save({loc:Rn,data:Zt}),await lt(300,t),await Co(s,t,{replay:!1,key:"hv8"})}finally{t.alive()||c()}}var mf=[{k:"gl1",pic:"pack",t:"Say what happens first, next and last."},{k:"gl2",pic:"walk",t:"Put story pictures in order."},{k:"gl3",pic:"wake",t:"Tell your own story in steps."}];async function Mb(s,t){await Pn(),Cn();let e=It(`<div class="h1" style="left:110px;top:84px;width:760px">${an("What you'll learn")}</div>`),n=mf.map((i,r)=>It(`<div class="glass goal pop" style="top:${172+r*118}px"><span class="num">${r+1}</span><img src="${Qn(i.pic)}" alt=""><span class="gt">${i.t}</span></div>`));s.append(e,...n),rn(e),await ft("gl0",t);for(let i=0;i<mf.length;i++)Ft(n[i]),mt("pop",.4),await lt(150,t),await ft(mf[i].k,t);at.cheer(1.6),await Co(s,t,{replay:!1,key:"gl4"})}async function bb(s,t){await at.setCam([0,2.6,11],[0,1.6,0],0),at.neo.visible=!1;let e=It(`<div class="h1" style="left:110px;top:84px;width:760px">${an("Let's get ready!")}</div>`),n=It(`<div class="glass panel pop" style="left:110px;top:178px;width:430px;height:278px;padding:22px 24px">
+}`,ku=class{constructor(){this.texture=null,this.mesh=null,this.depthNear=0,this.depthFar=0}init(t,e,n){if(this.texture===null){let i=new Ne,r=t.properties.get(i);r.__webglTexture=e.texture,(e.depthNear!=n.depthNear||e.depthFar!=n.depthFar)&&(this.depthNear=e.depthNear,this.depthFar=e.depthFar),this.texture=i}}getMesh(t){if(this.texture!==null&&this.mesh===null){let e=t.cameras[0].viewport,n=new un({vertexShader:Y1,fragmentShader:$1,uniforms:{depthColor:{value:this.texture},depthWidth:{value:e.z},depthHeight:{value:e.w}}});this.mesh=new vt(new En(20,20),n)}return this.mesh}reset(){this.texture=null,this.mesh=null}getDepthTexture(){return this.texture}},Bu=class extends On{constructor(t,e){super();let n=this,i=null,r=1,a=null,o="local-floor",c=1,l=null,h=null,u=null,f=null,d=null,g=null,x=new ku,m=e.getContextAttributes(),p=null,b=null,M=[],y=[],T=new nt,w=null,E=new Pe;E.viewport=new re;let S=new Pe;S.viewport=new re;let _=[E,S],v=new hl,C=null,D=null;this.cameraAutoUpdate=!0,this.enabled=!1,this.isPresenting=!1,this.getController=function(Y){let ut=M[Y];return ut===void 0&&(ut=new Na,M[Y]=ut),ut.getTargetRaySpace()},this.getControllerGrip=function(Y){let ut=M[Y];return ut===void 0&&(ut=new Na,M[Y]=ut),ut.getGripSpace()},this.getHand=function(Y){let ut=M[Y];return ut===void 0&&(ut=new Na,M[Y]=ut),ut.getHandSpace()};function N(Y){let ut=y.indexOf(Y.inputSource);if(ut===-1)return;let Pt=M[ut];Pt!==void 0&&(Pt.update(Y.inputSource,Y.frame,l||a),Pt.dispatchEvent({type:Y.type,data:Y.inputSource}))}function U(){i.removeEventListener("select",N),i.removeEventListener("selectstart",N),i.removeEventListener("selectend",N),i.removeEventListener("squeeze",N),i.removeEventListener("squeezestart",N),i.removeEventListener("squeezeend",N),i.removeEventListener("end",U),i.removeEventListener("inputsourceschange",q);for(let Y=0;Y<M.length;Y++){let ut=y[Y];ut!==null&&(y[Y]=null,M[Y].disconnect(ut))}C=null,D=null,x.reset(),t.setRenderTarget(p),d=null,f=null,u=null,i=null,b=null,Ot.stop(),n.isPresenting=!1,t.setPixelRatio(w),t.setSize(T.width,T.height,!1),n.dispatchEvent({type:"sessionend"})}this.setFramebufferScaleFactor=function(Y){r=Y,n.isPresenting===!0&&console.warn("THREE.WebXRManager: Cannot change framebuffer scale while presenting.")},this.setReferenceSpaceType=function(Y){o=Y,n.isPresenting===!0&&console.warn("THREE.WebXRManager: Cannot change reference space type while presenting.")},this.getReferenceSpace=function(){return l||a},this.setReferenceSpace=function(Y){l=Y},this.getBaseLayer=function(){return f!==null?f:d},this.getBinding=function(){return u},this.getFrame=function(){return g},this.getSession=function(){return i},this.setSession=async function(Y){if(i=Y,i!==null){if(p=t.getRenderTarget(),i.addEventListener("select",N),i.addEventListener("selectstart",N),i.addEventListener("selectend",N),i.addEventListener("squeeze",N),i.addEventListener("squeezestart",N),i.addEventListener("squeezeend",N),i.addEventListener("end",U),i.addEventListener("inputsourceschange",q),m.xrCompatible!==!0&&await e.makeXRCompatible(),w=t.getPixelRatio(),t.getSize(T),i.renderState.layers===void 0){let ut={antialias:m.antialias,alpha:!0,depth:m.depth,stencil:m.stencil,framebufferScaleFactor:r};d=new XRWebGLLayer(i,e,ut),i.updateRenderState({baseLayer:d}),t.setPixelRatio(1),t.setSize(d.framebufferWidth,d.framebufferHeight,!1),b=new wn(d.framebufferWidth,d.framebufferHeight,{format:hn,type:oi,colorSpace:t.outputColorSpace,stencilBuffer:m.stencil})}else{let ut=null,Pt=null,pt=null;m.depth&&(pt=m.stencil?e.DEPTH24_STENCIL8:e.DEPTH_COMPONENT24,ut=m.stencil?Bs:Ds,Pt=m.stencil?ks:Ii);let Lt={colorFormat:e.RGBA8,depthFormat:pt,scaleFactor:r};u=new XRWebGLBinding(i,e),f=u.createProjectionLayer(Lt),i.updateRenderState({layers:[f]}),t.setPixelRatio(1),t.setSize(f.textureWidth,f.textureHeight,!1),b=new wn(f.textureWidth,f.textureHeight,{format:hn,type:oi,depthTexture:new Ya(f.textureWidth,f.textureHeight,Pt,void 0,void 0,void 0,void 0,void 0,void 0,ut),stencilBuffer:m.stencil,colorSpace:t.outputColorSpace,samples:m.antialias?4:0,resolveDepthBuffer:f.ignoreDepthValues===!1})}b.isXRRenderTarget=!0,this.setFoveation(c),l=null,a=await i.requestReferenceSpace(o),Ot.setContext(i),Ot.start(),n.isPresenting=!0,n.dispatchEvent({type:"sessionstart"})}},this.getEnvironmentBlendMode=function(){if(i!==null)return i.environmentBlendMode},this.getDepthTexture=function(){return x.getDepthTexture()};function q(Y){for(let ut=0;ut<Y.removed.length;ut++){let Pt=Y.removed[ut],pt=y.indexOf(Pt);pt>=0&&(y[pt]=null,M[pt].disconnect(Pt))}for(let ut=0;ut<Y.added.length;ut++){let Pt=Y.added[ut],pt=y.indexOf(Pt);if(pt===-1){for(let _t=0;_t<M.length;_t++)if(_t>=y.length){y.push(Pt),pt=_t;break}else if(y[_t]===null){y[_t]=Pt,pt=_t;break}if(pt===-1)break}let Lt=M[pt];Lt&&Lt.connect(Pt)}}let V=new L,it=new L;function X(Y,ut,Pt){V.setFromMatrixPosition(ut.matrixWorld),it.setFromMatrixPosition(Pt.matrixWorld);let pt=V.distanceTo(it),Lt=ut.projectionMatrix.elements,_t=Pt.projectionMatrix.elements,Vt=Lt[14]/(Lt[10]-1),qt=Lt[14]/(Lt[10]+1),Q=(Lt[9]+1)/Lt[5],ht=(Lt[9]-1)/Lt[5],R=(Lt[8]-1)/Lt[0],H=(_t[8]+1)/_t[0],k=Vt*R,$=Vt*H,K=pt/(-R+H),tt=K*-R;if(ut.matrixWorld.decompose(Y.position,Y.quaternion,Y.scale),Y.translateX(tt),Y.translateZ(K),Y.matrixWorld.compose(Y.position,Y.quaternion,Y.scale),Y.matrixWorldInverse.copy(Y.matrixWorld).invert(),Lt[10]===-1)Y.projectionMatrix.copy(ut.projectionMatrix),Y.projectionMatrixInverse.copy(ut.projectionMatrixInverse);else{let ot=Vt+K,I=qt+K,A=k-tt,F=$+(pt-tt),J=Q*qt/I*ot,rt=ht*qt/I*ot;Y.projectionMatrix.makePerspective(A,F,J,rt,ot,I),Y.projectionMatrixInverse.copy(Y.projectionMatrix).invert()}}function st(Y,ut){ut===null?Y.matrixWorld.copy(Y.matrix):Y.matrixWorld.multiplyMatrices(ut.matrixWorld,Y.matrix),Y.matrixWorldInverse.copy(Y.matrixWorld).invert()}this.updateCamera=function(Y){if(i===null)return;let ut=Y.near,Pt=Y.far;x.texture!==null&&(x.depthNear>0&&(ut=x.depthNear),x.depthFar>0&&(Pt=x.depthFar)),v.near=S.near=E.near=ut,v.far=S.far=E.far=Pt,(C!==v.near||D!==v.far)&&(i.updateRenderState({depthNear:v.near,depthFar:v.far}),C=v.near,D=v.far),E.layers.mask=Y.layers.mask|2,S.layers.mask=Y.layers.mask|4,v.layers.mask=E.layers.mask|S.layers.mask;let pt=Y.parent,Lt=v.cameras;st(v,pt);for(let _t=0;_t<Lt.length;_t++)st(Lt[_t],pt);Lt.length===2?X(v,E,S):v.projectionMatrix.copy(E.projectionMatrix),yt(Y,v,pt)};function yt(Y,ut,Pt){Pt===null?Y.matrix.copy(ut.matrixWorld):(Y.matrix.copy(Pt.matrixWorld),Y.matrix.invert(),Y.matrix.multiply(ut.matrixWorld)),Y.matrix.decompose(Y.position,Y.quaternion,Y.scale),Y.updateMatrixWorld(!0),Y.projectionMatrix.copy(ut.projectionMatrix),Y.projectionMatrixInverse.copy(ut.projectionMatrixInverse),Y.isPerspectiveCamera&&(Y.fov=Br*2*Math.atan(1/Y.projectionMatrix.elements[5]),Y.zoom=1)}this.getCamera=function(){return v},this.getFoveation=function(){if(!(f===null&&d===null))return c},this.setFoveation=function(Y){c=Y,f!==null&&(f.fixedFoveation=Y),d!==null&&d.fixedFoveation!==void 0&&(d.fixedFoveation=Y)},this.hasDepthSensing=function(){return x.texture!==null},this.getDepthSensingMesh=function(){return x.getMesh(v)};let bt=null;function Ct(Y,ut){if(h=ut.getViewerPose(l||a),g=ut,h!==null){let Pt=h.views;d!==null&&(t.setRenderTargetFramebuffer(b,d.framebuffer),t.setRenderTarget(b));let pt=!1;Pt.length!==v.cameras.length&&(v.cameras.length=0,pt=!0);for(let _t=0;_t<Pt.length;_t++){let Vt=Pt[_t],qt=null;if(d!==null)qt=d.getViewport(Vt);else{let ht=u.getViewSubImage(f,Vt);qt=ht.viewport,_t===0&&(t.setRenderTargetTextures(b,ht.colorTexture,f.ignoreDepthValues?void 0:ht.depthStencilTexture),t.setRenderTarget(b))}let Q=_[_t];Q===void 0&&(Q=new Pe,Q.layers.enable(_t),Q.viewport=new re,_[_t]=Q),Q.matrix.fromArray(Vt.transform.matrix),Q.matrix.decompose(Q.position,Q.quaternion,Q.scale),Q.projectionMatrix.fromArray(Vt.projectionMatrix),Q.projectionMatrixInverse.copy(Q.projectionMatrix).invert(),Q.viewport.set(qt.x,qt.y,qt.width,qt.height),_t===0&&(v.matrix.copy(Q.matrix),v.matrix.decompose(v.position,v.quaternion,v.scale)),pt===!0&&v.cameras.push(Q)}let Lt=i.enabledFeatures;if(Lt&&Lt.includes("depth-sensing")){let _t=u.getDepthInformation(Pt[0]);_t&&_t.isValid&&_t.texture&&x.init(t,_t,i.renderState)}}for(let Pt=0;Pt<M.length;Pt++){let pt=y[Pt],Lt=M[Pt];pt!==null&&Lt!==void 0&&Lt.update(pt,ut,l||a)}bt&&bt(Y,ut),ut.detectedPlanes&&n.dispatchEvent({type:"planesdetected",data:ut}),g=null}let Ot=new cg;Ot.setAnimationLoop(Ct),this.setAnimationLoop=function(Y){bt=Y},this.dispose=function(){}}},_s=new Sn,Z1=new Wt;function J1(s,t){function e(m,p){m.matrixAutoUpdate===!0&&m.updateMatrix(),p.value.copy(m.matrix)}function n(m,p){p.color.getRGB(m.fogColor.value,ag(s)),p.isFog?(m.fogNear.value=p.near,m.fogFar.value=p.far):p.isFogExp2&&(m.fogDensity.value=p.density)}function i(m,p,b,M,y){p.isMeshBasicMaterial||p.isMeshLambertMaterial?r(m,p):p.isMeshToonMaterial?(r(m,p),u(m,p)):p.isMeshPhongMaterial?(r(m,p),h(m,p)):p.isMeshStandardMaterial?(r(m,p),f(m,p),p.isMeshPhysicalMaterial&&d(m,p,y)):p.isMeshMatcapMaterial?(r(m,p),g(m,p)):p.isMeshDepthMaterial?r(m,p):p.isMeshDistanceMaterial?(r(m,p),x(m,p)):p.isMeshNormalMaterial?r(m,p):p.isLineBasicMaterial?(a(m,p),p.isLineDashedMaterial&&o(m,p)):p.isPointsMaterial?c(m,p,b,M):p.isSpriteMaterial?l(m,p):p.isShadowMaterial?(m.color.value.copy(p.color),m.opacity.value=p.opacity):p.isShaderMaterial&&(p.uniformsNeedUpdate=!1)}function r(m,p){m.opacity.value=p.opacity,p.color&&m.diffuse.value.copy(p.color),p.emissive&&m.emissive.value.copy(p.emissive).multiplyScalar(p.emissiveIntensity),p.map&&(m.map.value=p.map,e(p.map,m.mapTransform)),p.alphaMap&&(m.alphaMap.value=p.alphaMap,e(p.alphaMap,m.alphaMapTransform)),p.bumpMap&&(m.bumpMap.value=p.bumpMap,e(p.bumpMap,m.bumpMapTransform),m.bumpScale.value=p.bumpScale,p.side===Oe&&(m.bumpScale.value*=-1)),p.normalMap&&(m.normalMap.value=p.normalMap,e(p.normalMap,m.normalMapTransform),m.normalScale.value.copy(p.normalScale),p.side===Oe&&m.normalScale.value.negate()),p.displacementMap&&(m.displacementMap.value=p.displacementMap,e(p.displacementMap,m.displacementMapTransform),m.displacementScale.value=p.displacementScale,m.displacementBias.value=p.displacementBias),p.emissiveMap&&(m.emissiveMap.value=p.emissiveMap,e(p.emissiveMap,m.emissiveMapTransform)),p.specularMap&&(m.specularMap.value=p.specularMap,e(p.specularMap,m.specularMapTransform)),p.alphaTest>0&&(m.alphaTest.value=p.alphaTest);let b=t.get(p),M=b.envMap,y=b.envMapRotation;M&&(m.envMap.value=M,_s.copy(y),_s.x*=-1,_s.y*=-1,_s.z*=-1,M.isCubeTexture&&M.isRenderTargetTexture===!1&&(_s.y*=-1,_s.z*=-1),m.envMapRotation.value.setFromMatrix4(Z1.makeRotationFromEuler(_s)),m.flipEnvMap.value=M.isCubeTexture&&M.isRenderTargetTexture===!1?-1:1,m.reflectivity.value=p.reflectivity,m.ior.value=p.ior,m.refractionRatio.value=p.refractionRatio),p.lightMap&&(m.lightMap.value=p.lightMap,m.lightMapIntensity.value=p.lightMapIntensity,e(p.lightMap,m.lightMapTransform)),p.aoMap&&(m.aoMap.value=p.aoMap,m.aoMapIntensity.value=p.aoMapIntensity,e(p.aoMap,m.aoMapTransform))}function a(m,p){m.diffuse.value.copy(p.color),m.opacity.value=p.opacity,p.map&&(m.map.value=p.map,e(p.map,m.mapTransform))}function o(m,p){m.dashSize.value=p.dashSize,m.totalSize.value=p.dashSize+p.gapSize,m.scale.value=p.scale}function c(m,p,b,M){m.diffuse.value.copy(p.color),m.opacity.value=p.opacity,m.size.value=p.size*b,m.scale.value=M*.5,p.map&&(m.map.value=p.map,e(p.map,m.uvTransform)),p.alphaMap&&(m.alphaMap.value=p.alphaMap,e(p.alphaMap,m.alphaMapTransform)),p.alphaTest>0&&(m.alphaTest.value=p.alphaTest)}function l(m,p){m.diffuse.value.copy(p.color),m.opacity.value=p.opacity,m.rotation.value=p.rotation,p.map&&(m.map.value=p.map,e(p.map,m.mapTransform)),p.alphaMap&&(m.alphaMap.value=p.alphaMap,e(p.alphaMap,m.alphaMapTransform)),p.alphaTest>0&&(m.alphaTest.value=p.alphaTest)}function h(m,p){m.specular.value.copy(p.specular),m.shininess.value=Math.max(p.shininess,1e-4)}function u(m,p){p.gradientMap&&(m.gradientMap.value=p.gradientMap)}function f(m,p){m.metalness.value=p.metalness,p.metalnessMap&&(m.metalnessMap.value=p.metalnessMap,e(p.metalnessMap,m.metalnessMapTransform)),m.roughness.value=p.roughness,p.roughnessMap&&(m.roughnessMap.value=p.roughnessMap,e(p.roughnessMap,m.roughnessMapTransform)),p.envMap&&(m.envMapIntensity.value=p.envMapIntensity)}function d(m,p,b){m.ior.value=p.ior,p.sheen>0&&(m.sheenColor.value.copy(p.sheenColor).multiplyScalar(p.sheen),m.sheenRoughness.value=p.sheenRoughness,p.sheenColorMap&&(m.sheenColorMap.value=p.sheenColorMap,e(p.sheenColorMap,m.sheenColorMapTransform)),p.sheenRoughnessMap&&(m.sheenRoughnessMap.value=p.sheenRoughnessMap,e(p.sheenRoughnessMap,m.sheenRoughnessMapTransform))),p.clearcoat>0&&(m.clearcoat.value=p.clearcoat,m.clearcoatRoughness.value=p.clearcoatRoughness,p.clearcoatMap&&(m.clearcoatMap.value=p.clearcoatMap,e(p.clearcoatMap,m.clearcoatMapTransform)),p.clearcoatRoughnessMap&&(m.clearcoatRoughnessMap.value=p.clearcoatRoughnessMap,e(p.clearcoatRoughnessMap,m.clearcoatRoughnessMapTransform)),p.clearcoatNormalMap&&(m.clearcoatNormalMap.value=p.clearcoatNormalMap,e(p.clearcoatNormalMap,m.clearcoatNormalMapTransform),m.clearcoatNormalScale.value.copy(p.clearcoatNormalScale),p.side===Oe&&m.clearcoatNormalScale.value.negate())),p.dispersion>0&&(m.dispersion.value=p.dispersion),p.iridescence>0&&(m.iridescence.value=p.iridescence,m.iridescenceIOR.value=p.iridescenceIOR,m.iridescenceThicknessMinimum.value=p.iridescenceThicknessRange[0],m.iridescenceThicknessMaximum.value=p.iridescenceThicknessRange[1],p.iridescenceMap&&(m.iridescenceMap.value=p.iridescenceMap,e(p.iridescenceMap,m.iridescenceMapTransform)),p.iridescenceThicknessMap&&(m.iridescenceThicknessMap.value=p.iridescenceThicknessMap,e(p.iridescenceThicknessMap,m.iridescenceThicknessMapTransform))),p.transmission>0&&(m.transmission.value=p.transmission,m.transmissionSamplerMap.value=b.texture,m.transmissionSamplerSize.value.set(b.width,b.height),p.transmissionMap&&(m.transmissionMap.value=p.transmissionMap,e(p.transmissionMap,m.transmissionMapTransform)),m.thickness.value=p.thickness,p.thicknessMap&&(m.thicknessMap.value=p.thicknessMap,e(p.thicknessMap,m.thicknessMapTransform)),m.attenuationDistance.value=p.attenuationDistance,m.attenuationColor.value.copy(p.attenuationColor)),p.anisotropy>0&&(m.anisotropyVector.value.set(p.anisotropy*Math.cos(p.anisotropyRotation),p.anisotropy*Math.sin(p.anisotropyRotation)),p.anisotropyMap&&(m.anisotropyMap.value=p.anisotropyMap,e(p.anisotropyMap,m.anisotropyMapTransform))),m.specularIntensity.value=p.specularIntensity,m.specularColor.value.copy(p.specularColor),p.specularColorMap&&(m.specularColorMap.value=p.specularColorMap,e(p.specularColorMap,m.specularColorMapTransform)),p.specularIntensityMap&&(m.specularIntensityMap.value=p.specularIntensityMap,e(p.specularIntensityMap,m.specularIntensityMapTransform))}function g(m,p){p.matcap&&(m.matcap.value=p.matcap)}function x(m,p){let b=t.get(p).light;m.referencePosition.value.setFromMatrixPosition(b.matrixWorld),m.nearDistance.value=b.shadow.camera.near,m.farDistance.value=b.shadow.camera.far}return{refreshFogUniforms:n,refreshMaterialUniforms:i}}function K1(s,t,e,n){let i={},r={},a=[],o=s.getParameter(s.MAX_UNIFORM_BUFFER_BINDINGS);function c(b,M){let y=M.program;n.uniformBlockBinding(b,y)}function l(b,M){let y=i[b.id];y===void 0&&(g(b),y=h(b),i[b.id]=y,b.addEventListener("dispose",m));let T=M.program;n.updateUBOMapping(b,T);let w=t.render.frame;r[b.id]!==w&&(f(b),r[b.id]=w)}function h(b){let M=u();b.__bindingPointIndex=M;let y=s.createBuffer(),T=b.__size,w=b.usage;return s.bindBuffer(s.UNIFORM_BUFFER,y),s.bufferData(s.UNIFORM_BUFFER,T,w),s.bindBuffer(s.UNIFORM_BUFFER,null),s.bindBufferBase(s.UNIFORM_BUFFER,M,y),y}function u(){for(let b=0;b<o;b++)if(a.indexOf(b)===-1)return a.push(b),b;return console.error("THREE.WebGLRenderer: Maximum number of simultaneously usable uniforms groups reached."),0}function f(b){let M=i[b.id],y=b.uniforms,T=b.__cache;s.bindBuffer(s.UNIFORM_BUFFER,M);for(let w=0,E=y.length;w<E;w++){let S=Array.isArray(y[w])?y[w]:[y[w]];for(let _=0,v=S.length;_<v;_++){let C=S[_];if(d(C,w,_,T)===!0){let D=C.__offset,N=Array.isArray(C.value)?C.value:[C.value],U=0;for(let q=0;q<N.length;q++){let V=N[q],it=x(V);typeof V=="number"||typeof V=="boolean"?(C.__data[0]=V,s.bufferSubData(s.UNIFORM_BUFFER,D+U,C.__data)):V.isMatrix3?(C.__data[0]=V.elements[0],C.__data[1]=V.elements[1],C.__data[2]=V.elements[2],C.__data[3]=0,C.__data[4]=V.elements[3],C.__data[5]=V.elements[4],C.__data[6]=V.elements[5],C.__data[7]=0,C.__data[8]=V.elements[6],C.__data[9]=V.elements[7],C.__data[10]=V.elements[8],C.__data[11]=0):(V.toArray(C.__data,U),U+=it.storage/Float32Array.BYTES_PER_ELEMENT)}s.bufferSubData(s.UNIFORM_BUFFER,D,C.__data)}}}s.bindBuffer(s.UNIFORM_BUFFER,null)}function d(b,M,y,T){let w=b.value,E=M+"_"+y;if(T[E]===void 0)return typeof w=="number"||typeof w=="boolean"?T[E]=w:T[E]=w.clone(),!0;{let S=T[E];if(typeof w=="number"||typeof w=="boolean"){if(S!==w)return T[E]=w,!0}else if(S.equals(w)===!1)return S.copy(w),!0}return!1}function g(b){let M=b.uniforms,y=0,T=16;for(let E=0,S=M.length;E<S;E++){let _=Array.isArray(M[E])?M[E]:[M[E]];for(let v=0,C=_.length;v<C;v++){let D=_[v],N=Array.isArray(D.value)?D.value:[D.value];for(let U=0,q=N.length;U<q;U++){let V=N[U],it=x(V),X=y%T,st=X%it.boundary,yt=X+st;y+=st,yt!==0&&T-yt<it.storage&&(y+=T-yt),D.__data=new Float32Array(it.storage/Float32Array.BYTES_PER_ELEMENT),D.__offset=y,y+=it.storage}}}let w=y%T;return w>0&&(y+=T-w),b.__size=y,b.__cache={},this}function x(b){let M={boundary:0,storage:0};return typeof b=="number"||typeof b=="boolean"?(M.boundary=4,M.storage=4):b.isVector2?(M.boundary=8,M.storage=8):b.isVector3||b.isColor?(M.boundary=16,M.storage=12):b.isVector4?(M.boundary=16,M.storage=16):b.isMatrix3?(M.boundary=48,M.storage=48):b.isMatrix4?(M.boundary=64,M.storage=64):b.isTexture?console.warn("THREE.WebGLRenderer: Texture samplers can not be part of an uniforms group."):console.warn("THREE.WebGLRenderer: Unsupported uniform value type.",b),M}function m(b){let M=b.target;M.removeEventListener("dispose",m);let y=a.indexOf(M.__bindingPointIndex);a.splice(y,1),s.deleteBuffer(i[M.id]),delete i[M.id],delete r[M.id]}function p(){for(let b in i)s.deleteBuffer(i[b]);a=[],i={},r={}}return{bind:c,update:l,dispose:p}}var Ja=class{constructor(t={}){let{canvas:e=sg(),context:n=null,depth:i=!0,stencil:r=!1,alpha:a=!1,antialias:o=!1,premultipliedAlpha:c=!0,preserveDrawingBuffer:l=!1,powerPreference:h="default",failIfMajorPerformanceCaveat:u=!1,reverseDepthBuffer:f=!1}=t;this.isWebGLRenderer=!0;let d;if(n!==null){if(typeof WebGLRenderingContext<"u"&&n instanceof WebGLRenderingContext)throw new Error("THREE.WebGLRenderer: WebGL 1 is not supported since r163.");d=n.getContextAttributes().alpha}else d=a;let g=new Uint32Array(4),x=new Int32Array(4),m=null,p=null,b=[],M=[];this.domElement=e,this.debug={checkShaderErrors:!0,onShaderError:null},this.autoClear=!0,this.autoClearColor=!0,this.autoClearDepth=!0,this.autoClearStencil=!0,this.sortObjects=!0,this.clippingPlanes=[],this.localClippingEnabled=!1,this._outputColorSpace=Le,this.toneMapping=Ai,this.toneMappingExposure=1;let y=this,T=!1,w=0,E=0,S=null,_=-1,v=null,C=new re,D=new re,N=null,U=new Mt(0),q=0,V=e.width,it=e.height,X=1,st=null,yt=null,bt=new re(0,0,V,it),Ct=new re(0,0,V,it),Ot=!1,Y=new Hs,ut=!1,Pt=!1,pt=new Wt,Lt=new Wt,_t=new L,Vt=new re,qt={background:null,fog:null,environment:null,overrideMaterial:null,isScene:!0},Q=!1;function ht(){return S===null?X:1}let R=n;function H(P,B){return e.getContext(P,B)}try{let P={alpha:!0,depth:i,stencil:r,antialias:o,premultipliedAlpha:c,preserveDrawingBuffer:l,powerPreference:h,failIfMajorPerformanceCaveat:u};if("setAttribute"in e&&e.setAttribute("data-engine","three.js r170"),e.addEventListener("webglcontextlost",ct,!1),e.addEventListener("webglcontextrestored",At,!1),e.addEventListener("webglcontextcreationerror",Et,!1),R===null){let B="webgl2";if(R=H(B,P),R===null)throw H(B)?new Error("Error creating WebGL context with your selected attributes."):new Error("Error creating WebGL context.")}}catch(P){throw console.error("THREE.WebGLRenderer: "+P.message),P}let k,$,K,tt,ot,I,A,F,J,rt,j,et,xt,Rt,Yt,dt,Nt,Gt,Xt,Dt,se,ne,xe,O;function St(){k=new hv(R),k.init(),ne=new fg(R,k),$=new sv(R,k,t,ne),K=new B1(R,k),$.reverseDepthBuffer&&f&&K.buffers.depth.setReversed(!0),tt=new fv(R),ot=new T1,I=new X1(R,k,K,ot,$,ne,tt),A=new av(y),F=new lv(y),J=new vx(R),xe=new nv(R,J),rt=new uv(R,J,tt,xe),j=new mv(R,rt,J,tt),Xt=new pv(R,$,I),dt=new rv(ot),et=new E1(y,A,F,k,$,xe,dt),xt=new J1(y,ot),Rt=new R1,Yt=new D1(k),Gt=new ev(y,A,F,K,j,d,c),Nt=new F1(y,j,$),O=new K1(R,tt,$,K),Dt=new iv(R,k,tt),se=new dv(R,k,tt),tt.programs=et.programs,y.capabilities=$,y.extensions=k,y.properties=ot,y.renderLists=Rt,y.shadowMap=Nt,y.state=K,y.info=tt}St();let Z=new Bu(y,R);this.xr=Z,this.getContext=function(){return R},this.getContextAttributes=function(){return R.getContextAttributes()},this.forceContextLoss=function(){let P=k.get("WEBGL_lose_context");P&&P.loseContext()},this.forceContextRestore=function(){let P=k.get("WEBGL_lose_context");P&&P.restoreContext()},this.getPixelRatio=function(){return X},this.setPixelRatio=function(P){P!==void 0&&(X=P,this.setSize(V,it,!1))},this.getSize=function(P){return P.set(V,it)},this.setSize=function(P,B,G=!0){if(Z.isPresenting){console.warn("THREE.WebGLRenderer: Can't change size while VR device is presenting.");return}V=P,it=B,e.width=Math.floor(P*X),e.height=Math.floor(B*X),G===!0&&(e.style.width=P+"px",e.style.height=B+"px"),this.setViewport(0,0,P,B)},this.getDrawingBufferSize=function(P){return P.set(V*X,it*X).floor()},this.setDrawingBufferSize=function(P,B,G){V=P,it=B,X=G,e.width=Math.floor(P*G),e.height=Math.floor(B*G),this.setViewport(0,0,P,B)},this.getCurrentViewport=function(P){return P.copy(C)},this.getViewport=function(P){return P.copy(bt)},this.setViewport=function(P,B,G,W){P.isVector4?bt.set(P.x,P.y,P.z,P.w):bt.set(P,B,G,W),K.viewport(C.copy(bt).multiplyScalar(X).round())},this.getScissor=function(P){return P.copy(Ct)},this.setScissor=function(P,B,G,W){P.isVector4?Ct.set(P.x,P.y,P.z,P.w):Ct.set(P,B,G,W),K.scissor(D.copy(Ct).multiplyScalar(X).round())},this.getScissorTest=function(){return Ot},this.setScissorTest=function(P){K.setScissorTest(Ot=P)},this.setOpaqueSort=function(P){st=P},this.setTransparentSort=function(P){yt=P},this.getClearColor=function(P){return P.copy(Gt.getClearColor())},this.setClearColor=function(){Gt.setClearColor.apply(Gt,arguments)},this.getClearAlpha=function(){return Gt.getClearAlpha()},this.setClearAlpha=function(){Gt.setClearAlpha.apply(Gt,arguments)},this.clear=function(P=!0,B=!0,G=!0){let W=0;if(P){let z=!1;if(S!==null){let gt=S.texture.format;z=gt===uh||gt===hh||gt===go}if(z){let gt=S.texture.type,Tt=gt===oi||gt===Ii||gt===kr||gt===ks||gt===oh||gt===ch,kt=Gt.getClearColor(),Bt=Gt.getClearAlpha(),$t=kt.r,te=kt.g,zt=kt.b;Tt?(g[0]=$t,g[1]=te,g[2]=zt,g[3]=Bt,R.clearBufferuiv(R.COLOR,0,g)):(x[0]=$t,x[1]=te,x[2]=zt,x[3]=Bt,R.clearBufferiv(R.COLOR,0,x))}else W|=R.COLOR_BUFFER_BIT}B&&(W|=R.DEPTH_BUFFER_BIT),G&&(W|=R.STENCIL_BUFFER_BIT,this.state.buffers.stencil.setMask(4294967295)),R.clear(W)},this.clearColor=function(){this.clear(!0,!1,!1)},this.clearDepth=function(){this.clear(!1,!0,!1)},this.clearStencil=function(){this.clear(!1,!1,!0)},this.dispose=function(){e.removeEventListener("webglcontextlost",ct,!1),e.removeEventListener("webglcontextrestored",At,!1),e.removeEventListener("webglcontextcreationerror",Et,!1),Rt.dispose(),Yt.dispose(),ot.dispose(),A.dispose(),F.dispose(),j.dispose(),xe.dispose(),O.dispose(),et.dispose(),Z.dispose(),Z.removeEventListener("sessionstart",Af),Z.removeEventListener("sessionend",Rf),fs.stop()};function ct(P){P.preventDefault(),console.log("THREE.WebGLRenderer: Context Lost."),T=!0}function At(){console.log("THREE.WebGLRenderer: Context Restored."),T=!1;let P=tt.autoReset,B=Nt.enabled,G=Nt.autoUpdate,W=Nt.needsUpdate,z=Nt.type;St(),tt.autoReset=P,Nt.enabled=B,Nt.autoUpdate=G,Nt.needsUpdate=W,Nt.type=z}function Et(P){console.error("THREE.WebGLRenderer: A WebGL context could not be created. Reason: ",P.statusMessage)}function Qt(P){let B=P.target;B.removeEventListener("dispose",Qt),Se(B)}function Se(P){Ze(P),ot.remove(P)}function Ze(P){let B=ot.get(P).programs;B!==void 0&&(B.forEach(function(G){et.releaseProgram(G)}),P.isShaderMaterial&&et.releaseShaderCache(P))}this.renderBufferDirect=function(P,B,G,W,z,gt){B===null&&(B=qt);let Tt=z.isMesh&&z.matrixWorld.determinant()<0,kt=Xg(P,B,G,W,z);K.setMaterial(W,Tt);let Bt=G.index,$t=1;if(W.wireframe===!0){if(Bt=rt.getWireframeAttribute(G),Bt===void 0)return;$t=2}let te=G.drawRange,zt=G.attributes.position,oe=te.start*$t,ye=(te.start+te.count)*$t;gt!==null&&(oe=Math.max(oe,gt.start*$t),ye=Math.min(ye,(gt.start+gt.count)*$t)),Bt!==null?(oe=Math.max(oe,0),ye=Math.min(ye,Bt.count)):zt!=null&&(oe=Math.max(oe,0),ye=Math.min(ye,zt.count));let ve=ye-oe;if(ve<0||ve===1/0)return;xe.setup(z,W,kt,G,Bt);let fn,he=Dt;if(Bt!==null&&(fn=J.get(Bt),he=se,he.setIndex(fn)),z.isMesh)W.wireframe===!0?(K.setLineWidth(W.wireframeLinewidth*ht()),he.setMode(R.LINES)):he.setMode(R.TRIANGLES);else if(z.isLine){let Ht=W.linewidth;Ht===void 0&&(Ht=1),K.setLineWidth(Ht*ht()),z.isLineSegments?he.setMode(R.LINES):z.isLineLoop?he.setMode(R.LINE_LOOP):he.setMode(R.LINE_STRIP)}else z.isPoints?he.setMode(R.POINTS):z.isSprite&&he.setMode(R.TRIANGLES);if(z.isBatchedMesh)if(z._multiDrawInstances!==null)he.renderMultiDrawInstances(z._multiDrawStarts,z._multiDrawCounts,z._multiDrawCount,z._multiDrawInstances);else if(k.get("WEBGL_multi_draw"))he.renderMultiDraw(z._multiDrawStarts,z._multiDrawCounts,z._multiDrawCount);else{let Ht=z._multiDrawStarts,mi=z._multiDrawCounts,ue=z._multiDrawCount,Vn=Bt?J.get(Bt).bytesPerElement:1,fr=ot.get(W).currentProgram.getUniforms();for(let _n=0;_n<ue;_n++)fr.setValue(R,"_gl_DrawID",_n),he.render(Ht[_n]/Vn,mi[_n])}else if(z.isInstancedMesh)he.renderInstances(oe,ve,z.count);else if(G.isInstancedBufferGeometry){let Ht=G._maxInstanceCount!==void 0?G._maxInstanceCount:1/0,mi=Math.min(G.instanceCount,Ht);he.renderInstances(oe,ve,mi)}else he.render(oe,ve)};function fe(P,B,G){P.transparent===!0&&P.side===gn&&P.forceSinglePass===!1?(P.side=Oe,P.needsUpdate=!0,Io(P,B,G),P.side=Ci,P.needsUpdate=!0,Io(P,B,G),P.side=gn):Io(P,B,G)}this.compile=function(P,B,G=null){G===null&&(G=P),p=Yt.get(G),p.init(B),M.push(p),G.traverseVisible(function(z){z.isLight&&z.layers.test(B.layers)&&(p.pushLight(z),z.castShadow&&p.pushShadow(z))}),P!==G&&P.traverseVisible(function(z){z.isLight&&z.layers.test(B.layers)&&(p.pushLight(z),z.castShadow&&p.pushShadow(z))}),p.setupLights();let W=new Set;return P.traverse(function(z){if(!(z.isMesh||z.isPoints||z.isLine||z.isSprite))return;let gt=z.material;if(gt)if(Array.isArray(gt))for(let Tt=0;Tt<gt.length;Tt++){let kt=gt[Tt];fe(kt,G,z),W.add(kt)}else fe(gt,G,z),W.add(gt)}),M.pop(),p=null,W},this.compileAsync=function(P,B,G=null){let W=this.compile(P,B,G);return new Promise(z=>{function gt(){if(W.forEach(function(Tt){ot.get(Tt).currentProgram.isReady()&&W.delete(Tt)}),W.size===0){z(P);return}setTimeout(gt,10)}k.get("KHR_parallel_shader_compile")!==null?gt():setTimeout(gt,10)})};let Hn=null;function pi(P){Hn&&Hn(P)}function Af(){fs.stop()}function Rf(){fs.start()}let fs=new cg;fs.setAnimationLoop(pi),typeof self<"u"&&fs.setContext(self),this.setAnimationLoop=function(P){Hn=P,Z.setAnimationLoop(P),P===null?fs.stop():fs.start()},Z.addEventListener("sessionstart",Af),Z.addEventListener("sessionend",Rf),this.render=function(P,B){if(B!==void 0&&B.isCamera!==!0){console.error("THREE.WebGLRenderer.render: camera is not an instance of THREE.Camera.");return}if(T===!0)return;if(P.matrixWorldAutoUpdate===!0&&P.updateMatrixWorld(),B.parent===null&&B.matrixWorldAutoUpdate===!0&&B.updateMatrixWorld(),Z.enabled===!0&&Z.isPresenting===!0&&(Z.cameraAutoUpdate===!0&&Z.updateCamera(B),B=Z.getCamera()),P.isScene===!0&&P.onBeforeRender(y,P,B,S),p=Yt.get(P,M.length),p.init(B),M.push(p),Lt.multiplyMatrices(B.projectionMatrix,B.matrixWorldInverse),Y.setFromProjectionMatrix(Lt),Pt=this.localClippingEnabled,ut=dt.init(this.clippingPlanes,Pt),m=Rt.get(P,b.length),m.init(),b.push(m),Z.enabled===!0&&Z.isPresenting===!0){let gt=y.xr.getDepthSensingMesh();gt!==null&&Ch(gt,B,-1/0,y.sortObjects)}Ch(P,B,0,y.sortObjects),m.finish(),y.sortObjects===!0&&m.sort(st,yt),Q=Z.enabled===!1||Z.isPresenting===!1||Z.hasDepthSensing()===!1,Q&&Gt.addToRenderList(m,P),this.info.render.frame++,ut===!0&&dt.beginShadows();let G=p.state.shadowsArray;Nt.render(G,P,B),ut===!0&&dt.endShadows(),this.info.autoReset===!0&&this.info.reset();let W=m.opaque,z=m.transmissive;if(p.setupLights(),B.isArrayCamera){let gt=B.cameras;if(z.length>0)for(let Tt=0,kt=gt.length;Tt<kt;Tt++){let Bt=gt[Tt];Pf(W,z,P,Bt)}Q&&Gt.render(P);for(let Tt=0,kt=gt.length;Tt<kt;Tt++){let Bt=gt[Tt];Cf(m,P,Bt,Bt.viewport)}}else z.length>0&&Pf(W,z,P,B),Q&&Gt.render(P),Cf(m,P,B);S!==null&&(I.updateMultisampleRenderTarget(S),I.updateRenderTargetMipmap(S)),P.isScene===!0&&P.onAfterRender(y,P,B),xe.resetDefaultState(),_=-1,v=null,M.pop(),M.length>0?(p=M[M.length-1],ut===!0&&dt.setGlobalState(y.clippingPlanes,p.state.camera)):p=null,b.pop(),b.length>0?m=b[b.length-1]:m=null};function Ch(P,B,G,W){if(P.visible===!1)return;if(P.layers.test(B.layers)){if(P.isGroup)G=P.renderOrder;else if(P.isLOD)P.autoUpdate===!0&&P.update(B);else if(P.isLight)p.pushLight(P),P.castShadow&&p.pushShadow(P);else if(P.isSprite){if(!P.frustumCulled||Y.intersectsSprite(P)){W&&Vt.setFromMatrixPosition(P.matrixWorld).applyMatrix4(Lt);let Tt=j.update(P),kt=P.material;kt.visible&&m.push(P,Tt,kt,G,Vt.z,null)}}else if((P.isMesh||P.isLine||P.isPoints)&&(!P.frustumCulled||Y.intersectsObject(P))){let Tt=j.update(P),kt=P.material;if(W&&(P.boundingSphere!==void 0?(P.boundingSphere===null&&P.computeBoundingSphere(),Vt.copy(P.boundingSphere.center)):(Tt.boundingSphere===null&&Tt.computeBoundingSphere(),Vt.copy(Tt.boundingSphere.center)),Vt.applyMatrix4(P.matrixWorld).applyMatrix4(Lt)),Array.isArray(kt)){let Bt=Tt.groups;for(let $t=0,te=Bt.length;$t<te;$t++){let zt=Bt[$t],oe=kt[zt.materialIndex];oe&&oe.visible&&m.push(P,Tt,oe,G,Vt.z,zt)}}else kt.visible&&m.push(P,Tt,kt,G,Vt.z,null)}}let gt=P.children;for(let Tt=0,kt=gt.length;Tt<kt;Tt++)Ch(gt[Tt],B,G,W)}function Cf(P,B,G,W){let z=P.opaque,gt=P.transmissive,Tt=P.transparent;p.setupLightsView(G),ut===!0&&dt.setGlobalState(y.clippingPlanes,G),W&&K.viewport(C.copy(W)),z.length>0&&Po(z,B,G),gt.length>0&&Po(gt,B,G),Tt.length>0&&Po(Tt,B,G),K.buffers.depth.setTest(!0),K.buffers.depth.setMask(!0),K.buffers.color.setMask(!0),K.setPolygonOffset(!1)}function Pf(P,B,G,W){if((G.isScene===!0?G.overrideMaterial:null)!==null)return;p.state.transmissionRenderTarget[W.id]===void 0&&(p.state.transmissionRenderTarget[W.id]=new wn(1,1,{generateMipmaps:!0,type:k.has("EXT_color_buffer_half_float")||k.has("EXT_color_buffer_float")?ta:oi,minFilter:si,samples:4,stencilBuffer:r,resolveDepthBuffer:!1,resolveStencilBuffer:!1,colorSpace:ie.workingColorSpace}));let gt=p.state.transmissionRenderTarget[W.id],Tt=W.viewport||C;gt.setSize(Tt.z,Tt.w);let kt=y.getRenderTarget();y.setRenderTarget(gt),y.getClearColor(U),q=y.getClearAlpha(),q<1&&y.setClearColor(16777215,.5),y.clear(),Q&&Gt.render(G);let Bt=y.toneMapping;y.toneMapping=Ai;let $t=W.viewport;if(W.viewport!==void 0&&(W.viewport=void 0),p.setupLightsView(W),ut===!0&&dt.setGlobalState(y.clippingPlanes,W),Po(P,G,W),I.updateMultisampleRenderTarget(gt),I.updateRenderTargetMipmap(gt),k.has("WEBGL_multisampled_render_to_texture")===!1){let te=!1;for(let zt=0,oe=B.length;zt<oe;zt++){let ye=B[zt],ve=ye.object,fn=ye.geometry,he=ye.material,Ht=ye.group;if(he.side===gn&&ve.layers.test(W.layers)){let mi=he.side;he.side=Oe,he.needsUpdate=!0,If(ve,G,W,fn,he,Ht),he.side=mi,he.needsUpdate=!0,te=!0}}te===!0&&(I.updateMultisampleRenderTarget(gt),I.updateRenderTargetMipmap(gt))}y.setRenderTarget(kt),y.setClearColor(U,q),$t!==void 0&&(W.viewport=$t),y.toneMapping=Bt}function Po(P,B,G){let W=B.isScene===!0?B.overrideMaterial:null;for(let z=0,gt=P.length;z<gt;z++){let Tt=P[z],kt=Tt.object,Bt=Tt.geometry,$t=W===null?Tt.material:W,te=Tt.group;kt.layers.test(G.layers)&&If(kt,B,G,Bt,$t,te)}}function If(P,B,G,W,z,gt){P.onBeforeRender(y,B,G,W,z,gt),P.modelViewMatrix.multiplyMatrices(G.matrixWorldInverse,P.matrixWorld),P.normalMatrix.getNormalMatrix(P.modelViewMatrix),z.onBeforeRender(y,B,G,W,P,gt),z.transparent===!0&&z.side===gn&&z.forceSinglePass===!1?(z.side=Oe,z.needsUpdate=!0,y.renderBufferDirect(G,B,W,z,P,gt),z.side=Ci,z.needsUpdate=!0,y.renderBufferDirect(G,B,W,z,P,gt),z.side=gn):y.renderBufferDirect(G,B,W,z,P,gt),P.onAfterRender(y,B,G,W,z,gt)}function Io(P,B,G){B.isScene!==!0&&(B=qt);let W=ot.get(P),z=p.state.lights,gt=p.state.shadowsArray,Tt=z.state.version,kt=et.getParameters(P,z.state,gt,B,G),Bt=et.getProgramCacheKey(kt),$t=W.programs;W.environment=P.isMeshStandardMaterial?B.environment:null,W.fog=B.fog,W.envMap=(P.isMeshStandardMaterial?F:A).get(P.envMap||W.environment),W.envMapRotation=W.environment!==null&&P.envMap===null?B.environmentRotation:P.envMapRotation,$t===void 0&&(P.addEventListener("dispose",Qt),$t=new Map,W.programs=$t);let te=$t.get(Bt);if(te!==void 0){if(W.currentProgram===te&&W.lightsStateVersion===Tt)return Nf(P,kt),te}else kt.uniforms=et.getUniforms(P),P.onBeforeCompile(kt,y),te=et.acquireProgram(kt,Bt),$t.set(Bt,te),W.uniforms=kt.uniforms;let zt=W.uniforms;return(!P.isShaderMaterial&&!P.isRawShaderMaterial||P.clipping===!0)&&(zt.clippingPlanes=dt.uniform),Nf(P,kt),W.needsLights=Yg(P),W.lightsStateVersion=Tt,W.needsLights&&(zt.ambientLightColor.value=z.state.ambient,zt.lightProbe.value=z.state.probe,zt.directionalLights.value=z.state.directional,zt.directionalLightShadows.value=z.state.directionalShadow,zt.spotLights.value=z.state.spot,zt.spotLightShadows.value=z.state.spotShadow,zt.rectAreaLights.value=z.state.rectArea,zt.ltc_1.value=z.state.rectAreaLTC1,zt.ltc_2.value=z.state.rectAreaLTC2,zt.pointLights.value=z.state.point,zt.pointLightShadows.value=z.state.pointShadow,zt.hemisphereLights.value=z.state.hemi,zt.directionalShadowMap.value=z.state.directionalShadowMap,zt.directionalShadowMatrix.value=z.state.directionalShadowMatrix,zt.spotShadowMap.value=z.state.spotShadowMap,zt.spotLightMatrix.value=z.state.spotLightMatrix,zt.spotLightMap.value=z.state.spotLightMap,zt.pointShadowMap.value=z.state.pointShadowMap,zt.pointShadowMatrix.value=z.state.pointShadowMatrix),W.currentProgram=te,W.uniformsList=null,te}function Lf(P){if(P.uniformsList===null){let B=P.currentProgram.getUniforms();P.uniformsList=Fr.seqWithValue(B.seq,P.uniforms)}return P.uniformsList}function Nf(P,B){let G=ot.get(P);G.outputColorSpace=B.outputColorSpace,G.batching=B.batching,G.batchingColor=B.batchingColor,G.instancing=B.instancing,G.instancingColor=B.instancingColor,G.instancingMorph=B.instancingMorph,G.skinning=B.skinning,G.morphTargets=B.morphTargets,G.morphNormals=B.morphNormals,G.morphColors=B.morphColors,G.morphTargetsCount=B.morphTargetsCount,G.numClippingPlanes=B.numClippingPlanes,G.numIntersection=B.numClipIntersection,G.vertexAlphas=B.vertexAlphas,G.vertexTangents=B.vertexTangents,G.toneMapping=B.toneMapping}function Xg(P,B,G,W,z){B.isScene!==!0&&(B=qt),I.resetTextureUnits();let gt=B.fog,Tt=W.isMeshStandardMaterial?B.environment:null,kt=S===null?y.outputColorSpace:S.isXRRenderTarget===!0?S.texture.colorSpace:nr,Bt=(W.isMeshStandardMaterial?F:A).get(W.envMap||Tt),$t=W.vertexColors===!0&&!!G.attributes.color&&G.attributes.color.itemSize===4,te=!!G.attributes.tangent&&(!!W.normalMap||W.anisotropy>0),zt=!!G.morphAttributes.position,oe=!!G.morphAttributes.normal,ye=!!G.morphAttributes.color,ve=Ai;W.toneMapped&&(S===null||S.isXRRenderTarget===!0)&&(ve=y.toneMapping);let fn=G.morphAttributes.position||G.morphAttributes.normal||G.morphAttributes.color,he=fn!==void 0?fn.length:0,Ht=ot.get(W),mi=p.state.lights;if(ut===!0&&(Pt===!0||P!==v)){let In=P===v&&W.id===_;dt.setState(W,P,In)}let ue=!1;W.version===Ht.__version?(Ht.needsLights&&Ht.lightsStateVersion!==mi.state.version||Ht.outputColorSpace!==kt||z.isBatchedMesh&&Ht.batching===!1||!z.isBatchedMesh&&Ht.batching===!0||z.isBatchedMesh&&Ht.batchingColor===!0&&z.colorTexture===null||z.isBatchedMesh&&Ht.batchingColor===!1&&z.colorTexture!==null||z.isInstancedMesh&&Ht.instancing===!1||!z.isInstancedMesh&&Ht.instancing===!0||z.isSkinnedMesh&&Ht.skinning===!1||!z.isSkinnedMesh&&Ht.skinning===!0||z.isInstancedMesh&&Ht.instancingColor===!0&&z.instanceColor===null||z.isInstancedMesh&&Ht.instancingColor===!1&&z.instanceColor!==null||z.isInstancedMesh&&Ht.instancingMorph===!0&&z.morphTexture===null||z.isInstancedMesh&&Ht.instancingMorph===!1&&z.morphTexture!==null||Ht.envMap!==Bt||W.fog===!0&&Ht.fog!==gt||Ht.numClippingPlanes!==void 0&&(Ht.numClippingPlanes!==dt.numPlanes||Ht.numIntersection!==dt.numIntersection)||Ht.vertexAlphas!==$t||Ht.vertexTangents!==te||Ht.morphTargets!==zt||Ht.morphNormals!==oe||Ht.morphColors!==ye||Ht.toneMapping!==ve||Ht.morphTargetsCount!==he)&&(ue=!0):(ue=!0,Ht.__version=W.version);let Vn=Ht.currentProgram;ue===!0&&(Vn=Io(W,B,z));let fr=!1,_n=!1,la=!1,Me=Vn.getUniforms(),ti=Ht.uniforms;if(K.useProgram(Vn.program)&&(fr=!0,_n=!0,la=!0),W.id!==_&&(_=W.id,_n=!0),fr||v!==P){K.buffers.depth.getReversed()?(pt.copy(P.projectionMatrix),Q0(pt),tx(pt),Me.setValue(R,"projectionMatrix",pt)):Me.setValue(R,"projectionMatrix",P.projectionMatrix),Me.setValue(R,"viewMatrix",P.matrixWorldInverse);let zi=Me.map.cameraPosition;zi!==void 0&&zi.setValue(R,_t.setFromMatrixPosition(P.matrixWorld)),$.logarithmicDepthBuffer&&Me.setValue(R,"logDepthBufFC",2/(Math.log(P.far+1)/Math.LN2)),(W.isMeshPhongMaterial||W.isMeshToonMaterial||W.isMeshLambertMaterial||W.isMeshBasicMaterial||W.isMeshStandardMaterial||W.isShaderMaterial)&&Me.setValue(R,"isOrthographic",P.isOrthographicCamera===!0),v!==P&&(v=P,_n=!0,la=!0)}if(z.isSkinnedMesh){Me.setOptional(R,z,"bindMatrix"),Me.setOptional(R,z,"bindMatrixInverse");let In=z.skeleton;In&&(In.boneTexture===null&&In.computeBoneTexture(),Me.setValue(R,"boneTexture",In.boneTexture,I))}z.isBatchedMesh&&(Me.setOptional(R,z,"batchingTexture"),Me.setValue(R,"batchingTexture",z._matricesTexture,I),Me.setOptional(R,z,"batchingIdTexture"),Me.setValue(R,"batchingIdTexture",z._indirectTexture,I),Me.setOptional(R,z,"batchingColorTexture"),z._colorsTexture!==null&&Me.setValue(R,"batchingColorTexture",z._colorsTexture,I));let ha=G.morphAttributes;if((ha.position!==void 0||ha.normal!==void 0||ha.color!==void 0)&&Xt.update(z,G,Vn),(_n||Ht.receiveShadow!==z.receiveShadow)&&(Ht.receiveShadow=z.receiveShadow,Me.setValue(R,"receiveShadow",z.receiveShadow)),W.isMeshGouraudMaterial&&W.envMap!==null&&(ti.envMap.value=Bt,ti.flipEnvMap.value=Bt.isCubeTexture&&Bt.isRenderTargetTexture===!1?-1:1),W.isMeshStandardMaterial&&W.envMap===null&&B.environment!==null&&(ti.envMapIntensity.value=B.environmentIntensity),_n&&(Me.setValue(R,"toneMappingExposure",y.toneMappingExposure),Ht.needsLights&&qg(ti,la),gt&&W.fog===!0&&xt.refreshFogUniforms(ti,gt),xt.refreshMaterialUniforms(ti,W,X,it,p.state.transmissionRenderTarget[P.id]),Fr.upload(R,Lf(Ht),ti,I)),W.isShaderMaterial&&W.uniformsNeedUpdate===!0&&(Fr.upload(R,Lf(Ht),ti,I),W.uniformsNeedUpdate=!1),W.isSpriteMaterial&&Me.setValue(R,"center",z.center),Me.setValue(R,"modelViewMatrix",z.modelViewMatrix),Me.setValue(R,"normalMatrix",z.normalMatrix),Me.setValue(R,"modelMatrix",z.matrixWorld),W.isShaderMaterial||W.isRawShaderMaterial){let In=W.uniformsGroups;for(let zi=0,Hi=In.length;zi<Hi;zi++){let Df=In[zi];O.update(Df,Vn),O.bind(Df,Vn)}}return Vn}function qg(P,B){P.ambientLightColor.needsUpdate=B,P.lightProbe.needsUpdate=B,P.directionalLights.needsUpdate=B,P.directionalLightShadows.needsUpdate=B,P.pointLights.needsUpdate=B,P.pointLightShadows.needsUpdate=B,P.spotLights.needsUpdate=B,P.spotLightShadows.needsUpdate=B,P.rectAreaLights.needsUpdate=B,P.hemisphereLights.needsUpdate=B}function Yg(P){return P.isMeshLambertMaterial||P.isMeshToonMaterial||P.isMeshPhongMaterial||P.isMeshStandardMaterial||P.isShadowMaterial||P.isShaderMaterial&&P.lights===!0}this.getActiveCubeFace=function(){return w},this.getActiveMipmapLevel=function(){return E},this.getRenderTarget=function(){return S},this.setRenderTargetTextures=function(P,B,G){ot.get(P.texture).__webglTexture=B,ot.get(P.depthTexture).__webglTexture=G;let W=ot.get(P);W.__hasExternalTextures=!0,W.__autoAllocateDepthBuffer=G===void 0,W.__autoAllocateDepthBuffer||k.has("WEBGL_multisampled_render_to_texture")===!0&&(console.warn("THREE.WebGLRenderer: Render-to-texture extension was disabled because an external texture was provided"),W.__useRenderToTexture=!1)},this.setRenderTargetFramebuffer=function(P,B){let G=ot.get(P);G.__webglFramebuffer=B,G.__useDefaultFramebuffer=B===void 0},this.setRenderTarget=function(P,B=0,G=0){S=P,w=B,E=G;let W=!0,z=null,gt=!1,Tt=!1;if(P){let Bt=ot.get(P);if(Bt.__useDefaultFramebuffer!==void 0)K.bindFramebuffer(R.FRAMEBUFFER,null),W=!1;else if(Bt.__webglFramebuffer===void 0)I.setupRenderTarget(P);else if(Bt.__hasExternalTextures)I.rebindTextures(P,ot.get(P.texture).__webglTexture,ot.get(P.depthTexture).__webglTexture);else if(P.depthBuffer){let zt=P.depthTexture;if(Bt.__boundDepthTexture!==zt){if(zt!==null&&ot.has(zt)&&(P.width!==zt.image.width||P.height!==zt.image.height))throw new Error("WebGLRenderTarget: Attached DepthTexture is initialized to the incorrect size.");I.setupDepthRenderbuffer(P)}}let $t=P.texture;($t.isData3DTexture||$t.isDataArrayTexture||$t.isCompressedArrayTexture)&&(Tt=!0);let te=ot.get(P).__webglFramebuffer;P.isWebGLCubeRenderTarget?(Array.isArray(te[B])?z=te[B][G]:z=te[B],gt=!0):P.samples>0&&I.useMultisampledRTT(P)===!1?z=ot.get(P).__webglMultisampledFramebuffer:Array.isArray(te)?z=te[G]:z=te,C.copy(P.viewport),D.copy(P.scissor),N=P.scissorTest}else C.copy(bt).multiplyScalar(X).floor(),D.copy(Ct).multiplyScalar(X).floor(),N=Ot;if(K.bindFramebuffer(R.FRAMEBUFFER,z)&&W&&K.drawBuffers(P,z),K.viewport(C),K.scissor(D),K.setScissorTest(N),gt){let Bt=ot.get(P.texture);R.framebufferTexture2D(R.FRAMEBUFFER,R.COLOR_ATTACHMENT0,R.TEXTURE_CUBE_MAP_POSITIVE_X+B,Bt.__webglTexture,G)}else if(Tt){let Bt=ot.get(P.texture),$t=B||0;R.framebufferTextureLayer(R.FRAMEBUFFER,R.COLOR_ATTACHMENT0,Bt.__webglTexture,G||0,$t)}_=-1},this.readRenderTargetPixels=function(P,B,G,W,z,gt,Tt){if(!(P&&P.isWebGLRenderTarget)){console.error("THREE.WebGLRenderer.readRenderTargetPixels: renderTarget is not THREE.WebGLRenderTarget.");return}let kt=ot.get(P).__webglFramebuffer;if(P.isWebGLCubeRenderTarget&&Tt!==void 0&&(kt=kt[Tt]),kt){K.bindFramebuffer(R.FRAMEBUFFER,kt);try{let Bt=P.texture,$t=Bt.format,te=Bt.type;if(!$.textureFormatReadable($t)){console.error("THREE.WebGLRenderer.readRenderTargetPixels: renderTarget is not in RGBA or implementation defined format.");return}if(!$.textureTypeReadable(te)){console.error("THREE.WebGLRenderer.readRenderTargetPixels: renderTarget is not in UnsignedByteType or implementation defined type.");return}B>=0&&B<=P.width-W&&G>=0&&G<=P.height-z&&R.readPixels(B,G,W,z,ne.convert($t),ne.convert(te),gt)}finally{let Bt=S!==null?ot.get(S).__webglFramebuffer:null;K.bindFramebuffer(R.FRAMEBUFFER,Bt)}}},this.readRenderTargetPixelsAsync=async function(P,B,G,W,z,gt,Tt){if(!(P&&P.isWebGLRenderTarget))throw new Error("THREE.WebGLRenderer.readRenderTargetPixels: renderTarget is not THREE.WebGLRenderTarget.");let kt=ot.get(P).__webglFramebuffer;if(P.isWebGLCubeRenderTarget&&Tt!==void 0&&(kt=kt[Tt]),kt){let Bt=P.texture,$t=Bt.format,te=Bt.type;if(!$.textureFormatReadable($t))throw new Error("THREE.WebGLRenderer.readRenderTargetPixelsAsync: renderTarget is not in RGBA or implementation defined format.");if(!$.textureTypeReadable(te))throw new Error("THREE.WebGLRenderer.readRenderTargetPixelsAsync: renderTarget is not in UnsignedByteType or implementation defined type.");if(B>=0&&B<=P.width-W&&G>=0&&G<=P.height-z){K.bindFramebuffer(R.FRAMEBUFFER,kt);let zt=R.createBuffer();R.bindBuffer(R.PIXEL_PACK_BUFFER,zt),R.bufferData(R.PIXEL_PACK_BUFFER,gt.byteLength,R.STREAM_READ),R.readPixels(B,G,W,z,ne.convert($t),ne.convert(te),0);let oe=S!==null?ot.get(S).__webglFramebuffer:null;K.bindFramebuffer(R.FRAMEBUFFER,oe);let ye=R.fenceSync(R.SYNC_GPU_COMMANDS_COMPLETE,0);return R.flush(),await j0(R,ye,4),R.bindBuffer(R.PIXEL_PACK_BUFFER,zt),R.getBufferSubData(R.PIXEL_PACK_BUFFER,0,gt),R.deleteBuffer(zt),R.deleteSync(ye),gt}else throw new Error("THREE.WebGLRenderer.readRenderTargetPixelsAsync: requested read bounds are out of range.")}},this.copyFramebufferToTexture=function(P,B=null,G=0){P.isTexture!==!0&&(wa("WebGLRenderer: copyFramebufferToTexture function signature has changed."),B=arguments[0]||null,P=arguments[1]);let W=Math.pow(2,-G),z=Math.floor(P.image.width*W),gt=Math.floor(P.image.height*W),Tt=B!==null?B.x:0,kt=B!==null?B.y:0;I.setTexture2D(P,0),R.copyTexSubImage2D(R.TEXTURE_2D,G,0,0,Tt,kt,z,gt),K.unbindTexture()},this.copyTextureToTexture=function(P,B,G=null,W=null,z=0){P.isTexture!==!0&&(wa("WebGLRenderer: copyTextureToTexture function signature has changed."),W=arguments[0]||null,P=arguments[1],B=arguments[2],z=arguments[3]||0,G=null);let gt,Tt,kt,Bt,$t,te,zt,oe,ye,ve=P.isCompressedTexture?P.mipmaps[z]:P.image;G!==null?(gt=G.max.x-G.min.x,Tt=G.max.y-G.min.y,kt=G.isBox3?G.max.z-G.min.z:1,Bt=G.min.x,$t=G.min.y,te=G.isBox3?G.min.z:0):(gt=ve.width,Tt=ve.height,kt=ve.depth||1,Bt=0,$t=0,te=0),W!==null?(zt=W.x,oe=W.y,ye=W.z):(zt=0,oe=0,ye=0);let fn=ne.convert(B.format),he=ne.convert(B.type),Ht;B.isData3DTexture?(I.setTexture3D(B,0),Ht=R.TEXTURE_3D):B.isDataArrayTexture||B.isCompressedArrayTexture?(I.setTexture2DArray(B,0),Ht=R.TEXTURE_2D_ARRAY):(I.setTexture2D(B,0),Ht=R.TEXTURE_2D),R.pixelStorei(R.UNPACK_FLIP_Y_WEBGL,B.flipY),R.pixelStorei(R.UNPACK_PREMULTIPLY_ALPHA_WEBGL,B.premultiplyAlpha),R.pixelStorei(R.UNPACK_ALIGNMENT,B.unpackAlignment);let mi=R.getParameter(R.UNPACK_ROW_LENGTH),ue=R.getParameter(R.UNPACK_IMAGE_HEIGHT),Vn=R.getParameter(R.UNPACK_SKIP_PIXELS),fr=R.getParameter(R.UNPACK_SKIP_ROWS),_n=R.getParameter(R.UNPACK_SKIP_IMAGES);R.pixelStorei(R.UNPACK_ROW_LENGTH,ve.width),R.pixelStorei(R.UNPACK_IMAGE_HEIGHT,ve.height),R.pixelStorei(R.UNPACK_SKIP_PIXELS,Bt),R.pixelStorei(R.UNPACK_SKIP_ROWS,$t),R.pixelStorei(R.UNPACK_SKIP_IMAGES,te);let la=P.isDataArrayTexture||P.isData3DTexture,Me=B.isDataArrayTexture||B.isData3DTexture;if(P.isRenderTargetTexture||P.isDepthTexture){let ti=ot.get(P),ha=ot.get(B),In=ot.get(ti.__renderTarget),zi=ot.get(ha.__renderTarget);K.bindFramebuffer(R.READ_FRAMEBUFFER,In.__webglFramebuffer),K.bindFramebuffer(R.DRAW_FRAMEBUFFER,zi.__webglFramebuffer);for(let Hi=0;Hi<kt;Hi++)la&&R.framebufferTextureLayer(R.READ_FRAMEBUFFER,R.COLOR_ATTACHMENT0,ot.get(P).__webglTexture,z,te+Hi),P.isDepthTexture?(Me&&R.framebufferTextureLayer(R.DRAW_FRAMEBUFFER,R.COLOR_ATTACHMENT0,ot.get(B).__webglTexture,z,ye+Hi),R.blitFramebuffer(Bt,$t,gt,Tt,zt,oe,gt,Tt,R.DEPTH_BUFFER_BIT,R.NEAREST)):Me?R.copyTexSubImage3D(Ht,z,zt,oe,ye+Hi,Bt,$t,gt,Tt):R.copyTexSubImage2D(Ht,z,zt,oe,ye+Hi,Bt,$t,gt,Tt);K.bindFramebuffer(R.READ_FRAMEBUFFER,null),K.bindFramebuffer(R.DRAW_FRAMEBUFFER,null)}else Me?P.isDataTexture||P.isData3DTexture?R.texSubImage3D(Ht,z,zt,oe,ye,gt,Tt,kt,fn,he,ve.data):B.isCompressedArrayTexture?R.compressedTexSubImage3D(Ht,z,zt,oe,ye,gt,Tt,kt,fn,ve.data):R.texSubImage3D(Ht,z,zt,oe,ye,gt,Tt,kt,fn,he,ve):P.isDataTexture?R.texSubImage2D(R.TEXTURE_2D,z,zt,oe,gt,Tt,fn,he,ve.data):P.isCompressedTexture?R.compressedTexSubImage2D(R.TEXTURE_2D,z,zt,oe,ve.width,ve.height,fn,ve.data):R.texSubImage2D(R.TEXTURE_2D,z,zt,oe,gt,Tt,fn,he,ve);R.pixelStorei(R.UNPACK_ROW_LENGTH,mi),R.pixelStorei(R.UNPACK_IMAGE_HEIGHT,ue),R.pixelStorei(R.UNPACK_SKIP_PIXELS,Vn),R.pixelStorei(R.UNPACK_SKIP_ROWS,fr),R.pixelStorei(R.UNPACK_SKIP_IMAGES,_n),z===0&&B.generateMipmaps&&R.generateMipmap(Ht),K.unbindTexture()},this.copyTextureToTexture3D=function(P,B,G=null,W=null,z=0){return P.isTexture!==!0&&(wa("WebGLRenderer: copyTextureToTexture3D function signature has changed."),G=arguments[0]||null,W=arguments[1]||null,P=arguments[2],B=arguments[3],z=arguments[4]||0),wa('WebGLRenderer: copyTextureToTexture3D function has been deprecated. Use "copyTextureToTexture" instead.'),this.copyTextureToTexture(P,B,G,W,z)},this.initRenderTarget=function(P){ot.get(P).__webglFramebuffer===void 0&&I.setupRenderTarget(P)},this.initTexture=function(P){P.isCubeTexture?I.setTextureCube(P,0):P.isData3DTexture?I.setTexture3D(P,0):P.isDataArrayTexture||P.isCompressedArrayTexture?I.setTexture2DArray(P,0):I.setTexture2D(P,0),K.unbindTexture()},this.resetState=function(){w=0,E=0,S=null,K.reset(),xe.reset()},typeof __THREE_DEVTOOLS__<"u"&&__THREE_DEVTOOLS__.dispatchEvent(new CustomEvent("observe",{detail:this}))}get coordinateSystem(){return ri}get outputColorSpace(){return this._outputColorSpace}set outputColorSpace(t){this._outputColorSpace=t;let e=this.getContext();e.drawingBufferColorspace=ie._getDrawingBufferColorSpace(t),e.unpackColorSpace=ie._getUnpackColorSpace()}},ul=class s{constructor(t,e=25e-5){this.isFogExp2=!0,this.name="",this.color=new Mt(t),this.density=e}clone(){return new s(this.color,this.density)}toJSON(){return{type:"FogExp2",name:this.name,color:this.color.getHex(),density:this.density}}},Xr=class s{constructor(t,e=1,n=1e3){this.isFog=!0,this.name="",this.color=new Mt(t),this.near=e,this.far=n}clone(){return new s(this.color,this.near,this.far)}toJSON(){return{type:"Fog",name:this.name,color:this.color.getHex(),near:this.near,far:this.far}}},Qi=class extends ae{constructor(){super(),this.isScene=!0,this.type="Scene",this.background=null,this.environment=null,this.fog=null,this.backgroundBlurriness=0,this.backgroundIntensity=1,this.backgroundRotation=new Sn,this.environmentIntensity=1,this.environmentRotation=new Sn,this.overrideMaterial=null,typeof __THREE_DEVTOOLS__<"u"&&__THREE_DEVTOOLS__.dispatchEvent(new CustomEvent("observe",{detail:this}))}copy(t,e){return super.copy(t,e),t.background!==null&&(this.background=t.background.clone()),t.environment!==null&&(this.environment=t.environment.clone()),t.fog!==null&&(this.fog=t.fog.clone()),this.backgroundBlurriness=t.backgroundBlurriness,this.backgroundIntensity=t.backgroundIntensity,this.backgroundRotation.copy(t.backgroundRotation),this.environmentIntensity=t.environmentIntensity,this.environmentRotation.copy(t.environmentRotation),t.overrideMaterial!==null&&(this.overrideMaterial=t.overrideMaterial.clone()),this.matrixAutoUpdate=t.matrixAutoUpdate,this}toJSON(t){let e=super.toJSON(t);return this.fog!==null&&(e.object.fog=this.fog.toJSON()),this.backgroundBlurriness>0&&(e.object.backgroundBlurriness=this.backgroundBlurriness),this.backgroundIntensity!==1&&(e.object.backgroundIntensity=this.backgroundIntensity),e.object.backgroundRotation=this.backgroundRotation.toArray(),this.environmentIntensity!==1&&(e.object.environmentIntensity=this.environmentIntensity),e.object.environmentRotation=this.environmentRotation.toArray(),e}},qr=class{constructor(t,e){this.isInterleavedBuffer=!0,this.array=t,this.stride=e,this.count=t!==void 0?t.length/e:0,this.usage=Ha,this.updateRanges=[],this.version=0,this.uuid=bn()}onUploadCallback(){}set needsUpdate(t){t===!0&&this.version++}setUsage(t){return this.usage=t,this}addUpdateRange(t,e){this.updateRanges.push({start:t,count:e})}clearUpdateRanges(){this.updateRanges.length=0}copy(t){return this.array=new t.array.constructor(t.array),this.count=t.count,this.stride=t.stride,this.usage=t.usage,this}copyAt(t,e,n){t*=this.stride,n*=e.stride;for(let i=0,r=this.stride;i<r;i++)this.array[t+i]=e.array[n+i];return this}set(t,e=0){return this.array.set(t,e),this}clone(t){t.arrayBuffers===void 0&&(t.arrayBuffers={}),this.array.buffer._uuid===void 0&&(this.array.buffer._uuid=bn()),t.arrayBuffers[this.array.buffer._uuid]===void 0&&(t.arrayBuffers[this.array.buffer._uuid]=this.array.slice(0).buffer);let e=new this.array.constructor(t.arrayBuffers[this.array.buffer._uuid]),n=new this.constructor(e,this.stride);return n.setUsage(this.usage),n}onUpload(t){return this.onUploadCallback=t,this}toJSON(t){return t.arrayBuffers===void 0&&(t.arrayBuffers={}),this.array.buffer._uuid===void 0&&(this.array.buffer._uuid=bn()),t.arrayBuffers[this.array.buffer._uuid]===void 0&&(t.arrayBuffers[this.array.buffer._uuid]=Array.from(new Uint32Array(this.array.buffer))),{uuid:this.uuid,buffer:this.array.buffer._uuid,type:this.array.constructor.name,stride:this.stride}}},on=new L,Gs=class s{constructor(t,e,n,i=!1){this.isInterleavedBufferAttribute=!0,this.name="",this.data=t,this.itemSize=e,this.offset=n,this.normalized=i}get count(){return this.data.count}get array(){return this.data.array}set needsUpdate(t){this.data.needsUpdate=t}applyMatrix4(t){for(let e=0,n=this.data.count;e<n;e++)on.fromBufferAttribute(this,e),on.applyMatrix4(t),this.setXYZ(e,on.x,on.y,on.z);return this}applyNormalMatrix(t){for(let e=0,n=this.count;e<n;e++)on.fromBufferAttribute(this,e),on.applyNormalMatrix(t),this.setXYZ(e,on.x,on.y,on.z);return this}transformDirection(t){for(let e=0,n=this.count;e<n;e++)on.fromBufferAttribute(this,e),on.transformDirection(t),this.setXYZ(e,on.x,on.y,on.z);return this}getComponent(t,e){let n=this.array[t*this.data.stride+this.offset+e];return this.normalized&&(n=ln(n,this.array)),n}setComponent(t,e,n){return this.normalized&&(n=jt(n,this.array)),this.data.array[t*this.data.stride+this.offset+e]=n,this}setX(t,e){return this.normalized&&(e=jt(e,this.array)),this.data.array[t*this.data.stride+this.offset]=e,this}setY(t,e){return this.normalized&&(e=jt(e,this.array)),this.data.array[t*this.data.stride+this.offset+1]=e,this}setZ(t,e){return this.normalized&&(e=jt(e,this.array)),this.data.array[t*this.data.stride+this.offset+2]=e,this}setW(t,e){return this.normalized&&(e=jt(e,this.array)),this.data.array[t*this.data.stride+this.offset+3]=e,this}getX(t){let e=this.data.array[t*this.data.stride+this.offset];return this.normalized&&(e=ln(e,this.array)),e}getY(t){let e=this.data.array[t*this.data.stride+this.offset+1];return this.normalized&&(e=ln(e,this.array)),e}getZ(t){let e=this.data.array[t*this.data.stride+this.offset+2];return this.normalized&&(e=ln(e,this.array)),e}getW(t){let e=this.data.array[t*this.data.stride+this.offset+3];return this.normalized&&(e=ln(e,this.array)),e}setXY(t,e,n){return t=t*this.data.stride+this.offset,this.normalized&&(e=jt(e,this.array),n=jt(n,this.array)),this.data.array[t+0]=e,this.data.array[t+1]=n,this}setXYZ(t,e,n,i){return t=t*this.data.stride+this.offset,this.normalized&&(e=jt(e,this.array),n=jt(n,this.array),i=jt(i,this.array)),this.data.array[t+0]=e,this.data.array[t+1]=n,this.data.array[t+2]=i,this}setXYZW(t,e,n,i,r){return t=t*this.data.stride+this.offset,this.normalized&&(e=jt(e,this.array),n=jt(n,this.array),i=jt(i,this.array),r=jt(r,this.array)),this.data.array[t+0]=e,this.data.array[t+1]=n,this.data.array[t+2]=i,this.data.array[t+3]=r,this}clone(t){if(t===void 0){console.log("THREE.InterleavedBufferAttribute.clone(): Cloning an interleaved buffer attribute will de-interleave buffer data.");let e=[];for(let n=0;n<this.count;n++){let i=n*this.data.stride+this.offset;for(let r=0;r<this.itemSize;r++)e.push(this.data.array[i+r])}return new ce(new this.array.constructor(e),this.itemSize,this.normalized)}else return t.interleavedBuffers===void 0&&(t.interleavedBuffers={}),t.interleavedBuffers[this.data.uuid]===void 0&&(t.interleavedBuffers[this.data.uuid]=this.data.clone(t)),new s(t.interleavedBuffers[this.data.uuid],this.itemSize,this.offset,this.normalized)}toJSON(t){if(t===void 0){console.log("THREE.InterleavedBufferAttribute.toJSON(): Serializing an interleaved buffer attribute will de-interleave buffer data.");let e=[];for(let n=0;n<this.count;n++){let i=n*this.data.stride+this.offset;for(let r=0;r<this.itemSize;r++)e.push(this.data.array[i+r])}return{itemSize:this.itemSize,type:this.array.constructor.name,array:e,normalized:this.normalized}}else return t.interleavedBuffers===void 0&&(t.interleavedBuffers={}),t.interleavedBuffers[this.data.uuid]===void 0&&(t.interleavedBuffers[this.data.uuid]=this.data.toJSON(t)),{isInterleavedBufferAttribute:!0,itemSize:this.itemSize,data:this.data.uuid,offset:this.offset,normalized:this.normalized}}},Ka=class extends He{static get type(){return"SpriteMaterial"}constructor(t){super(),this.isSpriteMaterial=!0,this.color=new Mt(16777215),this.map=null,this.alphaMap=null,this.rotation=0,this.sizeAttenuation=!0,this.transparent=!0,this.fog=!0,this.setValues(t)}copy(t){return super.copy(t),this.color.copy(t.color),this.map=t.map,this.alphaMap=t.alphaMap,this.rotation=t.rotation,this.sizeAttenuation=t.sizeAttenuation,this.fog=t.fog,this}},Ar,ma=new L,Rr=new L,Cr=new L,Pr=new nt,ga=new nt,pg=new Wt,jo=new L,xa=new L,Qo=new L,Ep=new nt,nu=new nt,Tp=new nt,dl=class extends ae{constructor(t=new Ka){if(super(),this.isSprite=!0,this.type="Sprite",Ar===void 0){Ar=new Kt;let e=new Float32Array([-.5,-.5,0,0,0,.5,-.5,0,1,0,.5,.5,0,1,1,-.5,.5,0,0,1]),n=new qr(e,5);Ar.setIndex([0,1,2,0,2,3]),Ar.setAttribute("position",new Gs(n,3,0,!1)),Ar.setAttribute("uv",new Gs(n,2,3,!1))}this.geometry=Ar,this.material=t,this.center=new nt(.5,.5)}raycast(t,e){t.camera===null&&console.error('THREE.Sprite: "Raycaster.camera" needs to be set in order to raycast against sprites.'),Rr.setFromMatrixScale(this.matrixWorld),pg.copy(t.camera.matrixWorld),this.modelViewMatrix.multiplyMatrices(t.camera.matrixWorldInverse,this.matrixWorld),Cr.setFromMatrixPosition(this.modelViewMatrix),t.camera.isPerspectiveCamera&&this.material.sizeAttenuation===!1&&Rr.multiplyScalar(-Cr.z);let n=this.material.rotation,i,r;n!==0&&(r=Math.cos(n),i=Math.sin(n));let a=this.center;tc(jo.set(-.5,-.5,0),Cr,a,Rr,i,r),tc(xa.set(.5,-.5,0),Cr,a,Rr,i,r),tc(Qo.set(.5,.5,0),Cr,a,Rr,i,r),Ep.set(0,0),nu.set(1,0),Tp.set(1,1);let o=t.ray.intersectTriangle(jo,xa,Qo,!1,ma);if(o===null&&(tc(xa.set(-.5,.5,0),Cr,a,Rr,i,r),nu.set(0,1),o=t.ray.intersectTriangle(jo,Qo,xa,!1,ma),o===null))return;let c=t.ray.origin.distanceTo(ma);c<t.near||c>t.far||e.push({distance:c,point:ma.clone(),uv:ii.getInterpolation(ma,jo,xa,Qo,Ep,nu,Tp,new nt),face:null,object:this})}copy(t,e){return super.copy(t,e),t.center!==void 0&&this.center.copy(t.center),this.material=t.material,this}};function tc(s,t,e,n,i,r){Pr.subVectors(s,e).addScalar(.5).multiply(n),i!==void 0?(ga.x=r*Pr.x-i*Pr.y,ga.y=i*Pr.x+r*Pr.y):ga.copy(Pr),s.copy(t),s.x+=ga.x,s.y+=ga.y,s.applyMatrix4(pg)}var ec=new L,Ap=new L,fl=class extends ae{constructor(){super(),this._currentLevel=0,this.type="LOD",Object.defineProperties(this,{levels:{enumerable:!0,value:[]},isLOD:{value:!0}}),this.autoUpdate=!0}copy(t){super.copy(t,!1);let e=t.levels;for(let n=0,i=e.length;n<i;n++){let r=e[n];this.addLevel(r.object.clone(),r.distance,r.hysteresis)}return this.autoUpdate=t.autoUpdate,this}addLevel(t,e=0,n=0){e=Math.abs(e);let i=this.levels,r;for(r=0;r<i.length&&!(e<i[r].distance);r++);return i.splice(r,0,{distance:e,hysteresis:n,object:t}),this.add(t),this}removeLevel(t){let e=this.levels;for(let n=0;n<e.length;n++)if(e[n].distance===t){let i=e.splice(n,1);return this.remove(i[0].object),!0}return!1}getCurrentLevel(){return this._currentLevel}getObjectForDistance(t){let e=this.levels;if(e.length>0){let n,i;for(n=1,i=e.length;n<i;n++){let r=e[n].distance;if(e[n].object.visible&&(r-=r*e[n].hysteresis),t<r)break}return e[n-1].object}return null}raycast(t,e){if(this.levels.length>0){ec.setFromMatrixPosition(this.matrixWorld);let i=t.ray.origin.distanceTo(ec);this.getObjectForDistance(i).raycast(t,e)}}update(t){let e=this.levels;if(e.length>1){ec.setFromMatrixPosition(t.matrixWorld),Ap.setFromMatrixPosition(this.matrixWorld);let n=ec.distanceTo(Ap)/t.zoom;e[0].object.visible=!0;let i,r;for(i=1,r=e.length;i<r;i++){let a=e[i].distance;if(e[i].object.visible&&(a-=a*e[i].hysteresis),n>=a)e[i-1].object.visible=!1,e[i].object.visible=!0;else break}for(this._currentLevel=i-1;i<r;i++)e[i].object.visible=!1}}toJSON(t){let e=super.toJSON(t);this.autoUpdate===!1&&(e.object.autoUpdate=!1),e.object.levels=[];let n=this.levels;for(let i=0,r=n.length;i<r;i++){let a=n[i];e.object.levels.push({object:a.object.uuid,distance:a.distance,hysteresis:a.hysteresis})}return e}},Rp=new L,Cp=new re,Pp=new re,j1=new L,Ip=new Wt,nc=new L,iu=new ze,Lp=new Wt,su=new ji,pl=class extends vt{constructor(t,e){super(t,e),this.isSkinnedMesh=!0,this.type="SkinnedMesh",this.bindMode=vu,this.bindMatrix=new Wt,this.bindMatrixInverse=new Wt,this.boundingBox=null,this.boundingSphere=null}computeBoundingBox(){let t=this.geometry;this.boundingBox===null&&(this.boundingBox=new We),this.boundingBox.makeEmpty();let e=t.getAttribute("position");for(let n=0;n<e.count;n++)this.getVertexPosition(n,nc),this.boundingBox.expandByPoint(nc)}computeBoundingSphere(){let t=this.geometry;this.boundingSphere===null&&(this.boundingSphere=new ze),this.boundingSphere.makeEmpty();let e=t.getAttribute("position");for(let n=0;n<e.count;n++)this.getVertexPosition(n,nc),this.boundingSphere.expandByPoint(nc)}copy(t,e){return super.copy(t,e),this.bindMode=t.bindMode,this.bindMatrix.copy(t.bindMatrix),this.bindMatrixInverse.copy(t.bindMatrixInverse),this.skeleton=t.skeleton,t.boundingBox!==null&&(this.boundingBox=t.boundingBox.clone()),t.boundingSphere!==null&&(this.boundingSphere=t.boundingSphere.clone()),this}raycast(t,e){let n=this.material,i=this.matrixWorld;n!==void 0&&(this.boundingSphere===null&&this.computeBoundingSphere(),iu.copy(this.boundingSphere),iu.applyMatrix4(i),t.ray.intersectsSphere(iu)!==!1&&(Lp.copy(i).invert(),su.copy(t.ray).applyMatrix4(Lp),!(this.boundingBox!==null&&su.intersectsBox(this.boundingBox)===!1)&&this._computeIntersections(t,e,su)))}getVertexPosition(t,e){return super.getVertexPosition(t,e),this.applyBoneTransform(t,e),e}bind(t,e){this.skeleton=t,e===void 0&&(this.updateMatrixWorld(!0),this.skeleton.calculateInverses(),e=this.matrixWorld),this.bindMatrix.copy(e),this.bindMatrixInverse.copy(e).invert()}pose(){this.skeleton.pose()}normalizeSkinWeights(){let t=new re,e=this.geometry.attributes.skinWeight;for(let n=0,i=e.count;n<i;n++){t.fromBufferAttribute(e,n);let r=1/t.manhattanLength();r!==1/0?t.multiplyScalar(r):t.set(1,0,0,0),e.setXYZW(n,t.x,t.y,t.z,t.w)}}updateMatrixWorld(t){super.updateMatrixWorld(t),this.bindMode===vu?this.bindMatrixInverse.copy(this.matrixWorld).invert():this.bindMode===Gm?this.bindMatrixInverse.copy(this.bindMatrix).invert():console.warn("THREE.SkinnedMesh: Unrecognized bindMode: "+this.bindMode)}applyBoneTransform(t,e){let n=this.skeleton,i=this.geometry;Cp.fromBufferAttribute(i.attributes.skinIndex,t),Pp.fromBufferAttribute(i.attributes.skinWeight,t),Rp.copy(e).applyMatrix4(this.bindMatrix),e.set(0,0,0);for(let r=0;r<4;r++){let a=Pp.getComponent(r);if(a!==0){let o=Cp.getComponent(r);Ip.multiplyMatrices(n.bones[o].matrixWorld,n.boneInverses[o]),e.addScaledVector(j1.copy(Rp).applyMatrix4(Ip),a)}}return e.applyMatrix4(this.bindMatrixInverse)}},ja=class extends ae{constructor(){super(),this.isBone=!0,this.type="Bone"}},Dn=class extends Ne{constructor(t=null,e=1,n=1,i,r,a,o,c,l=Ge,h=Ge,u,f){super(null,a,o,c,l,h,i,r,u,f),this.isDataTexture=!0,this.image={data:t,width:e,height:n},this.generateMipmaps=!1,this.flipY=!1,this.unpackAlignment=1}},Np=new Wt,Q1=new Wt,ml=class s{constructor(t=[],e=[]){this.uuid=bn(),this.bones=t.slice(0),this.boneInverses=e,this.boneMatrices=null,this.boneTexture=null,this.init()}init(){let t=this.bones,e=this.boneInverses;if(this.boneMatrices=new Float32Array(t.length*16),e.length===0)this.calculateInverses();else if(t.length!==e.length){console.warn("THREE.Skeleton: Number of inverse bone matrices does not match amount of bones."),this.boneInverses=[];for(let n=0,i=this.bones.length;n<i;n++)this.boneInverses.push(new Wt)}}calculateInverses(){this.boneInverses.length=0;for(let t=0,e=this.bones.length;t<e;t++){let n=new Wt;this.bones[t]&&n.copy(this.bones[t].matrixWorld).invert(),this.boneInverses.push(n)}}pose(){for(let t=0,e=this.bones.length;t<e;t++){let n=this.bones[t];n&&n.matrixWorld.copy(this.boneInverses[t]).invert()}for(let t=0,e=this.bones.length;t<e;t++){let n=this.bones[t];n&&(n.parent&&n.parent.isBone?(n.matrix.copy(n.parent.matrixWorld).invert(),n.matrix.multiply(n.matrixWorld)):n.matrix.copy(n.matrixWorld),n.matrix.decompose(n.position,n.quaternion,n.scale))}}update(){let t=this.bones,e=this.boneInverses,n=this.boneMatrices,i=this.boneTexture;for(let r=0,a=t.length;r<a;r++){let o=t[r]?t[r].matrixWorld:Q1;Np.multiplyMatrices(o,e[r]),Np.toArray(n,r*16)}i!==null&&(i.needsUpdate=!0)}clone(){return new s(this.bones,this.boneInverses)}computeBoneTexture(){let t=Math.sqrt(this.bones.length*4);t=Math.ceil(t/4)*4,t=Math.max(t,4);let e=new Float32Array(t*t*4);e.set(this.boneMatrices);let n=new Dn(e,t,t,hn,xn);return n.needsUpdate=!0,this.boneMatrices=e,this.boneTexture=n,this}getBoneByName(t){for(let e=0,n=this.bones.length;e<n;e++){let i=this.bones[e];if(i.name===t)return i}}dispose(){this.boneTexture!==null&&(this.boneTexture.dispose(),this.boneTexture=null)}fromJSON(t,e){this.uuid=t.uuid;for(let n=0,i=t.bones.length;n<i;n++){let r=t.bones[n],a=e[r];a===void 0&&(console.warn("THREE.Skeleton: No bone found with UUID:",r),a=new ja),this.bones.push(a),this.boneInverses.push(new Wt().fromArray(t.boneInverses[n]))}return this.init(),this}toJSON(){let t={metadata:{version:4.6,type:"Skeleton",generator:"Skeleton.toJSON"},bones:[],boneInverses:[]};t.uuid=this.uuid;let e=this.bones,n=this.boneInverses;for(let i=0,r=e.length;i<r;i++){let a=e[i];t.bones.push(a.uuid);let o=n[i];t.boneInverses.push(o.toArray())}return t}},ts=class extends ce{constructor(t,e,n,i=1){super(t,e,n),this.isInstancedBufferAttribute=!0,this.meshPerAttribute=i}copy(t){return super.copy(t),this.meshPerAttribute=t.meshPerAttribute,this}toJSON(){let t=super.toJSON();return t.meshPerAttribute=this.meshPerAttribute,t.isInstancedBufferAttribute=!0,t}},Ir=new Wt,Dp=new Wt,ic=[],Up=new We,tM=new Wt,ya=new vt,_a=new ze,Yr=class extends vt{constructor(t,e,n){super(t,e),this.isInstancedMesh=!0,this.instanceMatrix=new ts(new Float32Array(n*16),16),this.instanceColor=null,this.morphTexture=null,this.count=n,this.boundingBox=null,this.boundingSphere=null;for(let i=0;i<n;i++)this.setMatrixAt(i,tM)}computeBoundingBox(){let t=this.geometry,e=this.count;this.boundingBox===null&&(this.boundingBox=new We),t.boundingBox===null&&t.computeBoundingBox(),this.boundingBox.makeEmpty();for(let n=0;n<e;n++)this.getMatrixAt(n,Ir),Up.copy(t.boundingBox).applyMatrix4(Ir),this.boundingBox.union(Up)}computeBoundingSphere(){let t=this.geometry,e=this.count;this.boundingSphere===null&&(this.boundingSphere=new ze),t.boundingSphere===null&&t.computeBoundingSphere(),this.boundingSphere.makeEmpty();for(let n=0;n<e;n++)this.getMatrixAt(n,Ir),_a.copy(t.boundingSphere).applyMatrix4(Ir),this.boundingSphere.union(_a)}copy(t,e){return super.copy(t,e),this.instanceMatrix.copy(t.instanceMatrix),t.morphTexture!==null&&(this.morphTexture=t.morphTexture.clone()),t.instanceColor!==null&&(this.instanceColor=t.instanceColor.clone()),this.count=t.count,t.boundingBox!==null&&(this.boundingBox=t.boundingBox.clone()),t.boundingSphere!==null&&(this.boundingSphere=t.boundingSphere.clone()),this}getColorAt(t,e){e.fromArray(this.instanceColor.array,t*3)}getMatrixAt(t,e){e.fromArray(this.instanceMatrix.array,t*16)}getMorphAt(t,e){let n=e.morphTargetInfluences,i=this.morphTexture.source.data.data,r=n.length+1,a=t*r+1;for(let o=0;o<n.length;o++)n[o]=i[a+o]}raycast(t,e){let n=this.matrixWorld,i=this.count;if(ya.geometry=this.geometry,ya.material=this.material,ya.material!==void 0&&(this.boundingSphere===null&&this.computeBoundingSphere(),_a.copy(this.boundingSphere),_a.applyMatrix4(n),t.ray.intersectsSphere(_a)!==!1))for(let r=0;r<i;r++){this.getMatrixAt(r,Ir),Dp.multiplyMatrices(n,Ir),ya.matrixWorld=Dp,ya.raycast(t,ic);for(let a=0,o=ic.length;a<o;a++){let c=ic[a];c.instanceId=r,c.object=this,e.push(c)}ic.length=0}}setColorAt(t,e){this.instanceColor===null&&(this.instanceColor=new ts(new Float32Array(this.instanceMatrix.count*3).fill(1),3)),e.toArray(this.instanceColor.array,t*3)}setMatrixAt(t,e){e.toArray(this.instanceMatrix.array,t*16)}setMorphAt(t,e){let n=e.morphTargetInfluences,i=n.length+1;this.morphTexture===null&&(this.morphTexture=new Dn(new Float32Array(i*this.count),i,this.count,lh,xn));let r=this.morphTexture.source.data.data,a=0;for(let l=0;l<n.length;l++)a+=n[l];let o=this.geometry.morphTargetsRelative?1:1-a,c=i*t;r[c]=o,r.set(n,c+1)}updateMorphTargets(){}dispose(){return this.dispatchEvent({type:"dispose"}),this.morphTexture!==null&&(this.morphTexture.dispose(),this.morphTexture=null),this}};function ru(s,t){return s-t}function eM(s,t){return s.z-t.z}function nM(s,t){return t.z-s.z}var zu=class{constructor(){this.index=0,this.pool=[],this.list=[]}push(t,e,n,i){let r=this.pool,a=this.list;this.index>=r.length&&r.push({start:-1,count:-1,z:-1,index:-1});let o=r[this.index];a.push(o),this.index++,o.start=t,o.count=e,o.z=n,o.index=i}reset(){this.list.length=0,this.index=0}},pn=new Wt,iM=new Mt(1,1,1),au=new Hs,sc=new We,vs=new ze,va=new L,Op=new L,sM=new L,ou=new zu,je=new vt,rc=[];function rM(s,t,e=0){let n=t.itemSize;if(s.isInterleavedBufferAttribute||s.array.constructor!==t.array.constructor){let i=s.count;for(let r=0;r<i;r++)for(let a=0;a<n;a++)t.setComponent(r+e,a,s.getComponent(r,a))}else t.array.set(s.array,e*n);t.needsUpdate=!0}function Ms(s,t){if(s.constructor!==t.constructor){let e=Math.min(s.length,t.length);for(let n=0;n<e;n++)t[n]=s[n]}else{let e=Math.min(s.length,t.length);t.set(new s.constructor(s.buffer,0,e))}}var gl=class extends vt{get maxInstanceCount(){return this._maxInstanceCount}get instanceCount(){return this._instanceInfo.length-this._availableInstanceIds.length}get unusedVertexCount(){return this._maxVertexCount-this._nextVertexStart}get unusedIndexCount(){return this._maxIndexCount-this._nextIndexStart}constructor(t,e,n=e*2,i){super(new Kt,i),this.isBatchedMesh=!0,this.perObjectFrustumCulled=!0,this.sortObjects=!0,this.boundingBox=null,this.boundingSphere=null,this.customSort=null,this._instanceInfo=[],this._geometryInfo=[],this._availableInstanceIds=[],this._availableGeometryIds=[],this._nextIndexStart=0,this._nextVertexStart=0,this._geometryCount=0,this._visibilityChanged=!0,this._geometryInitialized=!1,this._maxInstanceCount=t,this._maxVertexCount=e,this._maxIndexCount=n,this._multiDrawCounts=new Int32Array(t),this._multiDrawStarts=new Int32Array(t),this._multiDrawCount=0,this._multiDrawInstances=null,this._matricesTexture=null,this._indirectTexture=null,this._colorsTexture=null,this._initMatricesTexture(),this._initIndirectTexture()}_initMatricesTexture(){let t=Math.sqrt(this._maxInstanceCount*4);t=Math.ceil(t/4)*4,t=Math.max(t,4);let e=new Float32Array(t*t*4),n=new Dn(e,t,t,hn,xn);this._matricesTexture=n}_initIndirectTexture(){let t=Math.sqrt(this._maxInstanceCount);t=Math.ceil(t);let e=new Uint32Array(t*t),n=new Dn(e,t,t,go,Ii);this._indirectTexture=n}_initColorsTexture(){let t=Math.sqrt(this._maxInstanceCount);t=Math.ceil(t);let e=new Float32Array(t*t*4).fill(1),n=new Dn(e,t,t,hn,xn);n.colorSpace=ie.workingColorSpace,this._colorsTexture=n}_initializeGeometry(t){let e=this.geometry,n=this._maxVertexCount,i=this._maxIndexCount;if(this._geometryInitialized===!1){for(let r in t.attributes){let a=t.getAttribute(r),{array:o,itemSize:c,normalized:l}=a,h=new o.constructor(n*c),u=new ce(h,c,l);e.setAttribute(r,u)}if(t.getIndex()!==null){let r=n>65535?new Uint32Array(i):new Uint16Array(i);e.setIndex(new ce(r,1))}this._geometryInitialized=!0}}_validateGeometry(t){let e=this.geometry;if(!!t.getIndex()!=!!e.getIndex())throw new Error('BatchedMesh: All geometries must consistently have "index".');for(let n in e.attributes){if(!t.hasAttribute(n))throw new Error(`BatchedMesh: Added geometry missing "${n}". All geometries must have consistent attributes.`);let i=t.getAttribute(n),r=e.getAttribute(n);if(i.itemSize!==r.itemSize||i.normalized!==r.normalized)throw new Error("BatchedMesh: All attributes must have a consistent itemSize and normalized value.")}}setCustomSort(t){return this.customSort=t,this}computeBoundingBox(){this.boundingBox===null&&(this.boundingBox=new We);let t=this.boundingBox,e=this._instanceInfo;t.makeEmpty();for(let n=0,i=e.length;n<i;n++){if(e[n].active===!1)continue;let r=e[n].geometryIndex;this.getMatrixAt(n,pn),this.getBoundingBoxAt(r,sc).applyMatrix4(pn),t.union(sc)}}computeBoundingSphere(){this.boundingSphere===null&&(this.boundingSphere=new ze);let t=this.boundingSphere,e=this._instanceInfo;t.makeEmpty();for(let n=0,i=e.length;n<i;n++){if(e[n].active===!1)continue;let r=e[n].geometryIndex;this.getMatrixAt(n,pn),this.getBoundingSphereAt(r,vs).applyMatrix4(pn),t.union(vs)}}addInstance(t){if(this._instanceInfo.length>=this.maxInstanceCount&&this._availableInstanceIds.length===0)throw new Error("BatchedMesh: Maximum item count reached.");let n={visible:!0,active:!0,geometryIndex:t},i=null;this._availableInstanceIds.length>0?(this._availableInstanceIds.sort(ru),i=this._availableInstanceIds.shift(),this._instanceInfo[i]=n):(i=this._instanceInfo.length,this._instanceInfo.push(n));let r=this._matricesTexture;pn.identity().toArray(r.image.data,i*16),r.needsUpdate=!0;let a=this._colorsTexture;return a&&(iM.toArray(a.image.data,i*4),a.needsUpdate=!0),this._visibilityChanged=!0,i}addGeometry(t,e=-1,n=-1){this._initializeGeometry(t),this._validateGeometry(t);let i={vertexStart:-1,vertexCount:-1,reservedVertexCount:-1,indexStart:-1,indexCount:-1,reservedIndexCount:-1,start:-1,count:-1,boundingBox:null,boundingSphere:null,active:!0},r=this._geometryInfo;i.vertexStart=this._nextVertexStart,i.reservedVertexCount=e===-1?t.getAttribute("position").count:e;let a=t.getIndex();if(a!==null&&(i.indexStart=this._nextIndexStart,i.reservedIndexCount=n===-1?a.count:n),i.indexStart!==-1&&i.indexStart+i.reservedIndexCount>this._maxIndexCount||i.vertexStart+i.reservedVertexCount>this._maxVertexCount)throw new Error("BatchedMesh: Reserved space request exceeds the maximum buffer size.");let c;return this._availableGeometryIds.length>0?(this._availableGeometryIds.sort(ru),c=this._availableGeometryIds.shift(),r[c]=i):(c=this._geometryCount,this._geometryCount++,r.push(i)),this.setGeometryAt(c,t),this._nextIndexStart=i.indexStart+i.reservedIndexCount,this._nextVertexStart=i.vertexStart+i.reservedVertexCount,c}setGeometryAt(t,e){if(t>=this._geometryCount)throw new Error("BatchedMesh: Maximum geometry count reached.");this._validateGeometry(e);let n=this.geometry,i=n.getIndex()!==null,r=n.getIndex(),a=e.getIndex(),o=this._geometryInfo[t];if(i&&a.count>o.reservedIndexCount||e.attributes.position.count>o.reservedVertexCount)throw new Error("BatchedMesh: Reserved space not large enough for provided geometry.");let c=o.vertexStart,l=o.reservedVertexCount;o.vertexCount=e.getAttribute("position").count;for(let h in n.attributes){let u=e.getAttribute(h),f=n.getAttribute(h);rM(u,f,c);let d=u.itemSize;for(let g=u.count,x=l;g<x;g++){let m=c+g;for(let p=0;p<d;p++)f.setComponent(m,p,0)}f.needsUpdate=!0,f.addUpdateRange(c*d,l*d)}if(i){let h=o.indexStart,u=o.reservedIndexCount;o.indexCount=e.getIndex().count;for(let f=0;f<a.count;f++)r.setX(h+f,c+a.getX(f));for(let f=a.count,d=u;f<d;f++)r.setX(h+f,c);r.needsUpdate=!0,r.addUpdateRange(h,o.reservedIndexCount)}return o.start=i?o.indexStart:o.vertexStart,o.count=i?o.indexCount:o.vertexCount,o.boundingBox=null,e.boundingBox!==null&&(o.boundingBox=e.boundingBox.clone()),o.boundingSphere=null,e.boundingSphere!==null&&(o.boundingSphere=e.boundingSphere.clone()),this._visibilityChanged=!0,t}deleteGeometry(t){let e=this._geometryInfo;if(t>=e.length||e[t].active===!1)return this;let n=this._instanceInfo;for(let i=0,r=n.length;i<r;i++)n[i].geometryIndex===t&&this.deleteInstance(i);return e[t].active=!1,this._availableGeometryIds.push(t),this._visibilityChanged=!0,this}deleteInstance(t){let e=this._instanceInfo;return t>=e.length||e[t].active===!1?this:(e[t].active=!1,this._availableInstanceIds.push(t),this._visibilityChanged=!0,this)}optimize(){let t=0,e=0,n=this._geometryInfo,i=n.map((a,o)=>o).sort((a,o)=>n[a].vertexStart-n[o].vertexStart),r=this.geometry;for(let a=0,o=n.length;a<o;a++){let c=i[a],l=n[c];if(l.active!==!1){if(r.index!==null){if(l.indexStart!==e){let{indexStart:h,vertexStart:u,reservedIndexCount:f}=l,d=r.index,g=d.array,x=t-u;for(let m=h;m<h+f;m++)g[m]=g[m]+x;d.array.copyWithin(e,h,h+f),d.addUpdateRange(e,f),l.indexStart=e}e+=l.reservedIndexCount}if(l.vertexStart!==t){let{vertexStart:h,reservedVertexCount:u}=l,f=r.attributes;for(let d in f){let g=f[d],{array:x,itemSize:m}=g;x.copyWithin(t*m,h*m,(h+u)*m),g.addUpdateRange(t*m,u*m)}l.vertexStart=t}t+=l.reservedVertexCount,l.start=r.index?l.indexStart:l.vertexStart,this._nextIndexStart=r.index?l.indexStart+l.reservedIndexCount:0,this._nextVertexStart=l.vertexStart+l.reservedVertexCount}}return this}getBoundingBoxAt(t,e){if(t>=this._geometryCount)return null;let n=this.geometry,i=this._geometryInfo[t];if(i.boundingBox===null){let r=new We,a=n.index,o=n.attributes.position;for(let c=i.start,l=i.start+i.count;c<l;c++){let h=c;a&&(h=a.getX(h)),r.expandByPoint(va.fromBufferAttribute(o,h))}i.boundingBox=r}return e.copy(i.boundingBox),e}getBoundingSphereAt(t,e){if(t>=this._geometryCount)return null;let n=this.geometry,i=this._geometryInfo[t];if(i.boundingSphere===null){let r=new ze;this.getBoundingBoxAt(t,sc),sc.getCenter(r.center);let a=n.index,o=n.attributes.position,c=0;for(let l=i.start,h=i.start+i.count;l<h;l++){let u=l;a&&(u=a.getX(u)),va.fromBufferAttribute(o,u),c=Math.max(c,r.center.distanceToSquared(va))}r.radius=Math.sqrt(c),i.boundingSphere=r}return e.copy(i.boundingSphere),e}setMatrixAt(t,e){let n=this._instanceInfo,i=this._matricesTexture,r=this._matricesTexture.image.data;return t>=n.length||n[t].active===!1?this:(e.toArray(r,t*16),i.needsUpdate=!0,this)}getMatrixAt(t,e){let n=this._instanceInfo,i=this._matricesTexture.image.data;return t>=n.length||n[t].active===!1?null:e.fromArray(i,t*16)}setColorAt(t,e){this._colorsTexture===null&&this._initColorsTexture();let n=this._colorsTexture,i=this._colorsTexture.image.data,r=this._instanceInfo;return t>=r.length||r[t].active===!1?this:(e.toArray(i,t*4),n.needsUpdate=!0,this)}getColorAt(t,e){let n=this._colorsTexture.image.data,i=this._instanceInfo;return t>=i.length||i[t].active===!1?null:e.fromArray(n,t*4)}setVisibleAt(t,e){let n=this._instanceInfo;return t>=n.length||n[t].active===!1||n[t].visible===e?this:(n[t].visible=e,this._visibilityChanged=!0,this)}getVisibleAt(t){let e=this._instanceInfo;return t>=e.length||e[t].active===!1?!1:e[t].visible}setGeometryIdAt(t,e){let n=this._instanceInfo,i=this._geometryInfo;return t>=n.length||n[t].active===!1||e>=i.length||i[e].active===!1?null:(n[t].geometryIndex=e,this)}getGeometryIdAt(t){let e=this._instanceInfo;return t>=e.length||e[t].active===!1?-1:e[t].geometryIndex}getGeometryRangeAt(t,e={}){if(t<0||t>=this._geometryCount)return null;let n=this._geometryInfo[t];return e.vertexStart=n.vertexStart,e.vertexCount=n.vertexCount,e.reservedVertexCount=n.reservedVertexCount,e.indexStart=n.indexStart,e.indexCount=n.indexCount,e.reservedIndexCount=n.reservedIndexCount,e.start=n.start,e.count=n.count,e}setInstanceCount(t){let e=this._availableInstanceIds,n=this._instanceInfo;for(e.sort(ru);e[e.length-1]===n.length;)n.pop(),e.pop();if(t<n.length)throw new Error(`BatchedMesh: Instance ids outside the range ${t} are being used. Cannot shrink instance count.`);let i=new Int32Array(t),r=new Int32Array(t);Ms(this._multiDrawCounts,i),Ms(this._multiDrawStarts,r),this._multiDrawCounts=i,this._multiDrawStarts=r,this._maxInstanceCount=t;let a=this._indirectTexture,o=this._matricesTexture,c=this._colorsTexture;a.dispose(),this._initIndirectTexture(),Ms(a.image.data,this._indirectTexture.image.data),o.dispose(),this._initMatricesTexture(),Ms(o.image.data,this._matricesTexture.image.data),c&&(c.dispose(),this._initColorsTexture(),Ms(c.image.data,this._colorsTexture.image.data))}setGeometrySize(t,e){let n=[...this._geometryInfo].filter(o=>o.active);if(Math.max(...n.map(o=>o.vertexStart+o.reservedVertexCount))>t)throw new Error(`BatchedMesh: Geometry vertex values are being used outside the range ${e}. Cannot shrink further.`);if(this.geometry.index&&Math.max(...n.map(c=>c.indexStart+c.reservedIndexCount))>e)throw new Error(`BatchedMesh: Geometry index values are being used outside the range ${e}. Cannot shrink further.`);let r=this.geometry;r.dispose(),this._maxVertexCount=t,this._maxIndexCount=e,this._geometryInitialized&&(this._geometryInitialized=!1,this.geometry=new Kt,this._initializeGeometry(r));let a=this.geometry;r.index&&Ms(r.index.array,a.index.array);for(let o in r.attributes)Ms(r.attributes[o].array,a.attributes[o].array)}raycast(t,e){let n=this._instanceInfo,i=this._geometryInfo,r=this.matrixWorld,a=this.geometry;je.material=this.material,je.geometry.index=a.index,je.geometry.attributes=a.attributes,je.geometry.boundingBox===null&&(je.geometry.boundingBox=new We),je.geometry.boundingSphere===null&&(je.geometry.boundingSphere=new ze);for(let o=0,c=n.length;o<c;o++){if(!n[o].visible||!n[o].active)continue;let l=n[o].geometryIndex,h=i[l];je.geometry.setDrawRange(h.start,h.count),this.getMatrixAt(o,je.matrixWorld).premultiply(r),this.getBoundingBoxAt(l,je.geometry.boundingBox),this.getBoundingSphereAt(l,je.geometry.boundingSphere),je.raycast(t,rc);for(let u=0,f=rc.length;u<f;u++){let d=rc[u];d.object=this,d.batchId=o,e.push(d)}rc.length=0}je.material=null,je.geometry.index=null,je.geometry.attributes={},je.geometry.setDrawRange(0,1/0)}copy(t){return super.copy(t),this.geometry=t.geometry.clone(),this.perObjectFrustumCulled=t.perObjectFrustumCulled,this.sortObjects=t.sortObjects,this.boundingBox=t.boundingBox!==null?t.boundingBox.clone():null,this.boundingSphere=t.boundingSphere!==null?t.boundingSphere.clone():null,this._geometryInfo=t._geometryInfo.map(e=>({...e,boundingBox:e.boundingBox!==null?e.boundingBox.clone():null,boundingSphere:e.boundingSphere!==null?e.boundingSphere.clone():null})),this._instanceInfo=t._instanceInfo.map(e=>({...e})),this._maxInstanceCount=t._maxInstanceCount,this._maxVertexCount=t._maxVertexCount,this._maxIndexCount=t._maxIndexCount,this._geometryInitialized=t._geometryInitialized,this._geometryCount=t._geometryCount,this._multiDrawCounts=t._multiDrawCounts.slice(),this._multiDrawStarts=t._multiDrawStarts.slice(),this._matricesTexture=t._matricesTexture.clone(),this._matricesTexture.image.data=this._matricesTexture.image.data.slice(),this._colorsTexture!==null&&(this._colorsTexture=t._colorsTexture.clone(),this._colorsTexture.image.data=this._colorsTexture.image.data.slice()),this}dispose(){return this.geometry.dispose(),this._matricesTexture.dispose(),this._matricesTexture=null,this._indirectTexture.dispose(),this._indirectTexture=null,this._colorsTexture!==null&&(this._colorsTexture.dispose(),this._colorsTexture=null),this}onBeforeRender(t,e,n,i,r){if(!this._visibilityChanged&&!this.perObjectFrustumCulled&&!this.sortObjects)return;let a=i.getIndex(),o=a===null?1:a.array.BYTES_PER_ELEMENT,c=this._instanceInfo,l=this._multiDrawStarts,h=this._multiDrawCounts,u=this._geometryInfo,f=this.perObjectFrustumCulled,d=this._indirectTexture,g=d.image.data;f&&(pn.multiplyMatrices(n.projectionMatrix,n.matrixWorldInverse).multiply(this.matrixWorld),au.setFromProjectionMatrix(pn,t.coordinateSystem));let x=0;if(this.sortObjects){pn.copy(this.matrixWorld).invert(),va.setFromMatrixPosition(n.matrixWorld).applyMatrix4(pn),Op.set(0,0,-1).transformDirection(n.matrixWorld).transformDirection(pn);for(let b=0,M=c.length;b<M;b++)if(c[b].visible&&c[b].active){let y=c[b].geometryIndex;this.getMatrixAt(b,pn),this.getBoundingSphereAt(y,vs).applyMatrix4(pn);let T=!1;if(f&&(T=!au.intersectsSphere(vs)),!T){let w=u[y],E=sM.subVectors(vs.center,va).dot(Op);ou.push(w.start,w.count,E,b)}}let m=ou.list,p=this.customSort;p===null?m.sort(r.transparent?nM:eM):p.call(this,m,n);for(let b=0,M=m.length;b<M;b++){let y=m[b];l[x]=y.start*o,h[x]=y.count,g[x]=y.index,x++}ou.reset()}else for(let m=0,p=c.length;m<p;m++)if(c[m].visible&&c[m].active){let b=c[m].geometryIndex,M=!1;if(f&&(this.getMatrixAt(m,pn),this.getBoundingSphereAt(b,vs).applyMatrix4(pn),M=!au.intersectsSphere(vs)),!M){let y=u[b];l[x]=y.start*o,h[x]=y.count,g[x]=m,x++}}d.needsUpdate=!0,this._multiDrawCount=x,this._visibilityChanged=!1}onBeforeShadow(t,e,n,i,r,a){this.onBeforeRender(t,null,i,r,a)}},Xe=class extends He{static get type(){return"LineBasicMaterial"}constructor(t){super(),this.isLineBasicMaterial=!0,this.color=new Mt(16777215),this.map=null,this.linewidth=1,this.linecap="round",this.linejoin="round",this.fog=!0,this.setValues(t)}copy(t){return super.copy(t),this.color.copy(t.color),this.map=t.map,this.linewidth=t.linewidth,this.linecap=t.linecap,this.linejoin=t.linejoin,this.fog=t.fog,this}},xl=new L,yl=new L,Fp=new Wt,Ma=new ji,ac=new ze,cu=new L,kp=new L,ci=class extends ae{constructor(t=new Kt,e=new Xe){super(),this.isLine=!0,this.type="Line",this.geometry=t,this.material=e,this.updateMorphTargets()}copy(t,e){return super.copy(t,e),this.material=Array.isArray(t.material)?t.material.slice():t.material,this.geometry=t.geometry,this}computeLineDistances(){let t=this.geometry;if(t.index===null){let e=t.attributes.position,n=[0];for(let i=1,r=e.count;i<r;i++)xl.fromBufferAttribute(e,i-1),yl.fromBufferAttribute(e,i),n[i]=n[i-1],n[i]+=xl.distanceTo(yl);t.setAttribute("lineDistance",new Ut(n,1))}else console.warn("THREE.Line.computeLineDistances(): Computation only possible with non-indexed BufferGeometry.");return this}raycast(t,e){let n=this.geometry,i=this.matrixWorld,r=t.params.Line.threshold,a=n.drawRange;if(n.boundingSphere===null&&n.computeBoundingSphere(),ac.copy(n.boundingSphere),ac.applyMatrix4(i),ac.radius+=r,t.ray.intersectsSphere(ac)===!1)return;Fp.copy(i).invert(),Ma.copy(t.ray).applyMatrix4(Fp);let o=r/((this.scale.x+this.scale.y+this.scale.z)/3),c=o*o,l=this.isLineSegments?2:1,h=n.index,f=n.attributes.position;if(h!==null){let d=Math.max(0,a.start),g=Math.min(h.count,a.start+a.count);for(let x=d,m=g-1;x<m;x+=l){let p=h.getX(x),b=h.getX(x+1),M=oc(this,t,Ma,c,p,b);M&&e.push(M)}if(this.isLineLoop){let x=h.getX(g-1),m=h.getX(d),p=oc(this,t,Ma,c,x,m);p&&e.push(p)}}else{let d=Math.max(0,a.start),g=Math.min(f.count,a.start+a.count);for(let x=d,m=g-1;x<m;x+=l){let p=oc(this,t,Ma,c,x,x+1);p&&e.push(p)}if(this.isLineLoop){let x=oc(this,t,Ma,c,g-1,d);x&&e.push(x)}}}updateMorphTargets(){let e=this.geometry.morphAttributes,n=Object.keys(e);if(n.length>0){let i=e[n[0]];if(i!==void 0){this.morphTargetInfluences=[],this.morphTargetDictionary={};for(let r=0,a=i.length;r<a;r++){let o=i[r].name||String(r);this.morphTargetInfluences.push(0),this.morphTargetDictionary[o]=r}}}}};function oc(s,t,e,n,i,r){let a=s.geometry.attributes.position;if(xl.fromBufferAttribute(a,i),yl.fromBufferAttribute(a,r),e.distanceSqToSegment(xl,yl,cu,kp)>n)return;cu.applyMatrix4(s.matrixWorld);let c=t.ray.origin.distanceTo(cu);if(!(c<t.near||c>t.far))return{distance:c,point:kp.clone().applyMatrix4(s.matrixWorld),index:i,face:null,faceIndex:null,barycoord:null,object:s}}var Bp=new L,zp=new L,Fn=class extends ci{constructor(t,e){super(t,e),this.isLineSegments=!0,this.type="LineSegments"}computeLineDistances(){let t=this.geometry;if(t.index===null){let e=t.attributes.position,n=[];for(let i=0,r=e.count;i<r;i+=2)Bp.fromBufferAttribute(e,i),zp.fromBufferAttribute(e,i+1),n[i]=i===0?0:n[i-1],n[i+1]=n[i]+Bp.distanceTo(zp);t.setAttribute("lineDistance",new Ut(n,1))}else console.warn("THREE.LineSegments.computeLineDistances(): Computation only possible with non-indexed BufferGeometry.");return this}},_l=class extends ci{constructor(t,e){super(t,e),this.isLineLoop=!0,this.type="LineLoop"}},Ws=class extends He{static get type(){return"PointsMaterial"}constructor(t){super(),this.isPointsMaterial=!0,this.color=new Mt(16777215),this.map=null,this.alphaMap=null,this.size=1,this.sizeAttenuation=!0,this.fog=!0,this.setValues(t)}copy(t){return super.copy(t),this.color.copy(t.color),this.map=t.map,this.alphaMap=t.alphaMap,this.size=t.size,this.sizeAttenuation=t.sizeAttenuation,this.fog=t.fog,this}},Hp=new Wt,Hu=new ji,cc=new ze,lc=new L,$r=class extends ae{constructor(t=new Kt,e=new Ws){super(),this.isPoints=!0,this.type="Points",this.geometry=t,this.material=e,this.updateMorphTargets()}copy(t,e){return super.copy(t,e),this.material=Array.isArray(t.material)?t.material.slice():t.material,this.geometry=t.geometry,this}raycast(t,e){let n=this.geometry,i=this.matrixWorld,r=t.params.Points.threshold,a=n.drawRange;if(n.boundingSphere===null&&n.computeBoundingSphere(),cc.copy(n.boundingSphere),cc.applyMatrix4(i),cc.radius+=r,t.ray.intersectsSphere(cc)===!1)return;Hp.copy(i).invert(),Hu.copy(t.ray).applyMatrix4(Hp);let o=r/((this.scale.x+this.scale.y+this.scale.z)/3),c=o*o,l=n.index,u=n.attributes.position;if(l!==null){let f=Math.max(0,a.start),d=Math.min(l.count,a.start+a.count);for(let g=f,x=d;g<x;g++){let m=l.getX(g);lc.fromBufferAttribute(u,m),Vp(lc,m,c,i,t,e,this)}}else{let f=Math.max(0,a.start),d=Math.min(u.count,a.start+a.count);for(let g=f,x=d;g<x;g++)lc.fromBufferAttribute(u,g),Vp(lc,g,c,i,t,e,this)}}updateMorphTargets(){let e=this.geometry.morphAttributes,n=Object.keys(e);if(n.length>0){let i=e[n[0]];if(i!==void 0){this.morphTargetInfluences=[],this.morphTargetDictionary={};for(let r=0,a=i.length;r<a;r++){let o=i[r].name||String(r);this.morphTargetInfluences.push(0),this.morphTargetDictionary[o]=r}}}}};function Vp(s,t,e,n,i,r,a){let o=Hu.distanceSqToPoint(s);if(o<e){let c=new L;Hu.closestPointToPoint(s,c),c.applyMatrix4(n);let l=i.ray.origin.distanceTo(c);if(l<i.near||l>i.far)return;r.push({distance:l,distanceToRay:Math.sqrt(o),point:c,index:t,face:null,faceIndex:null,barycoord:null,object:a})}}var Vu=class extends Ne{constructor(t,e,n,i,r,a,o,c,l){super(t,e,n,i,r,a,o,c,l),this.isVideoTexture=!0,this.minFilter=a!==void 0?a:Ue,this.magFilter=r!==void 0?r:Ue,this.generateMipmaps=!1;let h=this;function u(){h.needsUpdate=!0,t.requestVideoFrameCallback(u)}"requestVideoFrameCallback"in t&&t.requestVideoFrameCallback(u)}clone(){return new this.constructor(this.image).copy(this)}update(){let t=this.image;"requestVideoFrameCallback"in t===!1&&t.readyState>=t.HAVE_CURRENT_DATA&&(this.needsUpdate=!0)}},Gu=class extends Ne{constructor(t,e){super({width:t,height:e}),this.isFramebufferTexture=!0,this.magFilter=Ge,this.minFilter=Ge,this.generateMipmaps=!1,this.needsUpdate=!0}},Zr=class extends Ne{constructor(t,e,n,i,r,a,o,c,l,h,u,f){super(null,a,o,c,l,h,i,r,u,f),this.isCompressedTexture=!0,this.image={width:e,height:n},this.mipmaps=t,this.flipY=!1,this.generateMipmaps=!1}},Wu=class extends Zr{constructor(t,e,n,i,r,a){super(t,e,n,r,a),this.isCompressedArrayTexture=!0,this.image.depth=i,this.wrapR=Nn,this.layerUpdates=new Set}addLayerUpdate(t){this.layerUpdates.add(t)}clearLayerUpdates(){this.layerUpdates.clear()}},Xu=class extends Zr{constructor(t,e,n){super(void 0,t[0].width,t[0].height,e,n,Pi),this.isCompressedCubeTexture=!0,this.isCubeTexture=!0,this.image=t}},Xs=class extends Ne{constructor(t,e,n,i,r,a,o,c,l){super(t,e,n,i,r,a,o,c,l),this.isCanvasTexture=!0,this.needsUpdate=!0}},Tn=class{constructor(){this.type="Curve",this.arcLengthDivisions=200}getPoint(){return console.warn("THREE.Curve: .getPoint() not implemented."),null}getPointAt(t,e){let n=this.getUtoTmapping(t);return this.getPoint(n,e)}getPoints(t=5){let e=[];for(let n=0;n<=t;n++)e.push(this.getPoint(n/t));return e}getSpacedPoints(t=5){let e=[];for(let n=0;n<=t;n++)e.push(this.getPointAt(n/t));return e}getLength(){let t=this.getLengths();return t[t.length-1]}getLengths(t=this.arcLengthDivisions){if(this.cacheArcLengths&&this.cacheArcLengths.length===t+1&&!this.needsUpdate)return this.cacheArcLengths;this.needsUpdate=!1;let e=[],n,i=this.getPoint(0),r=0;e.push(0);for(let a=1;a<=t;a++)n=this.getPoint(a/t),r+=n.distanceTo(i),e.push(r),i=n;return this.cacheArcLengths=e,e}updateArcLengths(){this.needsUpdate=!0,this.getLengths()}getUtoTmapping(t,e){let n=this.getLengths(),i=0,r=n.length,a;e?a=e:a=t*n[r-1];let o=0,c=r-1,l;for(;o<=c;)if(i=Math.floor(o+(c-o)/2),l=n[i]-a,l<0)o=i+1;else if(l>0)c=i-1;else{c=i;break}if(i=c,n[i]===a)return i/(r-1);let h=n[i],f=n[i+1]-h,d=(a-h)/f;return(i+d)/(r-1)}getTangent(t,e){let i=t-1e-4,r=t+1e-4;i<0&&(i=0),r>1&&(r=1);let a=this.getPoint(i),o=this.getPoint(r),c=e||(a.isVector2?new nt:new L);return c.copy(o).sub(a).normalize(),c}getTangentAt(t,e){let n=this.getUtoTmapping(t);return this.getTangent(n,e)}computeFrenetFrames(t,e){let n=new L,i=[],r=[],a=[],o=new L,c=new Wt;for(let d=0;d<=t;d++){let g=d/t;i[d]=this.getTangentAt(g,new L)}r[0]=new L,a[0]=new L;let l=Number.MAX_VALUE,h=Math.abs(i[0].x),u=Math.abs(i[0].y),f=Math.abs(i[0].z);h<=l&&(l=h,n.set(1,0,0)),u<=l&&(l=u,n.set(0,1,0)),f<=l&&n.set(0,0,1),o.crossVectors(i[0],n).normalize(),r[0].crossVectors(i[0],o),a[0].crossVectors(i[0],r[0]);for(let d=1;d<=t;d++){if(r[d]=r[d-1].clone(),a[d]=a[d-1].clone(),o.crossVectors(i[d-1],i[d]),o.length()>Number.EPSILON){o.normalize();let g=Math.acos(Te(i[d-1].dot(i[d]),-1,1));r[d].applyMatrix4(c.makeRotationAxis(o,g))}a[d].crossVectors(i[d],r[d])}if(e===!0){let d=Math.acos(Te(r[0].dot(r[t]),-1,1));d/=t,i[0].dot(o.crossVectors(r[0],r[t]))>0&&(d=-d);for(let g=1;g<=t;g++)r[g].applyMatrix4(c.makeRotationAxis(i[g],d*g)),a[g].crossVectors(i[g],r[g])}return{tangents:i,normals:r,binormals:a}}clone(){return new this.constructor().copy(this)}copy(t){return this.arcLengthDivisions=t.arcLengthDivisions,this}toJSON(){let t={metadata:{version:4.6,type:"Curve",generator:"Curve.toJSON"}};return t.arcLengthDivisions=this.arcLengthDivisions,t.type=this.type,t}fromJSON(t){return this.arcLengthDivisions=t.arcLengthDivisions,this}},Jr=class extends Tn{constructor(t=0,e=0,n=1,i=1,r=0,a=Math.PI*2,o=!1,c=0){super(),this.isEllipseCurve=!0,this.type="EllipseCurve",this.aX=t,this.aY=e,this.xRadius=n,this.yRadius=i,this.aStartAngle=r,this.aEndAngle=a,this.aClockwise=o,this.aRotation=c}getPoint(t,e=new nt){let n=e,i=Math.PI*2,r=this.aEndAngle-this.aStartAngle,a=Math.abs(r)<Number.EPSILON;for(;r<0;)r+=i;for(;r>i;)r-=i;r<Number.EPSILON&&(a?r=0:r=i),this.aClockwise===!0&&!a&&(r===i?r=-i:r=r-i);let o=this.aStartAngle+t*r,c=this.aX+this.xRadius*Math.cos(o),l=this.aY+this.yRadius*Math.sin(o);if(this.aRotation!==0){let h=Math.cos(this.aRotation),u=Math.sin(this.aRotation),f=c-this.aX,d=l-this.aY;c=f*h-d*u+this.aX,l=f*u+d*h+this.aY}return n.set(c,l)}copy(t){return super.copy(t),this.aX=t.aX,this.aY=t.aY,this.xRadius=t.xRadius,this.yRadius=t.yRadius,this.aStartAngle=t.aStartAngle,this.aEndAngle=t.aEndAngle,this.aClockwise=t.aClockwise,this.aRotation=t.aRotation,this}toJSON(){let t=super.toJSON();return t.aX=this.aX,t.aY=this.aY,t.xRadius=this.xRadius,t.yRadius=this.yRadius,t.aStartAngle=this.aStartAngle,t.aEndAngle=this.aEndAngle,t.aClockwise=this.aClockwise,t.aRotation=this.aRotation,t}fromJSON(t){return super.fromJSON(t),this.aX=t.aX,this.aY=t.aY,this.xRadius=t.xRadius,this.yRadius=t.yRadius,this.aStartAngle=t.aStartAngle,this.aEndAngle=t.aEndAngle,this.aClockwise=t.aClockwise,this.aRotation=t.aRotation,this}},vl=class extends Jr{constructor(t,e,n,i,r,a){super(t,e,n,n,i,r,a),this.isArcCurve=!0,this.type="ArcCurve"}};function ef(){let s=0,t=0,e=0,n=0;function i(r,a,o,c){s=r,t=o,e=-3*r+3*a-2*o-c,n=2*r-2*a+o+c}return{initCatmullRom:function(r,a,o,c,l){i(a,o,l*(o-r),l*(c-a))},initNonuniformCatmullRom:function(r,a,o,c,l,h,u){let f=(a-r)/l-(o-r)/(l+h)+(o-a)/h,d=(o-a)/h-(c-a)/(h+u)+(c-o)/u;f*=h,d*=h,i(a,o,f,d)},calc:function(r){let a=r*r,o=a*r;return s+t*r+e*a+n*o}}}var hc=new L,lu=new ef,hu=new ef,uu=new ef,Li=class extends Tn{constructor(t=[],e=!1,n="centripetal",i=.5){super(),this.isCatmullRomCurve3=!0,this.type="CatmullRomCurve3",this.points=t,this.closed=e,this.curveType=n,this.tension=i}getPoint(t,e=new L){let n=e,i=this.points,r=i.length,a=(r-(this.closed?0:1))*t,o=Math.floor(a),c=a-o;this.closed?o+=o>0?0:(Math.floor(Math.abs(o)/r)+1)*r:c===0&&o===r-1&&(o=r-2,c=1);let l,h;this.closed||o>0?l=i[(o-1)%r]:(hc.subVectors(i[0],i[1]).add(i[0]),l=hc);let u=i[o%r],f=i[(o+1)%r];if(this.closed||o+2<r?h=i[(o+2)%r]:(hc.subVectors(i[r-1],i[r-2]).add(i[r-1]),h=hc),this.curveType==="centripetal"||this.curveType==="chordal"){let d=this.curveType==="chordal"?.5:.25,g=Math.pow(l.distanceToSquared(u),d),x=Math.pow(u.distanceToSquared(f),d),m=Math.pow(f.distanceToSquared(h),d);x<1e-4&&(x=1),g<1e-4&&(g=x),m<1e-4&&(m=x),lu.initNonuniformCatmullRom(l.x,u.x,f.x,h.x,g,x,m),hu.initNonuniformCatmullRom(l.y,u.y,f.y,h.y,g,x,m),uu.initNonuniformCatmullRom(l.z,u.z,f.z,h.z,g,x,m)}else this.curveType==="catmullrom"&&(lu.initCatmullRom(l.x,u.x,f.x,h.x,this.tension),hu.initCatmullRom(l.y,u.y,f.y,h.y,this.tension),uu.initCatmullRom(l.z,u.z,f.z,h.z,this.tension));return n.set(lu.calc(c),hu.calc(c),uu.calc(c)),n}copy(t){super.copy(t),this.points=[];for(let e=0,n=t.points.length;e<n;e++){let i=t.points[e];this.points.push(i.clone())}return this.closed=t.closed,this.curveType=t.curveType,this.tension=t.tension,this}toJSON(){let t=super.toJSON();t.points=[];for(let e=0,n=this.points.length;e<n;e++){let i=this.points[e];t.points.push(i.toArray())}return t.closed=this.closed,t.curveType=this.curveType,t.tension=this.tension,t}fromJSON(t){super.fromJSON(t),this.points=[];for(let e=0,n=t.points.length;e<n;e++){let i=t.points[e];this.points.push(new L().fromArray(i))}return this.closed=t.closed,this.curveType=t.curveType,this.tension=t.tension,this}};function Gp(s,t,e,n,i){let r=(n-t)*.5,a=(i-e)*.5,o=s*s,c=s*o;return(2*e-2*n+r+a)*c+(-3*e+3*n-2*r-a)*o+r*s+e}function aM(s,t){let e=1-s;return e*e*t}function oM(s,t){return 2*(1-s)*s*t}function cM(s,t){return s*s*t}function Da(s,t,e,n){return aM(s,t)+oM(s,e)+cM(s,n)}function lM(s,t){let e=1-s;return e*e*e*t}function hM(s,t){let e=1-s;return 3*e*e*s*t}function uM(s,t){return 3*(1-s)*s*s*t}function dM(s,t){return s*s*s*t}function Ua(s,t,e,n,i){return lM(s,t)+hM(s,e)+uM(s,n)+dM(s,i)}var Qa=class extends Tn{constructor(t=new nt,e=new nt,n=new nt,i=new nt){super(),this.isCubicBezierCurve=!0,this.type="CubicBezierCurve",this.v0=t,this.v1=e,this.v2=n,this.v3=i}getPoint(t,e=new nt){let n=e,i=this.v0,r=this.v1,a=this.v2,o=this.v3;return n.set(Ua(t,i.x,r.x,a.x,o.x),Ua(t,i.y,r.y,a.y,o.y)),n}copy(t){return super.copy(t),this.v0.copy(t.v0),this.v1.copy(t.v1),this.v2.copy(t.v2),this.v3.copy(t.v3),this}toJSON(){let t=super.toJSON();return t.v0=this.v0.toArray(),t.v1=this.v1.toArray(),t.v2=this.v2.toArray(),t.v3=this.v3.toArray(),t}fromJSON(t){return super.fromJSON(t),this.v0.fromArray(t.v0),this.v1.fromArray(t.v1),this.v2.fromArray(t.v2),this.v3.fromArray(t.v3),this}},Ml=class extends Tn{constructor(t=new L,e=new L,n=new L,i=new L){super(),this.isCubicBezierCurve3=!0,this.type="CubicBezierCurve3",this.v0=t,this.v1=e,this.v2=n,this.v3=i}getPoint(t,e=new L){let n=e,i=this.v0,r=this.v1,a=this.v2,o=this.v3;return n.set(Ua(t,i.x,r.x,a.x,o.x),Ua(t,i.y,r.y,a.y,o.y),Ua(t,i.z,r.z,a.z,o.z)),n}copy(t){return super.copy(t),this.v0.copy(t.v0),this.v1.copy(t.v1),this.v2.copy(t.v2),this.v3.copy(t.v3),this}toJSON(){let t=super.toJSON();return t.v0=this.v0.toArray(),t.v1=this.v1.toArray(),t.v2=this.v2.toArray(),t.v3=this.v3.toArray(),t}fromJSON(t){return super.fromJSON(t),this.v0.fromArray(t.v0),this.v1.fromArray(t.v1),this.v2.fromArray(t.v2),this.v3.fromArray(t.v3),this}},to=class extends Tn{constructor(t=new nt,e=new nt){super(),this.isLineCurve=!0,this.type="LineCurve",this.v1=t,this.v2=e}getPoint(t,e=new nt){let n=e;return t===1?n.copy(this.v2):(n.copy(this.v2).sub(this.v1),n.multiplyScalar(t).add(this.v1)),n}getPointAt(t,e){return this.getPoint(t,e)}getTangent(t,e=new nt){return e.subVectors(this.v2,this.v1).normalize()}getTangentAt(t,e){return this.getTangent(t,e)}copy(t){return super.copy(t),this.v1.copy(t.v1),this.v2.copy(t.v2),this}toJSON(){let t=super.toJSON();return t.v1=this.v1.toArray(),t.v2=this.v2.toArray(),t}fromJSON(t){return super.fromJSON(t),this.v1.fromArray(t.v1),this.v2.fromArray(t.v2),this}},bl=class extends Tn{constructor(t=new L,e=new L){super(),this.isLineCurve3=!0,this.type="LineCurve3",this.v1=t,this.v2=e}getPoint(t,e=new L){let n=e;return t===1?n.copy(this.v2):(n.copy(this.v2).sub(this.v1),n.multiplyScalar(t).add(this.v1)),n}getPointAt(t,e){return this.getPoint(t,e)}getTangent(t,e=new L){return e.subVectors(this.v2,this.v1).normalize()}getTangentAt(t,e){return this.getTangent(t,e)}copy(t){return super.copy(t),this.v1.copy(t.v1),this.v2.copy(t.v2),this}toJSON(){let t=super.toJSON();return t.v1=this.v1.toArray(),t.v2=this.v2.toArray(),t}fromJSON(t){return super.fromJSON(t),this.v1.fromArray(t.v1),this.v2.fromArray(t.v2),this}},eo=class extends Tn{constructor(t=new nt,e=new nt,n=new nt){super(),this.isQuadraticBezierCurve=!0,this.type="QuadraticBezierCurve",this.v0=t,this.v1=e,this.v2=n}getPoint(t,e=new nt){let n=e,i=this.v0,r=this.v1,a=this.v2;return n.set(Da(t,i.x,r.x,a.x),Da(t,i.y,r.y,a.y)),n}copy(t){return super.copy(t),this.v0.copy(t.v0),this.v1.copy(t.v1),this.v2.copy(t.v2),this}toJSON(){let t=super.toJSON();return t.v0=this.v0.toArray(),t.v1=this.v1.toArray(),t.v2=this.v2.toArray(),t}fromJSON(t){return super.fromJSON(t),this.v0.fromArray(t.v0),this.v1.fromArray(t.v1),this.v2.fromArray(t.v2),this}},no=class extends Tn{constructor(t=new L,e=new L,n=new L){super(),this.isQuadraticBezierCurve3=!0,this.type="QuadraticBezierCurve3",this.v0=t,this.v1=e,this.v2=n}getPoint(t,e=new L){let n=e,i=this.v0,r=this.v1,a=this.v2;return n.set(Da(t,i.x,r.x,a.x),Da(t,i.y,r.y,a.y),Da(t,i.z,r.z,a.z)),n}copy(t){return super.copy(t),this.v0.copy(t.v0),this.v1.copy(t.v1),this.v2.copy(t.v2),this}toJSON(){let t=super.toJSON();return t.v0=this.v0.toArray(),t.v1=this.v1.toArray(),t.v2=this.v2.toArray(),t}fromJSON(t){return super.fromJSON(t),this.v0.fromArray(t.v0),this.v1.fromArray(t.v1),this.v2.fromArray(t.v2),this}},qs=class extends Tn{constructor(t=[]){super(),this.isSplineCurve=!0,this.type="SplineCurve",this.points=t}getPoint(t,e=new nt){let n=e,i=this.points,r=(i.length-1)*t,a=Math.floor(r),o=r-a,c=i[a===0?a:a-1],l=i[a],h=i[a>i.length-2?i.length-1:a+1],u=i[a>i.length-3?i.length-1:a+2];return n.set(Gp(o,c.x,l.x,h.x,u.x),Gp(o,c.y,l.y,h.y,u.y)),n}copy(t){super.copy(t),this.points=[];for(let e=0,n=t.points.length;e<n;e++){let i=t.points[e];this.points.push(i.clone())}return this}toJSON(){let t=super.toJSON();t.points=[];for(let e=0,n=this.points.length;e<n;e++){let i=this.points[e];t.points.push(i.toArray())}return t}fromJSON(t){super.fromJSON(t),this.points=[];for(let e=0,n=t.points.length;e<n;e++){let i=t.points[e];this.points.push(new nt().fromArray(i))}return this}},wl=Object.freeze({__proto__:null,ArcCurve:vl,CatmullRomCurve3:Li,CubicBezierCurve:Qa,CubicBezierCurve3:Ml,EllipseCurve:Jr,LineCurve:to,LineCurve3:bl,QuadraticBezierCurve:eo,QuadraticBezierCurve3:no,SplineCurve:qs}),Sl=class extends Tn{constructor(){super(),this.type="CurvePath",this.curves=[],this.autoClose=!1}add(t){this.curves.push(t)}closePath(){let t=this.curves[0].getPoint(0),e=this.curves[this.curves.length-1].getPoint(1);if(!t.equals(e)){let n=t.isVector2===!0?"LineCurve":"LineCurve3";this.curves.push(new wl[n](e,t))}return this}getPoint(t,e){let n=t*this.getLength(),i=this.getCurveLengths(),r=0;for(;r<i.length;){if(i[r]>=n){let a=i[r]-n,o=this.curves[r],c=o.getLength(),l=c===0?0:1-a/c;return o.getPointAt(l,e)}r++}return null}getLength(){let t=this.getCurveLengths();return t[t.length-1]}updateArcLengths(){this.needsUpdate=!0,this.cacheLengths=null,this.getCurveLengths()}getCurveLengths(){if(this.cacheLengths&&this.cacheLengths.length===this.curves.length)return this.cacheLengths;let t=[],e=0;for(let n=0,i=this.curves.length;n<i;n++)e+=this.curves[n].getLength(),t.push(e);return this.cacheLengths=t,t}getSpacedPoints(t=40){let e=[];for(let n=0;n<=t;n++)e.push(this.getPoint(n/t));return this.autoClose&&e.push(e[0]),e}getPoints(t=12){let e=[],n;for(let i=0,r=this.curves;i<r.length;i++){let a=r[i],o=a.isEllipseCurve?t*2:a.isLineCurve||a.isLineCurve3?1:a.isSplineCurve?t*a.points.length:t,c=a.getPoints(o);for(let l=0;l<c.length;l++){let h=c[l];n&&n.equals(h)||(e.push(h),n=h)}}return this.autoClose&&e.length>1&&!e[e.length-1].equals(e[0])&&e.push(e[0]),e}copy(t){super.copy(t),this.curves=[];for(let e=0,n=t.curves.length;e<n;e++){let i=t.curves[e];this.curves.push(i.clone())}return this.autoClose=t.autoClose,this}toJSON(){let t=super.toJSON();t.autoClose=this.autoClose,t.curves=[];for(let e=0,n=this.curves.length;e<n;e++){let i=this.curves[e];t.curves.push(i.toJSON())}return t}fromJSON(t){super.fromJSON(t),this.autoClose=t.autoClose,this.curves=[];for(let e=0,n=t.curves.length;e<n;e++){let i=t.curves[e];this.curves.push(new wl[i.type]().fromJSON(i))}return this}},Ys=class extends Sl{constructor(t){super(),this.type="Path",this.currentPoint=new nt,t&&this.setFromPoints(t)}setFromPoints(t){this.moveTo(t[0].x,t[0].y);for(let e=1,n=t.length;e<n;e++)this.lineTo(t[e].x,t[e].y);return this}moveTo(t,e){return this.currentPoint.set(t,e),this}lineTo(t,e){let n=new to(this.currentPoint.clone(),new nt(t,e));return this.curves.push(n),this.currentPoint.set(t,e),this}quadraticCurveTo(t,e,n,i){let r=new eo(this.currentPoint.clone(),new nt(t,e),new nt(n,i));return this.curves.push(r),this.currentPoint.set(n,i),this}bezierCurveTo(t,e,n,i,r,a){let o=new Qa(this.currentPoint.clone(),new nt(t,e),new nt(n,i),new nt(r,a));return this.curves.push(o),this.currentPoint.set(r,a),this}splineThru(t){let e=[this.currentPoint.clone()].concat(t),n=new qs(e);return this.curves.push(n),this.currentPoint.copy(t[t.length-1]),this}arc(t,e,n,i,r,a){let o=this.currentPoint.x,c=this.currentPoint.y;return this.absarc(t+o,e+c,n,i,r,a),this}absarc(t,e,n,i,r,a){return this.absellipse(t,e,n,n,i,r,a),this}ellipse(t,e,n,i,r,a,o,c){let l=this.currentPoint.x,h=this.currentPoint.y;return this.absellipse(t+l,e+h,n,i,r,a,o,c),this}absellipse(t,e,n,i,r,a,o,c){let l=new Jr(t,e,n,i,r,a,o,c);if(this.curves.length>0){let u=l.getPoint(0);u.equals(this.currentPoint)||this.lineTo(u.x,u.y)}this.curves.push(l);let h=l.getPoint(1);return this.currentPoint.copy(h),this}copy(t){return super.copy(t),this.currentPoint.copy(t.currentPoint),this}toJSON(){let t=super.toJSON();return t.currentPoint=this.currentPoint.toArray(),t}fromJSON(t){return super.fromJSON(t),this.currentPoint.fromArray(t.currentPoint),this}},$n=class s extends Kt{constructor(t=[new nt(0,-.5),new nt(.5,0),new nt(0,.5)],e=12,n=0,i=Math.PI*2){super(),this.type="LatheGeometry",this.parameters={points:t,segments:e,phiStart:n,phiLength:i},e=Math.floor(e),i=Te(i,0,Math.PI*2);let r=[],a=[],o=[],c=[],l=[],h=1/e,u=new L,f=new nt,d=new L,g=new L,x=new L,m=0,p=0;for(let b=0;b<=t.length-1;b++)switch(b){case 0:m=t[b+1].x-t[b].x,p=t[b+1].y-t[b].y,d.x=p*1,d.y=-m,d.z=p*0,x.copy(d),d.normalize(),c.push(d.x,d.y,d.z);break;case t.length-1:c.push(x.x,x.y,x.z);break;default:m=t[b+1].x-t[b].x,p=t[b+1].y-t[b].y,d.x=p*1,d.y=-m,d.z=p*0,g.copy(d),d.x+=x.x,d.y+=x.y,d.z+=x.z,d.normalize(),c.push(d.x,d.y,d.z),x.copy(g)}for(let b=0;b<=e;b++){let M=n+b*h*i,y=Math.sin(M),T=Math.cos(M);for(let w=0;w<=t.length-1;w++){u.x=t[w].x*y,u.y=t[w].y,u.z=t[w].x*T,a.push(u.x,u.y,u.z),f.x=b/e,f.y=w/(t.length-1),o.push(f.x,f.y);let E=c[3*w+0]*y,S=c[3*w+1],_=c[3*w+0]*T;l.push(E,S,_)}}for(let b=0;b<e;b++)for(let M=0;M<t.length-1;M++){let y=M+b*t.length,T=y,w=y+t.length,E=y+t.length+1,S=y+1;r.push(T,w,S),r.push(E,S,w)}this.setIndex(r),this.setAttribute("position",new Ut(a,3)),this.setAttribute("uv",new Ut(o,2)),this.setAttribute("normal",new Ut(l,3))}copy(t){return super.copy(t),this.parameters=Object.assign({},t.parameters),this}static fromJSON(t){return new s(t.points,t.segments,t.phiStart,t.phiLength)}},es=class s extends $n{constructor(t=1,e=1,n=4,i=8){let r=new Ys;r.absarc(0,-e/2,t,Math.PI*1.5,0),r.absarc(0,e/2,t,0,Math.PI*.5),super(r.getPoints(n),i),this.type="CapsuleGeometry",this.parameters={radius:t,length:e,capSegments:n,radialSegments:i}}static fromJSON(t){return new s(t.radius,t.length,t.capSegments,t.radialSegments)}},ns=class s extends Kt{constructor(t=1,e=32,n=0,i=Math.PI*2){super(),this.type="CircleGeometry",this.parameters={radius:t,segments:e,thetaStart:n,thetaLength:i},e=Math.max(3,e);let r=[],a=[],o=[],c=[],l=new L,h=new nt;a.push(0,0,0),o.push(0,0,1),c.push(.5,.5);for(let u=0,f=3;u<=e;u++,f+=3){let d=n+u/e*i;l.x=t*Math.cos(d),l.y=t*Math.sin(d),a.push(l.x,l.y,l.z),o.push(0,0,1),h.x=(a[f]/t+1)/2,h.y=(a[f+1]/t+1)/2,c.push(h.x,h.y)}for(let u=1;u<=e;u++)r.push(u,u+1,0);this.setIndex(r),this.setAttribute("position",new Ut(a,3)),this.setAttribute("normal",new Ut(o,3)),this.setAttribute("uv",new Ut(c,2))}copy(t){return super.copy(t),this.parameters=Object.assign({},t.parameters),this}static fromJSON(t){return new s(t.radius,t.segments,t.thetaStart,t.thetaLength)}},is=class s extends Kt{constructor(t=1,e=1,n=1,i=32,r=1,a=!1,o=0,c=Math.PI*2){super(),this.type="CylinderGeometry",this.parameters={radiusTop:t,radiusBottom:e,height:n,radialSegments:i,heightSegments:r,openEnded:a,thetaStart:o,thetaLength:c};let l=this;i=Math.floor(i),r=Math.floor(r);let h=[],u=[],f=[],d=[],g=0,x=[],m=n/2,p=0;b(),a===!1&&(t>0&&M(!0),e>0&&M(!1)),this.setIndex(h),this.setAttribute("position",new Ut(u,3)),this.setAttribute("normal",new Ut(f,3)),this.setAttribute("uv",new Ut(d,2));function b(){let y=new L,T=new L,w=0,E=(e-t)/n;for(let S=0;S<=r;S++){let _=[],v=S/r,C=v*(e-t)+t;for(let D=0;D<=i;D++){let N=D/i,U=N*c+o,q=Math.sin(U),V=Math.cos(U);T.x=C*q,T.y=-v*n+m,T.z=C*V,u.push(T.x,T.y,T.z),y.set(q,E,V).normalize(),f.push(y.x,y.y,y.z),d.push(N,1-v),_.push(g++)}x.push(_)}for(let S=0;S<i;S++)for(let _=0;_<r;_++){let v=x[_][S],C=x[_+1][S],D=x[_+1][S+1],N=x[_][S+1];(t>0||_!==0)&&(h.push(v,C,N),w+=3),(e>0||_!==r-1)&&(h.push(C,D,N),w+=3)}l.addGroup(p,w,0),p+=w}function M(y){let T=g,w=new nt,E=new L,S=0,_=y===!0?t:e,v=y===!0?1:-1;for(let D=1;D<=i;D++)u.push(0,m*v,0),f.push(0,v,0),d.push(.5,.5),g++;let C=g;for(let D=0;D<=i;D++){let U=D/i*c+o,q=Math.cos(U),V=Math.sin(U);E.x=_*V,E.y=m*v,E.z=_*q,u.push(E.x,E.y,E.z),f.push(0,v,0),w.x=q*.5+.5,w.y=V*.5*v+.5,d.push(w.x,w.y),g++}for(let D=0;D<i;D++){let N=T+D,U=C+D;y===!0?h.push(U,U+1,N):h.push(U+1,U,N),S+=3}l.addGroup(p,S,y===!0?1:2),p+=S}}copy(t){return super.copy(t),this.parameters=Object.assign({},t.parameters),this}static fromJSON(t){return new s(t.radiusTop,t.radiusBottom,t.height,t.radialSegments,t.heightSegments,t.openEnded,t.thetaStart,t.thetaLength)}},El=class s extends is{constructor(t=1,e=1,n=32,i=1,r=!1,a=0,o=Math.PI*2){super(0,t,e,n,i,r,a,o),this.type="ConeGeometry",this.parameters={radius:t,height:e,radialSegments:n,heightSegments:i,openEnded:r,thetaStart:a,thetaLength:o}}static fromJSON(t){return new s(t.radius,t.height,t.radialSegments,t.heightSegments,t.openEnded,t.thetaStart,t.thetaLength)}},ss=class s extends Kt{constructor(t=[],e=[],n=1,i=0){super(),this.type="PolyhedronGeometry",this.parameters={vertices:t,indices:e,radius:n,detail:i};let r=[],a=[];o(i),l(n),h(),this.setAttribute("position",new Ut(r,3)),this.setAttribute("normal",new Ut(r.slice(),3)),this.setAttribute("uv",new Ut(a,2)),i===0?this.computeVertexNormals():this.normalizeNormals();function o(b){let M=new L,y=new L,T=new L;for(let w=0;w<e.length;w+=3)d(e[w+0],M),d(e[w+1],y),d(e[w+2],T),c(M,y,T,b)}function c(b,M,y,T){let w=T+1,E=[];for(let S=0;S<=w;S++){E[S]=[];let _=b.clone().lerp(y,S/w),v=M.clone().lerp(y,S/w),C=w-S;for(let D=0;D<=C;D++)D===0&&S===w?E[S][D]=_:E[S][D]=_.clone().lerp(v,D/C)}for(let S=0;S<w;S++)for(let _=0;_<2*(w-S)-1;_++){let v=Math.floor(_/2);_%2===0?(f(E[S][v+1]),f(E[S+1][v]),f(E[S][v])):(f(E[S][v+1]),f(E[S+1][v+1]),f(E[S+1][v]))}}function l(b){let M=new L;for(let y=0;y<r.length;y+=3)M.x=r[y+0],M.y=r[y+1],M.z=r[y+2],M.normalize().multiplyScalar(b),r[y+0]=M.x,r[y+1]=M.y,r[y+2]=M.z}function h(){let b=new L;for(let M=0;M<r.length;M+=3){b.x=r[M+0],b.y=r[M+1],b.z=r[M+2];let y=m(b)/2/Math.PI+.5,T=p(b)/Math.PI+.5;a.push(y,1-T)}g(),u()}function u(){for(let b=0;b<a.length;b+=6){let M=a[b+0],y=a[b+2],T=a[b+4],w=Math.max(M,y,T),E=Math.min(M,y,T);w>.9&&E<.1&&(M<.2&&(a[b+0]+=1),y<.2&&(a[b+2]+=1),T<.2&&(a[b+4]+=1))}}function f(b){r.push(b.x,b.y,b.z)}function d(b,M){let y=b*3;M.x=t[y+0],M.y=t[y+1],M.z=t[y+2]}function g(){let b=new L,M=new L,y=new L,T=new L,w=new nt,E=new nt,S=new nt;for(let _=0,v=0;_<r.length;_+=9,v+=6){b.set(r[_+0],r[_+1],r[_+2]),M.set(r[_+3],r[_+4],r[_+5]),y.set(r[_+6],r[_+7],r[_+8]),w.set(a[v+0],a[v+1]),E.set(a[v+2],a[v+3]),S.set(a[v+4],a[v+5]),T.copy(b).add(M).add(y).divideScalar(3);let C=m(T);x(w,v+0,b,C),x(E,v+2,M,C),x(S,v+4,y,C)}}function x(b,M,y,T){T<0&&b.x===1&&(a[M]=b.x-1),y.x===0&&y.z===0&&(a[M]=T/2/Math.PI+.5)}function m(b){return Math.atan2(b.z,-b.x)}function p(b){return Math.atan2(-b.y,Math.sqrt(b.x*b.x+b.z*b.z))}}copy(t){return super.copy(t),this.parameters=Object.assign({},t.parameters),this}static fromJSON(t){return new s(t.vertices,t.indices,t.radius,t.details)}},Tl=class s extends ss{constructor(t=1,e=0){let n=(1+Math.sqrt(5))/2,i=1/n,r=[-1,-1,-1,-1,-1,1,-1,1,-1,-1,1,1,1,-1,-1,1,-1,1,1,1,-1,1,1,1,0,-i,-n,0,-i,n,0,i,-n,0,i,n,-i,-n,0,-i,n,0,i,-n,0,i,n,0,-n,0,-i,n,0,-i,-n,0,i,n,0,i],a=[3,11,7,3,7,15,3,15,13,7,19,17,7,17,6,7,6,15,17,4,8,17,8,10,17,10,6,8,0,16,8,16,2,8,2,10,0,12,1,0,1,18,0,18,16,6,10,2,6,2,13,6,13,15,2,16,18,2,18,3,2,3,13,18,1,9,18,9,11,18,11,3,4,14,12,4,12,0,4,0,8,11,9,5,11,5,19,11,19,7,19,5,14,19,14,4,19,4,17,1,12,14,1,14,5,1,5,9];super(r,a,t,e),this.type="DodecahedronGeometry",this.parameters={radius:t,detail:e}}static fromJSON(t){return new s(t.radius,t.detail)}},uc=new L,dc=new L,du=new L,fc=new ii,Al=class extends Kt{constructor(t=null,e=1){if(super(),this.type="EdgesGeometry",this.parameters={geometry:t,thresholdAngle:e},t!==null){let i=Math.pow(10,4),r=Math.cos(Us*e),a=t.getIndex(),o=t.getAttribute("position"),c=a?a.count:o.count,l=[0,0,0],h=["a","b","c"],u=new Array(3),f={},d=[];for(let g=0;g<c;g+=3){a?(l[0]=a.getX(g),l[1]=a.getX(g+1),l[2]=a.getX(g+2)):(l[0]=g,l[1]=g+1,l[2]=g+2);let{a:x,b:m,c:p}=fc;if(x.fromBufferAttribute(o,l[0]),m.fromBufferAttribute(o,l[1]),p.fromBufferAttribute(o,l[2]),fc.getNormal(du),u[0]=`${Math.round(x.x*i)},${Math.round(x.y*i)},${Math.round(x.z*i)}`,u[1]=`${Math.round(m.x*i)},${Math.round(m.y*i)},${Math.round(m.z*i)}`,u[2]=`${Math.round(p.x*i)},${Math.round(p.y*i)},${Math.round(p.z*i)}`,!(u[0]===u[1]||u[1]===u[2]||u[2]===u[0]))for(let b=0;b<3;b++){let M=(b+1)%3,y=u[b],T=u[M],w=fc[h[b]],E=fc[h[M]],S=`${y}_${T}`,_=`${T}_${y}`;_ in f&&f[_]?(du.dot(f[_].normal)<=r&&(d.push(w.x,w.y,w.z),d.push(E.x,E.y,E.z)),f[_]=null):S in f||(f[S]={index0:l[b],index1:l[M],normal:du.clone()})}}for(let g in f)if(f[g]){let{index0:x,index1:m}=f[g];uc.fromBufferAttribute(o,x),dc.fromBufferAttribute(o,m),d.push(uc.x,uc.y,uc.z),d.push(dc.x,dc.y,dc.z)}this.setAttribute("position",new Ut(d,3))}}copy(t){return super.copy(t),this.parameters=Object.assign({},t.parameters),this}},Un=class extends Ys{constructor(t){super(t),this.uuid=bn(),this.type="Shape",this.holes=[]}getPointsHoles(t){let e=[];for(let n=0,i=this.holes.length;n<i;n++)e[n]=this.holes[n].getPoints(t);return e}extractPoints(t){return{shape:this.getPoints(t),holes:this.getPointsHoles(t)}}copy(t){super.copy(t),this.holes=[];for(let e=0,n=t.holes.length;e<n;e++){let i=t.holes[e];this.holes.push(i.clone())}return this}toJSON(){let t=super.toJSON();t.uuid=this.uuid,t.holes=[];for(let e=0,n=this.holes.length;e<n;e++){let i=this.holes[e];t.holes.push(i.toJSON())}return t}fromJSON(t){super.fromJSON(t),this.uuid=t.uuid,this.holes=[];for(let e=0,n=t.holes.length;e<n;e++){let i=t.holes[e];this.holes.push(new Ys().fromJSON(i))}return this}},fM={triangulate:function(s,t,e=2){let n=t&&t.length,i=n?t[0]*e:s.length,r=mg(s,0,i,e,!0),a=[];if(!r||r.next===r.prev)return a;let o,c,l,h,u,f,d;if(n&&(r=yM(s,t,r,e)),s.length>80*e){o=l=s[0],c=h=s[1];for(let g=e;g<i;g+=e)u=s[g],f=s[g+1],u<o&&(o=u),f<c&&(c=f),u>l&&(l=u),f>h&&(h=f);d=Math.max(l-o,h-c),d=d!==0?32767/d:0}return io(r,a,e,o,c,d,0),a}};function mg(s,t,e,n,i){let r,a;if(i===CM(s,t,e,n)>0)for(r=t;r<e;r+=n)a=Wp(r,s[r],s[r+1],a);else for(r=e-n;r>=t;r-=n)a=Wp(r,s[r],s[r+1],a);return a&&ph(a,a.next)&&(ro(a),a=a.next),a}function $s(s,t){if(!s)return s;t||(t=s);let e=s,n;do if(n=!1,!e.steiner&&(ph(e,e.next)||be(e.prev,e,e.next)===0)){if(ro(e),e=t=e.prev,e===e.next)break;n=!0}else e=e.next;while(n||e!==t);return t}function io(s,t,e,n,i,r,a){if(!s)return;!a&&r&&wM(s,n,i,r);let o=s,c,l;for(;s.prev!==s.next;){if(c=s.prev,l=s.next,r?mM(s,n,i,r):pM(s)){t.push(c.i/e|0),t.push(s.i/e|0),t.push(l.i/e|0),ro(s),s=l.next,o=l.next;continue}if(s=l,s===o){a?a===1?(s=gM($s(s),t,e),io(s,t,e,n,i,r,2)):a===2&&xM(s,t,e,n,i,r):io($s(s),t,e,n,i,r,1);break}}}function pM(s){let t=s.prev,e=s,n=s.next;if(be(t,e,n)>=0)return!1;let i=t.x,r=e.x,a=n.x,o=t.y,c=e.y,l=n.y,h=i<r?i<a?i:a:r<a?r:a,u=o<c?o<l?o:l:c<l?c:l,f=i>r?i>a?i:a:r>a?r:a,d=o>c?o>l?o:l:c>l?c:l,g=n.next;for(;g!==t;){if(g.x>=h&&g.x<=f&&g.y>=u&&g.y<=d&&Ur(i,o,r,c,a,l,g.x,g.y)&&be(g.prev,g,g.next)>=0)return!1;g=g.next}return!0}function mM(s,t,e,n){let i=s.prev,r=s,a=s.next;if(be(i,r,a)>=0)return!1;let o=i.x,c=r.x,l=a.x,h=i.y,u=r.y,f=a.y,d=o<c?o<l?o:l:c<l?c:l,g=h<u?h<f?h:f:u<f?u:f,x=o>c?o>l?o:l:c>l?c:l,m=h>u?h>f?h:f:u>f?u:f,p=qu(d,g,t,e,n),b=qu(x,m,t,e,n),M=s.prevZ,y=s.nextZ;for(;M&&M.z>=p&&y&&y.z<=b;){if(M.x>=d&&M.x<=x&&M.y>=g&&M.y<=m&&M!==i&&M!==a&&Ur(o,h,c,u,l,f,M.x,M.y)&&be(M.prev,M,M.next)>=0||(M=M.prevZ,y.x>=d&&y.x<=x&&y.y>=g&&y.y<=m&&y!==i&&y!==a&&Ur(o,h,c,u,l,f,y.x,y.y)&&be(y.prev,y,y.next)>=0))return!1;y=y.nextZ}for(;M&&M.z>=p;){if(M.x>=d&&M.x<=x&&M.y>=g&&M.y<=m&&M!==i&&M!==a&&Ur(o,h,c,u,l,f,M.x,M.y)&&be(M.prev,M,M.next)>=0)return!1;M=M.prevZ}for(;y&&y.z<=b;){if(y.x>=d&&y.x<=x&&y.y>=g&&y.y<=m&&y!==i&&y!==a&&Ur(o,h,c,u,l,f,y.x,y.y)&&be(y.prev,y,y.next)>=0)return!1;y=y.nextZ}return!0}function gM(s,t,e){let n=s;do{let i=n.prev,r=n.next.next;!ph(i,r)&&gg(i,n,n.next,r)&&so(i,r)&&so(r,i)&&(t.push(i.i/e|0),t.push(n.i/e|0),t.push(r.i/e|0),ro(n),ro(n.next),n=s=r),n=n.next}while(n!==s);return $s(n)}function xM(s,t,e,n,i,r){let a=s;do{let o=a.next.next;for(;o!==a.prev;){if(a.i!==o.i&&TM(a,o)){let c=xg(a,o);a=$s(a,a.next),c=$s(c,c.next),io(a,t,e,n,i,r,0),io(c,t,e,n,i,r,0);return}o=o.next}a=a.next}while(a!==s)}function yM(s,t,e,n){let i=[],r,a,o,c,l;for(r=0,a=t.length;r<a;r++)o=t[r]*n,c=r<a-1?t[r+1]*n:s.length,l=mg(s,o,c,n,!1),l===l.next&&(l.steiner=!0),i.push(EM(l));for(i.sort(_M),r=0;r<i.length;r++)e=vM(i[r],e);return e}function _M(s,t){return s.x-t.x}function vM(s,t){let e=MM(s,t);if(!e)return t;let n=xg(e,s);return $s(n,n.next),$s(e,e.next)}function MM(s,t){let e=t,n=-1/0,i,r=s.x,a=s.y;do{if(a<=e.y&&a>=e.next.y&&e.next.y!==e.y){let f=e.x+(a-e.y)*(e.next.x-e.x)/(e.next.y-e.y);if(f<=r&&f>n&&(n=f,i=e.x<e.next.x?e:e.next,f===r))return i}e=e.next}while(e!==t);if(!i)return null;let o=i,c=i.x,l=i.y,h=1/0,u;e=i;do r>=e.x&&e.x>=c&&r!==e.x&&Ur(a<l?r:n,a,c,l,a<l?n:r,a,e.x,e.y)&&(u=Math.abs(a-e.y)/(r-e.x),so(e,s)&&(u<h||u===h&&(e.x>i.x||e.x===i.x&&bM(i,e)))&&(i=e,h=u)),e=e.next;while(e!==o);return i}function bM(s,t){return be(s.prev,s,t.prev)<0&&be(t.next,s,s.next)<0}function wM(s,t,e,n){let i=s;do i.z===0&&(i.z=qu(i.x,i.y,t,e,n)),i.prevZ=i.prev,i.nextZ=i.next,i=i.next;while(i!==s);i.prevZ.nextZ=null,i.prevZ=null,SM(i)}function SM(s){let t,e,n,i,r,a,o,c,l=1;do{for(e=s,s=null,r=null,a=0;e;){for(a++,n=e,o=0,t=0;t<l&&(o++,n=n.nextZ,!!n);t++);for(c=l;o>0||c>0&&n;)o!==0&&(c===0||!n||e.z<=n.z)?(i=e,e=e.nextZ,o--):(i=n,n=n.nextZ,c--),r?r.nextZ=i:s=i,i.prevZ=r,r=i;e=n}r.nextZ=null,l*=2}while(a>1);return s}function qu(s,t,e,n,i){return s=(s-e)*i|0,t=(t-n)*i|0,s=(s|s<<8)&16711935,s=(s|s<<4)&252645135,s=(s|s<<2)&858993459,s=(s|s<<1)&1431655765,t=(t|t<<8)&16711935,t=(t|t<<4)&252645135,t=(t|t<<2)&858993459,t=(t|t<<1)&1431655765,s|t<<1}function EM(s){let t=s,e=s;do(t.x<e.x||t.x===e.x&&t.y<e.y)&&(e=t),t=t.next;while(t!==s);return e}function Ur(s,t,e,n,i,r,a,o){return(i-a)*(t-o)>=(s-a)*(r-o)&&(s-a)*(n-o)>=(e-a)*(t-o)&&(e-a)*(r-o)>=(i-a)*(n-o)}function TM(s,t){return s.next.i!==t.i&&s.prev.i!==t.i&&!AM(s,t)&&(so(s,t)&&so(t,s)&&RM(s,t)&&(be(s.prev,s,t.prev)||be(s,t.prev,t))||ph(s,t)&&be(s.prev,s,s.next)>0&&be(t.prev,t,t.next)>0)}function be(s,t,e){return(t.y-s.y)*(e.x-t.x)-(t.x-s.x)*(e.y-t.y)}function ph(s,t){return s.x===t.x&&s.y===t.y}function gg(s,t,e,n){let i=mc(be(s,t,e)),r=mc(be(s,t,n)),a=mc(be(e,n,s)),o=mc(be(e,n,t));return!!(i!==r&&a!==o||i===0&&pc(s,e,t)||r===0&&pc(s,n,t)||a===0&&pc(e,s,n)||o===0&&pc(e,t,n))}function pc(s,t,e){return t.x<=Math.max(s.x,e.x)&&t.x>=Math.min(s.x,e.x)&&t.y<=Math.max(s.y,e.y)&&t.y>=Math.min(s.y,e.y)}function mc(s){return s>0?1:s<0?-1:0}function AM(s,t){let e=s;do{if(e.i!==s.i&&e.next.i!==s.i&&e.i!==t.i&&e.next.i!==t.i&&gg(e,e.next,s,t))return!0;e=e.next}while(e!==s);return!1}function so(s,t){return be(s.prev,s,s.next)<0?be(s,t,s.next)>=0&&be(s,s.prev,t)>=0:be(s,t,s.prev)<0||be(s,s.next,t)<0}function RM(s,t){let e=s,n=!1,i=(s.x+t.x)/2,r=(s.y+t.y)/2;do e.y>r!=e.next.y>r&&e.next.y!==e.y&&i<(e.next.x-e.x)*(r-e.y)/(e.next.y-e.y)+e.x&&(n=!n),e=e.next;while(e!==s);return n}function xg(s,t){let e=new Yu(s.i,s.x,s.y),n=new Yu(t.i,t.x,t.y),i=s.next,r=t.prev;return s.next=t,t.prev=s,e.next=i,i.prev=e,n.next=e,e.prev=n,r.next=n,n.prev=r,n}function Wp(s,t,e,n){let i=new Yu(s,t,e);return n?(i.next=n.next,i.prev=n,n.next.prev=i,n.next=i):(i.prev=i,i.next=i),i}function ro(s){s.next.prev=s.prev,s.prev.next=s.next,s.prevZ&&(s.prevZ.nextZ=s.nextZ),s.nextZ&&(s.nextZ.prevZ=s.prevZ)}function Yu(s,t,e){this.i=s,this.x=t,this.y=e,this.prev=null,this.next=null,this.z=0,this.prevZ=null,this.nextZ=null,this.steiner=!1}function CM(s,t,e,n){let i=0;for(let r=t,a=e-n;r<e;r+=n)i+=(s[a]-s[r])*(s[r+1]+s[a+1]),a=r;return i}var ai=class s{static area(t){let e=t.length,n=0;for(let i=e-1,r=0;r<e;i=r++)n+=t[i].x*t[r].y-t[r].x*t[i].y;return n*.5}static isClockWise(t){return s.area(t)<0}static triangulateShape(t,e){let n=[],i=[],r=[];Xp(t),qp(n,t);let a=t.length;e.forEach(Xp);for(let c=0;c<e.length;c++)i.push(a),a+=e[c].length,qp(n,e[c]);let o=fM.triangulate(n,i);for(let c=0;c<o.length;c+=3)r.push(o.slice(c,c+3));return r}};function Xp(s){let t=s.length;t>2&&s[t-1].equals(s[0])&&s.pop()}function qp(s,t){for(let e=0;e<t.length;e++)s.push(t[e].x),s.push(t[e].y)}var rs=class s extends Kt{constructor(t=new Un([new nt(.5,.5),new nt(-.5,.5),new nt(-.5,-.5),new nt(.5,-.5)]),e={}){super(),this.type="ExtrudeGeometry",this.parameters={shapes:t,options:e},t=Array.isArray(t)?t:[t];let n=this,i=[],r=[];for(let o=0,c=t.length;o<c;o++){let l=t[o];a(l)}this.setAttribute("position",new Ut(i,3)),this.setAttribute("uv",new Ut(r,2)),this.computeVertexNormals();function a(o){let c=[],l=e.curveSegments!==void 0?e.curveSegments:12,h=e.steps!==void 0?e.steps:1,u=e.depth!==void 0?e.depth:1,f=e.bevelEnabled!==void 0?e.bevelEnabled:!0,d=e.bevelThickness!==void 0?e.bevelThickness:.2,g=e.bevelSize!==void 0?e.bevelSize:d-.1,x=e.bevelOffset!==void 0?e.bevelOffset:0,m=e.bevelSegments!==void 0?e.bevelSegments:3,p=e.extrudePath,b=e.UVGenerator!==void 0?e.UVGenerator:PM,M,y=!1,T,w,E,S;p&&(M=p.getSpacedPoints(h),y=!0,f=!1,T=p.computeFrenetFrames(h,!1),w=new L,E=new L,S=new L),f||(m=0,d=0,g=0,x=0);let _=o.extractPoints(l),v=_.shape,C=_.holes;if(!ai.isClockWise(v)){v=v.reverse();for(let Q=0,ht=C.length;Q<ht;Q++){let R=C[Q];ai.isClockWise(R)&&(C[Q]=R.reverse())}}let N=ai.triangulateShape(v,C),U=v;for(let Q=0,ht=C.length;Q<ht;Q++){let R=C[Q];v=v.concat(R)}function q(Q,ht,R){return ht||console.error("THREE.ExtrudeGeometry: vec does not exist"),Q.clone().addScaledVector(ht,R)}let V=v.length,it=N.length;function X(Q,ht,R){let H,k,$,K=Q.x-ht.x,tt=Q.y-ht.y,ot=R.x-Q.x,I=R.y-Q.y,A=K*K+tt*tt,F=K*I-tt*ot;if(Math.abs(F)>Number.EPSILON){let J=Math.sqrt(A),rt=Math.sqrt(ot*ot+I*I),j=ht.x-tt/J,et=ht.y+K/J,xt=R.x-I/rt,Rt=R.y+ot/rt,Yt=((xt-j)*I-(Rt-et)*ot)/(K*I-tt*ot);H=j+K*Yt-Q.x,k=et+tt*Yt-Q.y;let dt=H*H+k*k;if(dt<=2)return new nt(H,k);$=Math.sqrt(dt/2)}else{let J=!1;K>Number.EPSILON?ot>Number.EPSILON&&(J=!0):K<-Number.EPSILON?ot<-Number.EPSILON&&(J=!0):Math.sign(tt)===Math.sign(I)&&(J=!0),J?(H=-tt,k=K,$=Math.sqrt(A)):(H=K,k=tt,$=Math.sqrt(A/2))}return new nt(H/$,k/$)}let st=[];for(let Q=0,ht=U.length,R=ht-1,H=Q+1;Q<ht;Q++,R++,H++)R===ht&&(R=0),H===ht&&(H=0),st[Q]=X(U[Q],U[R],U[H]);let yt=[],bt,Ct=st.concat();for(let Q=0,ht=C.length;Q<ht;Q++){let R=C[Q];bt=[];for(let H=0,k=R.length,$=k-1,K=H+1;H<k;H++,$++,K++)$===k&&($=0),K===k&&(K=0),bt[H]=X(R[H],R[$],R[K]);yt.push(bt),Ct=Ct.concat(bt)}for(let Q=0;Q<m;Q++){let ht=Q/m,R=d*Math.cos(ht*Math.PI/2),H=g*Math.sin(ht*Math.PI/2)+x;for(let k=0,$=U.length;k<$;k++){let K=q(U[k],st[k],H);pt(K.x,K.y,-R)}for(let k=0,$=C.length;k<$;k++){let K=C[k];bt=yt[k];for(let tt=0,ot=K.length;tt<ot;tt++){let I=q(K[tt],bt[tt],H);pt(I.x,I.y,-R)}}}let Ot=g+x;for(let Q=0;Q<V;Q++){let ht=f?q(v[Q],Ct[Q],Ot):v[Q];y?(E.copy(T.normals[0]).multiplyScalar(ht.x),w.copy(T.binormals[0]).multiplyScalar(ht.y),S.copy(M[0]).add(E).add(w),pt(S.x,S.y,S.z)):pt(ht.x,ht.y,0)}for(let Q=1;Q<=h;Q++)for(let ht=0;ht<V;ht++){let R=f?q(v[ht],Ct[ht],Ot):v[ht];y?(E.copy(T.normals[Q]).multiplyScalar(R.x),w.copy(T.binormals[Q]).multiplyScalar(R.y),S.copy(M[Q]).add(E).add(w),pt(S.x,S.y,S.z)):pt(R.x,R.y,u/h*Q)}for(let Q=m-1;Q>=0;Q--){let ht=Q/m,R=d*Math.cos(ht*Math.PI/2),H=g*Math.sin(ht*Math.PI/2)+x;for(let k=0,$=U.length;k<$;k++){let K=q(U[k],st[k],H);pt(K.x,K.y,u+R)}for(let k=0,$=C.length;k<$;k++){let K=C[k];bt=yt[k];for(let tt=0,ot=K.length;tt<ot;tt++){let I=q(K[tt],bt[tt],H);y?pt(I.x,I.y+M[h-1].y,M[h-1].x+R):pt(I.x,I.y,u+R)}}}Y(),ut();function Y(){let Q=i.length/3;if(f){let ht=0,R=V*ht;for(let H=0;H<it;H++){let k=N[H];Lt(k[2]+R,k[1]+R,k[0]+R)}ht=h+m*2,R=V*ht;for(let H=0;H<it;H++){let k=N[H];Lt(k[0]+R,k[1]+R,k[2]+R)}}else{for(let ht=0;ht<it;ht++){let R=N[ht];Lt(R[2],R[1],R[0])}for(let ht=0;ht<it;ht++){let R=N[ht];Lt(R[0]+V*h,R[1]+V*h,R[2]+V*h)}}n.addGroup(Q,i.length/3-Q,0)}function ut(){let Q=i.length/3,ht=0;Pt(U,ht),ht+=U.length;for(let R=0,H=C.length;R<H;R++){let k=C[R];Pt(k,ht),ht+=k.length}n.addGroup(Q,i.length/3-Q,1)}function Pt(Q,ht){let R=Q.length;for(;--R>=0;){let H=R,k=R-1;k<0&&(k=Q.length-1);for(let $=0,K=h+m*2;$<K;$++){let tt=V*$,ot=V*($+1),I=ht+H+tt,A=ht+k+tt,F=ht+k+ot,J=ht+H+ot;_t(I,A,F,J)}}}function pt(Q,ht,R){c.push(Q),c.push(ht),c.push(R)}function Lt(Q,ht,R){Vt(Q),Vt(ht),Vt(R);let H=i.length/3,k=b.generateTopUV(n,i,H-3,H-2,H-1);qt(k[0]),qt(k[1]),qt(k[2])}function _t(Q,ht,R,H){Vt(Q),Vt(ht),Vt(H),Vt(ht),Vt(R),Vt(H);let k=i.length/3,$=b.generateSideWallUV(n,i,k-6,k-3,k-2,k-1);qt($[0]),qt($[1]),qt($[3]),qt($[1]),qt($[2]),qt($[3])}function Vt(Q){i.push(c[Q*3+0]),i.push(c[Q*3+1]),i.push(c[Q*3+2])}function qt(Q){r.push(Q.x),r.push(Q.y)}}}copy(t){return super.copy(t),this.parameters=Object.assign({},t.parameters),this}toJSON(){let t=super.toJSON(),e=this.parameters.shapes,n=this.parameters.options;return IM(e,n,t)}static fromJSON(t,e){let n=[];for(let r=0,a=t.shapes.length;r<a;r++){let o=e[t.shapes[r]];n.push(o)}let i=t.options.extrudePath;return i!==void 0&&(t.options.extrudePath=new wl[i.type]().fromJSON(i)),new s(n,t.options)}},PM={generateTopUV:function(s,t,e,n,i){let r=t[e*3],a=t[e*3+1],o=t[n*3],c=t[n*3+1],l=t[i*3],h=t[i*3+1];return[new nt(r,a),new nt(o,c),new nt(l,h)]},generateSideWallUV:function(s,t,e,n,i,r){let a=t[e*3],o=t[e*3+1],c=t[e*3+2],l=t[n*3],h=t[n*3+1],u=t[n*3+2],f=t[i*3],d=t[i*3+1],g=t[i*3+2],x=t[r*3],m=t[r*3+1],p=t[r*3+2];return Math.abs(o-h)<Math.abs(a-l)?[new nt(a,1-c),new nt(l,1-u),new nt(f,1-g),new nt(x,1-p)]:[new nt(o,1-c),new nt(h,1-u),new nt(d,1-g),new nt(m,1-p)]}};function IM(s,t,e){if(e.shapes=[],Array.isArray(s))for(let n=0,i=s.length;n<i;n++){let r=s[n];e.shapes.push(r.uuid)}else e.shapes.push(s.uuid);return e.options=Object.assign({},t),t.extrudePath!==void 0&&(e.options.extrudePath=t.extrudePath.toJSON()),e}var Rl=class s extends ss{constructor(t=1,e=0){let n=(1+Math.sqrt(5))/2,i=[-1,n,0,1,n,0,-1,-n,0,1,-n,0,0,-1,n,0,1,n,0,-1,-n,0,1,-n,n,0,-1,n,0,1,-n,0,-1,-n,0,1],r=[0,11,5,0,5,1,0,1,7,0,7,10,0,10,11,1,5,9,5,11,4,11,10,2,10,7,6,7,1,8,3,9,4,3,4,2,3,2,6,3,6,8,3,8,9,4,9,5,2,4,11,6,2,10,8,6,7,9,8,1];super(i,r,t,e),this.type="IcosahedronGeometry",this.parameters={radius:t,detail:e}}static fromJSON(t){return new s(t.radius,t.detail)}},ao=class s extends ss{constructor(t=1,e=0){let n=[1,0,0,-1,0,0,0,1,0,0,-1,0,0,0,1,0,0,-1],i=[0,2,4,0,4,3,0,3,5,0,5,2,1,2,5,1,5,3,1,3,4,1,4,2];super(n,i,t,e),this.type="OctahedronGeometry",this.parameters={radius:t,detail:e}}static fromJSON(t){return new s(t.radius,t.detail)}},Cl=class s extends Kt{constructor(t=.5,e=1,n=32,i=1,r=0,a=Math.PI*2){super(),this.type="RingGeometry",this.parameters={innerRadius:t,outerRadius:e,thetaSegments:n,phiSegments:i,thetaStart:r,thetaLength:a},n=Math.max(3,n),i=Math.max(1,i);let o=[],c=[],l=[],h=[],u=t,f=(e-t)/i,d=new L,g=new nt;for(let x=0;x<=i;x++){for(let m=0;m<=n;m++){let p=r+m/n*a;d.x=u*Math.cos(p),d.y=u*Math.sin(p),c.push(d.x,d.y,d.z),l.push(0,0,1),g.x=(d.x/e+1)/2,g.y=(d.y/e+1)/2,h.push(g.x,g.y)}u+=f}for(let x=0;x<i;x++){let m=x*(n+1);for(let p=0;p<n;p++){let b=p+m,M=b,y=b+n+1,T=b+n+2,w=b+1;o.push(M,y,w),o.push(y,T,w)}}this.setIndex(o),this.setAttribute("position",new Ut(c,3)),this.setAttribute("normal",new Ut(l,3)),this.setAttribute("uv",new Ut(h,2))}copy(t){return super.copy(t),this.parameters=Object.assign({},t.parameters),this}static fromJSON(t){return new s(t.innerRadius,t.outerRadius,t.thetaSegments,t.phiSegments,t.thetaStart,t.thetaLength)}},Pl=class s extends Kt{constructor(t=new Un([new nt(0,.5),new nt(-.5,-.5),new nt(.5,-.5)]),e=12){super(),this.type="ShapeGeometry",this.parameters={shapes:t,curveSegments:e};let n=[],i=[],r=[],a=[],o=0,c=0;if(Array.isArray(t)===!1)l(t);else for(let h=0;h<t.length;h++)l(t[h]),this.addGroup(o,c,h),o+=c,c=0;this.setIndex(n),this.setAttribute("position",new Ut(i,3)),this.setAttribute("normal",new Ut(r,3)),this.setAttribute("uv",new Ut(a,2));function l(h){let u=i.length/3,f=h.extractPoints(e),d=f.shape,g=f.holes;ai.isClockWise(d)===!1&&(d=d.reverse());for(let m=0,p=g.length;m<p;m++){let b=g[m];ai.isClockWise(b)===!0&&(g[m]=b.reverse())}let x=ai.triangulateShape(d,g);for(let m=0,p=g.length;m<p;m++){let b=g[m];d=d.concat(b)}for(let m=0,p=d.length;m<p;m++){let b=d[m];i.push(b.x,b.y,0),r.push(0,0,1),a.push(b.x,b.y)}for(let m=0,p=x.length;m<p;m++){let b=x[m],M=b[0]+u,y=b[1]+u,T=b[2]+u;n.push(M,y,T),c+=3}}}copy(t){return super.copy(t),this.parameters=Object.assign({},t.parameters),this}toJSON(){let t=super.toJSON(),e=this.parameters.shapes;return LM(e,t)}static fromJSON(t,e){let n=[];for(let i=0,r=t.shapes.length;i<r;i++){let a=e[t.shapes[i]];n.push(a)}return new s(n,t.curveSegments)}};function LM(s,t){if(t.shapes=[],Array.isArray(s))for(let e=0,n=s.length;e<n;e++){let i=s[e];t.shapes.push(i.uuid)}else t.shapes.push(s.uuid);return t}var yn=class s extends Kt{constructor(t=1,e=32,n=16,i=0,r=Math.PI*2,a=0,o=Math.PI){super(),this.type="SphereGeometry",this.parameters={radius:t,widthSegments:e,heightSegments:n,phiStart:i,phiLength:r,thetaStart:a,thetaLength:o},e=Math.max(3,Math.floor(e)),n=Math.max(2,Math.floor(n));let c=Math.min(a+o,Math.PI),l=0,h=[],u=new L,f=new L,d=[],g=[],x=[],m=[];for(let p=0;p<=n;p++){let b=[],M=p/n,y=0;p===0&&a===0?y=.5/e:p===n&&c===Math.PI&&(y=-.5/e);for(let T=0;T<=e;T++){let w=T/e;u.x=-t*Math.cos(i+w*r)*Math.sin(a+M*o),u.y=t*Math.cos(a+M*o),u.z=t*Math.sin(i+w*r)*Math.sin(a+M*o),g.push(u.x,u.y,u.z),f.copy(u).normalize(),x.push(f.x,f.y,f.z),m.push(w+y,1-M),b.push(l++)}h.push(b)}for(let p=0;p<n;p++)for(let b=0;b<e;b++){let M=h[p][b+1],y=h[p][b],T=h[p+1][b],w=h[p+1][b+1];(p!==0||a>0)&&d.push(M,y,w),(p!==n-1||c<Math.PI)&&d.push(y,T,w)}this.setIndex(d),this.setAttribute("position",new Ut(g,3)),this.setAttribute("normal",new Ut(x,3)),this.setAttribute("uv",new Ut(m,2))}copy(t){return super.copy(t),this.parameters=Object.assign({},t.parameters),this}static fromJSON(t){return new s(t.radius,t.widthSegments,t.heightSegments,t.phiStart,t.phiLength,t.thetaStart,t.thetaLength)}},Il=class s extends ss{constructor(t=1,e=0){let n=[1,1,1,-1,-1,1,-1,1,-1,1,-1,-1],i=[2,1,0,0,3,2,1,3,0,2,3,1];super(n,i,t,e),this.type="TetrahedronGeometry",this.parameters={radius:t,detail:e}}static fromJSON(t){return new s(t.radius,t.detail)}},Ni=class s extends Kt{constructor(t=1,e=.4,n=12,i=48,r=Math.PI*2){super(),this.type="TorusGeometry",this.parameters={radius:t,tube:e,radialSegments:n,tubularSegments:i,arc:r},n=Math.floor(n),i=Math.floor(i);let a=[],o=[],c=[],l=[],h=new L,u=new L,f=new L;for(let d=0;d<=n;d++)for(let g=0;g<=i;g++){let x=g/i*r,m=d/n*Math.PI*2;u.x=(t+e*Math.cos(m))*Math.cos(x),u.y=(t+e*Math.cos(m))*Math.sin(x),u.z=e*Math.sin(m),o.push(u.x,u.y,u.z),h.x=t*Math.cos(x),h.y=t*Math.sin(x),f.subVectors(u,h).normalize(),c.push(f.x,f.y,f.z),l.push(g/i),l.push(d/n)}for(let d=1;d<=n;d++)for(let g=1;g<=i;g++){let x=(i+1)*d+g-1,m=(i+1)*(d-1)+g-1,p=(i+1)*(d-1)+g,b=(i+1)*d+g;a.push(x,m,b),a.push(m,p,b)}this.setIndex(a),this.setAttribute("position",new Ut(o,3)),this.setAttribute("normal",new Ut(c,3)),this.setAttribute("uv",new Ut(l,2))}copy(t){return super.copy(t),this.parameters=Object.assign({},t.parameters),this}static fromJSON(t){return new s(t.radius,t.tube,t.radialSegments,t.tubularSegments,t.arc)}},Ll=class s extends Kt{constructor(t=1,e=.4,n=64,i=8,r=2,a=3){super(),this.type="TorusKnotGeometry",this.parameters={radius:t,tube:e,tubularSegments:n,radialSegments:i,p:r,q:a},n=Math.floor(n),i=Math.floor(i);let o=[],c=[],l=[],h=[],u=new L,f=new L,d=new L,g=new L,x=new L,m=new L,p=new L;for(let M=0;M<=n;++M){let y=M/n*r*Math.PI*2;b(y,r,a,t,d),b(y+.01,r,a,t,g),m.subVectors(g,d),p.addVectors(g,d),x.crossVectors(m,p),p.crossVectors(x,m),x.normalize(),p.normalize();for(let T=0;T<=i;++T){let w=T/i*Math.PI*2,E=-e*Math.cos(w),S=e*Math.sin(w);u.x=d.x+(E*p.x+S*x.x),u.y=d.y+(E*p.y+S*x.y),u.z=d.z+(E*p.z+S*x.z),c.push(u.x,u.y,u.z),f.subVectors(u,d).normalize(),l.push(f.x,f.y,f.z),h.push(M/n),h.push(T/i)}}for(let M=1;M<=n;M++)for(let y=1;y<=i;y++){let T=(i+1)*(M-1)+(y-1),w=(i+1)*M+(y-1),E=(i+1)*M+y,S=(i+1)*(M-1)+y;o.push(T,w,S),o.push(w,E,S)}this.setIndex(o),this.setAttribute("position",new Ut(c,3)),this.setAttribute("normal",new Ut(l,3)),this.setAttribute("uv",new Ut(h,2));function b(M,y,T,w,E){let S=Math.cos(M),_=Math.sin(M),v=T/y*M,C=Math.cos(v);E.x=w*(2+C)*.5*S,E.y=w*(2+C)*_*.5,E.z=w*Math.sin(v)*.5}}copy(t){return super.copy(t),this.parameters=Object.assign({},t.parameters),this}static fromJSON(t){return new s(t.radius,t.tube,t.tubularSegments,t.radialSegments,t.p,t.q)}},as=class s extends Kt{constructor(t=new no(new L(-1,-1,0),new L(-1,1,0),new L(1,1,0)),e=64,n=1,i=8,r=!1){super(),this.type="TubeGeometry",this.parameters={path:t,tubularSegments:e,radius:n,radialSegments:i,closed:r};let a=t.computeFrenetFrames(e,r);this.tangents=a.tangents,this.normals=a.normals,this.binormals=a.binormals;let o=new L,c=new L,l=new nt,h=new L,u=[],f=[],d=[],g=[];x(),this.setIndex(g),this.setAttribute("position",new Ut(u,3)),this.setAttribute("normal",new Ut(f,3)),this.setAttribute("uv",new Ut(d,2));function x(){for(let M=0;M<e;M++)m(M);m(r===!1?e:0),b(),p()}function m(M){h=t.getPointAt(M/e,h);let y=a.normals[M],T=a.binormals[M];for(let w=0;w<=i;w++){let E=w/i*Math.PI*2,S=Math.sin(E),_=-Math.cos(E);c.x=_*y.x+S*T.x,c.y=_*y.y+S*T.y,c.z=_*y.z+S*T.z,c.normalize(),f.push(c.x,c.y,c.z),o.x=h.x+n*c.x,o.y=h.y+n*c.y,o.z=h.z+n*c.z,u.push(o.x,o.y,o.z)}}function p(){for(let M=1;M<=e;M++)for(let y=1;y<=i;y++){let T=(i+1)*(M-1)+(y-1),w=(i+1)*M+(y-1),E=(i+1)*M+y,S=(i+1)*(M-1)+y;g.push(T,w,S),g.push(w,E,S)}}function b(){for(let M=0;M<=e;M++)for(let y=0;y<=i;y++)l.x=M/e,l.y=y/i,d.push(l.x,l.y)}}copy(t){return super.copy(t),this.parameters=Object.assign({},t.parameters),this}toJSON(){let t=super.toJSON();return t.path=this.parameters.path.toJSON(),t}static fromJSON(t){return new s(new wl[t.path.type]().fromJSON(t.path),t.tubularSegments,t.radius,t.radialSegments,t.closed)}},Nl=class extends Kt{constructor(t=null){if(super(),this.type="WireframeGeometry",this.parameters={geometry:t},t!==null){let e=[],n=new Set,i=new L,r=new L;if(t.index!==null){let a=t.attributes.position,o=t.index,c=t.groups;c.length===0&&(c=[{start:0,count:o.count,materialIndex:0}]);for(let l=0,h=c.length;l<h;++l){let u=c[l],f=u.start,d=u.count;for(let g=f,x=f+d;g<x;g+=3)for(let m=0;m<3;m++){let p=o.getX(g+m),b=o.getX(g+(m+1)%3);i.fromBufferAttribute(a,p),r.fromBufferAttribute(a,b),Yp(i,r,n)===!0&&(e.push(i.x,i.y,i.z),e.push(r.x,r.y,r.z))}}}else{let a=t.attributes.position;for(let o=0,c=a.count/3;o<c;o++)for(let l=0;l<3;l++){let h=3*o+l,u=3*o+(l+1)%3;i.fromBufferAttribute(a,h),r.fromBufferAttribute(a,u),Yp(i,r,n)===!0&&(e.push(i.x,i.y,i.z),e.push(r.x,r.y,r.z))}}this.setAttribute("position",new Ut(e,3))}}copy(t){return super.copy(t),this.parameters=Object.assign({},t.parameters),this}};function Yp(s,t,e){let n=`${s.x},${s.y},${s.z}-${t.x},${t.y},${t.z}`,i=`${t.x},${t.y},${t.z}-${s.x},${s.y},${s.z}`;return e.has(n)===!0||e.has(i)===!0?!1:(e.add(n),e.add(i),!0)}var $p=Object.freeze({__proto__:null,BoxGeometry:Yn,CapsuleGeometry:es,CircleGeometry:ns,ConeGeometry:El,CylinderGeometry:is,DodecahedronGeometry:Tl,EdgesGeometry:Al,ExtrudeGeometry:rs,IcosahedronGeometry:Rl,LatheGeometry:$n,OctahedronGeometry:ao,PlaneGeometry:En,PolyhedronGeometry:ss,RingGeometry:Cl,ShapeGeometry:Pl,SphereGeometry:yn,TetrahedronGeometry:Il,TorusGeometry:Ni,TorusKnotGeometry:Ll,TubeGeometry:as,WireframeGeometry:Nl}),Dl=class extends He{static get type(){return"ShadowMaterial"}constructor(t){super(),this.isShadowMaterial=!0,this.color=new Mt(0),this.transparent=!0,this.fog=!0,this.setValues(t)}copy(t){return super.copy(t),this.color.copy(t.color),this.fog=t.fog,this}},Ul=class extends un{static get type(){return"RawShaderMaterial"}constructor(t){super(t),this.isRawShaderMaterial=!0}},qe=class extends He{static get type(){return"MeshStandardMaterial"}constructor(t){super(),this.isMeshStandardMaterial=!0,this.defines={STANDARD:""},this.color=new Mt(16777215),this.roughness=1,this.metalness=0,this.map=null,this.lightMap=null,this.lightMapIntensity=1,this.aoMap=null,this.aoMapIntensity=1,this.emissive=new Mt(0),this.emissiveIntensity=1,this.emissiveMap=null,this.bumpMap=null,this.bumpScale=1,this.normalMap=null,this.normalMapType=cs,this.normalScale=new nt(1,1),this.displacementMap=null,this.displacementScale=1,this.displacementBias=0,this.roughnessMap=null,this.metalnessMap=null,this.alphaMap=null,this.envMap=null,this.envMapRotation=new Sn,this.envMapIntensity=1,this.wireframe=!1,this.wireframeLinewidth=1,this.wireframeLinecap="round",this.wireframeLinejoin="round",this.flatShading=!1,this.fog=!0,this.setValues(t)}copy(t){return super.copy(t),this.defines={STANDARD:""},this.color.copy(t.color),this.roughness=t.roughness,this.metalness=t.metalness,this.map=t.map,this.lightMap=t.lightMap,this.lightMapIntensity=t.lightMapIntensity,this.aoMap=t.aoMap,this.aoMapIntensity=t.aoMapIntensity,this.emissive.copy(t.emissive),this.emissiveMap=t.emissiveMap,this.emissiveIntensity=t.emissiveIntensity,this.bumpMap=t.bumpMap,this.bumpScale=t.bumpScale,this.normalMap=t.normalMap,this.normalMapType=t.normalMapType,this.normalScale.copy(t.normalScale),this.displacementMap=t.displacementMap,this.displacementScale=t.displacementScale,this.displacementBias=t.displacementBias,this.roughnessMap=t.roughnessMap,this.metalnessMap=t.metalnessMap,this.alphaMap=t.alphaMap,this.envMap=t.envMap,this.envMapRotation.copy(t.envMapRotation),this.envMapIntensity=t.envMapIntensity,this.wireframe=t.wireframe,this.wireframeLinewidth=t.wireframeLinewidth,this.wireframeLinecap=t.wireframeLinecap,this.wireframeLinejoin=t.wireframeLinejoin,this.flatShading=t.flatShading,this.fog=t.fog,this}},os=class extends qe{static get type(){return"MeshPhysicalMaterial"}constructor(t){super(),this.isMeshPhysicalMaterial=!0,this.defines={STANDARD:"",PHYSICAL:""},this.anisotropyRotation=0,this.anisotropyMap=null,this.clearcoatMap=null,this.clearcoatRoughness=0,this.clearcoatRoughnessMap=null,this.clearcoatNormalScale=new nt(1,1),this.clearcoatNormalMap=null,this.ior=1.5,Object.defineProperty(this,"reflectivity",{get:function(){return Te(2.5*(this.ior-1)/(this.ior+1),0,1)},set:function(e){this.ior=(1+.4*e)/(1-.4*e)}}),this.iridescenceMap=null,this.iridescenceIOR=1.3,this.iridescenceThicknessRange=[100,400],this.iridescenceThicknessMap=null,this.sheenColor=new Mt(0),this.sheenColorMap=null,this.sheenRoughness=1,this.sheenRoughnessMap=null,this.transmissionMap=null,this.thickness=0,this.thicknessMap=null,this.attenuationDistance=1/0,this.attenuationColor=new Mt(1,1,1),this.specularIntensity=1,this.specularIntensityMap=null,this.specularColor=new Mt(1,1,1),this.specularColorMap=null,this._anisotropy=0,this._clearcoat=0,this._dispersion=0,this._iridescence=0,this._sheen=0,this._transmission=0,this.setValues(t)}get anisotropy(){return this._anisotropy}set anisotropy(t){this._anisotropy>0!=t>0&&this.version++,this._anisotropy=t}get clearcoat(){return this._clearcoat}set clearcoat(t){this._clearcoat>0!=t>0&&this.version++,this._clearcoat=t}get iridescence(){return this._iridescence}set iridescence(t){this._iridescence>0!=t>0&&this.version++,this._iridescence=t}get dispersion(){return this._dispersion}set dispersion(t){this._dispersion>0!=t>0&&this.version++,this._dispersion=t}get sheen(){return this._sheen}set sheen(t){this._sheen>0!=t>0&&this.version++,this._sheen=t}get transmission(){return this._transmission}set transmission(t){this._transmission>0!=t>0&&this.version++,this._transmission=t}copy(t){return super.copy(t),this.defines={STANDARD:"",PHYSICAL:""},this.anisotropy=t.anisotropy,this.anisotropyRotation=t.anisotropyRotation,this.anisotropyMap=t.anisotropyMap,this.clearcoat=t.clearcoat,this.clearcoatMap=t.clearcoatMap,this.clearcoatRoughness=t.clearcoatRoughness,this.clearcoatRoughnessMap=t.clearcoatRoughnessMap,this.clearcoatNormalMap=t.clearcoatNormalMap,this.clearcoatNormalScale.copy(t.clearcoatNormalScale),this.dispersion=t.dispersion,this.ior=t.ior,this.iridescence=t.iridescence,this.iridescenceMap=t.iridescenceMap,this.iridescenceIOR=t.iridescenceIOR,this.iridescenceThicknessRange=[...t.iridescenceThicknessRange],this.iridescenceThicknessMap=t.iridescenceThicknessMap,this.sheen=t.sheen,this.sheenColor.copy(t.sheenColor),this.sheenColorMap=t.sheenColorMap,this.sheenRoughness=t.sheenRoughness,this.sheenRoughnessMap=t.sheenRoughnessMap,this.transmission=t.transmission,this.transmissionMap=t.transmissionMap,this.thickness=t.thickness,this.thicknessMap=t.thicknessMap,this.attenuationDistance=t.attenuationDistance,this.attenuationColor.copy(t.attenuationColor),this.specularIntensity=t.specularIntensity,this.specularIntensityMap=t.specularIntensityMap,this.specularColor.copy(t.specularColor),this.specularColorMap=t.specularColorMap,this}},Ol=class extends He{static get type(){return"MeshPhongMaterial"}constructor(t){super(),this.isMeshPhongMaterial=!0,this.color=new Mt(16777215),this.specular=new Mt(1118481),this.shininess=30,this.map=null,this.lightMap=null,this.lightMapIntensity=1,this.aoMap=null,this.aoMapIntensity=1,this.emissive=new Mt(0),this.emissiveIntensity=1,this.emissiveMap=null,this.bumpMap=null,this.bumpScale=1,this.normalMap=null,this.normalMapType=cs,this.normalScale=new nt(1,1),this.displacementMap=null,this.displacementScale=1,this.displacementBias=0,this.specularMap=null,this.alphaMap=null,this.envMap=null,this.envMapRotation=new Sn,this.combine=mo,this.reflectivity=1,this.refractionRatio=.98,this.wireframe=!1,this.wireframeLinewidth=1,this.wireframeLinecap="round",this.wireframeLinejoin="round",this.flatShading=!1,this.fog=!0,this.setValues(t)}copy(t){return super.copy(t),this.color.copy(t.color),this.specular.copy(t.specular),this.shininess=t.shininess,this.map=t.map,this.lightMap=t.lightMap,this.lightMapIntensity=t.lightMapIntensity,this.aoMap=t.aoMap,this.aoMapIntensity=t.aoMapIntensity,this.emissive.copy(t.emissive),this.emissiveMap=t.emissiveMap,this.emissiveIntensity=t.emissiveIntensity,this.bumpMap=t.bumpMap,this.bumpScale=t.bumpScale,this.normalMap=t.normalMap,this.normalMapType=t.normalMapType,this.normalScale.copy(t.normalScale),this.displacementMap=t.displacementMap,this.displacementScale=t.displacementScale,this.displacementBias=t.displacementBias,this.specularMap=t.specularMap,this.alphaMap=t.alphaMap,this.envMap=t.envMap,this.envMapRotation.copy(t.envMapRotation),this.combine=t.combine,this.reflectivity=t.reflectivity,this.refractionRatio=t.refractionRatio,this.wireframe=t.wireframe,this.wireframeLinewidth=t.wireframeLinewidth,this.wireframeLinecap=t.wireframeLinecap,this.wireframeLinejoin=t.wireframeLinejoin,this.flatShading=t.flatShading,this.fog=t.fog,this}},Fl=class extends He{static get type(){return"MeshToonMaterial"}constructor(t){super(),this.isMeshToonMaterial=!0,this.defines={TOON:""},this.color=new Mt(16777215),this.map=null,this.gradientMap=null,this.lightMap=null,this.lightMapIntensity=1,this.aoMap=null,this.aoMapIntensity=1,this.emissive=new Mt(0),this.emissiveIntensity=1,this.emissiveMap=null,this.bumpMap=null,this.bumpScale=1,this.normalMap=null,this.normalMapType=cs,this.normalScale=new nt(1,1),this.displacementMap=null,this.displacementScale=1,this.displacementBias=0,this.alphaMap=null,this.wireframe=!1,this.wireframeLinewidth=1,this.wireframeLinecap="round",this.wireframeLinejoin="round",this.fog=!0,this.setValues(t)}copy(t){return super.copy(t),this.color.copy(t.color),this.map=t.map,this.gradientMap=t.gradientMap,this.lightMap=t.lightMap,this.lightMapIntensity=t.lightMapIntensity,this.aoMap=t.aoMap,this.aoMapIntensity=t.aoMapIntensity,this.emissive.copy(t.emissive),this.emissiveMap=t.emissiveMap,this.emissiveIntensity=t.emissiveIntensity,this.bumpMap=t.bumpMap,this.bumpScale=t.bumpScale,this.normalMap=t.normalMap,this.normalMapType=t.normalMapType,this.normalScale.copy(t.normalScale),this.displacementMap=t.displacementMap,this.displacementScale=t.displacementScale,this.displacementBias=t.displacementBias,this.alphaMap=t.alphaMap,this.wireframe=t.wireframe,this.wireframeLinewidth=t.wireframeLinewidth,this.wireframeLinecap=t.wireframeLinecap,this.wireframeLinejoin=t.wireframeLinejoin,this.fog=t.fog,this}},kl=class extends He{static get type(){return"MeshNormalMaterial"}constructor(t){super(),this.isMeshNormalMaterial=!0,this.bumpMap=null,this.bumpScale=1,this.normalMap=null,this.normalMapType=cs,this.normalScale=new nt(1,1),this.displacementMap=null,this.displacementScale=1,this.displacementBias=0,this.wireframe=!1,this.wireframeLinewidth=1,this.flatShading=!1,this.setValues(t)}copy(t){return super.copy(t),this.bumpMap=t.bumpMap,this.bumpScale=t.bumpScale,this.normalMap=t.normalMap,this.normalMapType=t.normalMapType,this.normalScale.copy(t.normalScale),this.displacementMap=t.displacementMap,this.displacementScale=t.displacementScale,this.displacementBias=t.displacementBias,this.wireframe=t.wireframe,this.wireframeLinewidth=t.wireframeLinewidth,this.flatShading=t.flatShading,this}},Bl=class extends He{static get type(){return"MeshLambertMaterial"}constructor(t){super(),this.isMeshLambertMaterial=!0,this.color=new Mt(16777215),this.map=null,this.lightMap=null,this.lightMapIntensity=1,this.aoMap=null,this.aoMapIntensity=1,this.emissive=new Mt(0),this.emissiveIntensity=1,this.emissiveMap=null,this.bumpMap=null,this.bumpScale=1,this.normalMap=null,this.normalMapType=cs,this.normalScale=new nt(1,1),this.displacementMap=null,this.displacementScale=1,this.displacementBias=0,this.specularMap=null,this.alphaMap=null,this.envMap=null,this.envMapRotation=new Sn,this.combine=mo,this.reflectivity=1,this.refractionRatio=.98,this.wireframe=!1,this.wireframeLinewidth=1,this.wireframeLinecap="round",this.wireframeLinejoin="round",this.flatShading=!1,this.fog=!0,this.setValues(t)}copy(t){return super.copy(t),this.color.copy(t.color),this.map=t.map,this.lightMap=t.lightMap,this.lightMapIntensity=t.lightMapIntensity,this.aoMap=t.aoMap,this.aoMapIntensity=t.aoMapIntensity,this.emissive.copy(t.emissive),this.emissiveMap=t.emissiveMap,this.emissiveIntensity=t.emissiveIntensity,this.bumpMap=t.bumpMap,this.bumpScale=t.bumpScale,this.normalMap=t.normalMap,this.normalMapType=t.normalMapType,this.normalScale.copy(t.normalScale),this.displacementMap=t.displacementMap,this.displacementScale=t.displacementScale,this.displacementBias=t.displacementBias,this.specularMap=t.specularMap,this.alphaMap=t.alphaMap,this.envMap=t.envMap,this.envMapRotation.copy(t.envMapRotation),this.combine=t.combine,this.reflectivity=t.reflectivity,this.refractionRatio=t.refractionRatio,this.wireframe=t.wireframe,this.wireframeLinewidth=t.wireframeLinewidth,this.wireframeLinecap=t.wireframeLinecap,this.wireframeLinejoin=t.wireframeLinejoin,this.flatShading=t.flatShading,this.fog=t.fog,this}},zl=class extends He{static get type(){return"MeshMatcapMaterial"}constructor(t){super(),this.isMeshMatcapMaterial=!0,this.defines={MATCAP:""},this.color=new Mt(16777215),this.matcap=null,this.map=null,this.bumpMap=null,this.bumpScale=1,this.normalMap=null,this.normalMapType=cs,this.normalScale=new nt(1,1),this.displacementMap=null,this.displacementScale=1,this.displacementBias=0,this.alphaMap=null,this.flatShading=!1,this.fog=!0,this.setValues(t)}copy(t){return super.copy(t),this.defines={MATCAP:""},this.color.copy(t.color),this.matcap=t.matcap,this.map=t.map,this.bumpMap=t.bumpMap,this.bumpScale=t.bumpScale,this.normalMap=t.normalMap,this.normalMapType=t.normalMapType,this.normalScale.copy(t.normalScale),this.displacementMap=t.displacementMap,this.displacementScale=t.displacementScale,this.displacementBias=t.displacementBias,this.alphaMap=t.alphaMap,this.flatShading=t.flatShading,this.fog=t.fog,this}},Hl=class extends Xe{static get type(){return"LineDashedMaterial"}constructor(t){super(),this.isLineDashedMaterial=!0,this.scale=1,this.dashSize=3,this.gapSize=1,this.setValues(t)}copy(t){return super.copy(t),this.scale=t.scale,this.dashSize=t.dashSize,this.gapSize=t.gapSize,this}};function Ls(s,t,e){return!s||!e&&s.constructor===t?s:typeof t.BYTES_PER_ELEMENT=="number"?new t(s):Array.prototype.slice.call(s)}function yg(s){return ArrayBuffer.isView(s)&&!(s instanceof DataView)}function _g(s){function t(i,r){return s[i]-s[r]}let e=s.length,n=new Array(e);for(let i=0;i!==e;++i)n[i]=i;return n.sort(t),n}function $u(s,t,e){let n=s.length,i=new s.constructor(n);for(let r=0,a=0;a!==n;++r){let o=e[r]*t;for(let c=0;c!==t;++c)i[a++]=s[o+c]}return i}function nf(s,t,e,n){let i=1,r=s[0];for(;r!==void 0&&r[n]===void 0;)r=s[i++];if(r===void 0)return;let a=r[n];if(a!==void 0)if(Array.isArray(a))do a=r[n],a!==void 0&&(t.push(r.time),e.push.apply(e,a)),r=s[i++];while(r!==void 0);else if(a.toArray!==void 0)do a=r[n],a!==void 0&&(t.push(r.time),a.toArray(e,e.length)),r=s[i++];while(r!==void 0);else do a=r[n],a!==void 0&&(t.push(r.time),e.push(a)),r=s[i++];while(r!==void 0)}function NM(s,t,e,n,i=30){let r=s.clone();r.name=t;let a=[];for(let c=0;c<r.tracks.length;++c){let l=r.tracks[c],h=l.getValueSize(),u=[],f=[];for(let d=0;d<l.times.length;++d){let g=l.times[d]*i;if(!(g<e||g>=n)){u.push(l.times[d]);for(let x=0;x<h;++x)f.push(l.values[d*h+x])}}u.length!==0&&(l.times=Ls(u,l.times.constructor),l.values=Ls(f,l.values.constructor),a.push(l))}r.tracks=a;let o=1/0;for(let c=0;c<r.tracks.length;++c)o>r.tracks[c].times[0]&&(o=r.tracks[c].times[0]);for(let c=0;c<r.tracks.length;++c)r.tracks[c].shift(-1*o);return r.resetDuration(),r}function DM(s,t=0,e=s,n=30){n<=0&&(n=30);let i=e.tracks.length,r=t/n;for(let a=0;a<i;++a){let o=e.tracks[a],c=o.ValueTypeName;if(c==="bool"||c==="string")continue;let l=s.tracks.find(function(p){return p.name===o.name&&p.ValueTypeName===c});if(l===void 0)continue;let h=0,u=o.getValueSize();o.createInterpolant.isInterpolantFactoryMethodGLTFCubicSpline&&(h=u/3);let f=0,d=l.getValueSize();l.createInterpolant.isInterpolantFactoryMethodGLTFCubicSpline&&(f=d/3);let g=o.times.length-1,x;if(r<=o.times[0]){let p=h,b=u-h;x=o.values.slice(p,b)}else if(r>=o.times[g]){let p=g*u+h,b=p+u-h;x=o.values.slice(p,b)}else{let p=o.createInterpolant(),b=h,M=u-h;p.evaluate(r),x=p.resultBuffer.slice(b,M)}c==="quaternion"&&new Qe().fromArray(x).normalize().conjugate().toArray(x);let m=l.times.length;for(let p=0;p<m;++p){let b=p*d+f;if(c==="quaternion")Qe.multiplyQuaternionsFlat(l.values,b,x,0,l.values,b);else{let M=d-f*2;for(let y=0;y<M;++y)l.values[b+y]-=x[y]}}}return s.blendMode=Kd,s}var UM={convertArray:Ls,isTypedArray:yg,getKeyframeOrder:_g,sortedArray:$u,flattenJSON:nf,subclip:NM,makeClipAdditive:DM},Zs=class{constructor(t,e,n,i){this.parameterPositions=t,this._cachedIndex=0,this.resultBuffer=i!==void 0?i:new e.constructor(n),this.sampleValues=e,this.valueSize=n,this.settings=null,this.DefaultSettings_={}}evaluate(t){let e=this.parameterPositions,n=this._cachedIndex,i=e[n],r=e[n-1];t:{e:{let a;n:{i:if(!(t<i)){for(let o=n+2;;){if(i===void 0){if(t<r)break i;return n=e.length,this._cachedIndex=n,this.copySampleValue_(n-1)}if(n===o)break;if(r=i,i=e[++n],t<i)break e}a=e.length;break n}if(!(t>=r)){let o=e[1];t<o&&(n=2,r=o);for(let c=n-2;;){if(r===void 0)return this._cachedIndex=0,this.copySampleValue_(0);if(n===c)break;if(i=r,r=e[--n-1],t>=r)break e}a=n,n=0;break n}break t}for(;n<a;){let o=n+a>>>1;t<e[o]?a=o:n=o+1}if(i=e[n],r=e[n-1],r===void 0)return this._cachedIndex=0,this.copySampleValue_(0);if(i===void 0)return n=e.length,this._cachedIndex=n,this.copySampleValue_(n-1)}this._cachedIndex=n,this.intervalChanged_(n,r,i)}return this.interpolate_(n,r,t,i)}getSettings_(){return this.settings||this.DefaultSettings_}copySampleValue_(t){let e=this.resultBuffer,n=this.sampleValues,i=this.valueSize,r=t*i;for(let a=0;a!==i;++a)e[a]=n[r+a];return e}interpolate_(){throw new Error("call to abstract method")}intervalChanged_(){}},Vl=class extends Zs{constructor(t,e,n,i){super(t,e,n,i),this._weightPrev=-0,this._offsetPrev=-0,this._weightNext=-0,this._offsetNext=-0,this.DefaultSettings_={endingStart:Ps,endingEnd:Ps}}intervalChanged_(t,e,n){let i=this.parameterPositions,r=t-2,a=t+1,o=i[r],c=i[a];if(o===void 0)switch(this.getSettings_().endingStart){case Is:r=t,o=2*e-n;break;case za:r=i.length-2,o=e+i[r]-i[r+1];break;default:r=t,o=n}if(c===void 0)switch(this.getSettings_().endingEnd){case Is:a=t,c=2*n-e;break;case za:a=1,c=n+i[1]-i[0];break;default:a=t-1,c=e}let l=(n-e)*.5,h=this.valueSize;this._weightPrev=l/(e-o),this._weightNext=l/(c-n),this._offsetPrev=r*h,this._offsetNext=a*h}interpolate_(t,e,n,i){let r=this.resultBuffer,a=this.sampleValues,o=this.valueSize,c=t*o,l=c-o,h=this._offsetPrev,u=this._offsetNext,f=this._weightPrev,d=this._weightNext,g=(n-e)/(i-e),x=g*g,m=x*g,p=-f*m+2*f*x-f*g,b=(1+f)*m+(-1.5-2*f)*x+(-.5+f)*g+1,M=(-1-d)*m+(1.5+d)*x+.5*g,y=d*m-d*x;for(let T=0;T!==o;++T)r[T]=p*a[h+T]+b*a[l+T]+M*a[c+T]+y*a[u+T];return r}},oo=class extends Zs{constructor(t,e,n,i){super(t,e,n,i)}interpolate_(t,e,n,i){let r=this.resultBuffer,a=this.sampleValues,o=this.valueSize,c=t*o,l=c-o,h=(n-e)/(i-e),u=1-h;for(let f=0;f!==o;++f)r[f]=a[l+f]*u+a[c+f]*h;return r}},Gl=class extends Zs{constructor(t,e,n,i){super(t,e,n,i)}interpolate_(t){return this.copySampleValue_(t-1)}},An=class{constructor(t,e,n,i){if(t===void 0)throw new Error("THREE.KeyframeTrack: track name is undefined");if(e===void 0||e.length===0)throw new Error("THREE.KeyframeTrack: no keyframes in track named "+t);this.name=t,this.times=Ls(e,this.TimeBufferType),this.values=Ls(n,this.ValueBufferType),this.setInterpolation(i||this.DefaultInterpolation)}static toJSON(t){let e=t.constructor,n;if(e.toJSON!==this.toJSON)n=e.toJSON(t);else{n={name:t.name,times:Ls(t.times,Array),values:Ls(t.values,Array)};let i=t.getInterpolation();i!==t.DefaultInterpolation&&(n.interpolation=i)}return n.type=t.ValueTypeName,n}InterpolantFactoryMethodDiscrete(t){return new Gl(this.times,this.values,this.getValueSize(),t)}InterpolantFactoryMethodLinear(t){return new oo(this.times,this.values,this.getValueSize(),t)}InterpolantFactoryMethodSmooth(t){return new Vl(this.times,this.values,this.getValueSize(),t)}setInterpolation(t){let e;switch(t){case Ba:e=this.InterpolantFactoryMethodDiscrete;break;case rl:e=this.InterpolantFactoryMethodLinear;break;case wc:e=this.InterpolantFactoryMethodSmooth;break}if(e===void 0){let n="unsupported interpolation for "+this.ValueTypeName+" keyframe track named "+this.name;if(this.createInterpolant===void 0)if(t!==this.DefaultInterpolation)this.setInterpolation(this.DefaultInterpolation);else throw new Error(n);return console.warn("THREE.KeyframeTrack:",n),this}return this.createInterpolant=e,this}getInterpolation(){switch(this.createInterpolant){case this.InterpolantFactoryMethodDiscrete:return Ba;case this.InterpolantFactoryMethodLinear:return rl;case this.InterpolantFactoryMethodSmooth:return wc}}getValueSize(){return this.values.length/this.times.length}shift(t){if(t!==0){let e=this.times;for(let n=0,i=e.length;n!==i;++n)e[n]+=t}return this}scale(t){if(t!==1){let e=this.times;for(let n=0,i=e.length;n!==i;++n)e[n]*=t}return this}trim(t,e){let n=this.times,i=n.length,r=0,a=i-1;for(;r!==i&&n[r]<t;)++r;for(;a!==-1&&n[a]>e;)--a;if(++a,r!==0||a!==i){r>=a&&(a=Math.max(a,1),r=a-1);let o=this.getValueSize();this.times=n.slice(r,a),this.values=this.values.slice(r*o,a*o)}return this}validate(){let t=!0,e=this.getValueSize();e-Math.floor(e)!==0&&(console.error("THREE.KeyframeTrack: Invalid value size in track.",this),t=!1);let n=this.times,i=this.values,r=n.length;r===0&&(console.error("THREE.KeyframeTrack: Track is empty.",this),t=!1);let a=null;for(let o=0;o!==r;o++){let c=n[o];if(typeof c=="number"&&isNaN(c)){console.error("THREE.KeyframeTrack: Time is not a valid number.",this,o,c),t=!1;break}if(a!==null&&a>c){console.error("THREE.KeyframeTrack: Out of order keys.",this,o,c,a),t=!1;break}a=c}if(i!==void 0&&yg(i))for(let o=0,c=i.length;o!==c;++o){let l=i[o];if(isNaN(l)){console.error("THREE.KeyframeTrack: Value is not a valid number.",this,o,l),t=!1;break}}return t}optimize(){let t=this.times.slice(),e=this.values.slice(),n=this.getValueSize(),i=this.getInterpolation()===wc,r=t.length-1,a=1;for(let o=1;o<r;++o){let c=!1,l=t[o],h=t[o+1];if(l!==h&&(o!==1||l!==t[0]))if(i)c=!0;else{let u=o*n,f=u-n,d=u+n;for(let g=0;g!==n;++g){let x=e[u+g];if(x!==e[f+g]||x!==e[d+g]){c=!0;break}}}if(c){if(o!==a){t[a]=t[o];let u=o*n,f=a*n;for(let d=0;d!==n;++d)e[f+d]=e[u+d]}++a}}if(r>0){t[a]=t[r];for(let o=r*n,c=a*n,l=0;l!==n;++l)e[c+l]=e[o+l];++a}return a!==t.length?(this.times=t.slice(0,a),this.values=e.slice(0,a*n)):(this.times=t,this.values=e),this}clone(){let t=this.times.slice(),e=this.values.slice(),n=this.constructor,i=new n(this.name,t,e);return i.createInterpolant=this.createInterpolant,i}};An.prototype.TimeBufferType=Float32Array;An.prototype.ValueBufferType=Float32Array;An.prototype.DefaultInterpolation=rl;var Di=class extends An{constructor(t,e,n){super(t,e,n)}};Di.prototype.ValueTypeName="bool";Di.prototype.ValueBufferType=Array;Di.prototype.DefaultInterpolation=Ba;Di.prototype.InterpolantFactoryMethodLinear=void 0;Di.prototype.InterpolantFactoryMethodSmooth=void 0;var co=class extends An{};co.prototype.ValueTypeName="color";var Js=class extends An{};Js.prototype.ValueTypeName="number";var Wl=class extends Zs{constructor(t,e,n,i){super(t,e,n,i)}interpolate_(t,e,n,i){let r=this.resultBuffer,a=this.sampleValues,o=this.valueSize,c=(n-e)/(i-e),l=t*o;for(let h=l+o;l!==h;l+=4)Qe.slerpFlat(r,0,a,l-o,a,l,c);return r}},Ks=class extends An{InterpolantFactoryMethodLinear(t){return new Wl(this.times,this.values,this.getValueSize(),t)}};Ks.prototype.ValueTypeName="quaternion";Ks.prototype.InterpolantFactoryMethodSmooth=void 0;var Ui=class extends An{constructor(t,e,n){super(t,e,n)}};Ui.prototype.ValueTypeName="string";Ui.prototype.ValueBufferType=Array;Ui.prototype.DefaultInterpolation=Ba;Ui.prototype.InterpolantFactoryMethodLinear=void 0;Ui.prototype.InterpolantFactoryMethodSmooth=void 0;var js=class extends An{};js.prototype.ValueTypeName="vector";var Qs=class{constructor(t="",e=-1,n=[],i=dh){this.name=t,this.tracks=n,this.duration=e,this.blendMode=i,this.uuid=bn(),this.duration<0&&this.resetDuration()}static parse(t){let e=[],n=t.tracks,i=1/(t.fps||1);for(let a=0,o=n.length;a!==o;++a)e.push(FM(n[a]).scale(i));let r=new this(t.name,t.duration,e,t.blendMode);return r.uuid=t.uuid,r}static toJSON(t){let e=[],n=t.tracks,i={name:t.name,duration:t.duration,tracks:e,uuid:t.uuid,blendMode:t.blendMode};for(let r=0,a=n.length;r!==a;++r)e.push(An.toJSON(n[r]));return i}static CreateFromMorphTargetSequence(t,e,n,i){let r=e.length,a=[];for(let o=0;o<r;o++){let c=[],l=[];c.push((o+r-1)%r,o,(o+1)%r),l.push(0,1,0);let h=_g(c);c=$u(c,1,h),l=$u(l,1,h),!i&&c[0]===0&&(c.push(r),l.push(l[0])),a.push(new Js(".morphTargetInfluences["+e[o].name+"]",c,l).scale(1/n))}return new this(t,-1,a)}static findByName(t,e){let n=t;if(!Array.isArray(t)){let i=t;n=i.geometry&&i.geometry.animations||i.animations}for(let i=0;i<n.length;i++)if(n[i].name===e)return n[i];return null}static CreateClipsFromMorphTargetSequences(t,e,n){let i={},r=/^([\w-]*?)([\d]+)$/;for(let o=0,c=t.length;o<c;o++){let l=t[o],h=l.name.match(r);if(h&&h.length>1){let u=h[1],f=i[u];f||(i[u]=f=[]),f.push(l)}}let a=[];for(let o in i)a.push(this.CreateFromMorphTargetSequence(o,i[o],e,n));return a}static parseAnimation(t,e){if(!t)return console.error("THREE.AnimationClip: No animation in JSONLoader data."),null;let n=function(u,f,d,g,x){if(d.length!==0){let m=[],p=[];nf(d,m,p,g),m.length!==0&&x.push(new u(f,m,p))}},i=[],r=t.name||"default",a=t.fps||30,o=t.blendMode,c=t.length||-1,l=t.hierarchy||[];for(let u=0;u<l.length;u++){let f=l[u].keys;if(!(!f||f.length===0))if(f[0].morphTargets){let d={},g;for(g=0;g<f.length;g++)if(f[g].morphTargets)for(let x=0;x<f[g].morphTargets.length;x++)d[f[g].morphTargets[x]]=-1;for(let x in d){let m=[],p=[];for(let b=0;b!==f[g].morphTargets.length;++b){let M=f[g];m.push(M.time),p.push(M.morphTarget===x?1:0)}i.push(new Js(".morphTargetInfluence["+x+"]",m,p))}c=d.length*a}else{let d=".bones["+e[u].name+"]";n(js,d+".position",f,"pos",i),n(Ks,d+".quaternion",f,"rot",i),n(js,d+".scale",f,"scl",i)}}return i.length===0?null:new this(r,c,i,o)}resetDuration(){let t=this.tracks,e=0;for(let n=0,i=t.length;n!==i;++n){let r=this.tracks[n];e=Math.max(e,r.times[r.times.length-1])}return this.duration=e,this}trim(){for(let t=0;t<this.tracks.length;t++)this.tracks[t].trim(0,this.duration);return this}validate(){let t=!0;for(let e=0;e<this.tracks.length;e++)t=t&&this.tracks[e].validate();return t}optimize(){for(let t=0;t<this.tracks.length;t++)this.tracks[t].optimize();return this}clone(){let t=[];for(let e=0;e<this.tracks.length;e++)t.push(this.tracks[e].clone());return new this.constructor(this.name,this.duration,t,this.blendMode)}toJSON(){return this.constructor.toJSON(this)}};function OM(s){switch(s.toLowerCase()){case"scalar":case"double":case"float":case"number":case"integer":return Js;case"vector":case"vector2":case"vector3":case"vector4":return js;case"color":return co;case"quaternion":return Ks;case"bool":case"boolean":return Di;case"string":return Ui}throw new Error("THREE.KeyframeTrack: Unsupported typeName: "+s)}function FM(s){if(s.type===void 0)throw new Error("THREE.KeyframeTrack: track type undefined, can not parse");let t=OM(s.type);if(s.times===void 0){let e=[],n=[];nf(s.keys,e,n,"value"),s.times=e,s.values=n}return t.parse!==void 0?t.parse(s):new t(s.name,s.times,s.values,s.interpolation)}var Ei={enabled:!1,files:{},add:function(s,t){this.enabled!==!1&&(this.files[s]=t)},get:function(s){if(this.enabled!==!1)return this.files[s]},remove:function(s){delete this.files[s]},clear:function(){this.files={}}},lo=class{constructor(t,e,n){let i=this,r=!1,a=0,o=0,c,l=[];this.onStart=void 0,this.onLoad=t,this.onProgress=e,this.onError=n,this.itemStart=function(h){o++,r===!1&&i.onStart!==void 0&&i.onStart(h,a,o),r=!0},this.itemEnd=function(h){a++,i.onProgress!==void 0&&i.onProgress(h,a,o),a===o&&(r=!1,i.onLoad!==void 0&&i.onLoad())},this.itemError=function(h){i.onError!==void 0&&i.onError(h)},this.resolveURL=function(h){return c?c(h):h},this.setURLModifier=function(h){return c=h,this},this.addHandler=function(h,u){return l.push(h,u),this},this.removeHandler=function(h){let u=l.indexOf(h);return u!==-1&&l.splice(u,2),this},this.getHandler=function(h){for(let u=0,f=l.length;u<f;u+=2){let d=l[u],g=l[u+1];if(d.global&&(d.lastIndex=0),d.test(h))return g}return null}}},vg=new lo,tn=class{constructor(t){this.manager=t!==void 0?t:vg,this.crossOrigin="anonymous",this.withCredentials=!1,this.path="",this.resourcePath="",this.requestHeader={}}load(){}loadAsync(t,e){let n=this;return new Promise(function(i,r){n.load(t,i,e,r)})}parse(){}setCrossOrigin(t){return this.crossOrigin=t,this}setWithCredentials(t){return this.withCredentials=t,this}setPath(t){return this.path=t,this}setResourcePath(t){return this.resourcePath=t,this}setRequestHeader(t){return this.requestHeader=t,this}};tn.DEFAULT_MATERIAL_NAME="__DEFAULT";var Mi={},Zu=class extends Error{constructor(t,e){super(t),this.response=e}},Zn=class extends tn{constructor(t){super(t)}load(t,e,n,i){t===void 0&&(t=""),this.path!==void 0&&(t=this.path+t),t=this.manager.resolveURL(t);let r=Ei.get(t);if(r!==void 0)return this.manager.itemStart(t),setTimeout(()=>{e&&e(r),this.manager.itemEnd(t)},0),r;if(Mi[t]!==void 0){Mi[t].push({onLoad:e,onProgress:n,onError:i});return}Mi[t]=[],Mi[t].push({onLoad:e,onProgress:n,onError:i});let a=new Request(t,{headers:new Headers(this.requestHeader),credentials:this.withCredentials?"include":"same-origin"}),o=this.mimeType,c=this.responseType;fetch(a).then(l=>{if(l.status===200||l.status===0){if(l.status===0&&console.warn("THREE.FileLoader: HTTP Status 0 received."),typeof ReadableStream>"u"||l.body===void 0||l.body.getReader===void 0)return l;let h=Mi[t],u=l.body.getReader(),f=l.headers.get("X-File-Size")||l.headers.get("Content-Length"),d=f?parseInt(f):0,g=d!==0,x=0,m=new ReadableStream({start(p){b();function b(){u.read().then(({done:M,value:y})=>{if(M)p.close();else{x+=y.byteLength;let T=new ProgressEvent("progress",{lengthComputable:g,loaded:x,total:d});for(let w=0,E=h.length;w<E;w++){let S=h[w];S.onProgress&&S.onProgress(T)}p.enqueue(y),b()}},M=>{p.error(M)})}}});return new Response(m)}else throw new Zu(`fetch for "${l.url}" responded with ${l.status}: ${l.statusText}`,l)}).then(l=>{switch(c){case"arraybuffer":return l.arrayBuffer();case"blob":return l.blob();case"document":return l.text().then(h=>new DOMParser().parseFromString(h,o));case"json":return l.json();default:if(o===void 0)return l.text();{let u=/charset="?([^;"\s]*)"?/i.exec(o),f=u&&u[1]?u[1].toLowerCase():void 0,d=new TextDecoder(f);return l.arrayBuffer().then(g=>d.decode(g))}}}).then(l=>{Ei.add(t,l);let h=Mi[t];delete Mi[t];for(let u=0,f=h.length;u<f;u++){let d=h[u];d.onLoad&&d.onLoad(l)}}).catch(l=>{let h=Mi[t];if(h===void 0)throw this.manager.itemError(t),l;delete Mi[t];for(let u=0,f=h.length;u<f;u++){let d=h[u];d.onError&&d.onError(l)}this.manager.itemError(t)}).finally(()=>{this.manager.itemEnd(t)}),this.manager.itemStart(t)}setResponseType(t){return this.responseType=t,this}setMimeType(t){return this.mimeType=t,this}},Ju=class extends tn{constructor(t){super(t)}load(t,e,n,i){let r=this,a=new Zn(this.manager);a.setPath(this.path),a.setRequestHeader(this.requestHeader),a.setWithCredentials(this.withCredentials),a.load(t,function(o){try{e(r.parse(JSON.parse(o)))}catch(c){i?i(c):console.error(c),r.manager.itemError(t)}},n,i)}parse(t){let e=[];for(let n=0;n<t.length;n++){let i=Qs.parse(t[n]);e.push(i)}return e}},Ku=class extends tn{constructor(t){super(t)}load(t,e,n,i){let r=this,a=[],o=new Zr,c=new Zn(this.manager);c.setPath(this.path),c.setResponseType("arraybuffer"),c.setRequestHeader(this.requestHeader),c.setWithCredentials(r.withCredentials);let l=0;function h(u){c.load(t[u],function(f){let d=r.parse(f,!0);a[u]={width:d.width,height:d.height,format:d.format,mipmaps:d.mipmaps},l+=1,l===6&&(d.mipmapCount===1&&(o.minFilter=Ue),o.image=a,o.format=d.format,o.needsUpdate=!0,e&&e(o))},n,i)}if(Array.isArray(t))for(let u=0,f=t.length;u<f;++u)h(u);else c.load(t,function(u){let f=r.parse(u,!0);if(f.isCubemap){let d=f.mipmaps.length/f.mipmapCount;for(let g=0;g<d;g++){a[g]={mipmaps:[]};for(let x=0;x<f.mipmapCount;x++)a[g].mipmaps.push(f.mipmaps[g*f.mipmapCount+x]),a[g].format=f.format,a[g].width=f.width,a[g].height=f.height}o.image=a}else o.image.width=f.width,o.image.height=f.height,o.mipmaps=f.mipmaps;f.mipmapCount===1&&(o.minFilter=Ue),o.format=f.format,o.needsUpdate=!0,e&&e(o)},n,i);return o}},tr=class extends tn{constructor(t){super(t)}load(t,e,n,i){this.path!==void 0&&(t=this.path+t),t=this.manager.resolveURL(t);let r=this,a=Ei.get(t);if(a!==void 0)return r.manager.itemStart(t),setTimeout(function(){e&&e(a),r.manager.itemEnd(t)},0),a;let o=Ga("img");function c(){h(),Ei.add(t,this),e&&e(this),r.manager.itemEnd(t)}function l(u){h(),i&&i(u),r.manager.itemError(t),r.manager.itemEnd(t)}function h(){o.removeEventListener("load",c,!1),o.removeEventListener("error",l,!1)}return o.addEventListener("load",c,!1),o.addEventListener("error",l,!1),t.slice(0,5)!=="data:"&&this.crossOrigin!==void 0&&(o.crossOrigin=this.crossOrigin),r.manager.itemStart(t),o.src=t,o}},ju=class extends tn{constructor(t){super(t)}load(t,e,n,i){let r=new zs;r.colorSpace=Le;let a=new tr(this.manager);a.setCrossOrigin(this.crossOrigin),a.setPath(this.path);let o=0;function c(l){a.load(t[l],function(h){r.images[l]=h,o++,o===6&&(r.needsUpdate=!0,e&&e(r))},void 0,i)}for(let l=0;l<t.length;++l)c(l);return r}},Qu=class extends tn{constructor(t){super(t)}load(t,e,n,i){let r=this,a=new Dn,o=new Zn(this.manager);return o.setResponseType("arraybuffer"),o.setRequestHeader(this.requestHeader),o.setPath(this.path),o.setWithCredentials(r.withCredentials),o.load(t,function(c){let l;try{l=r.parse(c)}catch(h){if(i!==void 0)i(h);else{console.error(h);return}}l.image!==void 0?a.image=l.image:l.data!==void 0&&(a.image.width=l.width,a.image.height=l.height,a.image.data=l.data),a.wrapS=l.wrapS!==void 0?l.wrapS:Nn,a.wrapT=l.wrapT!==void 0?l.wrapT:Nn,a.magFilter=l.magFilter!==void 0?l.magFilter:Ue,a.minFilter=l.minFilter!==void 0?l.minFilter:Ue,a.anisotropy=l.anisotropy!==void 0?l.anisotropy:1,l.colorSpace!==void 0&&(a.colorSpace=l.colorSpace),l.flipY!==void 0&&(a.flipY=l.flipY),l.format!==void 0&&(a.format=l.format),l.type!==void 0&&(a.type=l.type),l.mipmaps!==void 0&&(a.mipmaps=l.mipmaps,a.minFilter=si),l.mipmapCount===1&&(a.minFilter=Ue),l.generateMipmaps!==void 0&&(a.generateMipmaps=l.generateMipmaps),a.needsUpdate=!0,e&&e(a,l)},n,i),a}},ho=class extends tn{constructor(t){super(t)}load(t,e,n,i){let r=new Ne,a=new tr(this.manager);return a.setCrossOrigin(this.crossOrigin),a.setPath(this.path),a.load(t,function(o){r.image=o,r.needsUpdate=!0,e!==void 0&&e(r)},n,i),r}},li=class extends ae{constructor(t,e=1){super(),this.isLight=!0,this.type="Light",this.color=new Mt(t),this.intensity=e}dispose(){}copy(t,e){return super.copy(t,e),this.color.copy(t.color),this.intensity=t.intensity,this}toJSON(t){let e=super.toJSON(t);return e.object.color=this.color.getHex(),e.object.intensity=this.intensity,this.groundColor!==void 0&&(e.object.groundColor=this.groundColor.getHex()),this.distance!==void 0&&(e.object.distance=this.distance),this.angle!==void 0&&(e.object.angle=this.angle),this.decay!==void 0&&(e.object.decay=this.decay),this.penumbra!==void 0&&(e.object.penumbra=this.penumbra),this.shadow!==void 0&&(e.object.shadow=this.shadow.toJSON()),this.target!==void 0&&(e.object.target=this.target.uuid),e}},Kr=class extends li{constructor(t,e,n){super(t,n),this.isHemisphereLight=!0,this.type="HemisphereLight",this.position.copy(ae.DEFAULT_UP),this.updateMatrix(),this.groundColor=new Mt(e)}copy(t,e){return super.copy(t,e),this.groundColor.copy(t.groundColor),this}},fu=new Wt,Zp=new L,Jp=new L,uo=class{constructor(t){this.camera=t,this.intensity=1,this.bias=0,this.normalBias=0,this.radius=1,this.blurSamples=8,this.mapSize=new nt(512,512),this.map=null,this.mapPass=null,this.matrix=new Wt,this.autoUpdate=!0,this.needsUpdate=!1,this._frustum=new Hs,this._frameExtents=new nt(1,1),this._viewportCount=1,this._viewports=[new re(0,0,1,1)]}getViewportCount(){return this._viewportCount}getFrustum(){return this._frustum}updateMatrices(t){let e=this.camera,n=this.matrix;Zp.setFromMatrixPosition(t.matrixWorld),e.position.copy(Zp),Jp.setFromMatrixPosition(t.target.matrixWorld),e.lookAt(Jp),e.updateMatrixWorld(),fu.multiplyMatrices(e.projectionMatrix,e.matrixWorldInverse),this._frustum.setFromProjectionMatrix(fu),n.set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1),n.multiply(fu)}getViewport(t){return this._viewports[t]}getFrameExtents(){return this._frameExtents}dispose(){this.map&&this.map.dispose(),this.mapPass&&this.mapPass.dispose()}copy(t){return this.camera=t.camera.clone(),this.intensity=t.intensity,this.bias=t.bias,this.radius=t.radius,this.mapSize.copy(t.mapSize),this}clone(){return new this.constructor().copy(this)}toJSON(){let t={};return this.intensity!==1&&(t.intensity=this.intensity),this.bias!==0&&(t.bias=this.bias),this.normalBias!==0&&(t.normalBias=this.normalBias),this.radius!==1&&(t.radius=this.radius),(this.mapSize.x!==512||this.mapSize.y!==512)&&(t.mapSize=this.mapSize.toArray()),t.camera=this.camera.toJSON(!1).object,delete t.camera.matrix,t}},td=class extends uo{constructor(){super(new Pe(50,1,.5,500)),this.isSpotLightShadow=!0,this.focus=1}updateMatrices(t){let e=this.camera,n=Br*2*t.angle*this.focus,i=this.mapSize.width/this.mapSize.height,r=t.distance||e.far;(n!==e.fov||i!==e.aspect||r!==e.far)&&(e.fov=n,e.aspect=i,e.far=r,e.updateProjectionMatrix()),super.updateMatrices(t)}copy(t){return super.copy(t),this.focus=t.focus,this}},Xl=class extends li{constructor(t,e,n=0,i=Math.PI/3,r=0,a=2){super(t,e),this.isSpotLight=!0,this.type="SpotLight",this.position.copy(ae.DEFAULT_UP),this.updateMatrix(),this.target=new ae,this.distance=n,this.angle=i,this.penumbra=r,this.decay=a,this.map=null,this.shadow=new td}get power(){return this.intensity*Math.PI}set power(t){this.intensity=t/Math.PI}dispose(){this.shadow.dispose()}copy(t,e){return super.copy(t,e),this.distance=t.distance,this.angle=t.angle,this.penumbra=t.penumbra,this.decay=t.decay,this.target=t.target.clone(),this.shadow=t.shadow.clone(),this}},Kp=new Wt,ba=new L,pu=new L,ed=class extends uo{constructor(){super(new Pe(90,1,.5,500)),this.isPointLightShadow=!0,this._frameExtents=new nt(4,2),this._viewportCount=6,this._viewports=[new re(2,1,1,1),new re(0,1,1,1),new re(3,1,1,1),new re(1,1,1,1),new re(3,0,1,1),new re(1,0,1,1)],this._cubeDirections=[new L(1,0,0),new L(-1,0,0),new L(0,0,1),new L(0,0,-1),new L(0,1,0),new L(0,-1,0)],this._cubeUps=[new L(0,1,0),new L(0,1,0),new L(0,1,0),new L(0,1,0),new L(0,0,1),new L(0,0,-1)]}updateMatrices(t,e=0){let n=this.camera,i=this.matrix,r=t.distance||n.far;r!==n.far&&(n.far=r,n.updateProjectionMatrix()),ba.setFromMatrixPosition(t.matrixWorld),n.position.copy(ba),pu.copy(n.position),pu.add(this._cubeDirections[e]),n.up.copy(this._cubeUps[e]),n.lookAt(pu),n.updateMatrixWorld(),i.makeTranslation(-ba.x,-ba.y,-ba.z),Kp.multiplyMatrices(n.projectionMatrix,n.matrixWorldInverse),this._frustum.setFromProjectionMatrix(Kp)}},jr=class extends li{constructor(t,e,n=0,i=2){super(t,e),this.isPointLight=!0,this.type="PointLight",this.distance=n,this.decay=i,this.shadow=new ed}get power(){return this.intensity*4*Math.PI}set power(t){this.intensity=t/(4*Math.PI)}dispose(){this.shadow.dispose()}copy(t,e){return super.copy(t,e),this.distance=t.distance,this.decay=t.decay,this.shadow=t.shadow.clone(),this}},nd=class extends uo{constructor(){super(new Wr(-5,5,5,-5,.5,500)),this.isDirectionalLightShadow=!0}},er=class extends li{constructor(t,e){super(t,e),this.isDirectionalLight=!0,this.type="DirectionalLight",this.position.copy(ae.DEFAULT_UP),this.updateMatrix(),this.target=new ae,this.shadow=new nd}dispose(){this.shadow.dispose()}copy(t){return super.copy(t),this.target=t.target.clone(),this.shadow=t.shadow.clone(),this}},ql=class extends li{constructor(t,e){super(t,e),this.isAmbientLight=!0,this.type="AmbientLight"}},Yl=class extends li{constructor(t,e,n=10,i=10){super(t,e),this.isRectAreaLight=!0,this.type="RectAreaLight",this.width=n,this.height=i}get power(){return this.intensity*this.width*this.height*Math.PI}set power(t){this.intensity=t/(this.width*this.height*Math.PI)}copy(t){return super.copy(t),this.width=t.width,this.height=t.height,this}toJSON(t){let e=super.toJSON(t);return e.object.width=this.width,e.object.height=this.height,e}},$l=class{constructor(){this.isSphericalHarmonics3=!0,this.coefficients=[];for(let t=0;t<9;t++)this.coefficients.push(new L)}set(t){for(let e=0;e<9;e++)this.coefficients[e].copy(t[e]);return this}zero(){for(let t=0;t<9;t++)this.coefficients[t].set(0,0,0);return this}getAt(t,e){let n=t.x,i=t.y,r=t.z,a=this.coefficients;return e.copy(a[0]).multiplyScalar(.282095),e.addScaledVector(a[1],.488603*i),e.addScaledVector(a[2],.488603*r),e.addScaledVector(a[3],.488603*n),e.addScaledVector(a[4],1.092548*(n*i)),e.addScaledVector(a[5],1.092548*(i*r)),e.addScaledVector(a[6],.315392*(3*r*r-1)),e.addScaledVector(a[7],1.092548*(n*r)),e.addScaledVector(a[8],.546274*(n*n-i*i)),e}getIrradianceAt(t,e){let n=t.x,i=t.y,r=t.z,a=this.coefficients;return e.copy(a[0]).multiplyScalar(.886227),e.addScaledVector(a[1],2*.511664*i),e.addScaledVector(a[2],2*.511664*r),e.addScaledVector(a[3],2*.511664*n),e.addScaledVector(a[4],2*.429043*n*i),e.addScaledVector(a[5],2*.429043*i*r),e.addScaledVector(a[6],.743125*r*r-.247708),e.addScaledVector(a[7],2*.429043*n*r),e.addScaledVector(a[8],.429043*(n*n-i*i)),e}add(t){for(let e=0;e<9;e++)this.coefficients[e].add(t.coefficients[e]);return this}addScaledSH(t,e){for(let n=0;n<9;n++)this.coefficients[n].addScaledVector(t.coefficients[n],e);return this}scale(t){for(let e=0;e<9;e++)this.coefficients[e].multiplyScalar(t);return this}lerp(t,e){for(let n=0;n<9;n++)this.coefficients[n].lerp(t.coefficients[n],e);return this}equals(t){for(let e=0;e<9;e++)if(!this.coefficients[e].equals(t.coefficients[e]))return!1;return!0}copy(t){return this.set(t.coefficients)}clone(){return new this.constructor().copy(this)}fromArray(t,e=0){let n=this.coefficients;for(let i=0;i<9;i++)n[i].fromArray(t,e+i*3);return this}toArray(t=[],e=0){let n=this.coefficients;for(let i=0;i<9;i++)n[i].toArray(t,e+i*3);return t}static getBasisAt(t,e){let n=t.x,i=t.y,r=t.z;e[0]=.282095,e[1]=.488603*i,e[2]=.488603*r,e[3]=.488603*n,e[4]=1.092548*n*i,e[5]=1.092548*i*r,e[6]=.315392*(3*r*r-1),e[7]=1.092548*n*r,e[8]=.546274*(n*n-i*i)}},Zl=class extends li{constructor(t=new $l,e=1){super(void 0,e),this.isLightProbe=!0,this.sh=t}copy(t){return super.copy(t),this.sh.copy(t.sh),this}fromJSON(t){return this.intensity=t.intensity,this.sh.fromArray(t.sh),this}toJSON(t){let e=super.toJSON(t);return e.object.sh=this.sh.toArray(),e}},Jl=class s extends tn{constructor(t){super(t),this.textures={}}load(t,e,n,i){let r=this,a=new Zn(r.manager);a.setPath(r.path),a.setRequestHeader(r.requestHeader),a.setWithCredentials(r.withCredentials),a.load(t,function(o){try{e(r.parse(JSON.parse(o)))}catch(c){i?i(c):console.error(c),r.manager.itemError(t)}},n,i)}parse(t){let e=this.textures;function n(r){return e[r]===void 0&&console.warn("THREE.MaterialLoader: Undefined texture",r),e[r]}let i=this.createMaterialFromType(t.type);if(t.uuid!==void 0&&(i.uuid=t.uuid),t.name!==void 0&&(i.name=t.name),t.color!==void 0&&i.color!==void 0&&i.color.setHex(t.color),t.roughness!==void 0&&(i.roughness=t.roughness),t.metalness!==void 0&&(i.metalness=t.metalness),t.sheen!==void 0&&(i.sheen=t.sheen),t.sheenColor!==void 0&&(i.sheenColor=new Mt().setHex(t.sheenColor)),t.sheenRoughness!==void 0&&(i.sheenRoughness=t.sheenRoughness),t.emissive!==void 0&&i.emissive!==void 0&&i.emissive.setHex(t.emissive),t.specular!==void 0&&i.specular!==void 0&&i.specular.setHex(t.specular),t.specularIntensity!==void 0&&(i.specularIntensity=t.specularIntensity),t.specularColor!==void 0&&i.specularColor!==void 0&&i.specularColor.setHex(t.specularColor),t.shininess!==void 0&&(i.shininess=t.shininess),t.clearcoat!==void 0&&(i.clearcoat=t.clearcoat),t.clearcoatRoughness!==void 0&&(i.clearcoatRoughness=t.clearcoatRoughness),t.dispersion!==void 0&&(i.dispersion=t.dispersion),t.iridescence!==void 0&&(i.iridescence=t.iridescence),t.iridescenceIOR!==void 0&&(i.iridescenceIOR=t.iridescenceIOR),t.iridescenceThicknessRange!==void 0&&(i.iridescenceThicknessRange=t.iridescenceThicknessRange),t.transmission!==void 0&&(i.transmission=t.transmission),t.thickness!==void 0&&(i.thickness=t.thickness),t.attenuationDistance!==void 0&&(i.attenuationDistance=t.attenuationDistance),t.attenuationColor!==void 0&&i.attenuationColor!==void 0&&i.attenuationColor.setHex(t.attenuationColor),t.anisotropy!==void 0&&(i.anisotropy=t.anisotropy),t.anisotropyRotation!==void 0&&(i.anisotropyRotation=t.anisotropyRotation),t.fog!==void 0&&(i.fog=t.fog),t.flatShading!==void 0&&(i.flatShading=t.flatShading),t.blending!==void 0&&(i.blending=t.blending),t.combine!==void 0&&(i.combine=t.combine),t.side!==void 0&&(i.side=t.side),t.shadowSide!==void 0&&(i.shadowSide=t.shadowSide),t.opacity!==void 0&&(i.opacity=t.opacity),t.transparent!==void 0&&(i.transparent=t.transparent),t.alphaTest!==void 0&&(i.alphaTest=t.alphaTest),t.alphaHash!==void 0&&(i.alphaHash=t.alphaHash),t.depthFunc!==void 0&&(i.depthFunc=t.depthFunc),t.depthTest!==void 0&&(i.depthTest=t.depthTest),t.depthWrite!==void 0&&(i.depthWrite=t.depthWrite),t.colorWrite!==void 0&&(i.colorWrite=t.colorWrite),t.blendSrc!==void 0&&(i.blendSrc=t.blendSrc),t.blendDst!==void 0&&(i.blendDst=t.blendDst),t.blendEquation!==void 0&&(i.blendEquation=t.blendEquation),t.blendSrcAlpha!==void 0&&(i.blendSrcAlpha=t.blendSrcAlpha),t.blendDstAlpha!==void 0&&(i.blendDstAlpha=t.blendDstAlpha),t.blendEquationAlpha!==void 0&&(i.blendEquationAlpha=t.blendEquationAlpha),t.blendColor!==void 0&&i.blendColor!==void 0&&i.blendColor.setHex(t.blendColor),t.blendAlpha!==void 0&&(i.blendAlpha=t.blendAlpha),t.stencilWriteMask!==void 0&&(i.stencilWriteMask=t.stencilWriteMask),t.stencilFunc!==void 0&&(i.stencilFunc=t.stencilFunc),t.stencilRef!==void 0&&(i.stencilRef=t.stencilRef),t.stencilFuncMask!==void 0&&(i.stencilFuncMask=t.stencilFuncMask),t.stencilFail!==void 0&&(i.stencilFail=t.stencilFail),t.stencilZFail!==void 0&&(i.stencilZFail=t.stencilZFail),t.stencilZPass!==void 0&&(i.stencilZPass=t.stencilZPass),t.stencilWrite!==void 0&&(i.stencilWrite=t.stencilWrite),t.wireframe!==void 0&&(i.wireframe=t.wireframe),t.wireframeLinewidth!==void 0&&(i.wireframeLinewidth=t.wireframeLinewidth),t.wireframeLinecap!==void 0&&(i.wireframeLinecap=t.wireframeLinecap),t.wireframeLinejoin!==void 0&&(i.wireframeLinejoin=t.wireframeLinejoin),t.rotation!==void 0&&(i.rotation=t.rotation),t.linewidth!==void 0&&(i.linewidth=t.linewidth),t.dashSize!==void 0&&(i.dashSize=t.dashSize),t.gapSize!==void 0&&(i.gapSize=t.gapSize),t.scale!==void 0&&(i.scale=t.scale),t.polygonOffset!==void 0&&(i.polygonOffset=t.polygonOffset),t.polygonOffsetFactor!==void 0&&(i.polygonOffsetFactor=t.polygonOffsetFactor),t.polygonOffsetUnits!==void 0&&(i.polygonOffsetUnits=t.polygonOffsetUnits),t.dithering!==void 0&&(i.dithering=t.dithering),t.alphaToCoverage!==void 0&&(i.alphaToCoverage=t.alphaToCoverage),t.premultipliedAlpha!==void 0&&(i.premultipliedAlpha=t.premultipliedAlpha),t.forceSinglePass!==void 0&&(i.forceSinglePass=t.forceSinglePass),t.visible!==void 0&&(i.visible=t.visible),t.toneMapped!==void 0&&(i.toneMapped=t.toneMapped),t.userData!==void 0&&(i.userData=t.userData),t.vertexColors!==void 0&&(typeof t.vertexColors=="number"?i.vertexColors=t.vertexColors>0:i.vertexColors=t.vertexColors),t.uniforms!==void 0)for(let r in t.uniforms){let a=t.uniforms[r];switch(i.uniforms[r]={},a.type){case"t":i.uniforms[r].value=n(a.value);break;case"c":i.uniforms[r].value=new Mt().setHex(a.value);break;case"v2":i.uniforms[r].value=new nt().fromArray(a.value);break;case"v3":i.uniforms[r].value=new L().fromArray(a.value);break;case"v4":i.uniforms[r].value=new re().fromArray(a.value);break;case"m3":i.uniforms[r].value=new Jt().fromArray(a.value);break;case"m4":i.uniforms[r].value=new Wt().fromArray(a.value);break;default:i.uniforms[r].value=a.value}}if(t.defines!==void 0&&(i.defines=t.defines),t.vertexShader!==void 0&&(i.vertexShader=t.vertexShader),t.fragmentShader!==void 0&&(i.fragmentShader=t.fragmentShader),t.glslVersion!==void 0&&(i.glslVersion=t.glslVersion),t.extensions!==void 0)for(let r in t.extensions)i.extensions[r]=t.extensions[r];if(t.lights!==void 0&&(i.lights=t.lights),t.clipping!==void 0&&(i.clipping=t.clipping),t.size!==void 0&&(i.size=t.size),t.sizeAttenuation!==void 0&&(i.sizeAttenuation=t.sizeAttenuation),t.map!==void 0&&(i.map=n(t.map)),t.matcap!==void 0&&(i.matcap=n(t.matcap)),t.alphaMap!==void 0&&(i.alphaMap=n(t.alphaMap)),t.bumpMap!==void 0&&(i.bumpMap=n(t.bumpMap)),t.bumpScale!==void 0&&(i.bumpScale=t.bumpScale),t.normalMap!==void 0&&(i.normalMap=n(t.normalMap)),t.normalMapType!==void 0&&(i.normalMapType=t.normalMapType),t.normalScale!==void 0){let r=t.normalScale;Array.isArray(r)===!1&&(r=[r,r]),i.normalScale=new nt().fromArray(r)}return t.displacementMap!==void 0&&(i.displacementMap=n(t.displacementMap)),t.displacementScale!==void 0&&(i.displacementScale=t.displacementScale),t.displacementBias!==void 0&&(i.displacementBias=t.displacementBias),t.roughnessMap!==void 0&&(i.roughnessMap=n(t.roughnessMap)),t.metalnessMap!==void 0&&(i.metalnessMap=n(t.metalnessMap)),t.emissiveMap!==void 0&&(i.emissiveMap=n(t.emissiveMap)),t.emissiveIntensity!==void 0&&(i.emissiveIntensity=t.emissiveIntensity),t.specularMap!==void 0&&(i.specularMap=n(t.specularMap)),t.specularIntensityMap!==void 0&&(i.specularIntensityMap=n(t.specularIntensityMap)),t.specularColorMap!==void 0&&(i.specularColorMap=n(t.specularColorMap)),t.envMap!==void 0&&(i.envMap=n(t.envMap)),t.envMapRotation!==void 0&&i.envMapRotation.fromArray(t.envMapRotation),t.envMapIntensity!==void 0&&(i.envMapIntensity=t.envMapIntensity),t.reflectivity!==void 0&&(i.reflectivity=t.reflectivity),t.refractionRatio!==void 0&&(i.refractionRatio=t.refractionRatio),t.lightMap!==void 0&&(i.lightMap=n(t.lightMap)),t.lightMapIntensity!==void 0&&(i.lightMapIntensity=t.lightMapIntensity),t.aoMap!==void 0&&(i.aoMap=n(t.aoMap)),t.aoMapIntensity!==void 0&&(i.aoMapIntensity=t.aoMapIntensity),t.gradientMap!==void 0&&(i.gradientMap=n(t.gradientMap)),t.clearcoatMap!==void 0&&(i.clearcoatMap=n(t.clearcoatMap)),t.clearcoatRoughnessMap!==void 0&&(i.clearcoatRoughnessMap=n(t.clearcoatRoughnessMap)),t.clearcoatNormalMap!==void 0&&(i.clearcoatNormalMap=n(t.clearcoatNormalMap)),t.clearcoatNormalScale!==void 0&&(i.clearcoatNormalScale=new nt().fromArray(t.clearcoatNormalScale)),t.iridescenceMap!==void 0&&(i.iridescenceMap=n(t.iridescenceMap)),t.iridescenceThicknessMap!==void 0&&(i.iridescenceThicknessMap=n(t.iridescenceThicknessMap)),t.transmissionMap!==void 0&&(i.transmissionMap=n(t.transmissionMap)),t.thicknessMap!==void 0&&(i.thicknessMap=n(t.thicknessMap)),t.anisotropyMap!==void 0&&(i.anisotropyMap=n(t.anisotropyMap)),t.sheenColorMap!==void 0&&(i.sheenColorMap=n(t.sheenColorMap)),t.sheenRoughnessMap!==void 0&&(i.sheenRoughnessMap=n(t.sheenRoughnessMap)),i}setTextures(t){return this.textures=t,this}createMaterialFromType(t){return s.createMaterialFromType(t)}static createMaterialFromType(t){let e={ShadowMaterial:Dl,SpriteMaterial:Ka,RawShaderMaterial:Ul,ShaderMaterial:un,PointsMaterial:Ws,MeshPhysicalMaterial:os,MeshStandardMaterial:qe,MeshPhongMaterial:Ol,MeshToonMaterial:Fl,MeshNormalMaterial:kl,MeshLambertMaterial:Bl,MeshDepthMaterial:$a,MeshDistanceMaterial:Za,MeshBasicMaterial:Ae,MeshMatcapMaterial:zl,LineDashedMaterial:Hl,LineBasicMaterial:Xe,Material:He};return new e[t]}},fo=class{static decodeText(t){if(console.warn("THREE.LoaderUtils: decodeText() has been deprecated with r165 and will be removed with r175. Use TextDecoder instead."),typeof TextDecoder<"u")return new TextDecoder().decode(t);let e="";for(let n=0,i=t.length;n<i;n++)e+=String.fromCharCode(t[n]);try{return decodeURIComponent(escape(e))}catch{return e}}static extractUrlBase(t){let e=t.lastIndexOf("/");return e===-1?"./":t.slice(0,e+1)}static resolveURL(t,e){return typeof t!="string"||t===""?"":(/^https?:\/\//i.test(e)&&/^\//.test(t)&&(e=e.replace(/(^https?:\/\/[^\/]+).*/i,"$1")),/^(https?:)?\/\//i.test(t)||/^data:.*,.*$/i.test(t)||/^blob:.*$/i.test(t)?t:e+t)}},Kl=class extends Kt{constructor(){super(),this.isInstancedBufferGeometry=!0,this.type="InstancedBufferGeometry",this.instanceCount=1/0}copy(t){return super.copy(t),this.instanceCount=t.instanceCount,this}toJSON(){let t=super.toJSON();return t.instanceCount=this.instanceCount,t.isInstancedBufferGeometry=!0,t}},jl=class extends tn{constructor(t){super(t)}load(t,e,n,i){let r=this,a=new Zn(r.manager);a.setPath(r.path),a.setRequestHeader(r.requestHeader),a.setWithCredentials(r.withCredentials),a.load(t,function(o){try{e(r.parse(JSON.parse(o)))}catch(c){i?i(c):console.error(c),r.manager.itemError(t)}},n,i)}parse(t){let e={},n={};function i(d,g){if(e[g]!==void 0)return e[g];let m=d.interleavedBuffers[g],p=r(d,m.buffer),b=Nr(m.type,p),M=new qr(b,m.stride);return M.uuid=m.uuid,e[g]=M,M}function r(d,g){if(n[g]!==void 0)return n[g];let m=d.arrayBuffers[g],p=new Uint32Array(m).buffer;return n[g]=p,p}let a=t.isInstancedBufferGeometry?new Kl:new Kt,o=t.data.index;if(o!==void 0){let d=Nr(o.type,o.array);a.setIndex(new ce(d,1))}let c=t.data.attributes;for(let d in c){let g=c[d],x;if(g.isInterleavedBufferAttribute){let m=i(t.data,g.data);x=new Gs(m,g.itemSize,g.offset,g.normalized)}else{let m=Nr(g.type,g.array),p=g.isInstancedBufferAttribute?ts:ce;x=new p(m,g.itemSize,g.normalized)}g.name!==void 0&&(x.name=g.name),g.usage!==void 0&&x.setUsage(g.usage),a.setAttribute(d,x)}let l=t.data.morphAttributes;if(l)for(let d in l){let g=l[d],x=[];for(let m=0,p=g.length;m<p;m++){let b=g[m],M;if(b.isInterleavedBufferAttribute){let y=i(t.data,b.data);M=new Gs(y,b.itemSize,b.offset,b.normalized)}else{let y=Nr(b.type,b.array);M=new ce(y,b.itemSize,b.normalized)}b.name!==void 0&&(M.name=b.name),x.push(M)}a.morphAttributes[d]=x}t.data.morphTargetsRelative&&(a.morphTargetsRelative=!0);let u=t.data.groups||t.data.drawcalls||t.data.offsets;if(u!==void 0)for(let d=0,g=u.length;d!==g;++d){let x=u[d];a.addGroup(x.start,x.count,x.materialIndex)}let f=t.data.boundingSphere;if(f!==void 0){let d=new L;f.center!==void 0&&d.fromArray(f.center),a.boundingSphere=new ze(d,f.radius)}return t.name&&(a.name=t.name),t.userData&&(a.userData=t.userData),a}},id=class extends tn{constructor(t){super(t)}load(t,e,n,i){let r=this,a=this.path===""?fo.extractUrlBase(t):this.path;this.resourcePath=this.resourcePath||a;let o=new Zn(this.manager);o.setPath(this.path),o.setRequestHeader(this.requestHeader),o.setWithCredentials(this.withCredentials),o.load(t,function(c){let l=null;try{l=JSON.parse(c)}catch(u){i!==void 0&&i(u),console.error("THREE:ObjectLoader: Can't parse "+t+".",u.message);return}let h=l.metadata;if(h===void 0||h.type===void 0||h.type.toLowerCase()==="geometry"){i!==void 0&&i(new Error("THREE.ObjectLoader: Can't load "+t)),console.error("THREE.ObjectLoader: Can't load "+t);return}r.parse(l,e)},n,i)}async loadAsync(t,e){let n=this,i=this.path===""?fo.extractUrlBase(t):this.path;this.resourcePath=this.resourcePath||i;let r=new Zn(this.manager);r.setPath(this.path),r.setRequestHeader(this.requestHeader),r.setWithCredentials(this.withCredentials);let a=await r.loadAsync(t,e),o=JSON.parse(a),c=o.metadata;if(c===void 0||c.type===void 0||c.type.toLowerCase()==="geometry")throw new Error("THREE.ObjectLoader: Can't load "+t);return await n.parseAsync(o)}parse(t,e){let n=this.parseAnimations(t.animations),i=this.parseShapes(t.shapes),r=this.parseGeometries(t.geometries,i),a=this.parseImages(t.images,function(){e!==void 0&&e(l)}),o=this.parseTextures(t.textures,a),c=this.parseMaterials(t.materials,o),l=this.parseObject(t.object,r,c,o,n),h=this.parseSkeletons(t.skeletons,l);if(this.bindSkeletons(l,h),this.bindLightTargets(l),e!==void 0){let u=!1;for(let f in a)if(a[f].data instanceof HTMLImageElement){u=!0;break}u===!1&&e(l)}return l}async parseAsync(t){let e=this.parseAnimations(t.animations),n=this.parseShapes(t.shapes),i=this.parseGeometries(t.geometries,n),r=await this.parseImagesAsync(t.images),a=this.parseTextures(t.textures,r),o=this.parseMaterials(t.materials,a),c=this.parseObject(t.object,i,o,a,e),l=this.parseSkeletons(t.skeletons,c);return this.bindSkeletons(c,l),this.bindLightTargets(c),c}parseShapes(t){let e={};if(t!==void 0)for(let n=0,i=t.length;n<i;n++){let r=new Un().fromJSON(t[n]);e[r.uuid]=r}return e}parseSkeletons(t,e){let n={},i={};if(e.traverse(function(r){r.isBone&&(i[r.uuid]=r)}),t!==void 0)for(let r=0,a=t.length;r<a;r++){let o=new ml().fromJSON(t[r],i);n[o.uuid]=o}return n}parseGeometries(t,e){let n={};if(t!==void 0){let i=new jl;for(let r=0,a=t.length;r<a;r++){let o,c=t[r];switch(c.type){case"BufferGeometry":case"InstancedBufferGeometry":o=i.parse(c);break;default:c.type in $p?o=$p[c.type].fromJSON(c,e):console.warn(`THREE.ObjectLoader: Unsupported geometry type "${c.type}"`)}o.uuid=c.uuid,c.name!==void 0&&(o.name=c.name),c.userData!==void 0&&(o.userData=c.userData),n[c.uuid]=o}}return n}parseMaterials(t,e){let n={},i={};if(t!==void 0){let r=new Jl;r.setTextures(e);for(let a=0,o=t.length;a<o;a++){let c=t[a];n[c.uuid]===void 0&&(n[c.uuid]=r.parse(c)),i[c.uuid]=n[c.uuid]}}return i}parseAnimations(t){let e={};if(t!==void 0)for(let n=0;n<t.length;n++){let i=t[n],r=Qs.parse(i);e[r.uuid]=r}return e}parseImages(t,e){let n=this,i={},r;function a(c){return n.manager.itemStart(c),r.load(c,function(){n.manager.itemEnd(c)},void 0,function(){n.manager.itemError(c),n.manager.itemEnd(c)})}function o(c){if(typeof c=="string"){let l=c,h=/^(\/\/)|([a-z]+:(\/\/)?)/i.test(l)?l:n.resourcePath+l;return a(h)}else return c.data?{data:Nr(c.type,c.data),width:c.width,height:c.height}:null}if(t!==void 0&&t.length>0){let c=new lo(e);r=new tr(c),r.setCrossOrigin(this.crossOrigin);for(let l=0,h=t.length;l<h;l++){let u=t[l],f=u.url;if(Array.isArray(f)){let d=[];for(let g=0,x=f.length;g<x;g++){let m=f[g],p=o(m);p!==null&&(p instanceof HTMLImageElement?d.push(p):d.push(new Dn(p.data,p.width,p.height)))}i[u.uuid]=new Si(d)}else{let d=o(u.url);i[u.uuid]=new Si(d)}}}return i}async parseImagesAsync(t){let e=this,n={},i;async function r(a){if(typeof a=="string"){let o=a,c=/^(\/\/)|([a-z]+:(\/\/)?)/i.test(o)?o:e.resourcePath+o;return await i.loadAsync(c)}else return a.data?{data:Nr(a.type,a.data),width:a.width,height:a.height}:null}if(t!==void 0&&t.length>0){i=new tr(this.manager),i.setCrossOrigin(this.crossOrigin);for(let a=0,o=t.length;a<o;a++){let c=t[a],l=c.url;if(Array.isArray(l)){let h=[];for(let u=0,f=l.length;u<f;u++){let d=l[u],g=await r(d);g!==null&&(g instanceof HTMLImageElement?h.push(g):h.push(new Dn(g.data,g.width,g.height)))}n[c.uuid]=new Si(h)}else{let h=await r(c.url);n[c.uuid]=new Si(h)}}}return n}parseTextures(t,e){function n(r,a){return typeof r=="number"?r:(console.warn("THREE.ObjectLoader.parseTexture: Constant should be in numeric form.",r),a[r])}let i={};if(t!==void 0)for(let r=0,a=t.length;r<a;r++){let o=t[r];o.image===void 0&&console.warn('THREE.ObjectLoader: No "image" specified for',o.uuid),e[o.image]===void 0&&console.warn("THREE.ObjectLoader: Undefined image",o.image);let c=e[o.image],l=c.data,h;Array.isArray(l)?(h=new zs,l.length===6&&(h.needsUpdate=!0)):(l&&l.data?h=new Dn:h=new Ne,l&&(h.needsUpdate=!0)),h.source=c,h.uuid=o.uuid,o.name!==void 0&&(h.name=o.name),o.mapping!==void 0&&(h.mapping=n(o.mapping,kM)),o.channel!==void 0&&(h.channel=o.channel),o.offset!==void 0&&h.offset.fromArray(o.offset),o.repeat!==void 0&&h.repeat.fromArray(o.repeat),o.center!==void 0&&h.center.fromArray(o.center),o.rotation!==void 0&&(h.rotation=o.rotation),o.wrap!==void 0&&(h.wrapS=n(o.wrap[0],jp),h.wrapT=n(o.wrap[1],jp)),o.format!==void 0&&(h.format=o.format),o.internalFormat!==void 0&&(h.internalFormat=o.internalFormat),o.type!==void 0&&(h.type=o.type),o.colorSpace!==void 0&&(h.colorSpace=o.colorSpace),o.minFilter!==void 0&&(h.minFilter=n(o.minFilter,Qp)),o.magFilter!==void 0&&(h.magFilter=n(o.magFilter,Qp)),o.anisotropy!==void 0&&(h.anisotropy=o.anisotropy),o.flipY!==void 0&&(h.flipY=o.flipY),o.generateMipmaps!==void 0&&(h.generateMipmaps=o.generateMipmaps),o.premultiplyAlpha!==void 0&&(h.premultiplyAlpha=o.premultiplyAlpha),o.unpackAlignment!==void 0&&(h.unpackAlignment=o.unpackAlignment),o.compareFunction!==void 0&&(h.compareFunction=o.compareFunction),o.userData!==void 0&&(h.userData=o.userData),i[o.uuid]=h}return i}parseObject(t,e,n,i,r){let a;function o(f){return e[f]===void 0&&console.warn("THREE.ObjectLoader: Undefined geometry",f),e[f]}function c(f){if(f!==void 0){if(Array.isArray(f)){let d=[];for(let g=0,x=f.length;g<x;g++){let m=f[g];n[m]===void 0&&console.warn("THREE.ObjectLoader: Undefined material",m),d.push(n[m])}return d}return n[f]===void 0&&console.warn("THREE.ObjectLoader: Undefined material",f),n[f]}}function l(f){return i[f]===void 0&&console.warn("THREE.ObjectLoader: Undefined texture",f),i[f]}let h,u;switch(t.type){case"Scene":a=new Qi,t.background!==void 0&&(Number.isInteger(t.background)?a.background=new Mt(t.background):a.background=l(t.background)),t.environment!==void 0&&(a.environment=l(t.environment)),t.fog!==void 0&&(t.fog.type==="Fog"?a.fog=new Xr(t.fog.color,t.fog.near,t.fog.far):t.fog.type==="FogExp2"&&(a.fog=new ul(t.fog.color,t.fog.density)),t.fog.name!==""&&(a.fog.name=t.fog.name)),t.backgroundBlurriness!==void 0&&(a.backgroundBlurriness=t.backgroundBlurriness),t.backgroundIntensity!==void 0&&(a.backgroundIntensity=t.backgroundIntensity),t.backgroundRotation!==void 0&&a.backgroundRotation.fromArray(t.backgroundRotation),t.environmentIntensity!==void 0&&(a.environmentIntensity=t.environmentIntensity),t.environmentRotation!==void 0&&a.environmentRotation.fromArray(t.environmentRotation);break;case"PerspectiveCamera":a=new Pe(t.fov,t.aspect,t.near,t.far),t.focus!==void 0&&(a.focus=t.focus),t.zoom!==void 0&&(a.zoom=t.zoom),t.filmGauge!==void 0&&(a.filmGauge=t.filmGauge),t.filmOffset!==void 0&&(a.filmOffset=t.filmOffset),t.view!==void 0&&(a.view=Object.assign({},t.view));break;case"OrthographicCamera":a=new Wr(t.left,t.right,t.top,t.bottom,t.near,t.far),t.zoom!==void 0&&(a.zoom=t.zoom),t.view!==void 0&&(a.view=Object.assign({},t.view));break;case"AmbientLight":a=new ql(t.color,t.intensity);break;case"DirectionalLight":a=new er(t.color,t.intensity),a.target=t.target||"";break;case"PointLight":a=new jr(t.color,t.intensity,t.distance,t.decay);break;case"RectAreaLight":a=new Yl(t.color,t.intensity,t.width,t.height);break;case"SpotLight":a=new Xl(t.color,t.intensity,t.distance,t.angle,t.penumbra,t.decay),a.target=t.target||"";break;case"HemisphereLight":a=new Kr(t.color,t.groundColor,t.intensity);break;case"LightProbe":a=new Zl().fromJSON(t);break;case"SkinnedMesh":h=o(t.geometry),u=c(t.material),a=new pl(h,u),t.bindMode!==void 0&&(a.bindMode=t.bindMode),t.bindMatrix!==void 0&&a.bindMatrix.fromArray(t.bindMatrix),t.skeleton!==void 0&&(a.skeleton=t.skeleton);break;case"Mesh":h=o(t.geometry),u=c(t.material),a=new vt(h,u);break;case"InstancedMesh":h=o(t.geometry),u=c(t.material);let f=t.count,d=t.instanceMatrix,g=t.instanceColor;a=new Yr(h,u,f),a.instanceMatrix=new ts(new Float32Array(d.array),16),g!==void 0&&(a.instanceColor=new ts(new Float32Array(g.array),g.itemSize));break;case"BatchedMesh":h=o(t.geometry),u=c(t.material),a=new gl(t.maxInstanceCount,t.maxVertexCount,t.maxIndexCount,u),a.geometry=h,a.perObjectFrustumCulled=t.perObjectFrustumCulled,a.sortObjects=t.sortObjects,a._drawRanges=t.drawRanges,a._reservedRanges=t.reservedRanges,a._visibility=t.visibility,a._active=t.active,a._bounds=t.bounds.map(x=>{let m=new We;m.min.fromArray(x.boxMin),m.max.fromArray(x.boxMax);let p=new ze;return p.radius=x.sphereRadius,p.center.fromArray(x.sphereCenter),{boxInitialized:x.boxInitialized,box:m,sphereInitialized:x.sphereInitialized,sphere:p}}),a._maxInstanceCount=t.maxInstanceCount,a._maxVertexCount=t.maxVertexCount,a._maxIndexCount=t.maxIndexCount,a._geometryInitialized=t.geometryInitialized,a._geometryCount=t.geometryCount,a._matricesTexture=l(t.matricesTexture.uuid),t.colorsTexture!==void 0&&(a._colorsTexture=l(t.colorsTexture.uuid));break;case"LOD":a=new fl;break;case"Line":a=new ci(o(t.geometry),c(t.material));break;case"LineLoop":a=new _l(o(t.geometry),c(t.material));break;case"LineSegments":a=new Fn(o(t.geometry),c(t.material));break;case"PointCloud":case"Points":a=new $r(o(t.geometry),c(t.material));break;case"Sprite":a=new dl(c(t.material));break;case"Group":a=new le;break;case"Bone":a=new ja;break;default:a=new ae}if(a.uuid=t.uuid,t.name!==void 0&&(a.name=t.name),t.matrix!==void 0?(a.matrix.fromArray(t.matrix),t.matrixAutoUpdate!==void 0&&(a.matrixAutoUpdate=t.matrixAutoUpdate),a.matrixAutoUpdate&&a.matrix.decompose(a.position,a.quaternion,a.scale)):(t.position!==void 0&&a.position.fromArray(t.position),t.rotation!==void 0&&a.rotation.fromArray(t.rotation),t.quaternion!==void 0&&a.quaternion.fromArray(t.quaternion),t.scale!==void 0&&a.scale.fromArray(t.scale)),t.up!==void 0&&a.up.fromArray(t.up),t.castShadow!==void 0&&(a.castShadow=t.castShadow),t.receiveShadow!==void 0&&(a.receiveShadow=t.receiveShadow),t.shadow&&(t.shadow.intensity!==void 0&&(a.shadow.intensity=t.shadow.intensity),t.shadow.bias!==void 0&&(a.shadow.bias=t.shadow.bias),t.shadow.normalBias!==void 0&&(a.shadow.normalBias=t.shadow.normalBias),t.shadow.radius!==void 0&&(a.shadow.radius=t.shadow.radius),t.shadow.mapSize!==void 0&&a.shadow.mapSize.fromArray(t.shadow.mapSize),t.shadow.camera!==void 0&&(a.shadow.camera=this.parseObject(t.shadow.camera))),t.visible!==void 0&&(a.visible=t.visible),t.frustumCulled!==void 0&&(a.frustumCulled=t.frustumCulled),t.renderOrder!==void 0&&(a.renderOrder=t.renderOrder),t.userData!==void 0&&(a.userData=t.userData),t.layers!==void 0&&(a.layers.mask=t.layers),t.children!==void 0){let f=t.children;for(let d=0;d<f.length;d++)a.add(this.parseObject(f[d],e,n,i,r))}if(t.animations!==void 0){let f=t.animations;for(let d=0;d<f.length;d++){let g=f[d];a.animations.push(r[g])}}if(t.type==="LOD"){t.autoUpdate!==void 0&&(a.autoUpdate=t.autoUpdate);let f=t.levels;for(let d=0;d<f.length;d++){let g=f[d],x=a.getObjectByProperty("uuid",g.object);x!==void 0&&a.addLevel(x,g.distance,g.hysteresis)}}return a}bindSkeletons(t,e){Object.keys(e).length!==0&&t.traverse(function(n){if(n.isSkinnedMesh===!0&&n.skeleton!==void 0){let i=e[n.skeleton];i===void 0?console.warn("THREE.ObjectLoader: No skeleton found with UUID:",n.skeleton):n.bind(i,n.bindMatrix)}})}bindLightTargets(t){t.traverse(function(e){if(e.isDirectionalLight||e.isSpotLight){let n=e.target,i=t.getObjectByProperty("uuid",n);i!==void 0?e.target=i:e.target=new ae}})}},kM={UVMapping:rh,CubeReflectionMapping:Pi,CubeRefractionMapping:Ji,EquirectangularReflectionMapping:Oa,EquirectangularRefractionMapping:Fa,CubeUVReflectionMapping:Qr},jp={RepeatWrapping:Ki,ClampToEdgeWrapping:Nn,MirroredRepeatWrapping:ka},Qp={NearestFilter:Ge,NearestMipmapNearestFilter:Hd,NearestMipmapLinearFilter:Lr,LinearFilter:Ue,LinearMipmapNearestFilter:Ta,LinearMipmapLinearFilter:si},sd=class extends tn{constructor(t){super(t),this.isImageBitmapLoader=!0,typeof createImageBitmap>"u"&&console.warn("THREE.ImageBitmapLoader: createImageBitmap() not supported."),typeof fetch>"u"&&console.warn("THREE.ImageBitmapLoader: fetch() not supported."),this.options={premultiplyAlpha:"none"}}setOptions(t){return this.options=t,this}load(t,e,n,i){t===void 0&&(t=""),this.path!==void 0&&(t=this.path+t),t=this.manager.resolveURL(t);let r=this,a=Ei.get(t);if(a!==void 0){if(r.manager.itemStart(t),a.then){a.then(l=>{e&&e(l),r.manager.itemEnd(t)}).catch(l=>{i&&i(l)});return}return setTimeout(function(){e&&e(a),r.manager.itemEnd(t)},0),a}let o={};o.credentials=this.crossOrigin==="anonymous"?"same-origin":"include",o.headers=this.requestHeader;let c=fetch(t,o).then(function(l){return l.blob()}).then(function(l){return createImageBitmap(l,Object.assign(r.options,{colorSpaceConversion:"none"}))}).then(function(l){return Ei.add(t,l),e&&e(l),r.manager.itemEnd(t),l}).catch(function(l){i&&i(l),Ei.remove(t),r.manager.itemError(t),r.manager.itemEnd(t)});Ei.add(t,c),r.manager.itemStart(t)}},gc,po=class{static getContext(){return gc===void 0&&(gc=new(window.AudioContext||window.webkitAudioContext)),gc}static setContext(t){gc=t}},rd=class extends tn{constructor(t){super(t)}load(t,e,n,i){let r=this,a=new Zn(this.manager);a.setResponseType("arraybuffer"),a.setPath(this.path),a.setRequestHeader(this.requestHeader),a.setWithCredentials(this.withCredentials),a.load(t,function(c){try{let l=c.slice(0);po.getContext().decodeAudioData(l,function(u){e(u)}).catch(o)}catch(l){o(l)}},n,i);function o(c){i?i(c):console.error(c),r.manager.itemError(t)}}},tm=new Wt,em=new Wt,bs=new Wt,ad=class{constructor(){this.type="StereoCamera",this.aspect=1,this.eyeSep=.064,this.cameraL=new Pe,this.cameraL.layers.enable(1),this.cameraL.matrixAutoUpdate=!1,this.cameraR=new Pe,this.cameraR.layers.enable(2),this.cameraR.matrixAutoUpdate=!1,this._cache={focus:null,fov:null,aspect:null,near:null,far:null,zoom:null,eyeSep:null}}update(t){let e=this._cache;if(e.focus!==t.focus||e.fov!==t.fov||e.aspect!==t.aspect*this.aspect||e.near!==t.near||e.far!==t.far||e.zoom!==t.zoom||e.eyeSep!==this.eyeSep){e.focus=t.focus,e.fov=t.fov,e.aspect=t.aspect*this.aspect,e.near=t.near,e.far=t.far,e.zoom=t.zoom,e.eyeSep=this.eyeSep,bs.copy(t.projectionMatrix);let i=e.eyeSep/2,r=i*e.near/e.focus,a=e.near*Math.tan(Us*e.fov*.5)/e.zoom,o,c;em.elements[12]=-i,tm.elements[12]=i,o=-a*e.aspect+r,c=a*e.aspect+r,bs.elements[0]=2*e.near/(c-o),bs.elements[8]=(c+o)/(c-o),this.cameraL.projectionMatrix.copy(bs),o=-a*e.aspect-r,c=a*e.aspect-r,bs.elements[0]=2*e.near/(c-o),bs.elements[8]=(c+o)/(c-o),this.cameraR.projectionMatrix.copy(bs)}this.cameraL.matrixWorld.copy(t.matrixWorld).multiply(em),this.cameraR.matrixWorld.copy(t.matrixWorld).multiply(tm)}},Ql=class{constructor(t=!0){this.autoStart=t,this.startTime=0,this.oldTime=0,this.elapsedTime=0,this.running=!1}start(){this.startTime=nm(),this.oldTime=this.startTime,this.elapsedTime=0,this.running=!0}stop(){this.getElapsedTime(),this.running=!1,this.autoStart=!1}getElapsedTime(){return this.getDelta(),this.elapsedTime}getDelta(){let t=0;if(this.autoStart&&!this.running)return this.start(),0;if(this.running){let e=nm();t=(e-this.oldTime)/1e3,this.oldTime=e,this.elapsedTime+=t}return t}};function nm(){return performance.now()}var ws=new L,im=new Qe,BM=new L,Ss=new L,od=class extends ae{constructor(){super(),this.type="AudioListener",this.context=po.getContext(),this.gain=this.context.createGain(),this.gain.connect(this.context.destination),this.filter=null,this.timeDelta=0,this._clock=new Ql}getInput(){return this.gain}removeFilter(){return this.filter!==null&&(this.gain.disconnect(this.filter),this.filter.disconnect(this.context.destination),this.gain.connect(this.context.destination),this.filter=null),this}getFilter(){return this.filter}setFilter(t){return this.filter!==null?(this.gain.disconnect(this.filter),this.filter.disconnect(this.context.destination)):this.gain.disconnect(this.context.destination),this.filter=t,this.gain.connect(this.filter),this.filter.connect(this.context.destination),this}getMasterVolume(){return this.gain.gain.value}setMasterVolume(t){return this.gain.gain.setTargetAtTime(t,this.context.currentTime,.01),this}updateMatrixWorld(t){super.updateMatrixWorld(t);let e=this.context.listener,n=this.up;if(this.timeDelta=this._clock.getDelta(),this.matrixWorld.decompose(ws,im,BM),Ss.set(0,0,-1).applyQuaternion(im),e.positionX){let i=this.context.currentTime+this.timeDelta;e.positionX.linearRampToValueAtTime(ws.x,i),e.positionY.linearRampToValueAtTime(ws.y,i),e.positionZ.linearRampToValueAtTime(ws.z,i),e.forwardX.linearRampToValueAtTime(Ss.x,i),e.forwardY.linearRampToValueAtTime(Ss.y,i),e.forwardZ.linearRampToValueAtTime(Ss.z,i),e.upX.linearRampToValueAtTime(n.x,i),e.upY.linearRampToValueAtTime(n.y,i),e.upZ.linearRampToValueAtTime(n.z,i)}else e.setPosition(ws.x,ws.y,ws.z),e.setOrientation(Ss.x,Ss.y,Ss.z,n.x,n.y,n.z)}},th=class extends ae{constructor(t){super(),this.type="Audio",this.listener=t,this.context=t.context,this.gain=this.context.createGain(),this.gain.connect(t.getInput()),this.autoplay=!1,this.buffer=null,this.detune=0,this.loop=!1,this.loopStart=0,this.loopEnd=0,this.offset=0,this.duration=void 0,this.playbackRate=1,this.isPlaying=!1,this.hasPlaybackControl=!0,this.source=null,this.sourceType="empty",this._startedAt=0,this._progress=0,this._connected=!1,this.filters=[]}getOutput(){return this.gain}setNodeSource(t){return this.hasPlaybackControl=!1,this.sourceType="audioNode",this.source=t,this.connect(),this}setMediaElementSource(t){return this.hasPlaybackControl=!1,this.sourceType="mediaNode",this.source=this.context.createMediaElementSource(t),this.connect(),this}setMediaStreamSource(t){return this.hasPlaybackControl=!1,this.sourceType="mediaStreamNode",this.source=this.context.createMediaStreamSource(t),this.connect(),this}setBuffer(t){return this.buffer=t,this.sourceType="buffer",this.autoplay&&this.play(),this}play(t=0){if(this.isPlaying===!0){console.warn("THREE.Audio: Audio is already playing.");return}if(this.hasPlaybackControl===!1){console.warn("THREE.Audio: this Audio has no playback control.");return}this._startedAt=this.context.currentTime+t;let e=this.context.createBufferSource();return e.buffer=this.buffer,e.loop=this.loop,e.loopStart=this.loopStart,e.loopEnd=this.loopEnd,e.onended=this.onEnded.bind(this),e.start(this._startedAt,this._progress+this.offset,this.duration),this.isPlaying=!0,this.source=e,this.setDetune(this.detune),this.setPlaybackRate(this.playbackRate),this.connect()}pause(){if(this.hasPlaybackControl===!1){console.warn("THREE.Audio: this Audio has no playback control.");return}return this.isPlaying===!0&&(this._progress+=Math.max(this.context.currentTime-this._startedAt,0)*this.playbackRate,this.loop===!0&&(this._progress=this._progress%(this.duration||this.buffer.duration)),this.source.stop(),this.source.onended=null,this.isPlaying=!1),this}stop(t=0){if(this.hasPlaybackControl===!1){console.warn("THREE.Audio: this Audio has no playback control.");return}return this._progress=0,this.source!==null&&(this.source.stop(this.context.currentTime+t),this.source.onended=null),this.isPlaying=!1,this}connect(){if(this.filters.length>0){this.source.connect(this.filters[0]);for(let t=1,e=this.filters.length;t<e;t++)this.filters[t-1].connect(this.filters[t]);this.filters[this.filters.length-1].connect(this.getOutput())}else this.source.connect(this.getOutput());return this._connected=!0,this}disconnect(){if(this._connected!==!1){if(this.filters.length>0){this.source.disconnect(this.filters[0]);for(let t=1,e=this.filters.length;t<e;t++)this.filters[t-1].disconnect(this.filters[t]);this.filters[this.filters.length-1].disconnect(this.getOutput())}else this.source.disconnect(this.getOutput());return this._connected=!1,this}}getFilters(){return this.filters}setFilters(t){return t||(t=[]),this._connected===!0?(this.disconnect(),this.filters=t.slice(),this.connect()):this.filters=t.slice(),this}setDetune(t){return this.detune=t,this.isPlaying===!0&&this.source.detune!==void 0&&this.source.detune.setTargetAtTime(this.detune,this.context.currentTime,.01),this}getDetune(){return this.detune}getFilter(){return this.getFilters()[0]}setFilter(t){return this.setFilters(t?[t]:[])}setPlaybackRate(t){if(this.hasPlaybackControl===!1){console.warn("THREE.Audio: this Audio has no playback control.");return}return this.playbackRate=t,this.isPlaying===!0&&this.source.playbackRate.setTargetAtTime(this.playbackRate,this.context.currentTime,.01),this}getPlaybackRate(){return this.playbackRate}onEnded(){this.isPlaying=!1}getLoop(){return this.hasPlaybackControl===!1?(console.warn("THREE.Audio: this Audio has no playback control."),!1):this.loop}setLoop(t){if(this.hasPlaybackControl===!1){console.warn("THREE.Audio: this Audio has no playback control.");return}return this.loop=t,this.isPlaying===!0&&(this.source.loop=this.loop),this}setLoopStart(t){return this.loopStart=t,this}setLoopEnd(t){return this.loopEnd=t,this}getVolume(){return this.gain.gain.value}setVolume(t){return this.gain.gain.setTargetAtTime(t,this.context.currentTime,.01),this}},Es=new L,sm=new Qe,zM=new L,Ts=new L,cd=class extends th{constructor(t){super(t),this.panner=this.context.createPanner(),this.panner.panningModel="HRTF",this.panner.connect(this.gain)}connect(){super.connect(),this.panner.connect(this.gain)}disconnect(){super.disconnect(),this.panner.disconnect(this.gain)}getOutput(){return this.panner}getRefDistance(){return this.panner.refDistance}setRefDistance(t){return this.panner.refDistance=t,this}getRolloffFactor(){return this.panner.rolloffFactor}setRolloffFactor(t){return this.panner.rolloffFactor=t,this}getDistanceModel(){return this.panner.distanceModel}setDistanceModel(t){return this.panner.distanceModel=t,this}getMaxDistance(){return this.panner.maxDistance}setMaxDistance(t){return this.panner.maxDistance=t,this}setDirectionalCone(t,e,n){return this.panner.coneInnerAngle=t,this.panner.coneOuterAngle=e,this.panner.coneOuterGain=n,this}updateMatrixWorld(t){if(super.updateMatrixWorld(t),this.hasPlaybackControl===!0&&this.isPlaying===!1)return;this.matrixWorld.decompose(Es,sm,zM),Ts.set(0,0,1).applyQuaternion(sm);let e=this.panner;if(e.positionX){let n=this.context.currentTime+this.listener.timeDelta;e.positionX.linearRampToValueAtTime(Es.x,n),e.positionY.linearRampToValueAtTime(Es.y,n),e.positionZ.linearRampToValueAtTime(Es.z,n),e.orientationX.linearRampToValueAtTime(Ts.x,n),e.orientationY.linearRampToValueAtTime(Ts.y,n),e.orientationZ.linearRampToValueAtTime(Ts.z,n)}else e.setPosition(Es.x,Es.y,Es.z),e.setOrientation(Ts.x,Ts.y,Ts.z)}},ld=class{constructor(t,e=2048){this.analyser=t.context.createAnalyser(),this.analyser.fftSize=e,this.data=new Uint8Array(this.analyser.frequencyBinCount),t.getOutput().connect(this.analyser)}getFrequencyData(){return this.analyser.getByteFrequencyData(this.data),this.data}getAverageFrequency(){let t=0,e=this.getFrequencyData();for(let n=0;n<e.length;n++)t+=e[n];return t/e.length}},eh=class{constructor(t,e,n){this.binding=t,this.valueSize=n;let i,r,a;switch(e){case"quaternion":i=this._slerp,r=this._slerpAdditive,a=this._setAdditiveIdentityQuaternion,this.buffer=new Float64Array(n*6),this._workIndex=5;break;case"string":case"bool":i=this._select,r=this._select,a=this._setAdditiveIdentityOther,this.buffer=new Array(n*5);break;default:i=this._lerp,r=this._lerpAdditive,a=this._setAdditiveIdentityNumeric,this.buffer=new Float64Array(n*5)}this._mixBufferRegion=i,this._mixBufferRegionAdditive=r,this._setIdentity=a,this._origIndex=3,this._addIndex=4,this.cumulativeWeight=0,this.cumulativeWeightAdditive=0,this.useCount=0,this.referenceCount=0}accumulate(t,e){let n=this.buffer,i=this.valueSize,r=t*i+i,a=this.cumulativeWeight;if(a===0){for(let o=0;o!==i;++o)n[r+o]=n[o];a=e}else{a+=e;let o=e/a;this._mixBufferRegion(n,r,0,o,i)}this.cumulativeWeight=a}accumulateAdditive(t){let e=this.buffer,n=this.valueSize,i=n*this._addIndex;this.cumulativeWeightAdditive===0&&this._setIdentity(),this._mixBufferRegionAdditive(e,i,0,t,n),this.cumulativeWeightAdditive+=t}apply(t){let e=this.valueSize,n=this.buffer,i=t*e+e,r=this.cumulativeWeight,a=this.cumulativeWeightAdditive,o=this.binding;if(this.cumulativeWeight=0,this.cumulativeWeightAdditive=0,r<1){let c=e*this._origIndex;this._mixBufferRegion(n,i,c,1-r,e)}a>0&&this._mixBufferRegionAdditive(n,i,this._addIndex*e,1,e);for(let c=e,l=e+e;c!==l;++c)if(n[c]!==n[c+e]){o.setValue(n,i);break}}saveOriginalState(){let t=this.binding,e=this.buffer,n=this.valueSize,i=n*this._origIndex;t.getValue(e,i);for(let r=n,a=i;r!==a;++r)e[r]=e[i+r%n];this._setIdentity(),this.cumulativeWeight=0,this.cumulativeWeightAdditive=0}restoreOriginalState(){let t=this.valueSize*3;this.binding.setValue(this.buffer,t)}_setAdditiveIdentityNumeric(){let t=this._addIndex*this.valueSize,e=t+this.valueSize;for(let n=t;n<e;n++)this.buffer[n]=0}_setAdditiveIdentityQuaternion(){this._setAdditiveIdentityNumeric(),this.buffer[this._addIndex*this.valueSize+3]=1}_setAdditiveIdentityOther(){let t=this._origIndex*this.valueSize,e=this._addIndex*this.valueSize;for(let n=0;n<this.valueSize;n++)this.buffer[e+n]=this.buffer[t+n]}_select(t,e,n,i,r){if(i>=.5)for(let a=0;a!==r;++a)t[e+a]=t[n+a]}_slerp(t,e,n,i){Qe.slerpFlat(t,e,t,e,t,n,i)}_slerpAdditive(t,e,n,i,r){let a=this._workIndex*r;Qe.multiplyQuaternionsFlat(t,a,t,e,t,n),Qe.slerpFlat(t,e,t,e,t,a,i)}_lerp(t,e,n,i,r){let a=1-i;for(let o=0;o!==r;++o){let c=e+o;t[c]=t[c]*a+t[n+o]*i}}_lerpAdditive(t,e,n,i,r){for(let a=0;a!==r;++a){let o=e+a;t[o]=t[o]+t[n+a]*i}}},sf="\\[\\]\\.:\\/",HM=new RegExp("["+sf+"]","g"),rf="[^"+sf+"]",VM="[^"+sf.replace("\\.","")+"]",GM=/((?:WC+[\/:])*)/.source.replace("WC",rf),WM=/(WCOD+)?/.source.replace("WCOD",VM),XM=/(?:\.(WC+)(?:\[(.+)\])?)?/.source.replace("WC",rf),qM=/\.(WC+)(?:\[(.+)\])?/.source.replace("WC",rf),YM=new RegExp("^"+GM+WM+XM+qM+"$"),$M=["material","materials","bones","map"],hd=class{constructor(t,e,n){let i=n||me.parseTrackName(e);this._targetGroup=t,this._bindings=t.subscribe_(e,i)}getValue(t,e){this.bind();let n=this._targetGroup.nCachedObjects_,i=this._bindings[n];i!==void 0&&i.getValue(t,e)}setValue(t,e){let n=this._bindings;for(let i=this._targetGroup.nCachedObjects_,r=n.length;i!==r;++i)n[i].setValue(t,e)}bind(){let t=this._bindings;for(let e=this._targetGroup.nCachedObjects_,n=t.length;e!==n;++e)t[e].bind()}unbind(){let t=this._bindings;for(let e=this._targetGroup.nCachedObjects_,n=t.length;e!==n;++e)t[e].unbind()}},me=class s{constructor(t,e,n){this.path=e,this.parsedPath=n||s.parseTrackName(e),this.node=s.findNode(t,this.parsedPath.nodeName),this.rootNode=t,this.getValue=this._getValue_unbound,this.setValue=this._setValue_unbound}static create(t,e,n){return t&&t.isAnimationObjectGroup?new s.Composite(t,e,n):new s(t,e,n)}static sanitizeNodeName(t){return t.replace(/\s/g,"_").replace(HM,"")}static parseTrackName(t){let e=YM.exec(t);if(e===null)throw new Error("PropertyBinding: Cannot parse trackName: "+t);let n={nodeName:e[2],objectName:e[3],objectIndex:e[4],propertyName:e[5],propertyIndex:e[6]},i=n.nodeName&&n.nodeName.lastIndexOf(".");if(i!==void 0&&i!==-1){let r=n.nodeName.substring(i+1);$M.indexOf(r)!==-1&&(n.nodeName=n.nodeName.substring(0,i),n.objectName=r)}if(n.propertyName===null||n.propertyName.length===0)throw new Error("PropertyBinding: can not parse propertyName from trackName: "+t);return n}static findNode(t,e){if(e===void 0||e===""||e==="."||e===-1||e===t.name||e===t.uuid)return t;if(t.skeleton){let n=t.skeleton.getBoneByName(e);if(n!==void 0)return n}if(t.children){let n=function(r){for(let a=0;a<r.length;a++){let o=r[a];if(o.name===e||o.uuid===e)return o;let c=n(o.children);if(c)return c}return null},i=n(t.children);if(i)return i}return null}_getValue_unavailable(){}_setValue_unavailable(){}_getValue_direct(t,e){t[e]=this.targetObject[this.propertyName]}_getValue_array(t,e){let n=this.resolvedProperty;for(let i=0,r=n.length;i!==r;++i)t[e++]=n[i]}_getValue_arrayElement(t,e){t[e]=this.resolvedProperty[this.propertyIndex]}_getValue_toArray(t,e){this.resolvedProperty.toArray(t,e)}_setValue_direct(t,e){this.targetObject[this.propertyName]=t[e]}_setValue_direct_setNeedsUpdate(t,e){this.targetObject[this.propertyName]=t[e],this.targetObject.needsUpdate=!0}_setValue_direct_setMatrixWorldNeedsUpdate(t,e){this.targetObject[this.propertyName]=t[e],this.targetObject.matrixWorldNeedsUpdate=!0}_setValue_array(t,e){let n=this.resolvedProperty;for(let i=0,r=n.length;i!==r;++i)n[i]=t[e++]}_setValue_array_setNeedsUpdate(t,e){let n=this.resolvedProperty;for(let i=0,r=n.length;i!==r;++i)n[i]=t[e++];this.targetObject.needsUpdate=!0}_setValue_array_setMatrixWorldNeedsUpdate(t,e){let n=this.resolvedProperty;for(let i=0,r=n.length;i!==r;++i)n[i]=t[e++];this.targetObject.matrixWorldNeedsUpdate=!0}_setValue_arrayElement(t,e){this.resolvedProperty[this.propertyIndex]=t[e]}_setValue_arrayElement_setNeedsUpdate(t,e){this.resolvedProperty[this.propertyIndex]=t[e],this.targetObject.needsUpdate=!0}_setValue_arrayElement_setMatrixWorldNeedsUpdate(t,e){this.resolvedProperty[this.propertyIndex]=t[e],this.targetObject.matrixWorldNeedsUpdate=!0}_setValue_fromArray(t,e){this.resolvedProperty.fromArray(t,e)}_setValue_fromArray_setNeedsUpdate(t,e){this.resolvedProperty.fromArray(t,e),this.targetObject.needsUpdate=!0}_setValue_fromArray_setMatrixWorldNeedsUpdate(t,e){this.resolvedProperty.fromArray(t,e),this.targetObject.matrixWorldNeedsUpdate=!0}_getValue_unbound(t,e){this.bind(),this.getValue(t,e)}_setValue_unbound(t,e){this.bind(),this.setValue(t,e)}bind(){let t=this.node,e=this.parsedPath,n=e.objectName,i=e.propertyName,r=e.propertyIndex;if(t||(t=s.findNode(this.rootNode,e.nodeName),this.node=t),this.getValue=this._getValue_unavailable,this.setValue=this._setValue_unavailable,!t){console.warn("THREE.PropertyBinding: No target node found for track: "+this.path+".");return}if(n){let l=e.objectIndex;switch(n){case"materials":if(!t.material){console.error("THREE.PropertyBinding: Can not bind to material as node does not have a material.",this);return}if(!t.material.materials){console.error("THREE.PropertyBinding: Can not bind to material.materials as node.material does not have a materials array.",this);return}t=t.material.materials;break;case"bones":if(!t.skeleton){console.error("THREE.PropertyBinding: Can not bind to bones as node does not have a skeleton.",this);return}t=t.skeleton.bones;for(let h=0;h<t.length;h++)if(t[h].name===l){l=h;break}break;case"map":if("map"in t){t=t.map;break}if(!t.material){console.error("THREE.PropertyBinding: Can not bind to material as node does not have a material.",this);return}if(!t.material.map){console.error("THREE.PropertyBinding: Can not bind to material.map as node.material does not have a map.",this);return}t=t.material.map;break;default:if(t[n]===void 0){console.error("THREE.PropertyBinding: Can not bind to objectName of node undefined.",this);return}t=t[n]}if(l!==void 0){if(t[l]===void 0){console.error("THREE.PropertyBinding: Trying to bind to objectIndex of objectName, but is undefined.",this,t);return}t=t[l]}}let a=t[i];if(a===void 0){let l=e.nodeName;console.error("THREE.PropertyBinding: Trying to update property for track: "+l+"."+i+" but it wasn't found.",t);return}let o=this.Versioning.None;this.targetObject=t,t.needsUpdate!==void 0?o=this.Versioning.NeedsUpdate:t.matrixWorldNeedsUpdate!==void 0&&(o=this.Versioning.MatrixWorldNeedsUpdate);let c=this.BindingType.Direct;if(r!==void 0){if(i==="morphTargetInfluences"){if(!t.geometry){console.error("THREE.PropertyBinding: Can not bind to morphTargetInfluences because node does not have a geometry.",this);return}if(!t.geometry.morphAttributes){console.error("THREE.PropertyBinding: Can not bind to morphTargetInfluences because node does not have a geometry.morphAttributes.",this);return}t.morphTargetDictionary[r]!==void 0&&(r=t.morphTargetDictionary[r])}c=this.BindingType.ArrayElement,this.resolvedProperty=a,this.propertyIndex=r}else a.fromArray!==void 0&&a.toArray!==void 0?(c=this.BindingType.HasFromToArray,this.resolvedProperty=a):Array.isArray(a)?(c=this.BindingType.EntireArray,this.resolvedProperty=a):this.propertyName=i;this.getValue=this.GetterByBindingType[c],this.setValue=this.SetterByBindingTypeAndVersioning[c][o]}unbind(){this.node=null,this.getValue=this._getValue_unbound,this.setValue=this._setValue_unbound}};me.Composite=hd;me.prototype.BindingType={Direct:0,EntireArray:1,ArrayElement:2,HasFromToArray:3};me.prototype.Versioning={None:0,NeedsUpdate:1,MatrixWorldNeedsUpdate:2};me.prototype.GetterByBindingType=[me.prototype._getValue_direct,me.prototype._getValue_array,me.prototype._getValue_arrayElement,me.prototype._getValue_toArray];me.prototype.SetterByBindingTypeAndVersioning=[[me.prototype._setValue_direct,me.prototype._setValue_direct_setNeedsUpdate,me.prototype._setValue_direct_setMatrixWorldNeedsUpdate],[me.prototype._setValue_array,me.prototype._setValue_array_setNeedsUpdate,me.prototype._setValue_array_setMatrixWorldNeedsUpdate],[me.prototype._setValue_arrayElement,me.prototype._setValue_arrayElement_setNeedsUpdate,me.prototype._setValue_arrayElement_setMatrixWorldNeedsUpdate],[me.prototype._setValue_fromArray,me.prototype._setValue_fromArray_setNeedsUpdate,me.prototype._setValue_fromArray_setMatrixWorldNeedsUpdate]];var ud=class{constructor(){this.isAnimationObjectGroup=!0,this.uuid=bn(),this._objects=Array.prototype.slice.call(arguments),this.nCachedObjects_=0;let t={};this._indicesByUUID=t;for(let n=0,i=arguments.length;n!==i;++n)t[arguments[n].uuid]=n;this._paths=[],this._parsedPaths=[],this._bindings=[],this._bindingsIndicesByPath={};let e=this;this.stats={objects:{get total(){return e._objects.length},get inUse(){return this.total-e.nCachedObjects_}},get bindingsPerObject(){return e._bindings.length}}}add(){let t=this._objects,e=this._indicesByUUID,n=this._paths,i=this._parsedPaths,r=this._bindings,a=r.length,o,c=t.length,l=this.nCachedObjects_;for(let h=0,u=arguments.length;h!==u;++h){let f=arguments[h],d=f.uuid,g=e[d];if(g===void 0){g=c++,e[d]=g,t.push(f);for(let x=0,m=a;x!==m;++x)r[x].push(new me(f,n[x],i[x]))}else if(g<l){o=t[g];let x=--l,m=t[x];e[m.uuid]=g,t[g]=m,e[d]=x,t[x]=f;for(let p=0,b=a;p!==b;++p){let M=r[p],y=M[x],T=M[g];M[g]=y,T===void 0&&(T=new me(f,n[p],i[p])),M[x]=T}}else t[g]!==o&&console.error("THREE.AnimationObjectGroup: Different objects with the same UUID detected. Clean the caches or recreate your infrastructure when reloading scenes.")}this.nCachedObjects_=l}remove(){let t=this._objects,e=this._indicesByUUID,n=this._bindings,i=n.length,r=this.nCachedObjects_;for(let a=0,o=arguments.length;a!==o;++a){let c=arguments[a],l=c.uuid,h=e[l];if(h!==void 0&&h>=r){let u=r++,f=t[u];e[f.uuid]=h,t[h]=f,e[l]=u,t[u]=c;for(let d=0,g=i;d!==g;++d){let x=n[d],m=x[u],p=x[h];x[h]=m,x[u]=p}}}this.nCachedObjects_=r}uncache(){let t=this._objects,e=this._indicesByUUID,n=this._bindings,i=n.length,r=this.nCachedObjects_,a=t.length;for(let o=0,c=arguments.length;o!==c;++o){let l=arguments[o],h=l.uuid,u=e[h];if(u!==void 0)if(delete e[h],u<r){let f=--r,d=t[f],g=--a,x=t[g];e[d.uuid]=u,t[u]=d,e[x.uuid]=f,t[f]=x,t.pop();for(let m=0,p=i;m!==p;++m){let b=n[m],M=b[f],y=b[g];b[u]=M,b[f]=y,b.pop()}}else{let f=--a,d=t[f];f>0&&(e[d.uuid]=u),t[u]=d,t.pop();for(let g=0,x=i;g!==x;++g){let m=n[g];m[u]=m[f],m.pop()}}}this.nCachedObjects_=r}subscribe_(t,e){let n=this._bindingsIndicesByPath,i=n[t],r=this._bindings;if(i!==void 0)return r[i];let a=this._paths,o=this._parsedPaths,c=this._objects,l=c.length,h=this.nCachedObjects_,u=new Array(l);i=r.length,n[t]=i,a.push(t),o.push(e),r.push(u);for(let f=h,d=c.length;f!==d;++f){let g=c[f];u[f]=new me(g,t,e)}return u}unsubscribe_(t){let e=this._bindingsIndicesByPath,n=e[t];if(n!==void 0){let i=this._paths,r=this._parsedPaths,a=this._bindings,o=a.length-1,c=a[o],l=t[o];e[l]=n,a[n]=c,a.pop(),r[n]=r[o],r.pop(),i[n]=i[o],i.pop()}}},nh=class{constructor(t,e,n=null,i=e.blendMode){this._mixer=t,this._clip=e,this._localRoot=n,this.blendMode=i;let r=e.tracks,a=r.length,o=new Array(a),c={endingStart:Ps,endingEnd:Ps};for(let l=0;l!==a;++l){let h=r[l].createInterpolant(null);o[l]=h,h.settings=c}this._interpolantSettings=c,this._interpolants=o,this._propertyBindings=new Array(a),this._cacheIndex=null,this._byClipCacheIndex=null,this._timeScaleInterpolant=null,this._weightInterpolant=null,this.loop=Xm,this._loopCount=-1,this._startTime=null,this.time=0,this.timeScale=1,this._effectiveTimeScale=1,this.weight=1,this._effectiveWeight=1,this.repetitions=1/0,this.paused=!1,this.enabled=!0,this.clampWhenFinished=!1,this.zeroSlopeAtStart=!0,this.zeroSlopeAtEnd=!0}play(){return this._mixer._activateAction(this),this}stop(){return this._mixer._deactivateAction(this),this.reset()}reset(){return this.paused=!1,this.enabled=!0,this.time=0,this._loopCount=-1,this._startTime=null,this.stopFading().stopWarping()}isRunning(){return this.enabled&&!this.paused&&this.timeScale!==0&&this._startTime===null&&this._mixer._isActiveAction(this)}isScheduled(){return this._mixer._isActiveAction(this)}startAt(t){return this._startTime=t,this}setLoop(t,e){return this.loop=t,this.repetitions=e,this}setEffectiveWeight(t){return this.weight=t,this._effectiveWeight=this.enabled?t:0,this.stopFading()}getEffectiveWeight(){return this._effectiveWeight}fadeIn(t){return this._scheduleFading(t,0,1)}fadeOut(t){return this._scheduleFading(t,1,0)}crossFadeFrom(t,e,n){if(t.fadeOut(e),this.fadeIn(e),n){let i=this._clip.duration,r=t._clip.duration,a=r/i,o=i/r;t.warp(1,a,e),this.warp(o,1,e)}return this}crossFadeTo(t,e,n){return t.crossFadeFrom(this,e,n)}stopFading(){let t=this._weightInterpolant;return t!==null&&(this._weightInterpolant=null,this._mixer._takeBackControlInterpolant(t)),this}setEffectiveTimeScale(t){return this.timeScale=t,this._effectiveTimeScale=this.paused?0:t,this.stopWarping()}getEffectiveTimeScale(){return this._effectiveTimeScale}setDuration(t){return this.timeScale=this._clip.duration/t,this.stopWarping()}syncWith(t){return this.time=t.time,this.timeScale=t.timeScale,this.stopWarping()}halt(t){return this.warp(this._effectiveTimeScale,0,t)}warp(t,e,n){let i=this._mixer,r=i.time,a=this.timeScale,o=this._timeScaleInterpolant;o===null&&(o=i._lendControlInterpolant(),this._timeScaleInterpolant=o);let c=o.parameterPositions,l=o.sampleValues;return c[0]=r,c[1]=r+n,l[0]=t/a,l[1]=e/a,this}stopWarping(){let t=this._timeScaleInterpolant;return t!==null&&(this._timeScaleInterpolant=null,this._mixer._takeBackControlInterpolant(t)),this}getMixer(){return this._mixer}getClip(){return this._clip}getRoot(){return this._localRoot||this._mixer._root}_update(t,e,n,i){if(!this.enabled){this._updateWeight(t);return}let r=this._startTime;if(r!==null){let c=(t-r)*n;c<0||n===0?e=0:(this._startTime=null,e=n*c)}e*=this._updateTimeScale(t);let a=this._updateTime(e),o=this._updateWeight(t);if(o>0){let c=this._interpolants,l=this._propertyBindings;switch(this.blendMode){case Kd:for(let h=0,u=c.length;h!==u;++h)c[h].evaluate(a),l[h].accumulateAdditive(o);break;case dh:default:for(let h=0,u=c.length;h!==u;++h)c[h].evaluate(a),l[h].accumulate(i,o)}}}_updateWeight(t){let e=0;if(this.enabled){e=this.weight;let n=this._weightInterpolant;if(n!==null){let i=n.evaluate(t)[0];e*=i,t>n.parameterPositions[1]&&(this.stopFading(),i===0&&(this.enabled=!1))}}return this._effectiveWeight=e,e}_updateTimeScale(t){let e=0;if(!this.paused){e=this.timeScale;let n=this._timeScaleInterpolant;if(n!==null){let i=n.evaluate(t)[0];e*=i,t>n.parameterPositions[1]&&(this.stopWarping(),e===0?this.paused=!0:this.timeScale=e)}}return this._effectiveTimeScale=e,e}_updateTime(t){let e=this._clip.duration,n=this.loop,i=this.time+t,r=this._loopCount,a=n===qm;if(t===0)return r===-1?i:a&&(r&1)===1?e-i:i;if(n===Wm){r===-1&&(this._loopCount=0,this._setEndings(!0,!0,!1));t:{if(i>=e)i=e;else if(i<0)i=0;else{this.time=i;break t}this.clampWhenFinished?this.paused=!0:this.enabled=!1,this.time=i,this._mixer.dispatchEvent({type:"finished",action:this,direction:t<0?-1:1})}}else{if(r===-1&&(t>=0?(r=0,this._setEndings(!0,this.repetitions===0,a)):this._setEndings(this.repetitions===0,!0,a)),i>=e||i<0){let o=Math.floor(i/e);i-=e*o,r+=Math.abs(o);let c=this.repetitions-r;if(c<=0)this.clampWhenFinished?this.paused=!0:this.enabled=!1,i=t>0?e:0,this.time=i,this._mixer.dispatchEvent({type:"finished",action:this,direction:t>0?1:-1});else{if(c===1){let l=t<0;this._setEndings(l,!l,a)}else this._setEndings(!1,!1,a);this._loopCount=r,this.time=i,this._mixer.dispatchEvent({type:"loop",action:this,loopDelta:o})}}else this.time=i;if(a&&(r&1)===1)return e-i}return i}_setEndings(t,e,n){let i=this._interpolantSettings;n?(i.endingStart=Is,i.endingEnd=Is):(t?i.endingStart=this.zeroSlopeAtStart?Is:Ps:i.endingStart=za,e?i.endingEnd=this.zeroSlopeAtEnd?Is:Ps:i.endingEnd=za)}_scheduleFading(t,e,n){let i=this._mixer,r=i.time,a=this._weightInterpolant;a===null&&(a=i._lendControlInterpolant(),this._weightInterpolant=a);let o=a.parameterPositions,c=a.sampleValues;return o[0]=r,c[0]=e,o[1]=r+t,c[1]=n,this}},ZM=new Float32Array(1),dd=class extends On{constructor(t){super(),this._root=t,this._initMemoryManager(),this._accuIndex=0,this.time=0,this.timeScale=1}_bindAction(t,e){let n=t._localRoot||this._root,i=t._clip.tracks,r=i.length,a=t._propertyBindings,o=t._interpolants,c=n.uuid,l=this._bindingsByRootAndName,h=l[c];h===void 0&&(h={},l[c]=h);for(let u=0;u!==r;++u){let f=i[u],d=f.name,g=h[d];if(g!==void 0)++g.referenceCount,a[u]=g;else{if(g=a[u],g!==void 0){g._cacheIndex===null&&(++g.referenceCount,this._addInactiveBinding(g,c,d));continue}let x=e&&e._propertyBindings[u].binding.parsedPath;g=new eh(me.create(n,d,x),f.ValueTypeName,f.getValueSize()),++g.referenceCount,this._addInactiveBinding(g,c,d),a[u]=g}o[u].resultBuffer=g.buffer}}_activateAction(t){if(!this._isActiveAction(t)){if(t._cacheIndex===null){let n=(t._localRoot||this._root).uuid,i=t._clip.uuid,r=this._actionsByClip[i];this._bindAction(t,r&&r.knownActions[0]),this._addInactiveAction(t,i,n)}let e=t._propertyBindings;for(let n=0,i=e.length;n!==i;++n){let r=e[n];r.useCount++===0&&(this._lendBinding(r),r.saveOriginalState())}this._lendAction(t)}}_deactivateAction(t){if(this._isActiveAction(t)){let e=t._propertyBindings;for(let n=0,i=e.length;n!==i;++n){let r=e[n];--r.useCount===0&&(r.restoreOriginalState(),this._takeBackBinding(r))}this._takeBackAction(t)}}_initMemoryManager(){this._actions=[],this._nActiveActions=0,this._actionsByClip={},this._bindings=[],this._nActiveBindings=0,this._bindingsByRootAndName={},this._controlInterpolants=[],this._nActiveControlInterpolants=0;let t=this;this.stats={actions:{get total(){return t._actions.length},get inUse(){return t._nActiveActions}},bindings:{get total(){return t._bindings.length},get inUse(){return t._nActiveBindings}},controlInterpolants:{get total(){return t._controlInterpolants.length},get inUse(){return t._nActiveControlInterpolants}}}}_isActiveAction(t){let e=t._cacheIndex;return e!==null&&e<this._nActiveActions}_addInactiveAction(t,e,n){let i=this._actions,r=this._actionsByClip,a=r[e];if(a===void 0)a={knownActions:[t],actionByRoot:{}},t._byClipCacheIndex=0,r[e]=a;else{let o=a.knownActions;t._byClipCacheIndex=o.length,o.push(t)}t._cacheIndex=i.length,i.push(t),a.actionByRoot[n]=t}_removeInactiveAction(t){let e=this._actions,n=e[e.length-1],i=t._cacheIndex;n._cacheIndex=i,e[i]=n,e.pop(),t._cacheIndex=null;let r=t._clip.uuid,a=this._actionsByClip,o=a[r],c=o.knownActions,l=c[c.length-1],h=t._byClipCacheIndex;l._byClipCacheIndex=h,c[h]=l,c.pop(),t._byClipCacheIndex=null;let u=o.actionByRoot,f=(t._localRoot||this._root).uuid;delete u[f],c.length===0&&delete a[r],this._removeInactiveBindingsForAction(t)}_removeInactiveBindingsForAction(t){let e=t._propertyBindings;for(let n=0,i=e.length;n!==i;++n){let r=e[n];--r.referenceCount===0&&this._removeInactiveBinding(r)}}_lendAction(t){let e=this._actions,n=t._cacheIndex,i=this._nActiveActions++,r=e[i];t._cacheIndex=i,e[i]=t,r._cacheIndex=n,e[n]=r}_takeBackAction(t){let e=this._actions,n=t._cacheIndex,i=--this._nActiveActions,r=e[i];t._cacheIndex=i,e[i]=t,r._cacheIndex=n,e[n]=r}_addInactiveBinding(t,e,n){let i=this._bindingsByRootAndName,r=this._bindings,a=i[e];a===void 0&&(a={},i[e]=a),a[n]=t,t._cacheIndex=r.length,r.push(t)}_removeInactiveBinding(t){let e=this._bindings,n=t.binding,i=n.rootNode.uuid,r=n.path,a=this._bindingsByRootAndName,o=a[i],c=e[e.length-1],l=t._cacheIndex;c._cacheIndex=l,e[l]=c,e.pop(),delete o[r],Object.keys(o).length===0&&delete a[i]}_lendBinding(t){let e=this._bindings,n=t._cacheIndex,i=this._nActiveBindings++,r=e[i];t._cacheIndex=i,e[i]=t,r._cacheIndex=n,e[n]=r}_takeBackBinding(t){let e=this._bindings,n=t._cacheIndex,i=--this._nActiveBindings,r=e[i];t._cacheIndex=i,e[i]=t,r._cacheIndex=n,e[n]=r}_lendControlInterpolant(){let t=this._controlInterpolants,e=this._nActiveControlInterpolants++,n=t[e];return n===void 0&&(n=new oo(new Float32Array(2),new Float32Array(2),1,ZM),n.__cacheIndex=e,t[e]=n),n}_takeBackControlInterpolant(t){let e=this._controlInterpolants,n=t.__cacheIndex,i=--this._nActiveControlInterpolants,r=e[i];t.__cacheIndex=i,e[i]=t,r.__cacheIndex=n,e[n]=r}clipAction(t,e,n){let i=e||this._root,r=i.uuid,a=typeof t=="string"?Qs.findByName(i,t):t,o=a!==null?a.uuid:t,c=this._actionsByClip[o],l=null;if(n===void 0&&(a!==null?n=a.blendMode:n=dh),c!==void 0){let u=c.actionByRoot[r];if(u!==void 0&&u.blendMode===n)return u;l=c.knownActions[0],a===null&&(a=l._clip)}if(a===null)return null;let h=new nh(this,a,e,n);return this._bindAction(h,l),this._addInactiveAction(h,o,r),h}existingAction(t,e){let n=e||this._root,i=n.uuid,r=typeof t=="string"?Qs.findByName(n,t):t,a=r?r.uuid:t,o=this._actionsByClip[a];return o!==void 0&&o.actionByRoot[i]||null}stopAllAction(){let t=this._actions,e=this._nActiveActions;for(let n=e-1;n>=0;--n)t[n].stop();return this}update(t){t*=this.timeScale;let e=this._actions,n=this._nActiveActions,i=this.time+=t,r=Math.sign(t),a=this._accuIndex^=1;for(let l=0;l!==n;++l)e[l]._update(i,t,r,a);let o=this._bindings,c=this._nActiveBindings;for(let l=0;l!==c;++l)o[l].apply(a);return this}setTime(t){this.time=0;for(let e=0;e<this._actions.length;e++)this._actions[e].time=0;return this.update(t)}getRoot(){return this._root}uncacheClip(t){let e=this._actions,n=t.uuid,i=this._actionsByClip,r=i[n];if(r!==void 0){let a=r.knownActions;for(let o=0,c=a.length;o!==c;++o){let l=a[o];this._deactivateAction(l);let h=l._cacheIndex,u=e[e.length-1];l._cacheIndex=null,l._byClipCacheIndex=null,u._cacheIndex=h,e[h]=u,e.pop(),this._removeInactiveBindingsForAction(l)}delete i[n]}}uncacheRoot(t){let e=t.uuid,n=this._actionsByClip;for(let a in n){let o=n[a].actionByRoot,c=o[e];c!==void 0&&(this._deactivateAction(c),this._removeInactiveAction(c))}let i=this._bindingsByRootAndName,r=i[e];if(r!==void 0)for(let a in r){let o=r[a];o.restoreOriginalState(),this._removeInactiveBinding(o)}}uncacheAction(t,e){let n=this.existingAction(t,e);n!==null&&(this._deactivateAction(n),this._removeInactiveAction(n))}},fd=class s{constructor(t){this.value=t}clone(){return new s(this.value.clone===void 0?this.value:this.value.clone())}},JM=0,pd=class extends On{constructor(){super(),this.isUniformsGroup=!0,Object.defineProperty(this,"id",{value:JM++}),this.name="",this.usage=Ha,this.uniforms=[]}add(t){return this.uniforms.push(t),this}remove(t){let e=this.uniforms.indexOf(t);return e!==-1&&this.uniforms.splice(e,1),this}setName(t){return this.name=t,this}setUsage(t){return this.usage=t,this}dispose(){return this.dispatchEvent({type:"dispose"}),this}copy(t){this.name=t.name,this.usage=t.usage;let e=t.uniforms;this.uniforms.length=0;for(let n=0,i=e.length;n<i;n++){let r=Array.isArray(e[n])?e[n]:[e[n]];for(let a=0;a<r.length;a++)this.uniforms.push(r[a].clone())}return this}clone(){return new this.constructor().copy(this)}},md=class extends qr{constructor(t,e,n=1){super(t,e),this.isInstancedInterleavedBuffer=!0,this.meshPerAttribute=n}copy(t){return super.copy(t),this.meshPerAttribute=t.meshPerAttribute,this}clone(t){let e=super.clone(t);return e.meshPerAttribute=this.meshPerAttribute,e}toJSON(t){let e=super.toJSON(t);return e.isInstancedInterleavedBuffer=!0,e.meshPerAttribute=this.meshPerAttribute,e}},gd=class{constructor(t,e,n,i,r){this.isGLBufferAttribute=!0,this.name="",this.buffer=t,this.type=e,this.itemSize=n,this.elementSize=i,this.count=r,this.version=0}set needsUpdate(t){t===!0&&this.version++}setBuffer(t){return this.buffer=t,this}setType(t,e){return this.type=t,this.elementSize=e,this}setItemSize(t){return this.itemSize=t,this}setCount(t){return this.count=t,this}},rm=new Wt,xd=class{constructor(t,e,n=0,i=1/0){this.ray=new ji(t,e),this.near=n,this.far=i,this.camera=null,this.layers=new Hr,this.params={Mesh:{},Line:{threshold:1},LOD:{},Points:{threshold:1},Sprite:{}}}set(t,e){this.ray.set(t,e)}setFromCamera(t,e){e.isPerspectiveCamera?(this.ray.origin.setFromMatrixPosition(e.matrixWorld),this.ray.direction.set(t.x,t.y,.5).unproject(e).sub(this.ray.origin).normalize(),this.camera=e):e.isOrthographicCamera?(this.ray.origin.set(t.x,t.y,(e.near+e.far)/(e.near-e.far)).unproject(e),this.ray.direction.set(0,0,-1).transformDirection(e.matrixWorld),this.camera=e):console.error("THREE.Raycaster: Unsupported camera type: "+e.type)}setFromXRController(t){return rm.identity().extractRotation(t.matrixWorld),this.ray.origin.setFromMatrixPosition(t.matrixWorld),this.ray.direction.set(0,0,-1).applyMatrix4(rm),this}intersectObject(t,e=!0,n=[]){return yd(t,this,n,e),n.sort(am),n}intersectObjects(t,e=!0,n=[]){for(let i=0,r=t.length;i<r;i++)yd(t[i],this,n,e);return n.sort(am),n}};function am(s,t){return s.distance-t.distance}function yd(s,t,e,n){let i=!0;if(s.layers.test(t.layers)&&s.raycast(t,e)===!1&&(i=!1),i===!0&&n===!0){let r=s.children;for(let a=0,o=r.length;a<o;a++)yd(r[a],t,e,!0)}}var _d=class{constructor(t=1,e=0,n=0){return this.radius=t,this.phi=e,this.theta=n,this}set(t,e,n){return this.radius=t,this.phi=e,this.theta=n,this}copy(t){return this.radius=t.radius,this.phi=t.phi,this.theta=t.theta,this}makeSafe(){return this.phi=Math.max(1e-6,Math.min(Math.PI-1e-6,this.phi)),this}setFromVector3(t){return this.setFromCartesianCoords(t.x,t.y,t.z)}setFromCartesianCoords(t,e,n){return this.radius=Math.sqrt(t*t+e*e+n*n),this.radius===0?(this.theta=0,this.phi=0):(this.theta=Math.atan2(t,n),this.phi=Math.acos(Te(e/this.radius,-1,1))),this}clone(){return new this.constructor().copy(this)}},vd=class{constructor(t=1,e=0,n=0){return this.radius=t,this.theta=e,this.y=n,this}set(t,e,n){return this.radius=t,this.theta=e,this.y=n,this}copy(t){return this.radius=t.radius,this.theta=t.theta,this.y=t.y,this}setFromVector3(t){return this.setFromCartesianCoords(t.x,t.y,t.z)}setFromCartesianCoords(t,e,n){return this.radius=Math.sqrt(t*t+n*n),this.theta=Math.atan2(t,n),this.y=e,this}clone(){return new this.constructor().copy(this)}},Md=class s{constructor(t,e,n,i){s.prototype.isMatrix2=!0,this.elements=[1,0,0,1],t!==void 0&&this.set(t,e,n,i)}identity(){return this.set(1,0,0,1),this}fromArray(t,e=0){for(let n=0;n<4;n++)this.elements[n]=t[n+e];return this}set(t,e,n,i){let r=this.elements;return r[0]=t,r[2]=e,r[1]=n,r[3]=i,this}},om=new nt,bd=class{constructor(t=new nt(1/0,1/0),e=new nt(-1/0,-1/0)){this.isBox2=!0,this.min=t,this.max=e}set(t,e){return this.min.copy(t),this.max.copy(e),this}setFromPoints(t){this.makeEmpty();for(let e=0,n=t.length;e<n;e++)this.expandByPoint(t[e]);return this}setFromCenterAndSize(t,e){let n=om.copy(e).multiplyScalar(.5);return this.min.copy(t).sub(n),this.max.copy(t).add(n),this}clone(){return new this.constructor().copy(this)}copy(t){return this.min.copy(t.min),this.max.copy(t.max),this}makeEmpty(){return this.min.x=this.min.y=1/0,this.max.x=this.max.y=-1/0,this}isEmpty(){return this.max.x<this.min.x||this.max.y<this.min.y}getCenter(t){return this.isEmpty()?t.set(0,0):t.addVectors(this.min,this.max).multiplyScalar(.5)}getSize(t){return this.isEmpty()?t.set(0,0):t.subVectors(this.max,this.min)}expandByPoint(t){return this.min.min(t),this.max.max(t),this}expandByVector(t){return this.min.sub(t),this.max.add(t),this}expandByScalar(t){return this.min.addScalar(-t),this.max.addScalar(t),this}containsPoint(t){return t.x>=this.min.x&&t.x<=this.max.x&&t.y>=this.min.y&&t.y<=this.max.y}containsBox(t){return this.min.x<=t.min.x&&t.max.x<=this.max.x&&this.min.y<=t.min.y&&t.max.y<=this.max.y}getParameter(t,e){return e.set((t.x-this.min.x)/(this.max.x-this.min.x),(t.y-this.min.y)/(this.max.y-this.min.y))}intersectsBox(t){return t.max.x>=this.min.x&&t.min.x<=this.max.x&&t.max.y>=this.min.y&&t.min.y<=this.max.y}clampPoint(t,e){return e.copy(t).clamp(this.min,this.max)}distanceToPoint(t){return this.clampPoint(t,om).distanceTo(t)}intersect(t){return this.min.max(t.min),this.max.min(t.max),this.isEmpty()&&this.makeEmpty(),this}union(t){return this.min.min(t.min),this.max.max(t.max),this}translate(t){return this.min.add(t),this.max.add(t),this}equals(t){return t.min.equals(this.min)&&t.max.equals(this.max)}},cm=new L,xc=new L,wd=class{constructor(t=new L,e=new L){this.start=t,this.end=e}set(t,e){return this.start.copy(t),this.end.copy(e),this}copy(t){return this.start.copy(t.start),this.end.copy(t.end),this}getCenter(t){return t.addVectors(this.start,this.end).multiplyScalar(.5)}delta(t){return t.subVectors(this.end,this.start)}distanceSq(){return this.start.distanceToSquared(this.end)}distance(){return this.start.distanceTo(this.end)}at(t,e){return this.delta(e).multiplyScalar(t).add(this.start)}closestPointToPointParameter(t,e){cm.subVectors(t,this.start),xc.subVectors(this.end,this.start);let n=xc.dot(xc),r=xc.dot(cm)/n;return e&&(r=Te(r,0,1)),r}closestPointToPoint(t,e,n){let i=this.closestPointToPointParameter(t,e);return this.delta(n).multiplyScalar(i).add(this.start)}applyMatrix4(t){return this.start.applyMatrix4(t),this.end.applyMatrix4(t),this}equals(t){return t.start.equals(this.start)&&t.end.equals(this.end)}clone(){return new this.constructor().copy(this)}},lm=new L,Sd=class extends ae{constructor(t,e){super(),this.light=t,this.matrixAutoUpdate=!1,this.color=e,this.type="SpotLightHelper";let n=new Kt,i=[0,0,0,0,0,1,0,0,0,1,0,1,0,0,0,-1,0,1,0,0,0,0,1,1,0,0,0,0,-1,1];for(let a=0,o=1,c=32;a<c;a++,o++){let l=a/c*Math.PI*2,h=o/c*Math.PI*2;i.push(Math.cos(l),Math.sin(l),1,Math.cos(h),Math.sin(h),1)}n.setAttribute("position",new Ut(i,3));let r=new Xe({fog:!1,toneMapped:!1});this.cone=new Fn(n,r),this.add(this.cone),this.update()}dispose(){this.cone.geometry.dispose(),this.cone.material.dispose()}update(){this.light.updateWorldMatrix(!0,!1),this.light.target.updateWorldMatrix(!0,!1),this.parent?(this.parent.updateWorldMatrix(!0),this.matrix.copy(this.parent.matrixWorld).invert().multiply(this.light.matrixWorld)):this.matrix.copy(this.light.matrixWorld),this.matrixWorld.copy(this.light.matrixWorld);let t=this.light.distance?this.light.distance:1e3,e=t*Math.tan(this.light.angle);this.cone.scale.set(e,e,t),lm.setFromMatrixPosition(this.light.target.matrixWorld),this.cone.lookAt(lm),this.color!==void 0?this.cone.material.color.set(this.color):this.cone.material.color.copy(this.light.color)}},$i=new L,yc=new Wt,mu=new Wt,Ed=class extends Fn{constructor(t){let e=Mg(t),n=new Kt,i=[],r=[],a=new Mt(0,0,1),o=new Mt(0,1,0);for(let l=0;l<e.length;l++){let h=e[l];h.parent&&h.parent.isBone&&(i.push(0,0,0),i.push(0,0,0),r.push(a.r,a.g,a.b),r.push(o.r,o.g,o.b))}n.setAttribute("position",new Ut(i,3)),n.setAttribute("color",new Ut(r,3));let c=new Xe({vertexColors:!0,depthTest:!1,depthWrite:!1,toneMapped:!1,transparent:!0});super(n,c),this.isSkeletonHelper=!0,this.type="SkeletonHelper",this.root=t,this.bones=e,this.matrix=t.matrixWorld,this.matrixAutoUpdate=!1}updateMatrixWorld(t){let e=this.bones,n=this.geometry,i=n.getAttribute("position");mu.copy(this.root.matrixWorld).invert();for(let r=0,a=0;r<e.length;r++){let o=e[r];o.parent&&o.parent.isBone&&(yc.multiplyMatrices(mu,o.matrixWorld),$i.setFromMatrixPosition(yc),i.setXYZ(a,$i.x,$i.y,$i.z),yc.multiplyMatrices(mu,o.parent.matrixWorld),$i.setFromMatrixPosition(yc),i.setXYZ(a+1,$i.x,$i.y,$i.z),a+=2)}n.getAttribute("position").needsUpdate=!0,super.updateMatrixWorld(t)}dispose(){this.geometry.dispose(),this.material.dispose()}};function Mg(s){let t=[];s.isBone===!0&&t.push(s);for(let e=0;e<s.children.length;e++)t.push.apply(t,Mg(s.children[e]));return t}var Td=class extends vt{constructor(t,e,n){let i=new yn(e,4,2),r=new Ae({wireframe:!0,fog:!1,toneMapped:!1});super(i,r),this.light=t,this.color=n,this.type="PointLightHelper",this.matrix=this.light.matrixWorld,this.matrixAutoUpdate=!1,this.update()}dispose(){this.geometry.dispose(),this.material.dispose()}update(){this.light.updateWorldMatrix(!0,!1),this.color!==void 0?this.material.color.set(this.color):this.material.color.copy(this.light.color)}},KM=new L,hm=new Mt,um=new Mt,Ad=class extends ae{constructor(t,e,n){super(),this.light=t,this.matrix=t.matrixWorld,this.matrixAutoUpdate=!1,this.color=n,this.type="HemisphereLightHelper";let i=new ao(e);i.rotateY(Math.PI*.5),this.material=new Ae({wireframe:!0,fog:!1,toneMapped:!1}),this.color===void 0&&(this.material.vertexColors=!0);let r=i.getAttribute("position"),a=new Float32Array(r.count*3);i.setAttribute("color",new ce(a,3)),this.add(new vt(i,this.material)),this.update()}dispose(){this.children[0].geometry.dispose(),this.children[0].material.dispose()}update(){let t=this.children[0];if(this.color!==void 0)this.material.color.set(this.color);else{let e=t.geometry.getAttribute("color");hm.copy(this.light.color),um.copy(this.light.groundColor);for(let n=0,i=e.count;n<i;n++){let r=n<i/2?hm:um;e.setXYZ(n,r.r,r.g,r.b)}e.needsUpdate=!0}this.light.updateWorldMatrix(!0,!1),t.lookAt(KM.setFromMatrixPosition(this.light.matrixWorld).negate())}},Rd=class extends Fn{constructor(t=10,e=10,n=4473924,i=8947848){n=new Mt(n),i=new Mt(i);let r=e/2,a=t/e,o=t/2,c=[],l=[];for(let f=0,d=0,g=-o;f<=e;f++,g+=a){c.push(-o,0,g,o,0,g),c.push(g,0,-o,g,0,o);let x=f===r?n:i;x.toArray(l,d),d+=3,x.toArray(l,d),d+=3,x.toArray(l,d),d+=3,x.toArray(l,d),d+=3}let h=new Kt;h.setAttribute("position",new Ut(c,3)),h.setAttribute("color",new Ut(l,3));let u=new Xe({vertexColors:!0,toneMapped:!1});super(h,u),this.type="GridHelper"}dispose(){this.geometry.dispose(),this.material.dispose()}},Cd=class extends Fn{constructor(t=10,e=16,n=8,i=64,r=4473924,a=8947848){r=new Mt(r),a=new Mt(a);let o=[],c=[];if(e>1)for(let u=0;u<e;u++){let f=u/e*(Math.PI*2),d=Math.sin(f)*t,g=Math.cos(f)*t;o.push(0,0,0),o.push(d,0,g);let x=u&1?r:a;c.push(x.r,x.g,x.b),c.push(x.r,x.g,x.b)}for(let u=0;u<n;u++){let f=u&1?r:a,d=t-t/n*u;for(let g=0;g<i;g++){let x=g/i*(Math.PI*2),m=Math.sin(x)*d,p=Math.cos(x)*d;o.push(m,0,p),c.push(f.r,f.g,f.b),x=(g+1)/i*(Math.PI*2),m=Math.sin(x)*d,p=Math.cos(x)*d,o.push(m,0,p),c.push(f.r,f.g,f.b)}}let l=new Kt;l.setAttribute("position",new Ut(o,3)),l.setAttribute("color",new Ut(c,3));let h=new Xe({vertexColors:!0,toneMapped:!1});super(l,h),this.type="PolarGridHelper"}dispose(){this.geometry.dispose(),this.material.dispose()}},dm=new L,_c=new L,fm=new L,Pd=class extends ae{constructor(t,e,n){super(),this.light=t,this.matrix=t.matrixWorld,this.matrixAutoUpdate=!1,this.color=n,this.type="DirectionalLightHelper",e===void 0&&(e=1);let i=new Kt;i.setAttribute("position",new Ut([-e,e,0,e,e,0,e,-e,0,-e,-e,0,-e,e,0],3));let r=new Xe({fog:!1,toneMapped:!1});this.lightPlane=new ci(i,r),this.add(this.lightPlane),i=new Kt,i.setAttribute("position",new Ut([0,0,0,0,0,1],3)),this.targetLine=new ci(i,r),this.add(this.targetLine),this.update()}dispose(){this.lightPlane.geometry.dispose(),this.lightPlane.material.dispose(),this.targetLine.geometry.dispose(),this.targetLine.material.dispose()}update(){this.light.updateWorldMatrix(!0,!1),this.light.target.updateWorldMatrix(!0,!1),dm.setFromMatrixPosition(this.light.matrixWorld),_c.setFromMatrixPosition(this.light.target.matrixWorld),fm.subVectors(_c,dm),this.lightPlane.lookAt(_c),this.color!==void 0?(this.lightPlane.material.color.set(this.color),this.targetLine.material.color.set(this.color)):(this.lightPlane.material.color.copy(this.light.color),this.targetLine.material.color.copy(this.light.color)),this.targetLine.lookAt(_c),this.targetLine.scale.z=fm.length()}},vc=new L,Ee=new Gr,Id=class extends Fn{constructor(t){let e=new Kt,n=new Xe({color:16777215,vertexColors:!0,toneMapped:!1}),i=[],r=[],a={};o("n1","n2"),o("n2","n4"),o("n4","n3"),o("n3","n1"),o("f1","f2"),o("f2","f4"),o("f4","f3"),o("f3","f1"),o("n1","f1"),o("n2","f2"),o("n3","f3"),o("n4","f4"),o("p","n1"),o("p","n2"),o("p","n3"),o("p","n4"),o("u1","u2"),o("u2","u3"),o("u3","u1"),o("c","t"),o("p","c"),o("cn1","cn2"),o("cn3","cn4"),o("cf1","cf2"),o("cf3","cf4");function o(g,x){c(g),c(x)}function c(g){i.push(0,0,0),r.push(0,0,0),a[g]===void 0&&(a[g]=[]),a[g].push(i.length/3-1)}e.setAttribute("position",new Ut(i,3)),e.setAttribute("color",new Ut(r,3)),super(e,n),this.type="CameraHelper",this.camera=t,this.camera.updateProjectionMatrix&&this.camera.updateProjectionMatrix(),this.matrix=t.matrixWorld,this.matrixAutoUpdate=!1,this.pointMap=a,this.update();let l=new Mt(16755200),h=new Mt(16711680),u=new Mt(43775),f=new Mt(16777215),d=new Mt(3355443);this.setColors(l,h,u,f,d)}setColors(t,e,n,i,r){let o=this.geometry.getAttribute("color");o.setXYZ(0,t.r,t.g,t.b),o.setXYZ(1,t.r,t.g,t.b),o.setXYZ(2,t.r,t.g,t.b),o.setXYZ(3,t.r,t.g,t.b),o.setXYZ(4,t.r,t.g,t.b),o.setXYZ(5,t.r,t.g,t.b),o.setXYZ(6,t.r,t.g,t.b),o.setXYZ(7,t.r,t.g,t.b),o.setXYZ(8,t.r,t.g,t.b),o.setXYZ(9,t.r,t.g,t.b),o.setXYZ(10,t.r,t.g,t.b),o.setXYZ(11,t.r,t.g,t.b),o.setXYZ(12,t.r,t.g,t.b),o.setXYZ(13,t.r,t.g,t.b),o.setXYZ(14,t.r,t.g,t.b),o.setXYZ(15,t.r,t.g,t.b),o.setXYZ(16,t.r,t.g,t.b),o.setXYZ(17,t.r,t.g,t.b),o.setXYZ(18,t.r,t.g,t.b),o.setXYZ(19,t.r,t.g,t.b),o.setXYZ(20,t.r,t.g,t.b),o.setXYZ(21,t.r,t.g,t.b),o.setXYZ(22,t.r,t.g,t.b),o.setXYZ(23,t.r,t.g,t.b),o.setXYZ(24,e.r,e.g,e.b),o.setXYZ(25,e.r,e.g,e.b),o.setXYZ(26,e.r,e.g,e.b),o.setXYZ(27,e.r,e.g,e.b),o.setXYZ(28,e.r,e.g,e.b),o.setXYZ(29,e.r,e.g,e.b),o.setXYZ(30,e.r,e.g,e.b),o.setXYZ(31,e.r,e.g,e.b),o.setXYZ(32,n.r,n.g,n.b),o.setXYZ(33,n.r,n.g,n.b),o.setXYZ(34,n.r,n.g,n.b),o.setXYZ(35,n.r,n.g,n.b),o.setXYZ(36,n.r,n.g,n.b),o.setXYZ(37,n.r,n.g,n.b),o.setXYZ(38,i.r,i.g,i.b),o.setXYZ(39,i.r,i.g,i.b),o.setXYZ(40,r.r,r.g,r.b),o.setXYZ(41,r.r,r.g,r.b),o.setXYZ(42,r.r,r.g,r.b),o.setXYZ(43,r.r,r.g,r.b),o.setXYZ(44,r.r,r.g,r.b),o.setXYZ(45,r.r,r.g,r.b),o.setXYZ(46,r.r,r.g,r.b),o.setXYZ(47,r.r,r.g,r.b),o.setXYZ(48,r.r,r.g,r.b),o.setXYZ(49,r.r,r.g,r.b),o.needsUpdate=!0}update(){let t=this.geometry,e=this.pointMap,n=1,i=1;Ee.projectionMatrixInverse.copy(this.camera.projectionMatrixInverse),Ce("c",e,t,Ee,0,0,-1),Ce("t",e,t,Ee,0,0,1),Ce("n1",e,t,Ee,-n,-i,-1),Ce("n2",e,t,Ee,n,-i,-1),Ce("n3",e,t,Ee,-n,i,-1),Ce("n4",e,t,Ee,n,i,-1),Ce("f1",e,t,Ee,-n,-i,1),Ce("f2",e,t,Ee,n,-i,1),Ce("f3",e,t,Ee,-n,i,1),Ce("f4",e,t,Ee,n,i,1),Ce("u1",e,t,Ee,n*.7,i*1.1,-1),Ce("u2",e,t,Ee,-n*.7,i*1.1,-1),Ce("u3",e,t,Ee,0,i*2,-1),Ce("cf1",e,t,Ee,-n,0,1),Ce("cf2",e,t,Ee,n,0,1),Ce("cf3",e,t,Ee,0,-i,1),Ce("cf4",e,t,Ee,0,i,1),Ce("cn1",e,t,Ee,-n,0,-1),Ce("cn2",e,t,Ee,n,0,-1),Ce("cn3",e,t,Ee,0,-i,-1),Ce("cn4",e,t,Ee,0,i,-1),t.getAttribute("position").needsUpdate=!0}dispose(){this.geometry.dispose(),this.material.dispose()}};function Ce(s,t,e,n,i,r,a){vc.set(i,r,a).unproject(n);let o=t[s];if(o!==void 0){let c=e.getAttribute("position");for(let l=0,h=o.length;l<h;l++)c.setXYZ(o[l],vc.x,vc.y,vc.z)}}var Mc=new We,Ld=class extends Fn{constructor(t,e=16776960){let n=new Uint16Array([0,1,1,2,2,3,3,0,4,5,5,6,6,7,7,4,0,4,1,5,2,6,3,7]),i=new Float32Array(24),r=new Kt;r.setIndex(new ce(n,1)),r.setAttribute("position",new ce(i,3)),super(r,new Xe({color:e,toneMapped:!1})),this.object=t,this.type="BoxHelper",this.matrixAutoUpdate=!1,this.update()}update(t){if(t!==void 0&&console.warn("THREE.BoxHelper: .update() has no longer arguments."),this.object!==void 0&&Mc.setFromObject(this.object),Mc.isEmpty())return;let e=Mc.min,n=Mc.max,i=this.geometry.attributes.position,r=i.array;r[0]=n.x,r[1]=n.y,r[2]=n.z,r[3]=e.x,r[4]=n.y,r[5]=n.z,r[6]=e.x,r[7]=e.y,r[8]=n.z,r[9]=n.x,r[10]=e.y,r[11]=n.z,r[12]=n.x,r[13]=n.y,r[14]=e.z,r[15]=e.x,r[16]=n.y,r[17]=e.z,r[18]=e.x,r[19]=e.y,r[20]=e.z,r[21]=n.x,r[22]=e.y,r[23]=e.z,i.needsUpdate=!0,this.geometry.computeBoundingSphere()}setFromObject(t){return this.object=t,this.update(),this}copy(t,e){return super.copy(t,e),this.object=t.object,this}dispose(){this.geometry.dispose(),this.material.dispose()}},Nd=class extends Fn{constructor(t,e=16776960){let n=new Uint16Array([0,1,1,2,2,3,3,0,4,5,5,6,6,7,7,4,0,4,1,5,2,6,3,7]),i=[1,1,1,-1,1,1,-1,-1,1,1,-1,1,1,1,-1,-1,1,-1,-1,-1,-1,1,-1,-1],r=new Kt;r.setIndex(new ce(n,1)),r.setAttribute("position",new Ut(i,3)),super(r,new Xe({color:e,toneMapped:!1})),this.box=t,this.type="Box3Helper",this.geometry.computeBoundingSphere()}updateMatrixWorld(t){let e=this.box;e.isEmpty()||(e.getCenter(this.position),e.getSize(this.scale),this.scale.multiplyScalar(.5),super.updateMatrixWorld(t))}dispose(){this.geometry.dispose(),this.material.dispose()}},Dd=class extends ci{constructor(t,e=1,n=16776960){let i=n,r=[1,-1,0,-1,1,0,-1,-1,0,1,1,0,-1,1,0,-1,-1,0,1,-1,0,1,1,0],a=new Kt;a.setAttribute("position",new Ut(r,3)),a.computeBoundingSphere(),super(a,new Xe({color:i,toneMapped:!1})),this.type="PlaneHelper",this.plane=t,this.size=e;let o=[1,1,0,-1,1,0,-1,-1,0,1,1,0,-1,-1,0,1,-1,0],c=new Kt;c.setAttribute("position",new Ut(o,3)),c.computeBoundingSphere(),this.add(new vt(c,new Ae({color:i,opacity:.2,transparent:!0,depthWrite:!1,toneMapped:!1})))}updateMatrixWorld(t){this.position.set(0,0,0),this.scale.set(.5*this.size,.5*this.size,1),this.lookAt(this.plane.normal),this.translateZ(-this.plane.constant),super.updateMatrixWorld(t)}dispose(){this.geometry.dispose(),this.material.dispose(),this.children[0].geometry.dispose(),this.children[0].material.dispose()}},pm=new L,bc,gu,Ud=class extends ae{constructor(t=new L(0,0,1),e=new L(0,0,0),n=1,i=16776960,r=n*.2,a=r*.2){super(),this.type="ArrowHelper",bc===void 0&&(bc=new Kt,bc.setAttribute("position",new Ut([0,0,0,0,1,0],3)),gu=new is(0,.5,1,5,1),gu.translate(0,-.5,0)),this.position.copy(e),this.line=new ci(bc,new Xe({color:i,toneMapped:!1})),this.line.matrixAutoUpdate=!1,this.add(this.line),this.cone=new vt(gu,new Ae({color:i,toneMapped:!1})),this.cone.matrixAutoUpdate=!1,this.add(this.cone),this.setDirection(t),this.setLength(n,r,a)}setDirection(t){if(t.y>.99999)this.quaternion.set(0,0,0,1);else if(t.y<-.99999)this.quaternion.set(1,0,0,0);else{pm.set(t.z,0,-t.x).normalize();let e=Math.acos(t.y);this.quaternion.setFromAxisAngle(pm,e)}}setLength(t,e=t*.2,n=e*.2){this.line.scale.set(1,Math.max(1e-4,t-e),1),this.line.updateMatrix(),this.cone.scale.set(n,e,n),this.cone.position.y=t,this.cone.updateMatrix()}setColor(t){this.line.material.color.set(t),this.cone.material.color.set(t)}copy(t){return super.copy(t,!1),this.line.copy(t.line),this.cone.copy(t.cone),this}dispose(){this.line.geometry.dispose(),this.line.material.dispose(),this.cone.geometry.dispose(),this.cone.material.dispose()}},Od=class extends Fn{constructor(t=1){let e=[0,0,0,t,0,0,0,0,0,0,t,0,0,0,0,0,0,t],n=[1,0,0,1,.6,0,0,1,0,.6,1,0,0,0,1,0,.6,1],i=new Kt;i.setAttribute("position",new Ut(e,3)),i.setAttribute("color",new Ut(n,3));let r=new Xe({vertexColors:!0,toneMapped:!1});super(i,r),this.type="AxesHelper"}setColors(t,e,n){let i=new Mt,r=this.geometry.attributes.color.array;return i.set(t),i.toArray(r,0),i.toArray(r,3),i.set(e),i.toArray(r,6),i.toArray(r,9),i.set(n),i.toArray(r,12),i.toArray(r,15),this.geometry.attributes.color.needsUpdate=!0,this}dispose(){this.geometry.dispose(),this.material.dispose()}},Fd=class{constructor(){this.type="ShapePath",this.color=new Mt,this.subPaths=[],this.currentPath=null}moveTo(t,e){return this.currentPath=new Ys,this.subPaths.push(this.currentPath),this.currentPath.moveTo(t,e),this}lineTo(t,e){return this.currentPath.lineTo(t,e),this}quadraticCurveTo(t,e,n,i){return this.currentPath.quadraticCurveTo(t,e,n,i),this}bezierCurveTo(t,e,n,i,r,a){return this.currentPath.bezierCurveTo(t,e,n,i,r,a),this}splineThru(t){return this.currentPath.splineThru(t),this}toShapes(t){function e(p){let b=[];for(let M=0,y=p.length;M<y;M++){let T=p[M],w=new Un;w.curves=T.curves,b.push(w)}return b}function n(p,b){let M=b.length,y=!1;for(let T=M-1,w=0;w<M;T=w++){let E=b[T],S=b[w],_=S.x-E.x,v=S.y-E.y;if(Math.abs(v)>Number.EPSILON){if(v<0&&(E=b[w],_=-_,S=b[T],v=-v),p.y<E.y||p.y>S.y)continue;if(p.y===E.y){if(p.x===E.x)return!0}else{let C=v*(p.x-E.x)-_*(p.y-E.y);if(C===0)return!0;if(C<0)continue;y=!y}}else{if(p.y!==E.y)continue;if(S.x<=p.x&&p.x<=E.x||E.x<=p.x&&p.x<=S.x)return!0}}return y}let i=ai.isClockWise,r=this.subPaths;if(r.length===0)return[];let a,o,c,l=[];if(r.length===1)return o=r[0],c=new Un,c.curves=o.curves,l.push(c),l;let h=!i(r[0].getPoints());h=t?!h:h;let u=[],f=[],d=[],g=0,x;f[g]=void 0,d[g]=[];for(let p=0,b=r.length;p<b;p++)o=r[p],x=o.getPoints(),a=i(x),a=t?!a:a,a?(!h&&f[g]&&g++,f[g]={s:new Un,p:x},f[g].s.curves=o.curves,h&&g++,d[g]=[]):d[g].push({h:o,p:x[0]});if(!f[0])return e(r);if(f.length>1){let p=!1,b=0;for(let M=0,y=f.length;M<y;M++)u[M]=[];for(let M=0,y=f.length;M<y;M++){let T=d[M];for(let w=0;w<T.length;w++){let E=T[w],S=!0;for(let _=0;_<f.length;_++)n(E.p,f[_].p)&&(M!==_&&b++,S?(S=!1,u[_].push(E)):p=!0);S&&u[M].push(E)}}b>0&&p===!1&&(d=u)}let m;for(let p=0,b=f.length;p<b;p++){c=f[p].s,l.push(c),m=d[p];for(let M=0,y=m.length;M<y;M++)c.holes.push(m[M].h)}return l}},kd=class extends On{constructor(t,e=null){super(),this.object=t,this.domElement=e,this.enabled=!0,this.state=-1,this.keys={},this.mouseButtons={LEFT:null,MIDDLE:null,RIGHT:null},this.touches={ONE:null,TWO:null}}connect(){}disconnect(){}dispose(){}update(){}},Bd=class extends wn{constructor(t=1,e=1,n=1,i={}){console.warn('THREE.WebGLMultipleRenderTargets has been deprecated and will be removed in r172. Use THREE.WebGLRenderTarget and set the "count" parameter to enable MRT.'),super(t,e,{...i,count:n}),this.isWebGLMultipleRenderTargets=!0}get texture(){return this.textures}};typeof __THREE_DEVTOOLS__<"u"&&__THREE_DEVTOOLS__.dispatchEvent(new CustomEvent("register",{detail:{revision:"170"}}));typeof window<"u"&&(window.__THREE__?console.warn("WARNING: Multiple instances of Three.js being imported."):window.__THREE__="170");var yo=new L;function kn(s,t,e,n,i,r){let a=2*Math.PI*i/4,o=Math.max(r-2*i,0),c=Math.PI/4;yo.copy(t),yo[n]=0,yo.normalize();let l=.5*a/(a+o),h=1-yo.angleTo(s)/c;return Math.sign(yo[e])===1?h*l:o/(a+o)+l+l*(1-h)}var en=class extends Yn{constructor(t=1,e=1,n=1,i=2,r=.1){if(i=i*2+1,r=Math.min(t/2,e/2,n/2,r),super(1,1,1,i,i,i),i===1)return;let a=this.toNonIndexed();this.index=null,this.attributes.position=a.attributes.position,this.attributes.normal=a.attributes.normal,this.attributes.uv=a.attributes.uv;let o=new L,c=new L,l=new L(t,e,n).divideScalar(2).subScalar(r),h=this.attributes.position.array,u=this.attributes.normal.array,f=this.attributes.uv.array,d=h.length/6,g=new L,x=.5/i;for(let m=0,p=0;m<h.length;m+=3,p+=2)switch(o.fromArray(h,m),c.copy(o),c.x-=Math.sign(c.x)*x,c.y-=Math.sign(c.y)*x,c.z-=Math.sign(c.z)*x,c.normalize(),h[m+0]=l.x*Math.sign(o.x)+c.x*r,h[m+1]=l.y*Math.sign(o.y)+c.y*r,h[m+2]=l.z*Math.sign(o.z)+c.z*r,u[m+0]=c.x,u[m+1]=c.y,u[m+2]=c.z,Math.floor(m/d)){case 0:g.set(1,0,0),f[p+0]=kn(g,c,"z","y",r,n),f[p+1]=1-kn(g,c,"y","z",r,e);break;case 1:g.set(-1,0,0),f[p+0]=1-kn(g,c,"z","y",r,n),f[p+1]=1-kn(g,c,"y","z",r,e);break;case 2:g.set(0,1,0),f[p+0]=1-kn(g,c,"x","z",r,t),f[p+1]=kn(g,c,"z","x",r,n);break;case 3:g.set(0,-1,0),f[p+0]=1-kn(g,c,"x","z",r,t),f[p+1]=1-kn(g,c,"z","x",r,n);break;case 4:g.set(0,0,1),f[p+0]=1-kn(g,c,"x","y",r,t),f[p+1]=1-kn(g,c,"y","x",r,e);break;case 5:g.set(0,0,-1),f[p+0]=kn(g,c,"x","y",r,t),f[p+1]=1-kn(g,c,"y","x",r,e);break}}};var gh=class extends Qi {
+    constructor() {
+        super();
+        let t = new Yn;
+        t.deleteAttribute("uv");
+        let e = new qe({
+                side: Oe
+            }),
+            n = new qe,
+            i = new jr(16777215, 900, 28, 2);
+        i.position.set(.418, 16.199, .3), this.add(i);
+        let r = new vt(t, e);
+        r.position.set(-.757, 13.219, .717), r.scale.set(31.713, 28.305, 28.591), this.add(r);
+        let a = new vt(t, n);
+        a.position.set(-10.906, 2.009, 1.846), a.rotation.set(0, -.195, 0), a.scale.set(2.328, 7.905, 4.651), this.add(a);
+        let o = new vt(t, n);
+        o.position.set(-5.607, -.754, -.758), o.rotation.set(0, .994, 0), o.scale.set(1.97, 1.534, 3.955), this.add(o);
+        let c = new vt(t, n);
+        c.position.set(6.167, .857, 7.803), c.rotation.set(0, .561, 0), c.scale.set(3.927, 6.285, 3.687), this.add(c);
+        let l = new vt(t, n);
+        l.position.set(-2.017, .018, 6.124), l.rotation.set(0, .333, 0), l.scale.set(2.002, 4.566, 2.064), this.add(l);
+        let h = new vt(t, n);
+        h.position.set(2.291, -.756, -2.621), h.rotation.set(0, -.286, 0), h.scale.set(1.546, 1.552, 1.496), this.add(h);
+        let u = new vt(t, n);
+        u.position.set(-2.193, -.369, -5.547), u.rotation.set(0, .516, 0), u.scale.set(3.875, 3.487, 2.986), this.add(u);
+        let f = new vt(t, na(50));
+        f.position.set(-16.116, 14.37, 8.208), f.scale.set(.1, 2.428, 2.739), this.add(f);
+        let d = new vt(t, na(50));
+        d.position.set(-16.109, 18.021, -8.207), d.scale.set(.1, 2.425, 2.751), this.add(d);
+        let g = new vt(t, na(17));
+        g.position.set(14.904, 12.198, -1.832), g.scale.set(.15, 4.265, 6.331), this.add(g);
+        let x = new vt(t, na(43));
+        x.position.set(-.462, 8.89, 14.52), x.scale.set(4.38, 5.441, .088), this.add(x);
+        let m = new vt(t, na(20));
+        m.position.set(3.235, 11.486, -12.541), m.scale.set(2.5, 2, .1), this.add(m);
+        let p = new vt(t, na(100));
+        p.position.set(0, 20, 0), p.scale.set(1, .1, 1), this.add(p)
+    }
+    dispose() {
+        let t = new Set;
+        this.traverse(e => {
+            e.isMesh && (t.add(e.geometry), t.add(e.material))
+        });
+        for (let e of t) e.dispose()
+    }
+};
+
+function na(s) {
+    let t = new Ae;
+    return t.color.setScalar(s), t
+}
+var hi = {
+    lav: 10256361,
+    lavSheen: 13483263,
+    face: 1775431,
+    navy: 1843267,
+    navyDark: 1382452,
+    cyan: 4580334,
+    cream: 15854299,
+    shoe: 2040374,
+    pack: 2895422,
+    white: 16184560
+};
+
+function _o(s, t = 16777215, e = .96) {
+    return new qe({
+        color: s,
+        roughness: Math.max(e, .94),
+        metalness: 0,
+        envMapIntensity: 0
+    })
+}
+
+function af(s, t = .92) {
+    return new qe({
+        color: s,
+        roughness: Math.max(t, .9),
+        metalness: 0,
+        envMapIntensity: 0
+    })
+}
+var ir = (s, t, e, n = 20) => new vt(new es(s, t, 8, n), e),
+    sr = (s, t, e = 32) => new vt(new yn(s, e, e), t),
+    ia = (s, t, e, n = Math.PI * 2) => new vt(new Ni(s, t, 12, 40, n), e),
+    jM = [
+        [0, -.74],
+        [.42, -.72],
+        [.68, -.60],
+        [.84, -.40],
+        [.92, -.14],
+        [.94, .02],
+        [.92, .24],
+        [.82, .46],
+        [.64, .64],
+        [.38, .76],
+        [0, .78]
+    ],
+    Eg = 1.06;
+
+function xh(s, t = 60) {
+    return new qs(s.map(([n, i]) => new nt(n, i))).getPoints(t).map(n => new nt(Math.max(0, n.x), n.y))
+}
+
+function QM() {
+    return xh(jM, 70)
+}
+
+function cf(s, t) {
+    for (let e = 1; e < s.length; e++) {
+        let n = s[e - 1],
+            i = s[e];
+        if ((t - n.y) * (t - i.y) <= 0 && n.y !== i.y) return n.x + (i.x - n.x) * (t - n.y) / (i.y - n.y)
+    }
+    return 0
+}
+
+function yh(s, t, e, n = 0) {
+    let i = cf(s, e);
+    return new L(t, e, Math.sqrt(Math.max(i * i - t * t, 0)) * Eg + n)
+}
+var vo = 2.7;
+
+function bg(s, t, e, n, i, r = 36, a = 0) {
+    let o = new En(2, 2, r, r),
+        c = o.attributes.position;
+    for (let l = 0; l < c.count; l++) {
+        let h = c.getX(l),
+            u = c.getY(l),
+            f = Math.max(Math.abs(h), Math.abs(u)),
+            d = Math.pow(Math.abs(h) ** vo + Math.abs(u) ** vo, 1 / vo) || 1,
+            g = h * f / d * t + a,
+            x = u * f / d * e + n,
+            m = yh(s, g, x, i);
+        c.setXYZ(l, m.x, m.y, m.z)
+    }
+    return o.computeVertexNormals(), o
+}
+
+function tb(s, t, e, n, i, r = 64) {
+    let a = [];
+    for (let o = 0; o < r; o++) {
+        let c = o / r * Math.PI * 2,
+            l = Math.cos(c),
+            h = Math.sin(c);
+        a.push(yh(s, Math.sign(l) * Math.abs(l) ** (2 / vo) * t, Math.sign(h) * Math.abs(h) ** (2 / vo) * e + n, i))
+    }
+    return new Li(a, !0)
+}
+
+function wg(s, t, e = 40, n = 16) {
+    let i = new as(s, e, 1, n, !1),
+        r = i.attributes.position;
+    for (let a = 0; a <= e; a++) {
+        let o = s.getPointAt(a / e),
+            c = t(a / e);
+        for (let l = 0; l <= n; l++) {
+            let h = a * (n + 1) + l;
+            if (h >= r.count) continue;
+            let u = new L().fromBufferAttribute(r, h).sub(o).multiplyScalar(c).add(o);
+            r.setXYZ(h, u.x, u.y, u.z)
+        }
+    }
+    return i.computeVertexNormals(), i
+}
+var Sg = (s, t, e = .82) => n => {
+        let i = s + (t - s) * Math.min(n / e, 1);
+        return n <= e ? i : i * Math.sqrt(Math.max(0, 1 - ((n - e) / (1 - e)) ** 2))
+    },
+    of = s => s.map(t => new L(...t));
+
+function eb() {
+    let s = document.createElement("canvas");
+    s.width = s.height = 64;
+    let t = s.getContext("2d"),
+        e = t.createRadialGradient(32, 32, 0, 32, 32, 32);
+    e.addColorStop(0, "rgba(90,240,250,.55)"), e.addColorStop(.5, "rgba(70,225,240,.18)"), e.addColorStop(1, "rgba(70,225,240,0)"), t.fillStyle = e, t.fillRect(0, 0, 64, 64);
+    let n = new Xs(s);
+    return n.colorSpace = Le, n
+}
+
+function Tg() {
+    let s = new le;
+    s.name = "neo";
+    let t = _o(hi.lav, hi.lavSheen, .9),
+        e = _o(hi.navy, 5989544, .95),
+        n = _o(hi.navyDark, 4870800, .95),
+        i = new qe({
+            color: hi.face,
+            roughness: 1,
+            metalness: 0,
+            envMapIntensity: 0
+        }),
+        r = new Ae({
+            color: hi.cyan,
+            toneMapped: !1
+        }),
+        a = af(hi.cream, .8),
+        o = _o(hi.shoe, 4014694, .9),
+        c = _o(hi.pack, 5593720, .95),
+        l = af(7039096, .9),
+        h = (R, H, k, $, K, tt, ot = 1) => {
+            let I = new le;
+            for (let A = 0; A < $; A++) {
+                let F = ia(R, H, tt);
+                F.rotation.x = Math.PI / 2, F.scale.set(1, ot, 1), F.position.y = k - A * K, I.add(F)
+            }
+            return I
+        },
+        u = [],
+        f = xh([
+            [0, .26],
+            [.2, .24],
+            [.245, .1],
+            [.25, -.08],
+            [.235, -.26],
+            [.2, -.4],
+            [.15, -.5],
+            [.125, -.55],
+            [0, -.57]
+        ], 30);
+    for (let R of [-1, 1]) {
+        let H = new le;
+        H.position.set(.22 * R, 1.04, 0);
+        let k = new vt(new $n(f, 28), e);
+        k.scale.set(1, 1.29, .95), H.add(k), H.add(h(.118, .042, -.7, 2, .05, n));
+        let $ = new le;
+        $.position.set(0, -.98, .06);
+        let K = new vt(new en(.4, .12, .62, 4, .055), a);
+        K.position.y = -.1, $.add(K);
+        let tt = sr(.22, o, 24);
+        tt.scale.set(.88, .66, 1.32), tt.position.set(0, -.02, .04), $.add(tt);
+        let ot = ir(.15, .08, o, 18);
+        ot.position.set(0, .08, -.07), $.add(ot);
+        let I = sr(.18, a, 20);
+        I.scale.set(1, .52, .72), I.position.set(0, -.065, .27), $.add(I);
+        for (let A of [0, 1, 2, 3]) {
+            let F = new vt(new en(.15, .024, .028, 2, .01), a);
+            F.position.set(0, [.105, .122, .13, .133][A], .2 - A * .06), F.rotation.x = -.25, $.add(F)
+        }
+        for (let A of [-1, 1]) {
+            let F = ia(.11, .016, a, Math.PI * .8);
+            F.position.set(.168 * A, -.02, -.03), F.rotation.set(0, Math.PI / 2, Math.PI * 1.1), $.add(F)
+        }
+        H.add($), s.add(H), u.push(H)
+    }
+    let d = new le;
+    d.position.y = 1.42, s.add(d);
+    let g = xh([
+            [0, -.44],
+            [.46, -.44],
+            [.62, -.37],
+            [.68, -.22],
+            [.70, -.04],
+            [.68, .12],
+            [.62, .28],
+            [.50, .40],
+            [.34, .47],
+            [.16, .52],
+            [0, .53]
+        ], 40),
+        x = new vt(new $n(g, 40), e);
+    x.scale.z = .94, d.add(x), d.add(h(.55, .055, -.37, 2, .065, n, .94));
+    let m = ia(.5, .15, e);
+    m.rotation.x = Math.PI / 2 + .2, m.scale.set(1.06, .9, 1), m.position.set(0, .34, -.04), d.add(m);
+    let p = sr(.46, e, 28);
+    p.scale.set(1.08, .8, .6), p.position.set(0, .62, -.3), d.add(p);
+    let b = sr(.34, e, 24);
+    b.scale.set(1.1, .7, .55), b.position.set(0, .86, -.38), d.add(b);
+    for (let R of [-1, 1]) {
+        let H = ir(.018, .26, n, 8);
+        H.position.set(.1 * R, .17, .5), H.rotation.set(.18, 0, .06 * R), d.add(H);
+        let k = ir(.027, .05, n, 8);
+        k.position.set(.115 * R, 0, .52), d.add(k)
+    }
+    let M = g.filter(R => R.y > -.32 && R.y < .02).map(R => new nt(R.x + .03, R.y)),
+        y = new vt(new $n(M, 16, -.6, 1.2), e);
+    y.scale.z = .94, d.add(y);
+    let T = new vt(new Ni(cf(g, .01) + .03, .022, 8, 24, .9), n);
+    T.rotation.set(Math.PI / 2, 0, Math.PI / 2 - .45), T.scale.set(1, .94, 1), T.position.y = .01, d.add(T);
+    for (let R of [-1, 1]) {
+        let H = cf(g, -.15) + .035,
+            k = ir(.022, .2, n, 8);
+        k.position.set(Math.sin(.6) * H * R, -.15, Math.cos(.6) * H * .84), k.rotation.set(0, .6 * R, .28 * R), d.add(k)
+    }
+    let w = new le;
+    w.position.set(.26, .12, .49), w.rotation.y = .42;
+    let E = ia(.066, .021, af(hi.white, .9), Math.PI * 1.55);
+    E.rotation.z = Math.PI * .225, w.add(E);
+    let S = sr(.024, r, 16);
+    S.position.set(.083, -.02, .005), S.scale.z = .5, w.add(S), d.add(w);
+    let _ = new vt(new en(.78, .82, .36, 5, .17), c);
+    _.position.set(0, 0, -.6), d.add(_);
+    let v = new vt(new en(.52, .32, .12, 4, .06), c);
+    v.position.set(0, -.2, -.8), d.add(v);
+    for (let R of [-1, 1]) {
+        let H = new Li(of([
+                [.27 * R, -.25, -.48],
+                [.3 * R, .25, -.46],
+                [.32 * R, .52, -.2],
+                [.38 * R, .44, .16],
+                [.45 * R, .2, .36],
+                [.52 * R, -.1, .33],
+                [.57 * R, -.3, .22]
+            ])),
+            k = new vt(new as(H, 40, .05, 8, !1), c);
+        d.add(k)
+    }
+    let C = {},
+        D = xh([
+            [0, .06],
+            [.13, .05],
+            [.17, -.04],
+            [.18, -.2],
+            [.17, -.36],
+            [.14, -.47],
+            [0, -.49]
+        ], 24);
+    for (let [R, H] of [
+            ["L", -1],
+            ["R", 1]
+        ]) {
+        let k = new le;
+        k.position.set(.56 * H, .28, .02);
+        let $ = new vt(new $n(D, 20), e);
+        k.add($), k.add(h(.105, .036, -.48, 3, .042, n));
+        let K = sr(.1, n, 16);
+        K.scale.y = .9, K.position.y = -.53, k.add(K);
+        let tt = new le;
+        tt.position.y = -.67, tt.scale.setScalar(1.48), k.add(tt);
+        let ot = sr(.12, t, 22);
+        ot.scale.set(1.05, .95, .62), ot.position.y = .03, tt.add(ot), [
+            [-.07, .085, .16],
+            [-.024, .1, .05],
+            [.024, .095, -.05],
+            [.068, .075, -.17]
+        ].forEach(([A, F, J]) => {
+            let rt = ir(.036, F, t, 10);
+            rt.position.set(A * H, -.09 - F * .45, 0), rt.rotation.z = J * H, tt.add(rt)
+        });
+        let I = ir(.04, .07, t, 10);
+        I.position.set(-.115 * H, -.01, .03), I.rotation.z = 1 * H, tt.add(I), k.rotation.z = .42 * H, k.rotation.x = -.38, d.add(k), C[R] = k, k.userData.hand = tt
+    }
+    let N = new le;
+    N.position.y = 2.24, s.add(N);
+    let U = new le;
+    U.scale.setScalar(1.16), U.position.y = .08, N.add(U);
+    let q = QM(),
+        V = new vt(new $n(q, 56), t);
+    V.scale.z = Eg, U.add(V);
+        let it = new Li(of([
+            [0, .42, .02],
+            [-.04, .78, .06],
+            [-.16, 1.08, .12],
+            [-.42, 1.22, .18],
+            [-.70, 1.06, .22],
+            [-.86, .76, .16]
+        ])),
+        X = new vt(wg(it, Sg(.74, .40, .78), 56, 24), t);
+    U.add(X);
+    let st = new Li(of([
+            [.05, .48, -.16],
+            [.13, .64, -.22],
+            [.24, .68, -.22]
+        ])),
+        yt = new vt(wg(st, Sg(.17, .1, .55), 20, 16), t);
+    U.add(yt);
+    let bt = -.05,
+        Ct = .70,
+        Ot = .52,
+        Y = new vt(bg(q, Ct, Ot, bt, .004), i);
+    U.add(Y);
+    let ut = new vt(new as(tb(q, Ct + .015, Ot + .015, bt, -.005), 96, .05, 12, !0), t);
+    U.add(ut);
+    let Pt = [],
+        pt = [],
+        Lt = [],
+        _t = new Ae({
+            map: eb(),
+            transparent: !0,
+            depthWrite: !1,
+            toneMapped: !1,
+            blending: Os
+        });
+    for (let R of [-1, 1]) {
+        let H = yh(q, .26 * R, bt + .06, .012),
+            k = ir(.086, .22, r, 18);
+        k.position.copy(H), k.scale.z = .42, k.rotation.y = .22 * R, U.add(k), Pt.push(k);
+        let $ = ia(.098, .028, r, Math.PI);
+        $.position.copy(H), $.position.y -= .02, $.rotation.y = .3 * R, $.visible = !1, U.add($), pt.push($);
+        let K = new vt(bg(q, .15, .21, bt + .05, .008, 12, .235 * R), _t);
+        U.add(K), Lt.push(K)
+    }
+    let Vt = yh(q, 0, bt - .22, .012),
+        qt = ia(.092, .022, r, Math.PI);
+    qt.position.copy(Vt), qt.rotation.z = Math.PI, U.add(qt);
+    let Q = new vt(new ns(.086, 24, Math.PI, Math.PI), new Ae({
+        color: 3127750,
+        toneMapped: !1
+    }));
+    Q.position.copy(Vt), Q.position.z -= .002, Q.visible = !1, U.add(Q);
+    let oMouth = new vt(new yn(.078, 20, 16), r);
+    oMouth.position.copy(Vt), oMouth.scale.set(1, 1.15, .35), oMouth.visible = !1, U.add(oMouth);
+    let thinkMouth = ia(.078, .018, r, Math.PI * .85);
+    thinkMouth.position.copy(Vt), thinkMouth.rotation.z = Math.PI * 1.08, thinkMouth.visible = !1, U.add(thinkMouth);
+    s.traverse(R => {
+        R.isMesh && (R.castShadow = !0, R.receiveShadow = !0)
+    }), [Y, ut, ...Pt, ...pt, ...Lt, qt, Q, oMouth, thinkMouth].forEach(R => {
+        R.castShadow = !1, R.receiveShadow = !1
+    }), V.receiveShadow = !1, s.scale.setScalar(.925);
+    let ht = new le;
+    return ht.name = "neo", ht.add(s), ht.userData = {
+        head: N,
+        body: d,
+        arms: C,
+        legs: u,
+        eyes: Pt,
+        smile: qt,
+        skull: V,
+        happy: pt,
+        halos: Lt,
+        mouth: Q,
+        oMouth: oMouth,
+        thinkMouth: thinkMouth,
+        eyeY: Pt[0].position.y,
+        mouthY: Vt.y,
+        bodyY: 1.42,
+        headY: 2.24,
+        sitDrop: .76
+    }, ht
+}
+
+function Ag(s, t, e, n) {
+    let {
+        eyes: i,
+        smile: r,
+        happy: a,
+        mouth: o,
+        oMouth: om,
+        thinkMouth: tm
+    } = s;
+    t.blinkT -= n;
+    let c = 1;
+    t.blinkT < 0 && (c = Math.max(.1, Math.abs(t.blinkT + .08) / .08), t.blinkT < -.16 && (t.blinkT = 2 + Math.random() * 2.5));
+    let l = t.cheer > 0 || t.clap > 0;
+    let wink = t.wink > 0;
+    let surprised = t.surprised > 0;
+    i.forEach((u, f) => {
+        let hide = l || (wink && f === 1);
+        u.visible = !hide;
+        let tall = surprised ? 1.18 : 1;
+        u.scale.y = c * tall * (t.puzzled ? f ? 1.08 : .62 : 1);
+        u.scale.x = surprised ? 1.12 : 1
+    }), a.forEach((u, f) => {
+        u.visible = l || (wink && f === 1)
+    }), (s.halos || []).forEach(u => {
+        u.visible = !l && !wink
+    });
+    let h = t.talk ? Math.abs(Math.sin(e * 13)) : 0;
+    if (tm) tm.visible = !1;
+    if (om) om.visible = !1;
+    if (surprised) {
+        r.visible = !1, o.visible = !1, om && (om.visible = !0)
+    } else if (t.puzzled) {
+        r.visible = !1, o.visible = !1, tm && (tm.visible = !0, tm.rotation.z = Math.PI * 1.05 + Math.sin(e * 2.2) * .08)
+    } else {
+        r.visible = !(l && h > .2), r.rotation.z = Math.PI, r.position.y = s.mouthY, r.scale.set(l ? 1.45 : wink ? 1.2 : 1.08, l ? 1.45 : wink ? 1.2 : 1.08, 1), o.visible = l || h > .15, o.scale.set(l ? 1.35 : 1, l ? 1.35 : .25 + h * .9, 1)
+    }
+}
+var rr = {
+        lav: 10323692,
+        lavLight: 13220853,
+        lavPale: 15327995,
+        violet: 8150212,
+        deep: 6180506,
+        cyan: 3658726,
+        ink: 1315627,
+        hoodie: 1776164,
+        white: 16777215,
+        gold: 16171844
+    },
+    Rg = {
+        linear: s => s,
+        out: s => 1 - Math.pow(1 - s, 3),
+        inOut: s => s < .5 ? 4 * s * s * s : 1 - Math.pow(-2 * s + 2, 3) / 2,
+        back: s => 1 + 2.70158 * Math.pow(s - 1, 3) + 1.70158 * Math.pow(s - 1, 2),
+        bounce: s => s < 1 / 2.75 ? 7.5625 * s * s : s < 2 / 2.75 ? 7.5625 * (s -= 1.5 / 2.75) * s + .75 : s < 2.5 / 2.75 ? 7.5625 * (s -= 2.25 / 2.75) * s + .9375 : 7.5625 * (s -= 2.625 / 2.75) * s + .984375
+    };
+
+function De(s, t = {}) {
+    return new os({
+        color: s,
+        roughness: t.r ?? .45,
+        metalness: 0,
+        clearcoat: t.cc ?? .4,
+        clearcoatRoughness: .35,
+        emissive: t.em ?? 0,
+        emissiveIntensity: t.ei ?? 1,
+        ...t.extra || {}
+    })
+}
+
+function Cg(s, t, e) {
+    return new vt(new es(s, t, 8, 20), e)
+}
+
+function Mo(s, t, e = 32) {
+    return new vt(new yn(s, e, e), t)
+}
+
+function sa(s) {
+    return s.traverse(t => {
+        t.isMesh && (t.castShadow = !0, t.receiveShadow = !0)
+    }), s
+}
+
+function _h(s, t, e) {
+    let n = document.createElement("canvas");
+    n.width = s, n.height = t, e(n.getContext("2d"), s, t);
+    let i = new Xs(n);
+    return i.colorSpace = Le, i.anisotropy = 4, i
+}
+
+function nb() {
+    return _h(256, 256, (s, t, e) => {
+        s.fillStyle = "#b77a3a", s.fillRect(0, 0, t, e);
+        for (let n = 0; n < 8; n++)
+            for (let i = 0; i < 8; i++) {
+                let r = n * 32,
+                    a = i * 32,
+                    o = (n + i) % 2,
+                    c = s.createLinearGradient(a, r, o ? a + 32 : a, o ? r : r + 32);
+                c.addColorStop(0, "#9a5f27"), c.addColorStop(.5, "#d79a52"), c.addColorStop(1, "#9a5f27"), s.fillStyle = c, s.beginPath(), s.roundRect(a + 2, r + 3, 28, 26, 8), s.fill()
+            }
+    })
+}
+
+function ib() {
+    let s = new le;
+    s.name = "basket";
+    let t = nb();
+    t.wrapS = t.wrapT = Ki, t.repeat.set(3, 1.2);
+    let e = new qe({
+            map: t,
+            roughness: .75
+        }),
+        n = new vt(new en(1, .6, .7, 4, .08), e);
+    n.position.y = .3, s.add(n);
+    let i = new vt(new en(1.06, .1, .76, 3, .04), new qe({
+        color: 9328166,
+        roughness: .6
+    }));
+    i.position.y = .62, s.add(i);
+    let r = new vt(new Ni(.38, .045, 10, 32, Math.PI), new qe({
+        color: 9328166,
+        roughness: .6
+    }));
+    r.position.y = .64, s.add(r);
+    let a = new vt(new yn(.42, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), De(12166898, {
+        r: .8,
+        cc: 0
+    }));
+    return a.scale.set(1.05, .35, .72), a.position.y = .6, s.add(a), sa(s)
+}
+
+function sb() {
+    let s = new le;
+    s.name = "apple";
+    let t = new yn(.3, 40, 40),
+        e = t.attributes.position;
+    for (let r = 0; r < e.count; r++) {
+        let a = e.getY(r),
+            o = Math.hypot(e.getX(r), e.getZ(r)),
+            c = 1 - .25 * Math.exp(-o * o * 30) * Math.sign(a);
+        e.setY(r, a * c * (a < 0 ? .88 : 1))
+    }
+    t.computeVertexNormals(), s.add(new vt(t, De(14689835, {
+        r: .25,
+        cc: 1
+    })));
+    let n = Cg(.02, .14, new qe({
+        color: 5978654
+    }));
+    n.position.y = .3, n.rotation.z = .2, s.add(n);
+    let i = new vt(new yn(.09, 16, 8), De(4042842, {
+        r: .5
+    }));
+    return i.scale.set(1.4, .25, .7), i.position.set(.1, .33, 0), i.rotation.z = -.5, s.add(i), sa(s)
+}
+
+function rb() {
+    return _h(256, 256, (s, t, e) => {
+        s.fillStyle = "#ffffff", s.fillRect(0, 0, t, e), s.fillStyle = "rgba(141,114,226,.45)";
+        for (let n = 0; n < 8; n++) s.fillRect(n * 32, 0, 16, e), s.fillRect(0, n * 32, t, 16)
+    })
+}
+
+function ab() {
+    let s = rb();
+    s.wrapS = s.wrapT = Ki, s.repeat.set(2, 2);
+    let t = new En(2.6, 1.9, 24, 18),
+        e = t.attributes.position;
+    for (let r = 0; r < e.count; r++) e.setZ(r, .03 * Math.sin(e.getX(r) * 3) * Math.cos(e.getY(r) * 4));
+    t.computeVertexNormals();
+    let n = new vt(t, new qe({
+        map: s,
+        roughness: .9,
+        side: gn
+    }));
+    n.rotation.x = -Math.PI / 2, n.receiveShadow = !0, n.name = "blanket";
+    let i = new le;
+    return i.add(n), i
+}
+
+function Pg(s = .3, t = .14, e = 5) {
+    let n = new Un;
+    for (let i = 0; i < e * 2; i++) {
+        let r = i / (e * 2) * Math.PI * 2 + Math.PI / 2,
+            a = i % 2 ? t : s,
+            o = Math.cos(r) * a,
+            c = Math.sin(r) * a;
+        i ? n.lineTo(o, c) : n.moveTo(o, c)
+    }
+    return n.closePath(), n
+}
+
+function ob(s = .3) {
+    let t = new Un;
+    for (let e = 0; e < 3; e++) {
+        let n = e / 3 * Math.PI * 2 - Math.PI / 2 + Math.PI,
+            i = Math.cos(n) * s,
+            r = Math.sin(n) * s;
+        e ? t.lineTo(i, r) : t.moveTo(i, r)
+    }
+    return t.closePath(), t
+}
+var uf = {
+    depth: .1,
+    bevelEnabled: !0,
+    bevelThickness: .05,
+    bevelSize: .045,
+    bevelSegments: 5
+};
+
+function lf(s, t) {
+    let e;
+    s === "circle" ? e = new is(.3, .3, .16, 48).rotateX(Math.PI / 2) : s === "triangle" ? e = new rs(ob(.36), uf).center().rotateZ(-Math.PI / 2) : e = new rs(Pg(.38, .17), uf).center();
+    let n = new vt(e, De(t, {
+        r: .2,
+        cc: 1
+    }));
+    n.castShadow = !0;
+    let i = new le;
+    return i.add(n), i.name = "token-" + s, i
+}
+
+function cb() {
+    return _h(256, 256, (s, t, e) => {
+        let n = s.createLinearGradient(0, 0, t, e);
+        n.addColorStop(0, "#8f72e0"), n.addColorStop(1, "#6a54b8"), s.fillStyle = n, s.fillRect(0, 0, t, e), s.fillStyle = "rgba(255,255,255,.16)";
+        for (let i = 0; i < 6; i++)
+            for (let r = 0; r < 6; r++) s.beginPath(), s.arc(22 + i * 43, 22 + r * 43, 7, 0, 7), s.fill();
+        s.fillStyle = "#37d3e6", s.beginPath();
+        for (let i = 0; i < 10; i++) {
+            let r = i / 10 * Math.PI * 2 - Math.PI / 2,
+                a = i % 2 ? 34 : 78;
+            s.lineTo(128 + Math.cos(r) * a, 132 + Math.sin(r) * a)
+        }
+        s.closePath(), s.fill()
+    })
+}
+var hf = null;
+
+function lb(s) {
+    let t = new le,
+        e = new vt(new en(1.3, 1.3, .08, 4, .06), De(16777215, {
+            r: .3,
+            cc: .6
+        }));
+    t.add(e);
+    let n = new vt(new En(1.12, 1.12), new Ae({
+        map: s,
+        toneMapped: !1
+    }));
+    n.position.z = .045, t.add(n);
+    let i = new vt(new en(1.36, 1.36, .06, 4, .07), De(rr.violet, {
+        r: .3
+    }));
+    i.position.z = -.02, t.add(i), hf = hf || cb();
+    let r = new vt(new En(1.16, 1.16), new Ae({
+        map: hf,
+        toneMapped: !1
+    }));
+    r.rotation.y = Math.PI, r.position.z = -.056, t.add(r);
+    let a = new vt(new en(1.5, 1.5, .04, 4, .1), new Ae({
+        color: rr.gold,
+        toneMapped: !1
+    }));
+    return a.position.z = -.05, a.visible = !1, t.add(a), t.userData.ring = a, sa(t), n.castShadow = !1, r.castShadow = !1, a.castShadow = !1, t
+}
+
+function Ig(s, t = {}) {
+    let e = new Ja({
+        canvas: s,
+        antialias: !0,
+        alpha: !1,
+        powerPreference: "high-performance"
+    });
+    e.setPixelRatio(Math.min(window.devicePixelRatio || 1, t.maxDpr || 1.75)), e.outputColorSpace = Le, e.toneMapping = sh, e.toneMappingExposure = .82, e.shadowMap.enabled = !0, e.shadowMap.type = ih;
+    let n = new Qi,
+        i = new Vs(e);
+    n.environment = i.fromScene(new gh, .04).texture, n.fog = new Xr(15130107, 18, 46);
+    let r = new vt(new yn(60, 32, 16), new un({
+        side: Oe,
+        depthWrite: !1,
+        fog: !1,
+        uniforms: {
+            top: {
+                value: new Mt(12561911)
+            },
+            bot: {
+                value: new Mt(15986687)
+            }
+        },
+        vertexShader: "varying vec3 vP; void main(){ vP=(modelMatrix*vec4(position,1.)).xyz; gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.); }",
+        fragmentShader: "uniform vec3 top; uniform vec3 bot; varying vec3 vP; void main(){ float h=clamp(normalize(vP).y*1.6+.1,0.,1.); gl_FragColor=vec4(mix(bot,top,h),1.); }"
+    }));
+    n.add(r), n.add(new Kr(15986687, 10455776, .85));
+    let a = new er(16774892, 2.6);
+    a.position.set(5, 10, 7), a.castShadow = !0, a.shadow.mapSize.set(1024, 1024), Object.assign(a.shadow.camera, {
+        left: -8,
+        right: 8,
+        top: 8,
+        bottom: -8,
+        near: 1,
+        far: 30
+    }), a.shadow.bias = -5e-4, a.shadow.radius = 4, n.add(a);
+    let o = new er(12578815, .8);
+    o.position.set(-6, 4, -5), n.add(o);
+    let c = new vt(new ns(40, 64), De(12561136, {
+        r: 1,
+        cc: 0
+    }));
+    c.rotation.x = -Math.PI / 2, c.receiveShadow = !0, n.add(c);
+    let l = [De(12824818, {
+        r: 1,
+        cc: 0
+    }), De(11771373, {
+        r: 1,
+        cc: 0
+    }), De(13483509, {
+        r: 1,
+        cc: 0
+    })];
+    [
+        [-12, -14, 9, 2.4, 0],
+        [6, -16, 11, 3, 1],
+        [18, -12, 8, 2, 2],
+        [-22, -8, 7, 1.8, 1],
+        [0, -22, 14, 4.2, 2]
+    ].forEach(([R, H, k, $, K]) => {
+        let tt = Mo(k, l[K], 40);
+        tt.scale.y = $ / k, tt.position.set(R, 0, H), tt.receiveShadow = !0, n.add(tt)
+    });
+    let h = De(10849240, {
+            r: .8,
+            cc: 0
+        }),
+        u = [De(10190822, {
+            r: .7,
+            cc: .2
+        }), De(11771120, {
+            r: .7,
+            cc: .2
+        }), De(9071580, {
+            r: .7,
+            cc: .2
+        })];
+
+    function f(R, H, k) {
+        let $ = new le,
+            K = Cg(.18, 1.6, h);
+        return K.position.y = .9, $.add(K), [
+            [0, 2.3, 0, 1.1],
+            [-.7, 1.9, .2, .8],
+            [.7, 2, -.1, .85],
+            [0, 2.9, -.2, .75],
+            [.3, 2.5, .6, .7]
+        ].forEach(([tt, ot, I, A], F) => {
+            let J = Mo(A, u[F % 3], 24);
+            J.position.set(tt, ot, I), $.add(J)
+        }), $.position.set(R, 0, H), $.scale.setScalar(k), sa($), n.add($), $
+    }
+    let d = [f(-9, -6, 1.3), f(-12.5, -9, 1.6), f(10, -7, 1.4), f(13.5, -10, 1.7), f(-5.5, -12, 1.2), f(6.5, -13, 1.25)],
+        g = De(9401312, {
+            r: .6,
+            cc: .3
+        }),
+        x = De(3655382, {
+            r: .4,
+            cc: .6
+        });
+
+    function m(R, H, k) {
+        let $ = new le;
+        [
+            [0, .4, 0, .6],
+            [-.55, .3, .1, .45],
+            [.55, .32, 0, .48]
+        ].forEach(([K, tt, ot, I]) => {
+            let A = Mo(I, g, 24);
+            A.position.set(K, tt, ot), $.add(A)
+        }), $.position.set(R, 0, H), $.scale.setScalar(k), sa($), n.add($)
+    }
+    m(-7, -2.5, 1.2), m(7.5, -3, 1.1), m(-4, -7, .9), m(4.5, -8, 1);
+
+    function p(R, H, k) {
+        let $ = new le;
+        for (let K = 0; K < 6; K++) {
+            let tt = new vt(new yn(.18, 16, 8), x);
+            tt.scale.set(.6, 2.4, .3);
+            let ot = K / 6 * Math.PI * 2;
+            tt.position.set(Math.cos(ot) * .18, .4, Math.sin(ot) * .18), tt.rotation.set(Math.sin(ot) * .5, 0, -Math.cos(ot) * .5), $.add(tt)
+        }
+        $.position.set(R, 0, H), $.scale.setScalar(k), sa($), n.add($)
+    }
+    p(-6.2, 1.2, 1.2), p(6.4, 1.5, 1.1), p(-8.5, -.5, 1.4);
+    let b = De(16777215, {
+            r: .9,
+            cc: 0
+        }),
+        M = [];
+
+    function y(R, H, k, $) {
+        let K = new le;
+        [
+            [0, 0, 0, .9],
+            [-.9, -.2, 0, .65],
+            [.9, -.15, 0, .7],
+            [.3, .4, 0, .6]
+        ].forEach(([tt, ot, I, A]) => {
+            let F = Mo(A, b, 20);
+            F.position.set(tt, ot, I), K.add(F)
+        }), K.position.set(R, H, k), K.scale.set($, $ * .8, $ * .6), n.add(K), M.push(K)
+    }
+    y(-8, 7.5, -14, 1.4), y(7, 8.5, -16, 1.7), y(15, 6.5, -12, 1.1), y(-16, 8.8, -18, 1.8);
+    let T = new le;
+    n.add(T);
+    let w = [De(rr.violet, {
+            r: .15,
+            cc: 1
+        }), De(rr.cyan, {
+            r: .15,
+            cc: 1
+        }), De(12033269, {
+            r: .2,
+            cc: 1
+        })],
+        E = [];
+    [
+        [-5.8, 4.2, -2, "s", .32, 0],
+        [5.4, 4.8, -3, "c", .3, 1],
+        [-4.2, 2.2, -4, "c", .24, 1],
+        [6.8, 2.4, -1.5, "s", .22, 2],
+        [-7.2, 5.6, -5, "s", .2, 2],
+        [4.2, 6, -6, "st", .35, 0],
+        [-2.8, 6.2, -6, "st", .28, 1]
+    ].forEach(([R, H, k, $, K, tt]) => {
+        let ot;
+        $ === "s" ? ot = Mo(1, w[tt]) : $ === "c" ? ot = new vt(new en(1.4, 1.4, 1.4, 4, .3), w[tt]) : ot = new vt(new rs(Pg(1, .45), {
+            ...uf,
+            depth: .3
+        }).center(), w[tt]), ot.scale.setScalar(K), ot.position.set(R, H, k), ot.castShadow = !0, ot.userData.base = ot.position.clone(), ot.userData.ph = Math.random() * 6, T.add(ot), E.push(ot)
+    });
+    let S = new Kt,
+        _ = 140,
+        v = new Float32Array(_ * 3);
+    for (let R = 0; R < _; R++) v[R * 3] = (Math.random() - .5) * 22, v[R * 3 + 1] = Math.random() * 9 + .5, v[R * 3 + 2] = (Math.random() - .5) * 12 - 3;
+    S.setAttribute("position", new ce(v, 3));
+    let C = _h(64, 64, R => {
+            let H = R.createRadialGradient(32, 32, 0, 32, 32, 32);
+            H.addColorStop(0, "rgba(255,255,255,1)"), H.addColorStop(.3, "rgba(190,240,255,.8)"), H.addColorStop(1, "rgba(190,240,255,0)"), R.fillStyle = H, R.fillRect(0, 0, 64, 64)
+        }),
+        D = new $r(S, new Ws({
+            size: .22,
+            map: C,
+            transparent: !0,
+            depthWrite: !1,
+            blending: Os,
+            opacity: .8
+        }));
+    n.add(D);
+    let N = Tg();
+    n.add(N);
+    let U = ib();
+    U.visible = !1, n.add(U);
+    let q = sb();
+    q.visible = !1, n.add(q);
+    let V = ab();
+    V.visible = !1, n.add(V);
+    let it = {
+        first: lf("circle", rr.violet),
+        next: lf("triangle", 4674921),
+        last: lf("star", rr.cyan)
+    };
+    Object.values(it).forEach(R => {
+        R.visible = !1, n.add(R)
+    });
+    let X = hb(n),
+        st = new Pe(36, 16 / 9, .1, 120);
+    st.position.set(0, 2.6, 11);
+    let yt = new L(0, 1.6, 0);
+    st.lookAt(yt);
+    let bt = [],
+        Ct = 0,
+        Ot = !1;
+
+    function Y(R, H, k = 1, $ = "inOut", K = 0) {
+        return new Promise(tt => {
+            let ot = {};
+            for (let I in H) ot[I] = ut(R, I);
+            bt.push({
+                obj: R,
+                to: H,
+                from: null,
+                fromInit: ot,
+                dur: k,
+                e: Rg[$] || Rg.inOut,
+                start: Ct + K,
+                res: tt
+            })
+        })
+    }
+
+    function ut(R, H) {
+        return H.split(".").reduce((k, $) => k[$], R)
+    }
+
+    function Pt(R, H, k) {
+        let $ = H.split("."),
+            K = $.pop();
+        $.reduce((tt, ot) => tt[ot], R)[K] = k
+    }
+    let pt = R => new Promise(H => bt.push({
+            dur: R,
+            start: Ct,
+            res: H,
+            wait: !0
+        })),
+        Lt = N.userData,
+        _t = {
+            wave: 0,
+            talk: 0,
+            walk: 0,
+            hop: 0,
+            blinkT: 2,
+            puzzled: 0,
+            cheer: 0,
+            surprised: 0,
+            wink: 0,
+            point: null,
+            clap: 0,
+            nose: 0,
+            sit: 0
+        },
+        Vt = {
+            THREE: mh,
+            scene: n,
+            camera: st,
+            renderer: e,
+            neo: N,
+            basket: U,
+            apple: q,
+            blanket: V,
+            tokens: it,
+            confetti: X,
+            tween: Y,
+            wait: pt,
+            C: rr,
+            setTalking(R) {
+                _t.talk = R ? 1 : 0
+            },
+            wave(R = 2) {
+                _t.wave = R
+            },
+            cheer(R = 2) {
+                _t.cheer = R
+            },
+            walk(R) {
+                _t.walk = R ? 1 : 0
+            },
+            point(R) {
+                _t.point = R
+            },
+            clap(R = 2) {
+                _t.clap = R
+            },
+            nose(R = 2) {
+                _t.nose = R
+            },
+            sit(R) {
+                _t.sit = R ? 1 : 0
+            },
+            puzzled(R) {
+                _t.puzzled = R ? 1 : 0
+            },
+            surprise(R = 2.2) {
+                _t.surprised = R
+            },
+            wink(R = 1.8) {
+                _t.wink = R
+            },
+            async hop() {
+                await Y(N, {
+                    "position.y": N.position.y + .6
+                }, .22, "out"), await Y(N, {
+                    "position.y": N.position.y - .6
+                }, .3, "bounce")
+            },
+            async flyIn(R, H) {
+                N.position.copy(H), N.visible = !0, N.rotation.y = 0, await Y(N, {
+                    "position.x": R.x,
+                    "position.y": R.y,
+                    "position.z": R.z
+                }, 1.1, "out")
+            },
+            holdBasket(R) {
+                U.visible = R;
+                let H = Lt.arms.L.userData.hand;
+                if (R) {
+                    let k = Lt.arms.L;
+                    k.rotation.z = .25, k.rotation.x = -.5, H.add(U), U.scale.setScalar(.6), U.position.set(0, -.62, .1), U.rotation.set(.5, 0, -.25), U.userData.follow = !0
+                } else U.userData.follow = !1, n.add(U), U.scale.setScalar(1), U.rotation.set(0, 0, 0)
+            },
+            setCam(R, H, k = 1.4) {
+                return k ? Promise.all([Y(st, {
+                    "position.x": R[0],
+                    "position.y": R[1],
+                    "position.z": R[2]
+                }, k, "inOut"), Y(yt, {
+                    x: H[0],
+                    y: H[1],
+                    z: H[2]
+                }, k, "inOut")]) : (st.position.set(...R), yt.set(...H), Promise.resolve())
+            },
+            stageToWorld(R, H, k) {
+                st.lookAt(yt), st.updateMatrixWorld(!0);
+                let K = new L(R / 1280 * 2 - 1, -(H / 720) * 2 + 1, .5).unproject(st).sub(st.position).normalize();
+                return st.position.clone().add(K.multiplyScalar(k))
+            },
+            worldToStage(R) {
+                st.lookAt(yt), st.updateMatrixWorld(!0);
+                let H = R.clone().project(st);
+                return {
+                    x: (H.x + 1) / 2 * 1280,
+                    y: (1 - H.y) / 2 * 720
+                }
+            },
+            card(R) {
+                let H = lb(R);
+                return n.add(H), H
+            },
+            loadTex(R) {
+                return new Promise(H => new ho().load(R, k => {
+                    k.colorSpace = Le, H(k)
+                }))
+            },
+            reset() {
+                bt = bt.filter(H => H.keep), Object.assign(_t, {
+                    wave: 0,
+                    talk: 0,
+                    walk: 0,
+                    puzzled: 0,
+                    cheer: 0,
+                    surprised: 0,
+                    wink: 0,
+                    point: null,
+                    clap: 0,
+                    nose: 0,
+                    sit: 0
+                }), [U, q, V, ...Object.values(it)].forEach(H => {
+                    H.visible = !1, H.parent !== n && n.add(H), H.scale.setScalar(1), H.rotation.set(0, 0, 0), H.userData.follow = !1, H.userData.bob = 0, H.userData.spin = 0
+                });
+                let R = Lt.arms;
+                R.L.rotation.set(-.38, 0, -.42), R.R.rotation.set(-.38, 0, .42), N.visible = !0, N.rotation.set(0, 0, 0), N.scale.setScalar(1), X.stop(), qt.forEach(H => n.remove(H)), qt.length = 0
+            },
+            track(R) {
+                return qt.push(R), R
+            },
+            set paused(R) {
+                Ot = R
+            },
+            get paused() {
+                return Ot
+            },
+            resize(R, H) {
+                e.setSize(R, H, !1), st.aspect = R / H, st.updateProjectionMatrix()
+            }
+        },
+        qt = [],
+        Q = performance.now();
+
+    function ht(R) {
+        let H = Math.min(.1, (R - Q) / 1e3);
+        if (Q = R, !Ot) {
+            Ct += H;
+            let k = Ct;
+            bt = bt.filter(et => {
+                if (k < et.start) return !0;
+                let xt = Math.min(1, (k - et.start) / et.dur);
+                if (!et.wait) {
+                    et.from || (et.from = Object.fromEntries(Object.keys(et.to).map(Yt => [Yt, ut(et.obj, Yt)])));
+                    let Rt = et.e(xt);
+                    for (let Yt in et.to) Pt(et.obj, Yt, et.from[Yt] + (et.to[Yt] - et.from[Yt]) * Rt)
+                }
+                return xt >= 1 ? (et.res(), !1) : !0
+            });
+            let {
+                head: $,
+                body: K,
+                arms: tt,
+                legs: ot,
+                eyes: I,
+                smile: A
+            } = Lt, F = Math.sin(k * 2.2);
+            if (K.position.y = Lt.bodyY + F * .03, K.position.x = Math.sin(k * 1.15) * .04, K.rotation.z = Math.sin(k * 1.15) * .05, $.position.y = Lt.headY + F * .04, $.rotation.z = Math.sin(k * 1.1) * .06 + (_t.puzzled ? .18 : 0), $.rotation.x = _t.puzzled ? -.06 : Math.sin(k * .9) * .035, _t.surprised > 0 && (_t.surprised -= H), _t.wink > 0 && (_t.wink -= H), Ag(Lt, _t, k, H), _t.wave > 0 && (_t.wave -= H, tt.R.rotation.z = 2.15 + Math.sin(k * 7.2) * .18, tt.R.rotation.x = -.15, tt.R.rotation.y = .35, tt.R.userData.hand.rotation.x = .12, tt.R.userData.hand.rotation.z = .2 + Math.sin(k * 9) * .28, tt.R.userData.hand.rotation.y = -.15, _t.wave <= 0 && (tt.R.rotation.z = .42, tt.R.rotation.x = -.38, tt.R.rotation.y = 0, tt.R.userData.hand.rotation.x = 0, tt.R.userData.hand.rotation.z = 0, tt.R.userData.hand.rotation.y = 0)), _t.cheer > 0) {
+                _t.cheer -= H;
+                let et = 2.6 + Math.sin(k * 10) * .2;
+                _t.wave <= 0 && (tt.R.rotation.z = et, tt.L.rotation.z = -et), N.position.y = Math.abs(Math.sin(k * 6)) * .35, _t.cheer <= 0 && _t.wave <= 0 && (tt.R.rotation.z = .42, tt.L.rotation.z = U.userData.follow ? .5 : -.42, tt.R.rotation.x = -.38, tt.L.rotation.x = -.38, N.position.y = 0)
+            }
+            if (_t.clap > 0) {
+                _t.clap -= H;
+                let et = Math.abs(Math.sin(k * 9));
+                tt.R.rotation.x = -1.35, tt.L.rotation.x = -1.35, tt.R.rotation.z = -.15 + et * .55, tt.L.rotation.z = .15 - et * .55, _t.clap <= 0 && (tt.R.rotation.set(-.38, 0, .42), tt.L.rotation.set(-.38, 0, -.42))
+            } else _t.nose > 0 && (_t.nose -= H, tt.R.rotation.x += (-2.45 - tt.R.rotation.x) * .2, tt.R.rotation.z += (-.62 - tt.R.rotation.z) * .2, $.rotation.x = -.05, _t.nose <= 0 && tt.R.rotation.set(-.38, 0, .42));
+            if (_t.point && _t.cheer <= 0) {
+                let et = _t.point === "left" ? -1.5 : -.4,
+                    xt = _t.point === "left" ? -.25 : -1.3;
+                tt.L.rotation.z += (et - tt.L.rotation.z) * .15, tt.L.rotation.x += (xt - tt.L.rotation.x) * .15
+            } else !_t.point && _t.cheer <= 0 && !U.userData.follow && _t.clap <= 0 && _t.wave <= 0 && (tt.L.rotation.z += (-.42 - tt.L.rotation.z) * .15, tt.L.rotation.x += (-.38 - tt.L.rotation.x) * .12, tt.R.rotation.z += (.42 - tt.R.rotation.z) * .15, tt.R.rotation.x += (-.38 - tt.R.rotation.x) * .12, tt.R.rotation.y += (0 - tt.R.rotation.y) * .15);
+            if (_t.walk) ot[0].rotation.x = Math.sin(k * 8) * .5, ot[1].rotation.x = -Math.sin(k * 8) * .5, tt.R.rotation.x = -Math.sin(k * 8) * .4, N.position.y = Math.abs(Math.sin(k * 8)) * .06;
+            else {
+                let et = _t.sit ? -1.45 : 0;
+                ot.forEach(xt => xt.rotation.x += (et - xt.rotation.x) * .15)
+            } [...Object.values(it), q, U].forEach(et => {
+                et.userData.spin && (et.rotation.y += H * et.userData.spin), et.userData.bob && (et.position.y = et.userData.bobBase + Math.sin(k * 2 + (et.userData.ph || 0)) * et.userData.bob)
+            }), qt.forEach(et => {
+                et.userData.bob && (et.position.y = et.userData.bobBase + Math.sin(k * 1.6 + (et.userData.ph || 0)) * et.userData.bob, et.rotation.y = (et.userData.rotBase || 0) + Math.sin(k * .9 + (et.userData.ph || 0)) * .12)
+            }), E.forEach(et => {
+                et.position.y = et.userData.base.y + Math.sin(k * 1.2 + et.userData.ph) * .25, et.rotation.x += H * .3, et.rotation.y += H * .45
+            }), M.forEach((et, xt) => {
+                et.position.x += H * (.12 + xt * .03), et.position.x > 22 && (et.position.x = -22)
+            }), D.rotation.y = Math.sin(k * .1) * .1, D.material.opacity = .55 + Math.sin(k * 2) * .2, X.update(H), st.lookAt(yt);
+            let J = Math.sin(k * .35) * .03,
+                rt = Math.cos(k * .3) * .02,
+                j = st.userData.off || [0, 0];
+            st.position.x += J - j[0], st.position.y += rt - j[1], st.userData.off = [J, rt]
+        }
+        e.render(n, st), requestAnimationFrame(ht)
+    }
+    return requestAnimationFrame(ht), Vt
+}
+
+function hb(s) {
+    let e = new En(.12, .07),
+        n = new Ae({
+            side: gn,
+            vertexColors: !1
+        }),
+        i = new Yr(e, new Ae({
+            side: gn
+        }), 260),
+        r = [8150212, 3658726, 16171844, 12033269, 16777215, 16748465].map(l => new Mt(l)),
+        a = [],
+        o = new ae;
+    for (let l = 0; l < 260; l++) i.setColorAt(l, r[l % r.length]), a.push({
+        p: new L,
+        v: new L,
+        r: new L,
+        w: new L
+    });
+    i.visible = !1, s.add(i);
+    let c = 0;
+    return {
+        burst(l = new L(0, 3, 0), h = 260) {
+            i.visible = !0, c = 4, a.forEach((u, f) => {
+                u.p.copy(l), u.v.set((Math.random() - .5) * 7, Math.random() * 6 + 3, (Math.random() - .5) * 4), u.r.set(Math.random() * 6, Math.random() * 6, 0), u.w.set(Math.random() * 8, Math.random() * 8, Math.random() * 8)
+            })
+        },
+        stop() {
+            i.visible = !1, c = 0
+        },
+        update(l) {
+            if (!(c <= 0)) {
+                if (c -= l, c <= 0) {
+                    i.visible = !1;
+                    return
+                }
+                a.forEach((h, u) => {
+                    h.v.y -= 9 * l, h.v.multiplyScalar(.985), h.p.addScaledVector(h.v, l), h.r.addScaledVector(h.w, l), o.position.copy(h.p), o.rotation.set(h.r.x, h.r.y, h.r.z), o.updateMatrix(), i.setMatrixAt(u, o.matrix)
+                }), i.instanceMatrix.needsUpdate = !0
+            }
+        }
+    }
+}
+var vh = class {
+    constructor() {
+        this.api = null, this.t0 = Date.now();
+        let t = window,
+            e = 0;
+        try {
+            for (; t && e++ < 12;) {
+                if (t.API) {
+                    this.api = t.API;
+                    break
+                }
+                if (t.parent === t) break;
+                t = t.parent
+            }!this.api && window.opener && (this.api = window.opener.API || null)
+        } catch {
+            this.api = null
+        }
+        if (this.ok = !1, this.completed = !1, this.api) {
+            let n = !1;
+            try {
+                n = this.api.LMSInitialize("")
+            } catch {}
+            this.ok = n === !0 || n === "true";
+            let i = this.get("cmi.core.lesson_status");
+            this.completed = i === "completed" || i === "passed", (!i || i === "not attempted") && this.set("cmi.core.lesson_status", "incomplete"), this.commit(), addEventListener("pagehide", () => this.finish()), addEventListener("beforeunload", () => this.finish())
+        }
+    }
+    get(t) {
+        try {
+            return this.api ? this.api.LMSGetValue(t) : ""
+        } catch {
+            return ""
+        }
+    }
+    set(t, e) {
+        try {
+            this.api && this.api.LMSSetValue(t, String(e))
+        } catch {}
+    }
+    commit() {
+        try {
+            this.api && this.api.LMSCommit("")
+        } catch {}
+    }
+    load() {
+        try {
+            let t = this.api ? this.get("cmi.suspend_data") : localStorage.getItem("storysteps_el1");
+            return t ? JSON.parse(t) : null
+        } catch {
+            return null
+        }
+    }
+    save({
+        loc: t,
+        data: e
+    }) {
+        let n = JSON.stringify({
+            loc: t,
+            data: e
+        }).slice(0, 4e3);
+        if (this.api) {
+            if (this.done) return;
+            this.set("cmi.core.lesson_location", t), this.set("cmi.suspend_data", n), this.commit()
+        } else try {
+            localStorage.setItem("storysteps_el1", n)
+        } catch {}
+    }
+    score(t, e) {
+        this.set("cmi.core.score.min", 0), this.set("cmi.core.score.max", e), this.set("cmi.core.score.raw", t), this.commit()
+    }
+    complete() {
+        this.completed = !0, this.set("cmi.core.lesson_status", "completed"), this.commit()
+    }
+    sessionTime() {
+        let t = Math.round((Date.now() - this.t0) / 1e3),
+            e = Math.floor(t / 3600);
+        t -= e * 3600;
+        let n = Math.floor(t / 60);
+        t -= n * 60;
+        let i = (r, a = 2) => String(r).padStart(a, "0");
+        return `${i(e,4)}:${i(n)}:${i(t)}`
+    }
+    finish() {
+        if (this.api && !this.done) {
+            this.set("cmi.core.session_time", this.sessionTime()), this.set("cmi.core.exit", this.completed ? "" : "suspend"), this.commit(), this.done = !0;
+            try {
+                this.api.LMSFinish("")
+            } catch {}
+        }
+    }
+};
+
+function Lg(s) {
+    let t = s.THREE,
+        e = (T, w = {}) => new t.MeshPhysicalMaterial({
+            color: T,
+            roughness: w.r ?? .5,
+            clearcoat: w.cc ?? .3,
+            clearcoatRoughness: .4,
+            emissive: w.em ?? 0,
+            side: w.side ?? t.FrontSide
+        }),
+        n = (T, w, E, S, _ = .06) => {
+            let v = new t.Mesh(new en(T, w, E, 3, _), S);
+            return v.castShadow = v.receiveShadow = !0, v
+        },
+        i = (T, w, E, S, _ = 32) => {
+            let v = new t.Mesh(new t.CylinderGeometry(T, w, E, _), S);
+            return v.castShadow = v.receiveShadow = !0, v
+        },
+        r = (T, w, E, S, _) => (w.position.set(E, S, _), T.add(w), w),
+        a = () => {
+            let T = s.track(new t.Group);
+            return s.scene.add(T), T
+        },
+        o = s.tween,
+        c = s.wait,
+        l = async (T, w, E = 1, S = .7) => {
+            let _ = T.position.clone(),
+                v = {
+                    y: Math.max(_.y, w.y) + E
+                };
+            await Promise.all([o(T.position, {
+                x: (_.x + w.x) / 2,
+                z: (_.z + w.z) / 2
+            }, S / 2, "linear"), o(T.position, v, S / 2, "out")]), await Promise.all([o(T.position, {
+                x: w.x,
+                z: w.z
+            }, S / 2, "linear"), o(T.position, {
+                y: w.y
+            }, S / 2, "bounce")])
+        };
+
+    function h(T, w, E) {
+        let S = new t.Group,
+            _ = e(14272507, {
+                r: .6
+            }),
+            v = e(10849240, {
+                r: .6
+            });
+        return r(S, n(1.9, .12, 1.1, _, .05), 0, .86, 0), [
+            [-.8, -.42],
+            [.8, -.42],
+            [-.8, .42],
+            [.8, .42]
+        ].forEach(([C, D]) => r(S, i(.05, .05, .82, v, 12), C, .42, D)), S.position.set(w, 0, E), T.add(S), S
+    }
+
+    function u() {
+        let T = e(14263132, {
+                r: .7,
+                cc: .1
+            }),
+            w = e(16178350, {
+                r: .8,
+                cc: 0
+            }),
+            E = () => {
+                let _ = new t.Group;
+                return r(_, n(.62, .1, .56, T, .05), 0, 0, 0), r(_, n(.56, .105, .5, w, .04), 0, .002, 0), _
+            },
+            S = n(.6, .04, .54, e(16763187, {
+                r: .35,
+                cc: .6
+            }), .015);
+        return {
+            bottom: E(),
+            cheese: S,
+            top: E()
+        }
+    }
+
+    function f(T, w, E) {
+        let S = new t.Group;
+        r(S, n(2.6, 1.9, 1.7, e(15854847, {
+            r: .7
+        }), .1), 0, .95, 0);
+        let _ = new t.Mesh(new t.ConeGeometry(2.05, 1.2, 4), e(8150212, {
+            r: .5,
+            cc: .6
+        }));
+        return _.rotation.y = Math.PI / 4, _.scale.z = .75, _.castShadow = !0, r(S, _, 0, 2.48, 0), r(S, n(.62, 1.15, .08, e(6180506, {
+            r: .6
+        }), .05), .55, .58, .86), r(S, n(.55, .5, .06, e(3658726, {
+            r: .2,
+            cc: 1,
+            em: 801348
+        }), .04), -.65, 1.15, .86), S.position.set(w, 0, E), T.add(S), S
+    }
+
+    function d(T, w, E) {
+        let S = new t.Group,
+            _ = e(8150212, {
+                r: .4,
+                cc: .7
+            });
+        r(S, i(.09, .09, 2, _, 16), -.75, 1, 0), r(S, i(.09, .09, 2, _, 16), .75, 1, 0);
+        let v = new t.Mesh(new t.TorusGeometry(.75, .08, 12, 32, Math.PI), _);
+        v.castShadow = !0, r(S, v, 0, 2, 0);
+        let C = document.createElement("canvas");
+        C.width = 256, C.height = 96;
+        let D = C.getContext("2d");
+        D.fillStyle = "#ffffff", D.beginPath(), D.roundRect(4, 4, 248, 88, 28), D.fill(), D.fillStyle = "#5e4e9a", D.font = "bold 56px Poppins, Arial", D.textAlign = "center", D.textBaseline = "middle", D.fillText("Park", 128, 50);
+        let N = new t.CanvasTexture(C);
+        return N.colorSpace = t.SRGBColorSpace, r(S, new t.Mesh(new t.PlaneGeometry(.9, .34), new t.MeshBasicMaterial({
+            map: N,
+            transparent: !0
+        })), 0, 2.38, .05), S.position.set(w, 0, E), T.add(S), S
+    }
+
+    function g(T, w, E, S) {
+        let _ = new t.Mesh(new t.PlaneGeometry(E - w, 1.05), e(16183807, {
+            r: .9,
+            cc: 0
+        }));
+        _.rotation.x = -Math.PI / 2, _.receiveShadow = !0, r(T, _, (w + E) / 2, .012, S);
+        for (let v = w + .4; v < E; v += .9) {
+            let C = new t.Mesh(new t.CircleGeometry(.14, 20), e(14273787, {
+                r: .9,
+                cc: 0
+            }));
+            C.rotation.x = -Math.PI / 2, r(T, C, v, .016, S + (Math.round(v * 3) % 2 ? .28 : -.28))
+        }
+    }
+
+    function x(T) {
+        let w = a(),
+            E = new t.MeshBasicMaterial({
+                color: 16743080,
+                transparent: !0,
+                toneMapped: !1
+            });
+        for (let S = 0; S < 4; S++) {
+            let _ = new t.Shape;
+            _.moveTo(0, -.12), _.bezierCurveTo(-.2, .02, -.1, .18, 0, .08), _.bezierCurveTo(.1, .18, .2, .02, 0, -.12);
+            let v = new t.Mesh(new t.ShapeGeometry(_), E);
+            v.position.copy(T).add(new t.Vector3((S - 1.5) * .25, 0, 0)), v.scale.setScalar(.01), w.add(v), o(v.scale, {
+                x: 1.4,
+                y: 1.4,
+                z: 1.4
+            }, .4, "back", S * .12), o(v.position, {
+                y: v.position.y + 1.2
+            }, 1.6, "out", S * .12)
+        }
+        o(E, {
+            opacity: 0
+        }, .6, "linear", 1.3)
+    }
+    let m = s.neo,
+        p = (T, w = .35) => o(m.rotation, {
+            y: T
+        }, w, "inOut");
+
+    function b({
+        blanketStep: T = !1,
+        startAtPark: w = !1
+    } = {}) {
+        let E = a(),
+            S = f(E, -5.6, -1.6),
+            _ = h(E, -3.95, .55);
+        g(E, -3, 6, 1.25), d(E, 1.2, -.55);
+        let v = s.basket;
+        v.visible = !0, v.scale.setScalar(.85), v.position.set(-4.4, .92, .55), v.rotation.set(0, .2, 0);
+        let C = s.apple;
+        C.visible = !0, C.scale.setScalar(.8), C.position.set(-3.55, 1.16, .75);
+        let D = u(),
+            N = new t.Group;
+        N.add(D.bottom), r(N, D.cheese, 0, .07, 0), r(N, D.top, 0, .14, 0), N.position.set(-3.45, .97, .3), N.rotation.y = .3, N.scale.setScalar(.7), E.add(N);
+        let U = s.blanket;
+        U.visible = !0, U.position.set(4.45, .025, -.05);
+        let q = 1.35;
+        U.scale.set(T ? .01 : q, 1, T ? .2 : q), w ? (v.visible = !1, C.visible = !1, N.visible = !1, m.position.set(2.6, 0, 1.05), m.rotation.y = -.25) : (m.position.set(-2.55, 0, 1), m.rotation.y = -.35);
+        let V = (it, X = 0) => s.setCam([it + .15, 3.1, 13.2], [it - .1, 2.45, 0], X);
+        return {
+            camAt: V,
+            house: S,
+            async intro() {
+                await V(w ? 3.4 : -3.2, 0)
+            },
+            async pack() {
+                await p(-1.15), s.point("left");
+                let it = v.position.clone().add(new t.Vector3(0, .42, 0));
+                await l(C, it.clone().add(new t.Vector3(.1, 0, 0)), .9, .75), s.tween(C.scale, {
+                    x: .01,
+                    y: .01,
+                    z: .01
+                }, .2), await l(N, it.clone().add(new t.Vector3(-.1, 0, 0)), .9, .75), s.tween(N.scale, {
+                    x: .01,
+                    y: .01,
+                    z: .01
+                }, .2), await c(.25), s.point(null), await p(-.4, .3), await o(v.position, {
+                    x: -2.95,
+                    y: 1.2,
+                    z: 1
+                }, .35, "out"), s.holdBasket(!0), await p(-.25, .2)
+            },
+            async walk(it = 3.1) {
+                await p(Math.PI / 2, .35), s.walk(!0), await Promise.all([o(m.position, {
+                    x: 3,
+                    z: 1.05
+                }, it, "linear"), V(3.4, it)]), s.walk(!1), m.position.y = 0, await p(-.25, .4)
+            },
+            async spread() {
+                s.point("front"), await Promise.all([o(U.scale, {
+                    x: q
+                }, .8, "out"), o(U.scale, {
+                    z: q
+                }, .55, "back", .3)]), await c(.3), s.point(null)
+            },
+            async eat() {
+                await p(Math.PI / 2, .3), s.walk(!0), await o(m.position, {
+                    x: 3.95,
+                    z: .3
+                }, .6, "linear"), s.walk(!1), m.position.y = 0, s.holdBasket(!1), v.scale.setScalar(.85), v.position.set(4.85, .03, .75), v.rotation.set(0, -.4, 0), await p(-.15, .3), s.sit(!0), await o(m.position, {
+                    y: -(m.userData.sitDrop || .6)
+                }, .4, "out");
+                let it = m.userData.arms.R.userData.hand;
+                C.visible = !0, it.add(C), C.position.set(0, -.12, .18), C.scale.setScalar(.55);
+                for (let X = 0; X < 2; X++) s.nose(.75), await c(.55), C.scale.multiplyScalar(.82), x(m.position.clone().add(new t.Vector3(.2, 2.9, .4))), await c(.45);
+                s.scene.add(C), C.visible = !1
+            },
+            async eatEmpty() {
+                await p(Math.PI / 2, .3), s.walk(!0), await o(m.position, {
+                    x: 3.95,
+                    z: .3
+                }, .7, "linear"), s.walk(!1), m.position.y = 0, await p(-.15, .3), s.sit(!0), await o(m.position, {
+                    y: -(m.userData.sitDrop || .6)
+                }, .4, "out"), s.nose(.7), await c(.8), s.nose(.6), await c(.7)
+            },
+            async standUp() {
+                s.sit(!1), await o(m.position, {
+                    y: 0
+                }, .35, "out")
+            },
+            done() {
+                s.sit(!1), m.position.y = 0, s.holdBasket(!1)
+            }
+        }
+    }
+
+    function M() {
+        let T = a();
+        h(T, -1, .6);
+        let w = r(T, i(.6, .5, .06, e(16777215, {
+                r: .25,
+                cc: .8
+            }), 40), -1, .95, .65),
+            E = u();
+        return [E.bottom, E.cheese, E.top].forEach(_ => {
+            _.scale.setScalar(1.15), T.add(_), _.visible = !1
+        }), E.bottom.position.set(-1, 3.6, .65), E.cheese.position.set(-1, 3.8, .65), E.top.position.set(-1, 3.9, .65), m.position.set(.75, 0, .85), m.rotation.y = -.8, {
+            camAt: (_ = 0) => s.setCam([-.1, 3, 11.5], [-.1, 2.35, 0], _),
+            parts: E,
+            async bread() {
+                E.bottom.visible = !0, s.point("left"), await o(E.bottom.position, {
+                    y: 1.04
+                }, .7, "bounce"), s.point(null)
+            },
+            async cheese() {
+                E.cheese.visible = !0, E.cheese.rotation.y = .5, s.point("left"), await Promise.all([o(E.cheese.position, {
+                    y: 1.13
+                }, .6, "bounce"), o(E.cheese.rotation, {
+                    y: .12
+                }, .6, "out")]), s.point(null)
+            },
+            async close() {
+                let _ = E.top;
+                _.visible = !0, _.rotation.z = Math.PI, s.point("left"), await Promise.all([o(_.position, {
+                    y: 1.22
+                }, .75, "bounce"), o(_.rotation, {
+                    z: 0
+                }, .6, "inOut")]), s.point(null), s.hop(), x(new t.Vector3(-1, 1.7, .9))
+            },
+            hide() {
+                T.visible = !1
+            }
+        }
+    }
+
+    function y() {
+        let T = a(),
+            w = -.35,
+            E = e(10120010, {
+                r: .95,
+                cc: 0
+            }),
+            S = e(4861984, {
+                r: 1,
+                cc: 0
+            });
+        r(T, i(.95, 1.02, .14, E, 40), w, .07, .75);
+        let _ = new t.Mesh(new t.CircleGeometry(.3, 32), S);
+        _.rotation.x = -Math.PI / 2, r(T, _, w, .146, .8), _.scale.setScalar(.01);
+        let v = new t.Mesh(new t.SphereGeometry(.34, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), E);
+        v.castShadow = !0, r(T, v, w + .55, .13, 1), v.scale.setScalar(.01);
+        let C = new t.Group;
+        r(C, i(.035, .035, 1, e(10849240, {
+            r: .5
+        }), 12), 0, .55, 0), r(C, n(.3, .36, .05, e(12108502, {
+            r: .3,
+            cc: .8
+        }), .05), 0, -.08, 0), C.position.set(w + .15, 1.3, .95), C.rotation.z = .35, C.visible = !1, T.add(C);
+        let D = new t.Mesh(new t.SphereGeometry(.1, 16, 12), e(14263361, {
+            r: .5
+        }));
+        D.scale.set(1, 1.35, 1), D.castShadow = !0, D.visible = !1, T.add(D);
+        let N = e(3658726, {
+                r: .35,
+                cc: .8
+            }),
+            U = new t.Group;
+        r(U, i(.24, .28, .44, N), 0, 0, 0);
+        let q = r(U, i(.035, .055, .55, N, 16), -.36, .12, 0);
+        q.rotation.z = 1;
+        let V = new t.Mesh(new t.TorusGeometry(.17, .035, 10, 24, Math.PI), N);
+        V.position.set(.02, .22, 0), U.add(V), U.position.set(w + .95, 1.55, .95), U.visible = !1, T.add(U);
+        let it = [],
+            X = new t.MeshBasicMaterial({
+                color: 5945599,
+                transparent: !0,
+                opacity: .9
+            });
+        for (let Ct = 0; Ct < 7; Ct++) {
+            let Ot = new t.Mesh(new t.SphereGeometry(.05, 10, 8), X);
+            Ot.scale.y = 1.5, Ot.visible = !1, T.add(Ot), it.push(Ot)
+        }
+        let st = new t.Group;
+        r(st, i(.035, .04, .9, e(5025642, {
+            r: .6
+        }), 12), 0, .45, 0), [
+            [.14, .55],
+            [-.14, -.55]
+        ].forEach(([Ct, Ot]) => {
+            let Y = new t.Mesh(new t.SphereGeometry(.13, 16, 8), e(6079098));
+            Y.scale.set(1.6, .35, .7), Y.position.set(Ct, .38, 0), Y.rotation.z = Ot, st.add(Y)
+        });
+        let yt = new t.Group;
+        yt.position.y = .95, st.add(yt);
+        for (let Ct = 0; Ct < 6; Ct++) {
+            let Ot = Ct / 6 * Math.PI * 2,
+                Y = new t.Mesh(new t.SphereGeometry(.14, 16, 12), e(16748226, {
+                    r: .4,
+                    cc: .5
+                }));
+            Y.scale.set(1, 1, .45), Y.position.set(Math.cos(Ot) * .18, Math.sin(Ot) * .18, 0), yt.add(Y)
+        }
+        return r(yt, new t.Mesh(new t.SphereGeometry(.11, 16, 12), e(16763187, {
+            r: .4,
+            cc: .6
+        })), 0, 0, .05), st.position.set(w, .14, .8), st.scale.setScalar(.01), T.add(st), m.position.set(1.35, 0, 1), m.rotation.y = -.95, {
+            camAt: (Ct = 0) => s.setCam([.25, 3, 10.2], [.25, 1.6, 0], Ct),
+            cx: w,
+            async dig() {
+                C.visible = !0, C.scale.setScalar(.01), await o(C.scale, {
+                    x: 1,
+                    y: 1,
+                    z: 1
+                }, .35, "back"), s.point("left");
+                for (let Ct = 1; Ct <= 3; Ct++) {
+                    await o(C.position, {
+                        y: .75
+                    }, .28, "in");
+                    let Ot = .34 * Ct;
+                    o(_.scale, {
+                        x: Ot,
+                        y: Ot,
+                        z: Ot
+                    }, .3, "out"), o(v.scale, {
+                        x: Ot,
+                        y: Ot,
+                        z: Ot
+                    }, .35, "back"), await o(C.position, {
+                        y: 1.3
+                    }, .35, "out")
+                }
+                s.point(null), await o(C.position, {
+                    x: w + .7,
+                    y: .9,
+                    z: 1.15
+                }, .4, "inOut"), C.rotation.z = -.25
+            },
+            async plant() {
+                C.visible = !1, D.visible = !0, D.scale.set(2.2, 2.8, 2.2), D.position.set(1, 1.75, 1.15), s.point("left"), await l(D, new t.Vector3(w, .3, .88), 1, .9), s.point(null), await c(.35)
+            },
+            async water() {
+                U.visible = !0, U.scale.setScalar(.01), await o(U.scale, {
+                    x: 1,
+                    y: 1,
+                    z: 1
+                }, .35, "back"), s.point("left"), await o(U.rotation, {
+                    z: .55
+                }, .35, "inOut");
+                let Ct = new t.Vector3(w + .3, 1.55, .95);
+                it.forEach((Ot, Y) => {
+                    Ot.visible = !0, Ot.position.copy(Ct).add(new t.Vector3((Y % 3 - 1) * .07, 0, Y % 2 * .06)), o(Ot.position, {
+                        y: .2,
+                        x: w + (Y % 3 - 1) * .12
+                    }, .55, "in", Y * .12).then(() => {
+                        Ot.visible = !1
+                    })
+                }), await c(.7), o(_.scale, {
+                    x: .01,
+                    y: .01,
+                    z: .01
+                }, .4), o(v.scale, {
+                    x: .5,
+                    y: .3,
+                    z: .5
+                }, .4), D.visible = !1, await c(.4), await o(st.scale, {
+                    x: 1,
+                    y: 1,
+                    z: 1
+                }, .9, "back"), s.point(null), await o(U.rotation, {
+                    z: 0
+                }, .3), x(new t.Vector3(w, 1.6, 1)), s.cheer(1.2), await c(.4)
+            },
+            hide() {
+                T.visible = !1, s.point(null)
+            }
+        }
+    }
+    return {
+        picnic: b,
+        sandwich: M,
+        garden: y
+    }
+}
+var de = (s, t = document) => t.querySelector(s),
+    Bn = de("#stage"),
+    Ng = de("#screens"),
+    ge = de("#bubble"),
+    ui = de("#caption"),
+    Mh = de("#hand"),
+    $e = {
+        t4n: ["NAR", "Tap Next."],
+        w1b: ["NAR", "Let's get ready for our story!"],
+        hw1: ["NAR", "Here is how to move through the course."],
+        hw2: ["NAR", "Tap Next to go on."],
+        hw3: ["NAR", "Tap Back to go to the screen before."],
+        hw4: ["NAR", "Tap Replay to see a screen again."],
+        hw5: ["NAR", "Tap Pause to stop. Tap it again to play."],
+        hw6: ["NAR", "Tap CC to see the words."],
+        hw7: ["NEO", "Need help? Tap Ask Neo!"],
+        hw8: ["NAR", "Look for the hand. It shows you where to tap. Tap Next."],
+        gl0: ["NAR", "Here is what you will learn today."],
+        gl1: ["NAR", "Say what happens first, next and last."],
+        gl2: ["NAR", "Put story pictures in order."],
+        gl3: ["NAR", "Tell your own story in steps."],
+        gl4: ["NEO", "Let's learn together! Tap Next."],
+        t1: ["NAR", "Stories, songs and patterns."],
+        t2: ["NAR", "Story Steps: First, Next and Last!"],
+        t3: ["NEO", "Let's get ready for a picnic!"],
+        t4: ["NAR", "Tap Start."],
+        w1: ["NAR", "Welcome to Story Steps!"],
+        w2: ["NEO", "Hi! I am Neo. I love stories!"],
+        w3: ["NAR", "Adult: choose a level. Nursery or K, or Grades 1 to 2."],
+        w4: ["NEO", "Today: a picnic story!"],
+        w5: ["NAR", "Tap Let's go!"],
+        r1: ["NAR", "Remember a story? Stories have steps!"],
+        r2: ["NEO", "Think of a story you know. What happened?"],
+        r3: ["NAR", "Here are our story words: first, next, last."],
+        r4: ["NAR", "Tap the words in order."],
+        rtry: ["NEO", "Hmm. What comes at the start?"],
+        rtry2: ["NEO", "Hmm. What comes in the middle?"],
+        rtry3: ["NEO", "Hmm. What comes at the end?"],
+        rshow: ["NAR", "First is the start. Last is the end. Next is in the middle."],
+        rok: ["NEO", "Yes! First, next, last!"],
+        rtell: ["NAR", "Then tell an adult your story. Tell an adult: first, next, last."],
+        cfirst: ["NEO", "First!"],
+        cnext: ["NEO", "Next!"],
+        clast: ["NEO", "Last!"],
+        lvlnk: ["NAR", "Nursery or K."],
+        lvlg12: ["NAR", "Grades 1 to 2."],
+        hhint: ["NEO", "Look at the pictures again. What do you remember?"],
+        hsimple: ["NEO", "Steps happen in order. First is the start, next is the middle, last is the end."],
+        hex: ["NEO", "Brushing teeth: first put paste on the brush, next brush your teeth, last rinse."],
+        hadult: ["NEO", "Ask an adult to help you."]
+    },
+    ur = {
+        t4n: 1.18,
+        hw1: 2.3,
+        hw2: 1.57,
+        hw3: 2.17,
+        hw4: 2.17,
+        hw5: 2.98,
+        hw6: 2.06,
+        hw7: 3.24,
+        hw8: 3.53,
+        gl0: 2.14,
+        gl1: 2.59,
+        gl2: 2.01,
+        gl3: 1.91,
+        gl4: 2.76,
+        w1b: 1.91,
+        cfirst: 1.13,
+        clast: .89,
+        cnext: .94,
+        hadult: 2.47,
+        hex: 6.12,
+        hhint: 4.1,
+        hsimple: 6.94,
+        lvlg12: 1.54,
+        lvlnk: 1.57,
+        r1: 2.69,
+        r2: 3.77,
+        r3: 3.16,
+        r4: 1.59,
+        rok: 3.46,
+        rshow: 4.34,
+        rtell: 4.55,
+        rtry: 2.86,
+        rtry2: 2.88,
+        rtry3: 2.86,
+        t1: 2.22,
+        t2: 2.74,
+        t3: 2.3,
+        t4: 1.2,
+        w1: 1.88,
+        w2: 4.78,
+        w3: 4.31,
+        w4: 2.76,
+        w5: 1.33
+    };
+Object.assign($e, {
+    hlisten: ["NEO", "Listen to the question again. Look at each picture before you tap."],
+    hwatch: ["NEO", "Watch again. Look where Neo points."],
+    wback: ["NEO", "Welcome back! Let's carry on."],
+    wnext: ["NAR", "Watch again, or tap Next."],
+    tcheck: ["NAR", "Then tap Check."],
+    s3a: ["NAR", "Story time: the picnic!"],
+    s3b: ["NAR", "First, Neo packs the basket. Pack the basket."],
+    s3c: ["NAR", "Next, Neo walks to the park. Walk to the park."],
+    s3g: ["NAR", "Next, Neo spreads the blanket. Spread the blanket."],
+    s3d: ["NAR", "Last, Neo eats the picnic. Eat the picnic."],
+    s3e: ["NEO", "Yum! A story has steps in order."],
+    s4a: ["NAR", "Watch: a mixed-up picnic!"],
+    s4b: ["NAR", "Neo tries: eat the picnic, pack the basket, walk to the park."],
+    s4c: ["NEO", "Oops! My picnic is still at home!"],
+    s4d: ["NAR", "A mixed-up order does not work."],
+    s4e: ["NEO", "Pack first. Eat last."],
+    s5a: ["NAR", "Which order makes sense?"],
+    s5b: ["NAR", "Story 1: pack, walk, eat."],
+    s5c: ["NAR", "Story 2: walk, eat, pack."],
+    s5d: ["NAR", "Tap the story that makes sense."],
+    s5ok: ["NEO", "Yes! Pack, walk, then eat. We need food before we eat!"],
+    s5try: ["NEO", "Hmm. Can Neo eat before packing?"],
+    s5show: ["NAR", "Story 1 makes sense. Pack first, so there is food to eat."],
+    s5why: ["NAR", "Why can't we swap pack and eat? Tell an adult."],
+    s5brk: ["NAR", "Adult: this is a good place for a break."],
+    s6a: ["NAR", "Your turn! Put the picnic in order."],
+    s6b: ["NAR", "Walk to the park. Eat the picnic. Pack the basket."],
+    s6c: ["NAR", "Put each picture in a box: first, next, last."],
+    s6d: ["NAR", "Tap a picture, then a box."],
+    s6e: ["NAR", "Adult: you may drag. Your child chooses."],
+    s6ok: ["NEO", "Pack, walk, eat. In order! Yum!"],
+    s6ok12: ["NEO", "Pack, walk, spread the blanket, eat. In order! Yum!"],
+    s6try: ["NEO", "Hmm. What do we do before we walk?"],
+    s6show: ["NAR", "First pack, next walk, last eat."],
+    s6show12: ["NAR", "First pack, next walk, next spread the blanket, last eat."],
+    s6g12: ["NAR", "Grades 1 to 2: four pictures. Spread the blanket comes before you eat. Why does the order matter?"],
+    s7a: ["NAR", "Label first, next, last."],
+    s7b: ["NEO", "I make a sandwich for the picnic. Put out the bread. Add the cheese. Close the sandwich."],
+    s7c: ["NAR", "Here are the words: next, last, first."],
+    s7d: ["NAR", "Tap a word, then a picture."],
+    s7ok: ["NEO", "Yes! First bread, next cheese, last close!"],
+    s7try: ["NEO", "Hmm. Which picture starts the sandwich?"],
+    s7show: ["NAR", "First: bread. Next: cheese. Last: close."],
+    s7why: ["NAR", "What must happen before the last step? Tell an adult."],
+    s8a: ["NAR", "Clear or vague?"],
+    s8b: ["NAR", "Neo hears: put it in."],
+    s8c: ["NEO", "Put what? In where?"],
+    s8d: ["NAR", "That is vague. It does not say what, or where."],
+    s8e: ["NAR", "Now Neo hears: put the apple in the basket."],
+    s8f: ["NEO", "Got it! That is clear."],
+    s8g: ["NAR", "A clear instruction says the action, the object, and the place."],
+    h8: ["NEO", "Say the steps out loud with an adult, then try again."],
+    s9a: ["NAR", "Choose the clear instruction."],
+    s9b: ["NAR", "Neo wants the teddy on the blanket."],
+    s9c: ["NAR", "Which instruction is clear? Put it down? Or, put the teddy on the blanket?"],
+    s9d: ["NAR", "Neo wants the basket by the tree. Put the basket by the tree? Or, put it over there?"],
+    s9ok: ["NEO", "Yes! It says what and where."],
+    s9try: ["NEO", "Hmm. Does it say what and where?"],
+    s9show: ["NAR", "The clear one names the thing and the place."],
+    s9e: ["NAR", "Great choosing! Tap Next."],
+    s9why: ["NAR", "Say a clear instruction for the apple. Tell an adult."],
+    s10a: ["NAR", "Listen and do: two steps!"],
+    s10b: ["NEO", "First, tap the apple. Next, tap the basket."],
+    s10c: ["NAR", "Listen, then tap."],
+    s10d: ["NEO", "Round two. First, tap the blanket. Next, tap the teddy."],
+    s10ok: ["NEO", "You followed two steps!"],
+    s10try: ["NEO", "Listen again: first, then next."],
+    s10show: ["NAR", "First the apple, next the basket."],
+    s10show2: ["NAR", "First the blanket, next the teddy."],
+    s10e: ["NAR", "Now do it! Clap, then touch your nose. Then tap Next."],
+    s11a: ["NAR", "Quiz time! Three picture questions."],
+    s11b: ["NAR", "One. Put three new morning pictures in order. Tap them: first, next, last."],
+    s11bnk: ["NAR", "One. Put two morning pictures in order. Tap them: first, then last."],
+    s11c: ["NAR", "Two. Point to the first and the last picture. Tap the first, then the last."],
+    s11d: ["NAR", "Three. Make \u201CPut it there\u201D clearer. Put the cup on the table? Or, put it there, please?"],
+    s11ok: ["NEO", "Yes! You got it!"],
+    s11try: ["NEO", "Not yet. Try again!"],
+    s11show1: ["NAR", "Wake up, get dressed, then go. You must be dressed before you go out."],
+    s11show1nk: ["NAR", "Wake up first, then go out."],
+    s11show2: ["NAR", "First is the start. Last is the end."],
+    s11show3: ["NAR", "It names the action, the object and the place."],
+    s11e: ["NAR", "All done! Tap Next."],
+    s11why: ["NAR", "Why is it clearer? Tell an adult."],
+    s12a: ["NEO", "Hooray! Story steps star!"],
+    s12b: ["NAR", "Your project: My Story-to-Steps Strip. Make a three-picture \u201Cgetting ready for a picnic\u201D sequence. Give one precise instruction so another person can follow it. 60 min project plus 30 min assessment."],
+    s12c: ["NAR", "No screen? Use the print-and-act cards."],
+    s12d: ["NAR", "Quick try, about 1 minute: tell an adult three steps for brushing teeth. Say first, next and last. This is a warm-up, not the project. The adult listens; the child says the steps."],
+    s12e: ["NEO", "Bye-bye, friend! Tap Finish."],
+    s12done: ["NEO", "Well done! See you next time."]
+});
+Object.assign(ur, {
+    hlisten: 5.38,
+    hwatch: 3.05,
+    wback: 2.54,
+    wnext: 1.93,
+    tcheck: 1.33,
+    s3a: 2.01,
+    s3b: 3.37,
+    s3c: 3.34,
+    s3g: 3.58,
+    s3d: 3.29,
+    s3e: 3.31,
+    s4a: 1.93,
+    s4b: 4.36,
+    s4c: 3.77,
+    s4d: 2.06,
+    s4e: 2.71,
+    s5a: 1.62,
+    s5b: 2.3,
+    s5c: 2.32,
+    s5d: 1.91,
+    s5ok: 5.64,
+    s5try: 4.27,
+    s5show: 4.02,
+    s5why: 3,
+    s5brk: 2.59,
+    s6a: 2.32,
+    s6b: 3.6,
+    s6c: 3.45,
+    s6d: 2.12,
+    s6e: 2.98,
+    s6ok: 4.06,
+    s6ok12: 4.87,
+    s6try: 3.77,
+    s6show: 2.25,
+    s6show12: 3.76,
+    s6g12: 6.35,
+    s7a: 2.09,
+    s7b: 7.87,
+    s7c: 2.77,
+    s7d: 1.91,
+    s7ok: 4.2,
+    s7try: 3.5,
+    s7show: 3.37,
+    s7why: 3.19,
+    s8a: 1.33,
+    s8b: 1.85,
+    s8c: 2.47,
+    s8d: 2.93,
+    s8e: 2.98,
+    s8f: .91,
+    s8g: 4.02,
+    h8: 4.63,
+    s9a: 1.78,
+    s9b: 2.32,
+    s9c: 4.75,
+    s9d: 5.67,
+    s9ok: 3.1,
+    s9try: 3.31,
+    s9show: 2.48,
+    s9e: 2.12,
+    s9why: 3.37,
+    s10a: 2.06,
+    s10b: 3.94,
+    s10c: 1.67,
+    s10d: 5.09,
+    s10ok: 1.97,
+    s10try: 3.07,
+    s10show: 2.32,
+    s10show2: 2.32,
+    s10e: 3.47,
+    s11a: 2.53,
+    s11b: 5.09,
+    s11bnk: 4.52,
+    s11c: 4.86,
+    s11d: 5.04,
+    s11ok: 2.4,
+    s11try: 2.4,
+    s11show1: 4.52,
+    s11show1nk: 2.06,
+    s11show2: 2.77,
+    s11show3: 3.06,
+    s11e: 1.75,
+    s11why: 2.38,
+    s12a: 3.17,
+    s12b: 13.66,
+    s12c: 2.93,
+    s12d: 12.46,
+    s12e: 2.93,
+    s12done: 2.95
+});
+Object.assign($e, {
+    s3n1: ["NAR", "Now you! Tap what Neo did first."],
+    s3n2: ["NAR", "Tap what Neo did next."],
+    s3n3: ["NAR", "Tap what Neo did last."],
+    s7s0: ["NEO", "I make a sandwich for the picnic. Watch!"],
+    s7s1: ["NAR", "First, Neo puts out the bread."],
+    s7s2: ["NAR", "Next, Neo adds the cheese."],
+    s7s3: ["NAR", "Last, Neo closes the sandwich."]
+});
+Object.assign(ur, {
+    s3n1: 2.48,
+    s3n2: 1.83,
+    s3n3: 1.83,
+    s7s0: 3.79,
+    s7s1: 2.17,
+    s7s2: 1.99,
+    s7s3: 2.43
+});
+Object.assign($e, {
+    hv1: ["NAR", "Quick tour! These buttons help you."],
+    hv2: ["NAR", "Next goes on."],
+    hv3: ["NAR", "Back goes back."],
+    hv4: ["NAR", "Replay plays it again."],
+    hv5: ["NAR", "Pause stops. Tap it again to play."],
+    hv6: ["NAR", "The CC button shows the words."],
+    hv7: ["NEO", "Stuck? Tap Ask Neo!"],
+    hv8: ["NAR", "Follow the hand. Tap Next."],
+    hvskip: ["NAR", "You have seen the tour. Tap Skip, or watch again."],
+    gl0: ["NAR", "Today you will learn to:"],
+    s4q: ["NAR", "Tap what Neo must do first."],
+    s4try: ["NEO", "Hmm. Is there any food yet?"],
+    s4ok: ["NEO", "Yes! Pack first."],
+    s8f: ["NEO", "Got it!"],
+    s8q: ["NAR", "Which one helps Neo? Tap it."],
+    s8try: ["NEO", "Hmm. Which one says what and where?"],
+    s8ok: ["NEO", "Yes! That one is clear."],
+    s6d12: ["NAR", "Put each picture in its box. Then tap Check."],
+    s7d12: ["NAR", "Put each word under its picture."],
+    s6g12: ["NAR", "Four pictures this time. The blanket goes down before we eat."],
+    s9c12: ["NAR", "Which one is clear? Put it down? Put the teddy down? Or, put the teddy on the blanket?"],
+    s9d12: ["NAR", "Neo wants the basket by the tree. Put the basket by the tree? Put it over there? Or, put the basket over there?"],
+    s10a3: ["NAR", "Listen and do: three steps!"],
+    s10b3: ["NEO", "First, tap the apple. Next, tap the basket. Last, tap the teddy."],
+    s10d3: ["NEO", "Round two. First, tap the blanket. Next, tap the teddy. Last, tap the apple."],
+    s10ok3: ["NEO", "You followed three steps!"],
+    s10try3: ["NEO", "Listen again: first, next, then last."],
+    s10show3: ["NAR", "First the apple, next the basket, last the teddy."],
+    s10show4: ["NAR", "First the blanket, next the teddy, last the apple."],
+    s10c3: ["NAR", "This time, just listen. Then tap."],
+    s11a: ["NAR", "Quiz time! Watch a new story about Neo."],
+    wstory: ["NEO", "Welcome back! Let's watch the story again."],
+    s11s1: ["NAR", "Neo digs a hole."],
+    s11s2: ["NAR", "Neo drops a seed in the hole."],
+    s11s3: ["NAR", "Neo waters the seed. A flower grows!"],
+    s11q1nk: ["NAR", "Which did Neo do first? Tap it."],
+    s11q2nk: ["NAR", "Which did Neo do last? Tap it."],
+    s11q3nk: ["NAR", "Which one is clear? Put the seed in the hole? Or, put it in there?"],
+    s11q1: ["NAR", "Put the story in order. Tap first, next, then last."],
+    s11q2: ["NAR", "Oh no, Neo mixed it up! Tap the step that should be first."],
+    s11q3: ["NAR", "Which one is clear? Put it in there? Put the seed down? Or, put the seed in the hole?"],
+    s11show1nk: ["NAR", "Neo dug the hole first."],
+    s11show2nk: ["NAR", "Neo watered the seed last."],
+    s11show1: ["NAR", "First dig, next drop in the seed, last water it."],
+    s11show2: ["NAR", "Dig first. The seed needs a hole."],
+    s12b: ["NAR", "Your project: make a three-picture story strip about getting ready for a picnic. Then give one clear instruction."],
+    s12d: ["NAR", "Quick try: tell an adult three steps for brushing teeth. Say first, next and last."],
+    hnav1: ["NEO", "Look for the hand. Tap where it points."],
+    hnav2: ["NEO", "When I stop talking, tap Next."],
+    hnav3: ["NEO", "The button that glows is the one to tap."],
+    h1a: ["NEO", "An adult picks a level. Then tap Let\u2019s go."],
+    h2b: ["NEO", "First is the start. Next is the middle. Last is the end."],
+    h2c: ["NEO", "Shoes: first socks, next shoes, last tie the laces."],
+    h3a: ["NEO", "Think about the picnic. What did I do at the start?"],
+    h3b: ["NEO", "Tap the picture that came at the start of the story."],
+    h3c: ["NEO", "A bath: first fill the tub, next get in, last dry off."],
+    h4a: ["NEO", "Can I eat before the food is packed?"],
+    h4b: ["NEO", "Mixed-up steps do not work. Pack the food first."],
+    h4c: ["NEO", "Shoes before socks? Ouch! Socks go on first."],
+    h5b: ["NEO", "Pick the story where I pack before I eat."],
+    h5c: ["NEO", "We pour the milk, then drink it. Not the other way!"],
+    h6b: ["NEO", "Tap a picture. Then tap the box it goes in."],
+    h6c: ["NEO", "Getting up: first wake up, next get dressed, last eat breakfast."],
+    h7b: ["NEO", "Tap a word. Then tap a picture. Start with first."],
+    h7c: ["NEO", "Juice: first cut the orange, next squeeze it, last drink it."],
+    h8a: ["NEO", "Does it say what, and where?"],
+    h8b: ["NEO", "Clear words say what to move and where to put it."],
+    h8c: ["NEO", "Put it there is vague. Put the book on the shelf is clear."],
+    h9b: ["NEO", "Pick the one that names the thing and the place."],
+    h9c: ["NEO", "Put the cup on the table names the cup and the table."],
+    h10b: ["NEO", "Tap the first thing you hear. Then tap the next one."],
+    h10c: ["NEO", "Touch your head, then touch your toes. Two steps!"],
+    h11b: ["NEO", "Think about my garden story. What happened at the start?"],
+    h11c: ["NEO", "Remember: first is the start, last is the end."]
+});
+var ub = {
+    r2: 2500,
+    rtell: 3e3,
+    s5why: 3e3,
+    s7why: 3e3,
+    s9why: 3e3,
+    s11why: 3e3,
+    s8c: 2500,
+    s4c: 2500,
+    s10e: 2500,
+    s12d: 4e3,
+    s12c: 800,
+    rok: 2500,
+    rshow: 2500,
+    rtry: 2500,
+    rtry2: 2500,
+    rtry3: 2500,
+    s3e: 2500,
+    s4ok: 2500,
+    s4try: 2500,
+    s4e: 2500,
+    s5ok: 2500,
+    s5try: 2500,
+    s5show: 2500,
+    s6ok: 2500,
+    s6ok12: 2500,
+    s6try: 2500,
+    s6show: 2500,
+    s6show12: 2500,
+    s7ok: 2500,
+    s7try: 2500,
+    s7show: 2500,
+    s8ok: 2500,
+    s8try: 2500,
+    s8f: 2500,
+    s9ok: 2500,
+    s9try: 2500,
+    s9show: 2500,
+    s10ok: 2500,
+    s10ok3: 2500,
+    s10try: 2500,
+    s10try3: 2500,
+    s10show: 2500,
+    s10show2: 2500,
+    s10show3: 2500,
+    s10show4: 2500,
+    s11ok: 2500,
+    s11try: 2500,
+    s11show1: 2500,
+    s11show1nk: 2500,
+    s11show2: 2500,
+    s11show2nk: 2500,
+    s11show3: 2500,
+    s12a: 2500
+};
+Object.assign($e, {
+    st1: ["NAR", "Part one: remember."],
+    st2: ["NAR", "Part two: watch."],
+    st3: ["NAR", "Part three: practise."],
+    st4: ["NAR", "Part four: use it."],
+    st5: ["NAR", "Part five: check."]
+});
+Object.assign(ur, {
+    cfirst: 1.13,
+    clast: .89,
+    cnext: .94,
+    gl0: 2.32,
+    gl1: 3.33,
+    gl2: 2.39,
+    gl3: 2.86,
+    gl4: 2.76,
+    h10b: 4.97,
+    h10c: 4.44,
+    h11b: 4.7,
+    h11c: 4.25,
+    h1a: 4.22,
+    h2b: 5.9,
+    h2c: 5.11,
+    h3a: 4.66,
+    h3b: 3.84,
+    h3c: 6.07,
+    h4a: 2.78,
+    h4b: 4.39,
+    h4c: 5.86,
+    h5b: 3.48,
+    h5c: 4.8,
+    h6b: 4.66,
+    h6c: 5.16,
+    h7b: 4.66,
+    h7c: 5.16,
+    h8: 4.63,
+    h8a: 2.52,
+    h8b: 4.73,
+    h8c: 5.52,
+    h9b: 3.74,
+    h9c: 5.11,
+    hadult: 2.47,
+    hex: 6.12,
+    hhint: 4.1,
+    hlisten: 5.38,
+    hnav1: 3.79,
+    hnav2: 2.83,
+    hnav3: 3.48,
+    hsimple: 6.94,
+    hv1: 2.86,
+    hv2: 1.46,
+    hv3: 1.46,
+    hv4: 1.92,
+    hv5: 3.33,
+    hv6: 3.33,
+    hv7: 3.1,
+    hv8: 2.39,
+    hvskip: 4.74,
+    hw1: 3.66,
+    hw2: 2.16,
+    hw3: 3.34,
+    hw4: 3.33,
+    hw5: 4.27,
+    hw6: 2.86,
+    hw7: 3.24,
+    hw8: 5.32,
+    hwatch: 3.05,
+    lvlg12: 1.92,
+    lvlnk: 1.46,
+    r1: 2.86,
+    r2: 3.77,
+    r3: 3.8,
+    r4: 2.39,
+    rok: 3.46,
+    rshow: 6.14,
+    rtell: 5.67,
+    rtry: 2.86,
+    rtry2: 2.88,
+    rtry3: 2.86,
+    s10a: 2.39,
+    s10a3: 2.39,
+    s10b: 3.94,
+    s10b3: 6.19,
+    s10c: 1.4,
+    s10c3: 2.86,
+    s10d: 5.09,
+    s10d3: 7.39,
+    s10e: 5.21,
+    s10ok: 1.97,
+    s10ok3: 2.16,
+    s10show: 2.86,
+    s10show2: 2.82,
+    s10show3: 4.27,
+    s10show4: 4.27,
+    s10try: 3.07,
+    s10try3: 3.91,
+    s11a: 3.8,
+    s11b: 6.15,
+    s11bnk: 5.67,
+    s11c: 7.09,
+    s11d: 8.02,
+    s11e: 1.93,
+    s11ok: 2.4,
+    s11q1: 4.74,
+    s11q1nk: 3.33,
+    s11q2: 6.14,
+    s11q2nk: 3.33,
+    s11q3: 8.01,
+    s11q3nk: 6.86,
+    s11s1: 1.93,
+    s11s2: 3.33,
+    s11s3: 3.33,
+    s11show1: 4.74,
+    s11show1nk: 2.39,
+    s11show2: 3.33,
+    s11show2nk: 2.39,
+    s11show3: 4.27,
+    s11try: 2.4,
+    s11why: 3.33,
+    s12a: 3.17,
+    s12b: 8.49,
+    s12c: 2.86,
+    s12d: 7.08,
+    s12done: 2.95,
+    s12e: 2.93,
+    s3a: 2.06,
+    s3b: 3.8,
+    s3c: 4.74,
+    s3d: 3.8,
+    s3e: 3.31,
+    s3g: 3.8,
+    s3n1: 3.33,
+    s3n2: 2.31,
+    s3n3: 2.39,
+    s4a: 1.93,
+    s4b: 5.67,
+    s4c: 3.77,
+    s4d: 2.86,
+    s4e: 2.71,
+    s4ok: 2.62,
+    s4q: 2.69,
+    s4try: 2.52,
+    s5a: 1.92,
+    s5b: 2.46,
+    s5brk: 3.9,
+    s5c: 2.39,
+    s5d: 2.85,
+    s5ok: 5.64,
+    s5show: 5.67,
+    s5try: 4.27,
+    s5why: 4.61,
+    s6a: 3.33,
+    s6b: 4.59,
+    s6c: 4.27,
+    s6d: 2.86,
+    s6d12: 4.27,
+    s6e: 3.33,
+    s6g12: 5.21,
+    s6ok: 4.06,
+    s6ok12: 4.87,
+    s6show: 2.91,
+    s6show12: 4.74,
+    s6try: 3.77,
+    s7a: 1.93,
+    s7b: 7.87,
+    s7c: 3.33,
+    s7d: 2.86,
+    s7d12: 2.86,
+    s7ok: 4.2,
+    s7s0: 3.79,
+    s7s1: 2.86,
+    s7s2: 2.37,
+    s7s3: 2.39,
+    s7show: 5.29,
+    s7try: 3.5,
+    s7why: 4.63,
+    s8a: 1.6,
+    s8b: 2.39,
+    s8c: 2.47,
+    s8d: 4.61,
+    s8e: 4.16,
+    s8f: .91,
+    s8g: 5.21,
+    s8ok: 3.12,
+    s8q: 2.86,
+    s8try: 3.62,
+    s9a: 1.92,
+    s9b: 3.31,
+    s9c: 6.61,
+    s9c12: 8.08,
+    s9d: 8.16,
+    s9d12: 10.84,
+    s9e: 1.95,
+    s9ok: 3.1,
+    s9show: 4.27,
+    s9try: 3.31,
+    s9why: 4.7,
+    st1: 1.45,
+    st2: 1.59,
+    st3: 1.44,
+    st4: 1.93,
+    st5: 1.46,
+    t1: 2.03,
+    t2: 2.86,
+    t3: 2.3,
+    t4: .99,
+    t4n: .99,
+    tcheck: 1.46,
+    w1: 1.93,
+    w1b: 2.86,
+    w2: 4.78,
+    w3: 5.68,
+    w4: 2.76,
+    w5: 1.46,
+    wback: 2.54,
+    wnext: 2.39,
+    wstory: 3.31
+});
+Object.assign(ur, {
+    cfirst: 1.13,
+    clast: .89,
+    cnext: .94,
+    gl4: 2.76,
+    h10b: 4.97,
+    h10c: 4.44,
+    h11b: 4.7,
+    h11c: 4.25,
+    h1a: 4.22,
+    h2b: 5.9,
+    h2c: 5.11,
+    h3a: 4.66,
+    h3b: 3.84,
+    h3c: 6.07,
+    h4a: 2.78,
+    h4b: 4.39,
+    h4c: 5.86,
+    h5b: 3.48,
+    h5c: 4.8,
+    h6b: 4.66,
+    h6c: 5.16,
+    h7b: 4.66,
+    h7c: 5.16,
+    h8: 4.63,
+    h8a: 2.52,
+    h8b: 4.73,
+    h8c: 5.52,
+    h9b: 3.74,
+    h9c: 5.11,
+    hadult: 2.47,
+    hex: 6.12,
+    hhint: 4.1,
+    hlisten: 5.38,
+    hnav1: 3.79,
+    hnav2: 2.83,
+    hnav3: 3.48,
+    hsimple: 6.94,
+    hv7: 3.1,
+    hw7: 3.24,
+    hwatch: 3.05,
+    r2: 3.77,
+    rok: 3.46,
+    rtry: 2.86,
+    rtry2: 2.88,
+    rtry3: 2.86,
+    s10b: 3.94,
+    s10b3: 6.19,
+    s10d: 5.09,
+    s10d3: 7.39,
+    s10ok: 1.97,
+    s10ok3: 2.16,
+    s10try: 3.07,
+    s10try3: 3.91,
+    s11ok: 2.4,
+    s11try: 2.4,
+    s12a: 3.17,
+    s12done: 2.95,
+    s12e: 2.93,
+    s3e: 3.31,
+    s4c: 3.77,
+    s4e: 2.71,
+    s4ok: 2.62,
+    s4try: 2.52,
+    s5ok: 5.64,
+    s5try: 4.27,
+    s6ok: 4.06,
+    s6ok12: 4.87,
+    s6try: 3.77,
+    s7b: 7.87,
+    s7ok: 4.2,
+    s7s0: 3.79,
+    s7try: 3.5,
+    s8c: 2.47,
+    s8f: .91,
+    s8ok: 3.12,
+    s8try: 3.62,
+    s9ok: 3.1,
+    s9try: 3.31,
+    t3: 2.3,
+    w2: 4.78,
+    w4: 2.76,
+    wback: 2.54,
+    wstory: 3.31
+});
+var Th = /[?&]qa=1/.test(location.search),
+    db = Th && +(location.search.match(/[?&]fast=(\d+)/) || [0, 1])[1] || 1,
+    Dg = {};
+
+function fb(s) {
+    return Dg[s] || (Dg[s] = Object.assign(new Audio(`audio/${s}.mp3`), {
+        preload: "auto"
+    }))
+}
+Object.keys($e).forEach(fb);
+var Sh = new Audio,
+    zn = new Audio,
+    Og = Promise.resolve();
+
+function Ao(s, t, e) {
+    return s === zn && Ve && !e ? Promise.resolve() : (s.src = `audio/${t}.mp3`, s.currentTime = 0, s.play())
+}
+var cr = null,
+    yf = {},
+    pb = ["tap", "pop", "wrong", "tada", "chime", "whoosh", "sting", "page", "boing", "plop", "star", "yum"],
+    Fg = !1;
+
+function Mf() {
+    let s = innerWidth,
+        t = innerHeight,
+        e = Math.min(s / 1280, t / 720);
+    Bn.style.transform = `translate(${(s-1280*e)/2}px,${(t-720*e)/2}px) scale(${e})`;
+    let n = t > s && s < 700;
+    de("#rotate").classList.toggle("hide", !n || Fg)
+}
+addEventListener("resize", Mf);
+Mf();
+de("#rotateOk").onclick = () => {
+    Fg = !0, Mf()
+};
+var at = Ig(de("#gl"), {
+    maxDpr: 1.6
+});
+at.resize(1280, 720);
+var us = (s, t, e) => new at.THREE.Vector3(s, t, e),
+    Ro = Lg(at),
+    Kn = {
+        id: 0,
+        alive: () => !1
+    },
+    di = !1,
+    Fi = !1,
+    ls = class extends Error {};
+
+function dn(s) {
+    if (!s.alive()) throw new ls
+}
+
+function lt(s, t = Kn) {
+    return new Promise((e, n) => {
+        let i = 0,
+            last = Date.now(),
+            a = setInterval(() => {
+                if (!t.alive()) {
+                    clearInterval(a), n(new ls);
+                    return
+                }
+                let now = Date.now();
+                !di && !Fi && (i += now - last), last = now, i >= s && (clearInterval(a), e())
+            }, 40)
+    })
+}
+var Ve = null,
+    or = !1;
+
+function ft(s, t = Kn) {
+    let e = mb(s, t);
+    return e.catch(() => {}), e
+}
+
+function mb(s, t) {
+    return new Promise((e, n) => {
+        if (!t.alive()) return n(new ls);
+        let [i, r] = $e[s], a = Sh;
+        ui.textContent = "", ui.dataset.t = r;
+        let o = !1,
+            c = () => {
+                o || (ui.textContent = or ? r : "", i === "NEO" && at.setTalking(!0))
+            },
+            l = f => {
+                if (o) return;
+                if (o = !0, at.setTalking(!1), a.onended = null, a.onerror = null, a.onplaying = null, Ve = null, f) {
+                    ui.textContent = "", ui.dataset.t = "", a.pause(), n(new ls);
+                    return
+                }
+                let d = ub[s];
+                d ? lt(d, t).then(() => {
+                    ui.textContent = "", ui.dataset.t = "", e()
+                }, () => n(new ls)) : (ui.textContent = "", ui.dataset.t = "", e())
+            };
+        Ve = {
+            a,
+            fin: l,
+            r: t
+        };
+        let h = !1,
+            u = () => {
+                h || (h = !0, c(), lt(1e3 + r.split(" ").length * 380, t).then(() => l(!1), () => l(!0)))
+            };
+        if (Th) {
+            c(), lt((ur[s] || 2) * 1e3 / db, t).then(() => l(!1), () => l(!0));
+            return
+        }
+        Og.then(() => {
+            if (o) return;
+            hr || zn.pause(), a.onended = null, a.onerror = null, a.src = `audio/${s}.mp3`, a.onplaying = c, a.onended = () => l(!1), a.onerror = u, !di && !Fi && a.play().catch(u);
+            let started = Date.now(), last = -1, still = 0;
+            let watch = setInterval(() => {
+                if (o) {
+                    clearInterval(watch);
+                    return
+                }
+                if (a.ended || a.duration && a.currentTime >= a.duration - .08) {
+                    clearInterval(watch), l(!1);
+                    return
+                }
+                if (a.currentTime === last) still += 250;
+                else still = 0, last = a.currentTime;
+                if (Date.now() - started > 1200 && still > 1800) {
+                    clearInterval(watch), u()
+                }
+            }, 250)
+        })
+    })
+}
+
+function mt(s, t = .7) {
+    if (cr && yf[s]) {
+        let n = cr.createBufferSource(),
+            i = cr.createGain();
+        i.gain.value = t, n.buffer = yf[s], n.connect(i).connect(cr.destination), n.start();
+        return
+    }
+    let e = new Audio(`audio/sfx_${s}.mp3`);
+    e.volume = t, e.play().catch(() => {})
+}
+
+function ki() {
+    Ve && Ve.fin(!0), hr || zn.pause(), ui.textContent = ""
+}
+
+function It(s) {
+    let t = document.createElement("div");
+    return t.innerHTML = s.trim(), t.firstChild
+}
+var Ft = s => {
+        s.classList.remove("out"), requestAnimationFrame(() => requestAnimationFrame(() => {
+            s.classList.contains("out") || s.classList.add("in")
+        }))
+    },
+    sn = s => {
+        s.classList.remove("in"), s.classList.add("out")
+    };
+
+function rn(s) {
+    s.querySelectorAll(".word").forEach((t, e) => setTimeout(() => t.classList.add("in"), 120 + e * 140))
+}
+
+function an(s) {
+    return s.split(" ").map(t => `<span class="word">${t}</span>`).join(" ")
+}
+var bh = 0,
+    wh = 0;
+
+function Ah() {
+    at.camera.updateMatrixWorld();
+    let s = at.neo,
+        t = s.position.y;
+    if (t <= .001) return {
+        body: ar(s),
+        head: ar(s.userData.head)
+    };
+    let e = (r, a) => ({
+            left: Math.min(r.left, a.left),
+            top: Math.min(r.top, a.top),
+            right: Math.max(r.right, a.right),
+            bottom: Math.max(r.bottom, a.bottom)
+        }),
+        n = ar(s),
+        i = ar(s.userData.head);
+    for (let r of [0, Math.max(t, .36)]) s.position.y = r, n = e(n, ar(s)), i = e(i, ar(s.userData.head));
+    return s.position.y = t, s.updateWorldMatrix(!0, !0), {
+        body: n,
+        head: i
+    }
+}
+
+function ar(s) {
+    let t = at.THREE;
+    return (n => {
+        let i = new t.Box3;
+        n.updateWorldMatrix(!0, !0), n.traverseVisible(l => {
+            l.isMesh && l.geometry && (l.geometry.boundingBox || l.geometry.computeBoundingBox(), i.union(l.geometry.boundingBox.clone().applyMatrix4(l.matrixWorld)))
+        }), i.isEmpty() && i.setFromObject(n);
+        let r = 1e9,
+            a = 1e9,
+            o = -1e9,
+            c = -1e9;
+        for (let l of [i.min.x, i.max.x])
+            for (let h of [i.min.y, i.max.y])
+                for (let u of [i.min.z, i.max.z]) {
+                    let f = at.worldToStage(new t.Vector3(l, h, u));
+                    r = Math.min(r, f.x), a = Math.min(a, f.y), o = Math.max(o, f.x), c = Math.max(c, f.y)
+                }
+        return {
+            left: r,
+            top: a,
+            right: o,
+            bottom: c
+        }
+    })(s)
+}
+
+function df(s) {
+    let t = Bn.getBoundingClientRect(),
+        e = t.width / 1280,
+        n = s.getBoundingClientRect();
+    return {
+        left: (n.left - t.left) / e,
+        top: (n.top - t.top) / e,
+        right: (n.right - t.left) / e,
+        bottom: (n.bottom - t.top) / e
+    }
+}
+
+function nn(s, t, e = 8) {
+    let n = Math.min(s.right, t.right) - Math.max(s.left, t.left) + e,
+        i = Math.min(s.bottom, t.bottom) - Math.max(s.top, t.top) + e;
+    return n > 0 && i > 0 ? n * i : 0
+}
+
+function kg() {
+    let s = o => {
+            for (let c = o; c && c !== Bn; c = c.parentElement) {
+                let l = getComputedStyle(c);
+                if (l.visibility === "hidden" || +l.opacity < .05) return !1
+            }
+            return !0
+        },
+        t = o => {
+            let c = document.createRange();
+            c.selectNodeContents(o);
+            let l = c.getBoundingClientRect(),
+                h = Bn.getBoundingClientRect(),
+                u = h.width / 1280;
+            return l.width ? {
+                left: (l.left - h.left) / u,
+                top: (l.top - h.top) / u,
+                right: (l.right - h.left) / u,
+                bottom: (l.bottom - h.top) / u
+            } : df(o)
+        },
+        e = [...document.querySelectorAll(".scr .h1")].filter(s).map(t).filter(o => o.right > o.left),
+        n = [...document.querySelectorAll(".scr > *:not(.h1)")].filter(o => o.offsetParent !== null && !o.closest(".out")),
+        i = o => o.right > o.left && o.bottom > o.top,
+        r = n.filter(s).map(df).filter(i),
+        a = n.filter(o => !s(o)).map(df).filter(i);
+    return Object.values(at.tokens).forEach(o => {
+        o.visible && o.scale.x > .3 && r.push(ar(o))
+    }), {
+        heads: e,
+        boxes: r,
+        soon: a
+    }
+}
+
+function bf(s, t, e, n = "side", i = !1) {
+    let r = parseFloat(ge.style.left),
+        a = parseFloat(ge.style.top),
+        o = ge.className;
+    ge.querySelector("span").textContent = s, ge.className = "bubble " + t, ge.style.right = "auto", ge.style.bottom = "auto", ge.style.left = "0px", ge.style.top = "0px";
+    let c = ge.offsetWidth,
+        l = ge.offsetHeight,
+        {
+            body: h,
+            head: u
+        } = Ah(),
+        f = (u.top + u.bottom) / 2,
+        d = (u.left + u.right) / 2,
+        g = 34,
+        {
+            heads: x,
+            boxes: m,
+            soon: p
+        } = kg(),
+        b = [0, -30, -60, 60, 120, 180, 240, 300].map(w => f - l * .55 + w).filter((w, E) => E < 3 || w + l <= h.bottom + 10),
+        M = {
+            right: b.map(w => ({
+                cls: "side",
+                x: h.right + g,
+                y: w
+            })),
+            left: b.map(w => ({
+                cls: "sideR",
+                x: h.left - g - c,
+                y: w
+            })),
+            above: [.5, .3, .15, .7].map(w => ({
+                cls: "top",
+                x: d - c * w,
+                y: h.top - g - l
+            })),
+            below: [.5, .3, .7].map(w => ({
+                cls: "bot",
+                x: d - c * w,
+                y: h.bottom + 12
+            }))
+        },
+        y = null;
+    t: for (let w of e)
+        for (let E of M[w]) {
+            let S = Math.max(12, Math.min(1268 - c, E.x)),
+                _ = Math.max(70, Math.min(640 - l, E.y)),
+                v = {
+                    left: S,
+                    top: _,
+                    right: S + c,
+                    bottom: _ + l
+                },
+                C = nn(v, h) * 4 + nn(v, u) * 20 + x.reduce((D, N) => D + nn(v, N, 24) * 3, 0) + m.reduce((D, N) => D + nn(v, N) * 2, 0) + p.reduce((D, N) => D + nn(v, N), 0);
+            if ((!y || C < y.cost) && (y = {
+                    cost: C,
+                    x: S,
+                    y: _,
+                    cls: E.cls
+                }), C === 0) break t
+        }
+    if (Th) {
+        let w = (C, D) => ({
+                left: C,
+                top: D,
+                right: C + c,
+                bottom: D + l
+            }),
+            E = {
+                x: d,
+                y: f
+            },
+            S = w(Math.min(E.x + 80, 900), Math.max(E.y - 70, 270)),
+            _ = n === "neo" ? w(E.x + 30 - c, E.y - 105 - l) : S;
+        n === "neo" && x.some(C => nn(_, C, 10)) && (_ = S);
+        let v = w(y.x, y.y);
+        (window.__bub ||= []).push({
+            scr: oa[Rn]?.id,
+            t: s,
+            again: i,
+            oldHead: Math.round(nn(_, u, 0)),
+            oldBody: Math.round(nn(_, h, 0)),
+            newHead: Math.round(nn(v, u, 0)),
+            newBody: Math.round(nn(v, h, 0)),
+            newHeading: Math.round(x.reduce((C, D) => C + nn(v, D, 0), 0)),
+            newContent: Math.round(m.reduce((C, D) => C + nn(v, D, 0), 0)),
+            pos: y.cls,
+            inStage: v.left >= 0 && v.right <= 1280 && v.top >= 0 && v.bottom <= 720
+        })
+    }
+    if (i && Math.abs(y.x - r) < 2 && Math.abs(y.y - a) < 2) {
+        ge.className = o, ge.style.left = r + "px", ge.style.top = a + "px";
+        return
+    }
+    ge.className = "bubble " + y.cls + " " + t, ge.style.left = y.x + "px", ge.style.top = y.y + "px", y.cls === "top" || y.cls === "bot" ? ge.style.setProperty("--tx", Math.max(24, Math.min(c - 52, d - y.x - 14)) + "px") : ge.style.setProperty("--ty", Math.max(16, Math.min(l - 44, f - y.y - 14)) + "px");
+    let T = ++bh;
+    clearInterval(wh), i ? ge.classList.add("in") : requestAnimationFrame(() => {
+        T === bh && ge.classList.add("in")
+    }), wh = setInterval(() => {
+        if (T !== bh) {
+            clearInterval(wh);
+            return
+        }
+        ge.classList.contains("in") && !Bg() && bf(s, t, e, n, !0)
+    }, 300)
+}
+
+function Bg() {
+    let s = parseFloat(ge.style.left),
+        t = parseFloat(ge.style.top),
+        e = {
+            left: s,
+            top: t,
+            right: s + ge.offsetWidth,
+            bottom: t + ge.offsetHeight
+        },
+        {
+            body: n,
+            head: i
+        } = Ah(),
+        r = kg();
+    return !(nn(e, i, 0) || nn(e, n, 0) || r.heads.some(a => nn(e, a, 0)) || r.boxes.some(a => nn(e, a, 0)))
+}
+
+function Ye(s, t = "") {
+    bf(s, t, ["right", "left", "above", "below"], "neo")
+}
+
+function Oi(s, t = "") {
+    bf(s, t, ["right", "left", "above", "below"])
+}
+
+function _e() {
+    bh++, clearInterval(wh), ge.classList.remove("in")
+}
+var ra = null;
+
+function Re(s, t = .62, e = .6) {
+    we(), ra = s, s.classList.add("cueGlow");
+    let n = Bn.getBoundingClientRect(),
+        i = n.width / 1280,
+        r = s.getBoundingClientRect();
+    Mh.style.left = (r.left - n.left) / i + r.width / i * t + "px", Mh.style.top = (r.top - n.top) / i + r.height / i * e + "px", Mh.classList.remove("hide")
+}
+
+function we() {
+    Mh.classList.add("hide"), ra && ra.classList.remove("cueGlow"), ra = null
+}
+
+function zg(s) {
+    let t = Bn.getBoundingClientRect(),
+        e = t.width / 1280,
+        n = s.getBoundingClientRect();
+    return {
+        x: (n.left - t.left + n.width / 2) / e,
+        y: (n.top - t.top + n.height / 2) / e
+    }
+}
+
+function wo(s, t, e, n) {
+    s.position.copy(at.stageToWorld(t, e, n))
+}
+var Zt = {
+        level: "NK",
+        visited: {}
+    },
+    jn = new vh,
+    oa = [{
+        id: "title",
+        time: "30 Min",
+        st: 0,
+        build: _b
+    }, {
+        id: "how",
+        time: "1 Min",
+        st: 0,
+        build: vb
+    }, {
+        id: "goals",
+        time: "1 Min",
+        st: 0,
+        build: Mb
+    }, {
+        id: "s01",
+        time: "1 Min",
+        st: 1,
+        build: bb,
+        hint: "h1a",
+        simple: "hnav1"
+    }, {
+        id: "s02",
+        time: "2 Min",
+        st: 1,
+        build: wb,
+        hint: "rtry",
+        simple: "h2b",
+        ex: "h2c"
+    }, {
+        id: "s03",
+        time: "2.5 Min",
+        st: 2,
+        build: Tb,
+        hint: "h3a",
+        simple: "h3b",
+        ex: "h3c"
+    }, {
+        id: "s04",
+        time: "2 Min",
+        st: 2,
+        build: Ab,
+        hint: "h4a",
+        simple: "h4b",
+        ex: "h4c"
+    }, {
+        id: "s05",
+        time: "2.5 Min",
+        st: 2,
+        build: Rb,
+        hint: "s5try",
+        simple: "h5b",
+        ex: "h5c"
+    }, {
+        id: "s06",
+        time: "4 Min",
+        st: 3,
+        build: Cb,
+        hint: "s6try",
+        simple: "h6b",
+        ex: "h6c"
+    }, {
+        id: "s07",
+        time: "4 Min",
+        st: 3,
+        build: Pb,
+        hint: "s7try",
+        simple: "h7b",
+        ex: "h7c"
+    }, {
+        id: "s08",
+        time: "2 Min",
+        st: 4,
+        build: Ib,
+        hint: "h8a",
+        simple: "h8b",
+        ex: "h8c"
+    }, {
+        id: "s09",
+        time: "2.5 Min",
+        st: 4,
+        build: Lb,
+        hint: "s9try",
+        simple: "h9b",
+        ex: "h9c"
+    }, {
+        id: "s10",
+        time: "2.5 Min",
+        st: 4,
+        build: Nb,
+        hint: "s10try",
+        simple: "h10b",
+        ex: "h10c"
+    }, {
+        id: "s11",
+        time: "3 Min",
+        st: 5,
+        build: Db,
+        hint: "hlisten",
+        simple: "h11b",
+        ex: "h11c"
+    }, {
+        id: "s12",
+        time: "2 Min",
+        st: 5,
+        build: Ub
+    }],
+    _f = [null, ["Remember", "Think back"],
+        ["Watch", "Watch and learn"],
+        ["Practise", "Your turn"],
+        ["Use it", "Use what you learned"],
+        ["Check", "Show what you know"]
+    ],
+    ff = 0,
+    vf = !1;
+
+function gb(s) {
+    let t = de("#stages");
+    t.classList.toggle("hide", !s), s && (t.innerHTML = `<span class="sl">Part ${s} of 5 \xB7 ${_f[s][0]}</span><div class="sb">${[1,2,3,4,5].map(e=>`<i class="${e<s?"done":e===s?"cur":""}"></i>`).join("")}</div>`)
+}
+async function xb(s, t, e) {
+    let n = It(`<div class="stageBan pop"><small>Part ${t} of 5</small><b>${_f[t][0]}</b><span>${_f[t][1]}</span></div>`);
+    s.append(n), Ft(n), mt("chime", .45), await ft("st" + t, e), await lt(250, e), sn(n), await lt(380, e), n.remove()
+}
+
+function So(s) {
+    Zt.cp = {
+        s: oa[Rn].id,
+        p: s
+    }, jn.save({
+        loc: Rn,
+        data: Zt
+    })
+}
+
+function yb(s, t, e) {
+    at.renderer.render(at.scene, at.camera);
+    let n = at.renderer.domElement,
+        i = n.width / 1280,
+        r = document.createElement("canvas");
+    r.width = r.height = 360;
+    let a = r.getContext("2d");
+    return a.fillStyle = "#fff", a.fillRect(0, 0, 360, 360), a.drawImage(n, (s - e / 2) * i, (t - e / 2) * i, e * i, e * i, 0, 0, 360, 360), r.toDataURL("image/jpeg", .88)
+}
+var Rh = s => Bi(oa.findIndex(t => t.id === s)),
+    Rn = 0,
+    Hg = {
+        hint: "hhint",
+        simple: "hsimple",
+        ex: "hex",
+        adult: "hadult"
+    };
+async function Bi(s, t = !1) {
+    let e = ++Kn.id,
+        n = {
+            id: e,
+            alive: () => Kn.id === e
+        },
+        i = Kn;
+    if (Kn = n, i.id = -1, ki(), we(), _e(), Tf(!0), document.querySelectorAll(".spot").forEach(c => c.classList.remove("spot")), di = !1, at.paused = !1, de("#pauseBtn").classList.remove("paused"), t || (de("#fade").classList.add("on"), mt("whoosh", .45), await new Promise(c => setTimeout(c, 480))), !n.alive()) return;
+    Rn = s;
+    let r = oa[s];
+    Ng.innerHTML = "", at.reset(), de("#timeFlag").textContent = r.time, de("#timeFlag").classList.toggle("hide", !r.time), gb(r.st), de("#prevBtn").disabled = s === 0, Hg = {
+        hint: r.hint || "hnav1",
+        simple: r.simple || "hnav2",
+        ex: r.ex || "hnav3",
+        adult: "hadult"
+    };
+    let a = t && Zt.cp && Zt.cp.s === r.id && Zt.cp.p || 0;
+    Zt.cp = {
+        s: r.id,
+        p: a
+    };
+    let o = It('<div class="scr"></div>');
+    Ng.appendChild(o), Zt.visited[r.id] = 1, jn.save({
+        loc: s,
+        data: Zt
+    }), setTimeout(() => de("#fade").classList.remove("on"), t ? 0 : 60);
+    try {
+        r.st && r.st !== ff ? (ff = r.st, await xb(o, r.st, n)) : ff = r.st, vf && (vf = !1, Ye($e.wback[1]), await ft("wback", n), _e()), await r.build(o, n, a)
+    } catch (c) {
+        c instanceof ls || console.error(c)
+    }
+}
+async function _b(s, t) {
+    await at.setCam([0, 4.2, 15], [0, 2, 0], 0), at.neo.position.set(3.1, 0, .6), at.neo.rotation.y = -.42, at.holdBasket(!0), at.blanket.visible = !0, at.blanket.position.set(1.6, .02, 2.2), at.blanket.rotation.y = .3, at.apple.visible = !0, at.apple.position.set(1.3, .02, 2.8), at.apple.scale.setScalar(1.2);
+    let e = It('<div class="kicker pop" style="left:110px;top:150px">Stories, songs and patterns</div>'),
+        n = It(`<div class="h1" style="left:110px;top:225px;width:620px;font-size:68px">${an("Story Steps:")}<br>${an("First, Next and Last")}</div>`),
+        i = It('<button class="btn big pop" style="position:absolute;left:110px;top:470px">Next <svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg></button>');
+    s.append(e, n, i), i.onclick = () => {
+        i.classList.contains("in") && (mt("tap"), we(), Rh("how"))
+    }, at.setCam([0, 2.6, 11], [0, 1.6, 0], 3.2), mt("sting", .45), Ft(e), await lt(300, t), rn(n), at.wave(2.4), await ft("t2", t), Ye("Let's get ready for a picnic!"), at.hop(), await ft("t3", t), await lt(300, t), _e(), Ft(i), mt("chime", .5), await lt(220, t), Re(i), await ft("t4n", t)
+}
+var pf = [{
+    k: "hv2",
+    label: "Next",
+    ic: '<span class="howIc cy"><svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg></span>'
+}, {
+    k: "hv3",
+    label: "Back",
+    sel: "#prevBtn",
+    ic: '<span class="howIc"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span>'
+}, {
+    k: "hv4",
+    label: "Replay",
+    sel: "#replayBtn",
+    ic: '<span class="howIc"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v5h5"/></svg></span>'
+}, {
+    k: "hv5",
+    label: "Pause",
+    sel: "#pauseBtn",
+    ic: '<span class="howIc"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></span>'
+}, {
+    k: "hv6",
+    label: "CC",
+    sel: "#ccBtn",
+    ic: '<span class="howIc">CC</span>'
+}, {
+    k: "hv7",
+    label: "Ask Neo",
+    sel: "#askBtn",
+    ic: '<span class="howIc ask">?</span>'
+}];
+async function vb(s, t) {
+    await Pn(), Cn();
+    let e = It(`<div class="h1" style="left:110px;top:84px;width:760px">${an("Quick tour")}</div>`),
+        n = It(`<div class="glass pop" style="left:110px;top:172px;width:690px;height:254px"><div class="howGrid">${pf.map(l=>`<div class="howTile">${l.ic}<span>${l.label}</span></div>`).join("")}</div></div>`);
+    s.append(e, n);
+    let i = [...n.querySelectorAll(".howTile")],
+        r = fi(s, 110, 450),
+        a = null;
+    Zt.seenHow && (a = It(`<button class="btn mid alt pop" style="position:absolute;left:430px;top:548px">Skip tour ${Vg}</button>`), s.append(a), a.onclick = () => {
+        a.classList.contains("in") && (mt("tap"), we(), Rh("goals"))
+    });
+    let o = null,
+        c = () => document.querySelectorAll(".spot").forEach(l => l.classList.remove("spot"));
+    try {
+        rn(e), a && (Ft(a), await lt(200, t), Re(a), await ft("hvskip", t), we()), at.wave(2.2), await ft("hv1", t), Ft(n), await lt(250, t);
+        for (let l = 0; l < pf.length; l++) {
+            let h = pf[l];
+            c(), o && o.classList.remove("lit"), await r.set($e[h.k][1], t), o = i[l], o.classList.add("in", "lit"), mt("pop", .4), h.sel && de(h.sel).classList.add("spot"), h.k === "hv7" && at.hop(), await ft(h.k, t), await lt(120, t)
+        }
+        c(), o.classList.remove("lit"), r.hide(), Zt.seenHow = 1, jn.save({
+            loc: Rn,
+            data: Zt
+        }), await lt(300, t), await Co(s, t, {
+            replay: !1,
+            key: "hv8"
+        })
+    } finally {
+        t.alive() || c()
+    }
+}
+var mf = [{
+    k: "gl1",
+    pic: "pack",
+    t: "Say what happens first, next and last."
+}, {
+    k: "gl2",
+    pic: "walk",
+    t: "Put story pictures in order."
+}, {
+    k: "gl3",
+    pic: "wake",
+    t: "Tell your own story in steps."
+}];
+async function Mb(s, t) {
+    await Pn(), Cn();
+    let e = It(`<div class="h1" style="left:110px;top:84px;width:760px">${an("What you'll learn")}</div>`),
+        n = mf.map((i, r) => It(`<div class="glass goal pop" style="top:${172+r*118}px"><span class="num">${r+1}</span><img src="${Qn(i.pic)}" alt=""><span class="gt">${i.t}</span></div>`));
+    s.append(e, ...n), rn(e), await ft("gl0", t);
+    for (let i = 0; i < mf.length; i++) Ft(n[i]), mt("pop", .4), await lt(150, t), await ft(mf[i].k, t);
+    at.cheer(1.6), await Co(s, t, {
+        replay: !1,
+        key: "gl4"
+    })
+}
+async function bb(s, t) {
+    await at.setCam([0, 2.6, 11], [0, 1.6, 0], 0), at.neo.visible = !1;
+    let e = It(`<div class="h1" style="left:110px;top:84px;width:760px">${an("Let's get ready!")}</div>`),
+        n = It(`<div class="glass panel pop" style="left:110px;top:178px;width:430px;height:278px;padding:22px 24px">
      <h2 id="lvlHead">Adult: choose a level</h2>
      <button class="lvl sel" data-l="NK"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>Nursery or K</button>
-     <button class="lvl" data-l="G12"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>Grades 1 to 2</button></div>`),i=It('<div class="glass see today pop" style="left:566px;top:178px;width:270px;height:278px"><b>Today: a picnic story!</b></div>'),r=It(`<button class="btn pop" style="position:absolute;left:110px;top:490px">Let's go! <svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg></button>`);s.append(e,n,i,r),n.querySelectorAll(".lvl").forEach(h=>{h.classList.toggle("sel",h.dataset.l===Zt.level),h.onclick=()=>{Zt.level=h.dataset.l,n.querySelectorAll(".lvl").forEach(u=>u.classList.toggle("sel",u===h)),mt("tap"),jn.save({loc:Rn,data:Zt}),Ve||Ao(zn,Zt.level==="NK"?"lvlnk":"lvlg12").catch(()=>{})}}),r.onclick=()=>{r.classList.contains("in")&&(mt("tap"),we(),Rh("s02"))},rn(e);let a=at.flyIn(us(3.3,0,.4),us(8,7,-3));at.neo.rotation.y=-.35,mt("whoosh",.5),await Promise.race([a,lt(900,t)]),at.wave(2.6),Ye("Hi! I am Neo."),await ft("w2",t),await lt(250,t),_e(),Ft(n),await lt(300,t),await ft("w3",t),de("#lvlHead").textContent="Level",Ft(i),await lt(350,t);let o=zg(i),c=at.basket;c.visible=!0,wo(c,o.x,o.y+62,7.5);let l=c.position.y;c.position.y+=3,c.scale.setScalar(1.05),c.rotation.set(.25,0,0),at.tween(c,{"position.y":l},.9,"bounce").then(()=>{c.userData.bobBase=l,c.userData.bob=.08,c.userData.spin=.6}),mt("pop"),Ye("Today: a picnic story!"),at.hop(),await ft("w4",t),await lt(250,t),_e(),Ft(r),mt("chime",.5),await lt(220,t),Re(r),await ft("w5",t)}var Eo={first:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#fff"/></svg>',next:'<svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#fff"/></svg>',last:'<svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.4 4.7 1.7 7.2L12 17.8 5.7 21.5l1.7-7.2L2 9.6 9 9z" fill="#13213a"/></svg>'},To={first:"First",next:"Next",last:"Last"};async function wb(s,t){await at.setCam([0,2.6,11],[0,1.6,0],0),at.neo.position.set(3.35,0,.4),at.neo.rotation.y=-.4;let e=It(`<div class="h1" style="left:110px;top:84px;width:700px">${an("Remember a Story?")}</div>`),n=[110,352,594],i=["first","next","last"],r=n.map((y,T)=>It(`<div class="slotF pop" style="left:${y}px;top:170px"><div class="slot"></div></div>`)),a=It('<div class="tray pop" style="left:110px;top:392px;width:704px;height:96px"></div>'),o={};["last","first","next"].forEach(y=>{let T=It(`<button class="chip ${y}" disabled>${Eo[y]}${To[y]}</button>`);o[y]=T,a.appendChild(T)});let c=It('<div class="instr tap pop" style="left:110px;top:510px">Tap the words in order.</div>'),l=It('<div class="instr tell pop" style="left:110px;top:510px">Tell an adult: first, next, last.</div>'),h=It('<button class="btn pop" style="position:absolute;left:612px;top:500px;height:78px;font-size:28px;padding:0 36px">Next <svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg></button>');s.append(e,...r,a,c,l,h),h.onclick=()=>{h.classList.contains("in")&&(mt("tap"),we(),Rh("s03"))};let u=at.tokens;rn(e),r.forEach((y,T)=>setTimeout(()=>Ft(y),300+T*160)),await lt(700,t),i.forEach((y,T)=>{let w=u[y],E=zg(r[T]);w.visible=!0,wo(w,E.x,E.y-38,9),w.userData.bobBase=w.position.y,w.scale.setScalar(.01),at.tween(w,{"scale.x":.85,"scale.y":.85,"scale.z":.85},.7,"out",T*.2).then(()=>{w.userData.bob=.07,w.userData.ph=T}),w.rotation.y=0}),at.wave(1.6),await ft("r1",t),Ye("Think of a story you know."),at.puzzled(!0),await ft("r2",t),at.puzzled(!1),await lt(300,t),_e(),Ft(a),await lt(350,t),await ft("r3",t),Ft(c);let f=0,d=0,g=!1,x=!1,m={},p=new Promise(y=>m.f=y);async function b(y,T,w){let E=o[y];E.classList.remove("glow"),E.classList.add("used");let S=It(`<div class="chip ${y} placed">${Eo[y]}${To[y]}</div>`);r[T].appendChild(S),S.animate([{transform:"translateY(160px) scale(.6)",opacity:0},{transform:"none",opacity:1}],{duration:500,easing:"cubic-bezier(.2,1.4,.4,1)"}),mt("pop");let _=u[y];_.userData.spin=6,setTimeout(()=>{_.userData.spin=0,at.tween(_,{"rotation.y":0},.3)},900),at.tween(_,{"scale.x":1.05,"scale.y":1.05,"scale.z":1.05},.25,"out").then(()=>at.tween(_,{"scale.x":.85,"scale.y":.85,"scale.z":.85},.3)),w||Ao(zn,"c"+y).catch(()=>{})}Object.entries(o).forEach(([y,T])=>T.onclick=async()=>{if(!(g||x||T.disabled||!t.alive()))if(we(),Object.values(o).forEach(w=>w.classList.remove("glow")),y===i[f])_e(),at.puzzled(!1),await b(y,f,!1),f++,f===3&&(x=!0,m.f("correct"));else{g=!0,mt("wrong",.6),T.classList.remove("shake"),T.offsetWidth,T.classList.add("shake"),d++;try{if(d<2){let w=["rtry","rtry2","rtry3"][f];at.puzzled(!0),Ye($e[w][1]),o[i[f]].classList.add("glow"),ki(),await ft(w,t),at.puzzled(!1),Re(o[i[f]])}else x=!0,m.f("show")}catch{}g=!1}}),await ft("r4",t),Object.values(o).forEach(y=>y.disabled=!1),f===0&&!x&&Re(o.first);let M=await p;if(dn(t),Object.values(o).forEach(y=>y.disabled=!0),we(),ki(),M==="correct")Ye("First, next, last!","ok"),mt("tada",.6),at.confetti.burst(us(0,3.5,1)),at.cheer(2.2),await ft("rok",t);else{at.puzzled(!1),Ye("First is the start. Last is the end.","ok");let y=ft("rshow",t);for(let T=f;T<3;T++)await lt(T===f?300:900,t),await b(i[T],T,!0);await y}await lt(300,t),_e(),sn(c),await lt(450,t),c.style.display="none",Ft(l),at.wave(1.6),await ft("rtell",t),Ft(h),mt("chime",.5),await lt(220,t),Re(h)}var Qn=s=>`img/pics/${s}.webp`,Vg='<svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg>',Gg='<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v5h5"/></svg>';var lr={pack:"Pack the basket.",walk:"Walk to the park.",blanket:"Spread the blanket.",eat:"Eat the picnic.",bread:"Put out the bread.",cheese:"Add the cheese.",close:"Close the sandwich.",wake:"Wake up",dressed:"Get dressed",go:"Go out the door",apple:"Apple",basket:"Basket",teddy:"Teddy",park:"Park"};function Cn(s=3.35){at.neo.position.set(s,0,.4),at.neo.rotation.y=-.4}async function Pn(){await at.setCam([0,2.6,11],[0,1.6,0],0)}function aa(s,t={}){let e=t.w?`style="width:${t.w}px;height:${t.h||t.w}px${t.pos?`;position:absolute;left:${t.x}px;top:${t.y}px`:""}"`:"";return It(`<div class="pcard ${t.cls||""} ${["apple","basket","blanket"].includes(s)?"trans":""}" data-k="${s}" ${e}><img src="${Qn(s)}" alt="${lr[s]||s}" draggable="false">${t.cap?`<span class="cap">${t.cap}</span>`:""}</div>`)}function ds(s,t,e,n="Next",i){let r=It(`<button class="btn mid pop" style="position:absolute;left:${t}px;top:${e}px">${n} ${Vg}</button>`);return s.append(r),r.onclick=()=>{!r.classList.contains("in")||r.getAttribute("aria-disabled")==="true"||(mt("tap"),we(),(i||(()=>Bi(Rn+1)))())},r}function Sb(s,t,e){let n=It(`<button class="btn mid alt pop" style="position:absolute;left:${t}px;top:${e}px">${Gg} Watch again</button>`);return s.append(n),n.onclick=()=>{n.classList.contains("in")&&(mt("tap"),we(),Bi(Rn))},n}async function Co(s,t,{replay:e=!0,key:n="wnext",y:i=548}={}){let r=e?Sb(s,110,i):null,a=ds(s,e?430:110,i);r&&Ft(r),await lt(150,t),Ft(a),mt("chime",.5),await lt(220,t),Re(a),await ft(n,t)}function fi(s,t,e){let n=It(`<div class="instr tap pop" style="left:${t}px;top:${e}px"></div>`);return s.append(n),{e:n,async set(i,r,a="tap"){n.classList.contains("in")&&(sn(n),await lt(380,r)),n.className="instr "+a+" pop",n.textContent=i,Ft(n)},hide(){sn(n)}}}async function ca(s,t,e){mt("wrong",.6),ki(),at.puzzled(!0),Ye(e||$e[t][1]);try{await ft(t,s)}finally{at.puzzled(!1)}await lt(200,s),_e()}async function dr(s,t,e,n=!0){ki(),mt("tada",.6),n&&at.confetti.burst(us(-1.5,3.6,1)),at.cheer(2),Ye(e||$e[t][1],"ok"),await ft(t,s),await lt(250,s),_e()}async function hs(s,t,e){ki(),Ye(e||$e[t][1],"ok"),await ft(t,s),await lt(250,s),_e()}function Ug(s){let t=Bn.getBoundingClientRect(),e=t.width/1280,n=s.getBoundingClientRect();return{x:(n.left-t.left)/e,y:(n.top-t.top)/e,w:n.width/e,h:n.height/e}}function wf(s,t,e=150){let n=It(`<div class="ribbon pop${t.length>3?" g4":""}" style="left:110px;top:${e}px"></div>`),i=[],r=[];return t.forEach((a,o)=>{if(o){let l=It('<div class="rlink"><i></i></div>');n.append(l),r.push(l)}let c=It(`<div class="rnode ${a.pos}"><div class="rth"><img src="${Qn(a.k)}" alt="" draggable="false"></div><div class="rtx"><b>${Eo[a.pos]}${To[a.pos]}</b><span>${lr[a.k]}</span></div></div>`);n.append(c),i.push(c)}),s.append(n),{e:n,nodes:i,links:r,light(a){i.forEach((o,c)=>o.classList.toggle("cur",c===a)),a>=0&&(i[a].classList.add("on"),a>0&&r[a-1].classList.add("on"))},allOn(){i.forEach(a=>{a.classList.add("on"),a.classList.remove("cur")}),r.forEach(a=>a.classList.add("on"))},quiz(){n.classList.add("quiz"),i.forEach(a=>{a.classList.remove("on","cur"),a.classList.add("q"),a.querySelector("span").textContent=""}),r.forEach(a=>a.classList.remove("on"))},cur(a){i.forEach((o,c)=>o.classList.toggle("cur",c===a))},fill(a,o){let c=i[a];c.querySelector("img").src=Qn(o),c.querySelector("span").textContent=lr[o],c.classList.remove("q","cur"),c.classList.add("on"),c.animate([{transform:"scale(1.18)"},{transform:"none"}],{duration:450,easing:"cubic-bezier(.2,1.4,.4,1)"}),a>0&&r[a-1].classList.add("on")},async swap(a){i.forEach(o=>{let c=o.querySelector("img");c.style.opacity="0"}),await new Promise(o=>setTimeout(o,380)),a.forEach((o,c)=>{let l=i[c];l.querySelector("img").src=Qn(o),l.querySelector("span").textContent=lr[o],l.querySelector("img").style.opacity="",l.animate([{transform:"translateY(-14px) scale(1.1)"},{transform:"none"}],{duration:520,delay:c*120,easing:"cubic-bezier(.2,1.4,.4,1)",fill:"backwards"})})}}}async function Eb(s,t){let e=t.querySelector(".rth"),n=Ug(s.querySelector("img")),i=Ug(e),r=It(`<img class="flyer" src="${s.querySelector("img").src}" alt="">`);Object.assign(r.style,{left:n.x+"px",top:n.y+"px",width:n.w+"px",height:n.h+"px"}),Bn.appendChild(r),s.classList.add("used");try{await r.animate([{transform:"none"},{transform:`translate(${i.x-n.x}px,${i.y-n.y}px) scale(${i.w/n.w},${i.h/n.h})`}],{duration:650,easing:"cubic-bezier(.5,0,.3,1)",fill:"forwards"}).finished}catch{}r.remove()}async function Sf(s,t){de("#fade").classList.add("on"),await lt(480,s),await t(),await lt(80,s),de("#fade").classList.remove("on"),await lt(350,s)}async function Ef(s,t){mt("wrong",.6),ki(),at.puzzled(!0);try{await ft(t,s)}finally{at.puzzled(!1)}}function Wg({items:s,targets:t,tray:e,onChange:n}){let i=new Map,r=null,a=!1,o=!1,c=d=>{for(let[g,x]of i)if(x===d)return g;return null};function l(d,g){let x=Bn.getBoundingClientRect().width/1280,m=d.getBoundingClientRect();g();let p=d.getBoundingClientRect();d.animate([{transformOrigin:"0 0",transform:`translate(${(m.left-p.left)/x}px,${(m.top-p.top)/x}px) scale(${m.width/Math.max(1,p.width)},${m.height/Math.max(1,p.height)})`},{transformOrigin:"0 0",transform:"none"}],{duration:420,easing:"cubic-bezier(.2,1.2,.4,1)"})}function h(d,g,x=!0){let m=i.get(g);m&&m!==d&&u(m,!1);let p=c(d);if(p&&i.delete(p),i.set(g,d),d.classList.remove("sel"),r=null,t.forEach(b=>b.classList.remove("hot")),l(d,()=>g.appendChild(d)),x){mt("pop");let b=d.dataset.k;["first","next","last"].includes(b)&&Ao(zn,"c"+b).catch(()=>{})}n&&n("put")}function u(d,g=!0){let x=c(d);x&&i.delete(x),d.classList.remove("sel"),l(d,()=>e.appendChild(d)),g&&mt("tap"),n&&n("back")}function f(d){s.forEach(x=>x.classList.remove("sel")),r=d,d.classList.add("sel"),mt("tap"),t.forEach(x=>x.classList.toggle("hot",!i.get(x)));let g=t.find(x=>!i.get(x));g&&Re(g,.5,.5),n&&n("select")}return s.forEach(d=>{d.addEventListener("click",()=>{if(o){o=!1;return}if(!(!a||d.dataset.lock)){if(we(),c(d)){u(d);return}if(r===d){d.classList.remove("sel"),r=null,t.forEach(g=>g.classList.remove("hot"));return}f(d)}}),d.addEventListener("pointerdown",g=>{if(!a||d.dataset.lock)return;let x=Bn.getBoundingClientRect().width/1280,m=Bn.getBoundingClientRect(),p=g.clientX,b=g.clientY,M=null;d.setPointerCapture(g.pointerId);let y=w=>{let E=w.clientX-p,S=w.clientY-b;if(!M&&Math.hypot(E,S)>12*x){let _=d.getBoundingClientRect();M=d.cloneNode(!0),M.classList.add("ghost"),M.classList.remove("sel"),Object.assign(M.style,{left:(_.left-m.left)/x+"px",top:(_.top-m.top)/x+"px",width:_.width/x+"px",height:_.height/x+"px"}),M.dataset.ox=(_.left-m.left)/x,M.dataset.oy=(_.top-m.top)/x,Bn.appendChild(M),d.style.visibility="hidden",we()}if(M){M.style.left=+M.dataset.ox+E/x+"px",M.style.top=+M.dataset.oy+S/x+"px";let _=t.find(v=>{let C=v.getBoundingClientRect();return w.clientX>C.left&&w.clientX<C.right&&w.clientY>C.top&&w.clientY<C.bottom});t.forEach(v=>v.classList.toggle("hot",v===_))}},T=w=>{if(d.removeEventListener("pointermove",y),d.removeEventListener("pointerup",T),d.removeEventListener("pointercancel",T),!M)return;o=!0,setTimeout(()=>o=!1,50);let E=t.find(S=>{let _=S.getBoundingClientRect();return w.clientX>_.left&&w.clientX<_.right&&w.clientY>_.top&&w.clientY<_.bottom});M.remove(),d.style.visibility="",t.forEach(S=>S.classList.remove("hot")),E&&!(i.get(E)&&i.get(E).dataset.lock)&&h(d,E)};d.addEventListener("pointermove",y),d.addEventListener("pointerup",T),d.addEventListener("pointercancel",T)})}),t.forEach(d=>d.addEventListener("click",g=>{!a||!r||g.target!==d||i.get(d)&&i.get(d).dataset.lock||h(r,d)})),{at:i,put:h,back:u,get full(){return t.every(d=>i.get(d))},set enabled(d){a=d,d||(s.forEach(g=>g.classList.remove("sel")),r=null,t.forEach(g=>g.classList.remove("hot")))},get enabled(){return a}}}async function Tb(s,t,e=0){let n=Zt.level==="G12",i=[{k:"pack",pos:"first",v:"s3b"},{k:"walk",pos:"next",v:"s3c"},...n?[{k:"blanket",pos:"next",v:"s3g"}]:[],{k:"eat",pos:"last",v:"s3d"}],r=i.length,a=null;e?(await Pn(),Cn(3.55)):(a=Ro.picnic({blanketStep:n}),await a.intro(),dn(t));let o=It(`<div class="h1" style="left:110px;top:84px;width:760px">${an("Story Time: The Picnic")}</div>`);s.append(o);let c=wf(s,i);if(e)rn(o),c.quiz(),Ft(c.e),await lt(400,t);else{rn(o),mt("whoosh",.45),await ft("s3a",t),Ft(c.e),await lt(600,t);let m={pack:()=>a.pack(),walk:()=>a.walk(),blanket:()=>a.spread(),eat:()=>(setTimeout(()=>mt("yum",.6),2200),a.eat())};for(let[p,b]of i.entries())c.light(p),mt("page",.5),await Promise.all([ft(b.v,t),m[b.k]()]),dn(t),await lt(350,t);c.light(-1),Oi("Yum! A story has steps in order."),await ft("s3e",t),await lt(300,t),_e(),await Sf(t,async()=>{a.done(),at.reset(),await Pn(),Cn(3.55),c.quiz()})}So(1);let l=n?["walk","eat","pack","blanket"]:["eat","pack","walk"],h=n?150:168,u=n?190:236,f=l.map((m,p)=>{let b=aa(m,{w:h,pos:1,x:110+p*u,y:296,cap:lr[m]});return b.classList.add("pop"),b.setAttribute("role","button"),s.append(b),b}),d=fi(s,110,540);f.forEach((m,p)=>setTimeout(()=>Ft(m),120+p*140)),mt("whoosh",.4),await lt(700,t);let g=r===3?["s3n1","s3n2","s3n3"]:["s3n1","s3n2","s3n2","s3n3"],x=null;f.forEach(m=>m.onclick=()=>{x&&!m.classList.contains("used")&&x(m)});for(let m=0;m<r;m++){c.cur(m),await d.set($e[g[m]][1],t),await ft(g[m],t);let p=f.find(T=>T.dataset.k===i[m].k),b=m===0?"rtry":m===r-1?"rtry3":"rtry2",M=()=>f.forEach(T=>T.classList.toggle("tapme",!T.classList.contains("used"))),y=0;M(),await new Promise((T,w)=>{let E=!1;x=async S=>{if(!(E||!t.alive())){if(we(),S===p){x=null,T();return}E=!0,y++,S.classList.remove("shake"),S.offsetWidth,S.classList.add("shake"),f.forEach(_=>_.classList.remove("tapme"));try{await Ef(t,b)}catch(_){w(_);return}y>=2&&(p.classList.add("glow"),Re(p,.5,.55)),M(),E=!1}}}),we(),f.forEach(T=>T.classList.remove("tapme","glow")),mt("pop"),Ao(zn,"c"+i[m].pos).catch(()=>{}),await Eb(p,c.nodes[m]),c.fill(m,i[m].k),await lt(450,t)}d.hide(),c.cur(-1),ki(),mt("tada",.6),at.confetti.burst(us(-1.5,3.6,1)),at.cheer(2),await ft(n?"s6ok12":"s6ok",t),await lt(300,t),f.forEach(m=>sn(m)),await lt(400,t),f.forEach(m=>m.remove()),d.e.remove(),await Co(s,t,{y:330})}async function Ab(s,t){let e=Ro.picnic({startAtPark:!0});await e.intro(),dn(t);let n=It(`<div class="h1" style="left:110px;top:84px;width:760px">${an("Watch: A Mixed-Up Picnic")}</div>`);s.append(n);let i=["first","next","last"],r=wf(s,["eat","pack","walk"].map((u,f)=>({k:u,pos:i[f]}))),a=fi(s,110,548);rn(n),mt("whoosh",.5),await ft("s4a",t),Ft(r.e),await lt(500,t);let o=ft("s4b",t);r.light(0),mt("page",.5);let c=e.eatEmpty();await lt(1700,t),r.light(1),mt("page",.5),await lt(1300,t),r.light(2),mt("page",.5),await Promise.all([o,c]),dn(t),r.light(-1),r.e.classList.add("bad"),at.puzzled(!0),mt("boing",.7),Oi("Oops! My picnic is still at home!"),await ft("s4c",t),await lt(250,t),_e(),at.puzzled(!1),await a.set("A mixed-up order does not work.",t,"tell"),await ft("s4d",t),await e.standUp(),dn(t),await a.set("Tap what Neo must do first.",t,"tap"),await ft("s4q",t);let l=r.nodes[1],h=0;await new Promise((u,f)=>{let d=!1,g=x=>r.nodes.forEach(m=>m.classList.toggle("tapme",x));r.nodes.forEach(x=>{x.style.cursor="pointer",x.onclick=async()=>{if(!(d||!t.alive())){if(we(),x===l){g(!1),u();return}d=!0,h++,g(!1),x.classList.remove("shake"),x.offsetWidth,x.classList.add("shake");try{await Ef(t,"s4try")}catch(m){f(m);return}h>=2&&(l.classList.add("glow"),Re(l.querySelector(".rth"),.5,.55)),g(!0),d=!1}}}),g(!0)}),r.nodes.forEach(u=>{u.onclick=null,u.style.cursor="",u.classList.remove("glow")}),we(),ki(),mt("tada",.5),at.cheer(1.4),Oi("Yes! Pack first.","ok"),await ft("s4ok",t),_e(),await a.set("Pack first. Eat last.",t,"tap"),mt("whoosh",.55),r.e.classList.remove("bad"),await r.swap(["pack","walk","eat"]),r.allOn(),Oi("Pack first. Eat last.","ok"),at.hop(),await ft("s4e",t),await lt(600,t),_e(),a.hide(),await lt(400,t),a.e.remove(),await Co(s,t)}async function Rb(s,t){await Pn(),Cn(3.5);let e=It(`<div class="h1" style="left:110px;top:84px;width:760px">${an("Which Order Makes Sense?")}</div>`),n=(x,m,p,b)=>It(`<button class="row ${p} pop" style="left:110px;top:${b}px;width:720px" disabled><span class="lbl">${x}</span>${m.map((M,y)=>`${y?'<span class="ar">\u203A</span>':""}<div class="pcard" data-k="${M}"><img src="${Qn(M)}" alt="${lr[M]}" draggable="false"></div>`).join("")}</button>`),i=n("Story 1",["pack","walk","eat"],"lav",166),r=n("Story 2",["walk","eat","pack"],"cy",326),a=fi(s,110,496);s.append(e,i,r),rn(e),Ft(i),await lt(200,t),Ft(r),mt("whoosh",.45),await ft("s5a",t);let o=async(x,m)=>{x.classList.add("glow");let p=ft(m,t),b=[...x.querySelectorAll(".pcard")],M=[...x.querySelectorAll(".ar")];await lt(650,t);for(let y=0;y<b.length;y++)b[y].classList.add("lit"),mt("pop",.35),M[y-1]&&M[y-1].classList.add("lit"),await lt(480,t);await p,await lt(300,t),x.classList.remove("glow"),b.forEach(y=>y.classList.remove("lit")),M.forEach(y=>y.classList.remove("lit"))};await o(i,"s5b"),await o(r,"s5c"),await a.set("Tap the story that makes sense.",t),await ft("s5d",t);let c=0,l,h=new Promise(x=>l=x),u=!1;i.onclick=()=>{u||(mt("tap"),l("ok"))},r.onclick=async()=>{if(!u)if(u=!0,c++,r.classList.add("shake"),setTimeout(()=>r.classList.remove("shake"),500),c<2){[i,r].forEach(x=>x.querySelectorAll("[data-k=pack]").forEach(m=>m.classList.add("glow")));try{await ca(t,"s5try","Can Neo eat before packing?")}catch{}u=!1}else l("show")},[i,r].forEach(x=>{x.disabled=!1,x.classList.add("tapme")});let f=await h;dn(t),u=!0,[i,r].forEach(x=>{x.disabled=!0,x.classList.remove("tapme"),x.querySelectorAll(".glow").forEach(m=>m.classList.remove("glow"))}),a.hide(),r.classList.add("no"),f==="ok"?(i.classList.add("bounce","ok"),await dr(t,"s5ok","Yes! Pack, walk, then eat.")):(i.classList.add("ok"),i.style.transform="scale(1.05)",await hs(t,"s5show","Story 1 makes sense.")),Zt.level==="G12"&&(await a.set("Tell an adult: why can't we swap pack and eat?",t,"tell"),await ft("s5why",t));let d=It('<div class="note pop" style="left:110px;top:494px">Adult: this is a good place for a break.</div>');s.append(d),a.hide(),await lt(300,t),a.e.style.display="none",Ft(d),await ft("s5brk",t);let g=ds(s,110,556);Ft(g),mt("chime",.5),await lt(220,t),Re(g),Zt.sitting=2,jn.save({loc:Rn,data:Zt})}async function Cb(s,t){await Pn(),Cn(3.55);let e=Zt.level==="G12",n=e?["pack","walk","blanket","eat"]:["pack","walk","eat"],i=e?["walk","eat","pack","blanket"]:["walk","eat","pack"],r=e?["first","next","next","last"]:["first","next","last"],a=n.length,o=a===3?170:150,c=a===3?230:186,l=110+(a===3?40:10),h=It(`<div class="h1 sm" style="left:110px;top:86px;width:760px">${an("Put the Picnic in Order")}</div>`);s.append(h);let u=[],f=[];r.forEach((S,_)=>{let v=l+_*c,C=It(`<div class="chip sm ${S} pop posAbs" style="left:${v+o/2-75}px;top:150px">${Eo[S]}${To[S]}</div>`),D=It(`<div class="box pop" style="left:${v}px;top:208px;width:${o}px;height:${o}px"></div>`);D.dataset.k=n[_],f.push(C),u.push(D),s.append(C,D)});let d=It(`<div class="tray2 pop" style="left:110px;top:${208+o+18}px;width:${a===3?720:740}px;height:150px"></div>`);s.append(d);let g=i.map(S=>{let _=aa(S);return d.appendChild(_),_}),x=fi(s,110,208+o+186),m=It(`<button class="btn mid pop" aria-disabled="true" style="position:absolute;left:620px;top:${208+o+180}px">Check</button>`);s.append(m);let p=It('<div class="note pop" style="left:890px;top:96px;width:300px">Adult: you may drag. Your child chooses.</div>');s.append(p);let b;b=Wg({items:g,targets:u,tray:d,onChange:()=>{if(!b)return;let S=b.full;m.setAttribute("aria-disabled",S?"false":"true"),S&&b.enabled?(Ft(m),x.set("Tap Check.",Kn).catch(()=>{}),Re(m),Ve||ft("tcheck",Kn).catch(()=>{})):S||(sn(m),ra===m&&we())}}),rn(h),Ft(d),g.forEach((S,_)=>S.animate([{transform:"translateY(60px) rotate(8deg)",opacity:0},{transform:"none",opacity:1}],{duration:600,delay:200+_*140,easing:"cubic-bezier(.2,1.4,.4,1)",fill:"backwards"})),mt("whoosh",.45),await ft("s6a",t);let y=ft("s6b",t);for(let S of["walk","eat","pack"]){let _=g[i.indexOf(S)];_.classList.add("bounce"),setTimeout(()=>_.classList.remove("bounce"),700),await lt(1150,t)}if(await y,e){let S=g[3];S.classList.add("glow"),await ft("s6g12",t),S.classList.remove("glow")}f.forEach((S,_)=>setTimeout(()=>Ft(S),_*120)),u.forEach((S,_)=>setTimeout(()=>Ft(S),100+_*120)),await ft("s6c",t),Ft(p),await ft("s6e",t),await x.set(e?"Put each picture in its box. Then tap Check.":"Tap a picture, then a box.",t),await ft(e?"s6d12":"s6d",t),sn(p),b.enabled=!0,g.forEach(S=>S.classList.add("tapme")),Re(g[i.indexOf("pack")]||g[0],.5,.55);let T=()=>g.forEach(S=>S.classList.remove("tapme"));g.forEach(S=>S.addEventListener("pointerdown",T,{once:!0}));let w=0;for(;;){if(await new Promise(_=>{m.onclick=()=>{m.getAttribute("aria-disabled")==="true"||!b.enabled||(mt("tap"),we(),_())}}),dn(t),u.every(_=>b.at.get(_)&&b.at.get(_).dataset.k===_.dataset.k)){b.enabled=!1,m.classList.add("hide"),x.hide(),u.forEach((_,v)=>setTimeout(()=>b.at.get(_).classList.add("bounce"),v*120)),await dr(t,e?"s6ok12":"s6ok",e?"Pack, walk, blanket, eat. In order!":"Pack, walk, eat. In order!");break}if(w++,w<2){b.enabled=!1,u.forEach(v=>{let C=b.at.get(v);C&&C.dataset.k!==v.dataset.k&&b.back(C,!1)}),m.setAttribute("aria-disabled","true");let _=g[i.indexOf("pack")];_.classList.add("glow");try{await ca(t,"s6try","What do we do before we walk?")}catch(v){throw v}await x.set("Tap a picture, then a box.",t),b.enabled=!0,setTimeout(()=>_.classList.remove("glow"),2500)}else{b.enabled=!1,m.classList.add("hide"),x.hide();let _=hs(t,e?"s6show12":"s6show",e?"First pack, next walk, next blanket, last eat.":"First pack, next walk, last eat.");for(let v=0;v<a;v++){await lt(350,t);let C=g[i.indexOf(n[v])];b.at.get(u[v])!==C&&b.put(C,u[v])}await _;break}}sn(d);let E=ds(s,110,208+o+180);Ft(E),mt("chime",.5),await lt(220,t),Re(E)}async function Pb(s,t){await Pn(),Cn(3.55);let e=Zt.level!=="G12",n=["bread","cheese","close"],i=["first","next","last"],r=168,a=240,o=130,c=It(`<div class="h1 sm" style="left:110px;top:86px;width:760px">${an("Label First, Next, Last")}</div>`);s.append(c);let l=n.map((E,S)=>{let _=aa(E,{w:r,pos:1,x:o+S*a,y:150,cap:lr[E]});return _.classList.add("pop"),s.append(_),_}),h=n.map((E,S)=>{let _=It(`<div class="box lslot pop" style="left:${o+S*a-6}px;top:${150+r+50}px;width:${r+12}px;height:66px"></div>`);return _.dataset.k=i[S],s.append(_),_}),u=It('<div class="tray pop" style="left:110px;top:452px;width:720px;height:92px"></div>');s.append(u);let f={};["next","last","first"].forEach(E=>{let S=It(`<button class="chip ${E}" data-k="${E}">${Eo[E]}${To[E]}</button>`);f[E]=S,u.appendChild(S)});let d=fi(s,110,562),g=It('<button class="btn mid pop" aria-disabled="true" style="position:absolute;left:620px;top:556px">Check</button>');s.append(g);let x,m=Object.values(f);x=Wg({items:m,targets:h,tray:u,onChange:()=>{if(!x)return;let E=x.full;g.setAttribute("aria-disabled",E?"false":"true"),E&&x.enabled?(Ft(g),d.set("Tap Check.",Kn).catch(()=>{}),Re(g),Ve||ft("tcheck",Kn).catch(()=>{})):E||(sn(g),ra===g&&we())}});let b=Ro.sandwich();await b.camAt(0),dn(t);let M=wf(s,[{k:"bread",pos:"first"},{k:"cheese",pos:"next"},{k:"close",pos:"last"}]);rn(c),mt("whoosh",.45),await lt(500,t),Oi("I make a sandwich for the picnic. Watch!"),at.wave(1.6),await ft("s7s0",t),await lt(200,t),_e(),Ft(M.e),await lt(500,t);let y=[()=>b.bread(),()=>b.cheese(),()=>b.close()];for(let E=0;E<3;E++)M.light(E),mt("page",.5),await Promise.all([ft("s7s"+(E+1),t),y[E]()]),dn(t),await lt(350,t);if(M.light(-1),await lt(700,t),await Sf(t,async()=>{at.reset(),await Pn(),Cn(3.55),M.e.remove()}),l.forEach((E,S)=>setTimeout(()=>Ft(E),150+S*160)),mt("whoosh",.45),await ft("s7a",t),h.forEach((E,S)=>setTimeout(()=>Ft(E),S*120)),Ft(u),mt("pop"),await ft("s7c",t),e){let E=f.next;E.dataset.lock="1",E.classList.add("locked"),x.put(E,h[1],!1)}await d.set(e?"Tap a word, then a picture.":"Put each word under its picture.",t),await ft(e?"s7d":"s7d12",t),x.enabled=!0,m.filter(E=>!E.dataset.lock).forEach(E=>E.classList.add("tapme")),Re(f.first,.5,.6),m.forEach(E=>E.addEventListener("pointerdown",()=>m.forEach(S=>S.classList.remove("tapme")),{once:!0}));let T=0;for(;;){if(await new Promise(S=>{g.onclick=()=>{g.getAttribute("aria-disabled")==="true"||!x.enabled||(mt("tap"),we(),S())}}),h.every(S=>x.at.get(S)&&x.at.get(S).dataset.k===S.dataset.k)){x.enabled=!1,g.classList.add("hide"),d.hide(),h.forEach((S,_)=>setTimeout(()=>x.at.get(S).classList.add("bounce"),_*120)),await dr(t,"s7ok","First bread, next cheese, last close!");break}if(T++,T<2)x.enabled=!1,h.forEach(S=>{let _=x.at.get(S);_&&!_.dataset.lock&&_.dataset.k!==S.dataset.k&&x.back(_,!1)}),g.setAttribute("aria-disabled","true"),l[0].classList.add("glow"),await ca(t,"s7try","Which picture starts the sandwich?"),await d.set("Tap a word, then a picture.",t),x.enabled=!0,setTimeout(()=>l[0].classList.remove("glow"),2500);else{x.enabled=!1,g.classList.add("hide"),d.hide();let S=hs(t,"s7show","First: bread. Next: cheese. Last: close.");for(let _=0;_<3;_++)await lt(400,t),x.at.get(h[_])!==f[i[_]]&&x.put(f[i[_]],h[_]);await S;break}}l.forEach(E=>E.classList.remove("glow")),sn(u),e||(await d.set("Tell an adult: what must happen before the last step?",t,"tell"),await ft("s7why",t),d.hide(),await lt(350,t));let w=ds(s,620,556);Ft(w),mt("chime",.5),await lt(220,t),Re(w)}async function Ib(s,t){await Pn(),Cn(3.6);let e=It(`<div class="h1" style="left:110px;top:84px;width:760px">${an("Clear or Vague?")}</div>`),n=It(`<div class="panelL lav pop" style="left:110px;top:156px;width:360px;height:300px"><div class="sent pop" id="v1">Put it in.</div><img src="${Qn("puzzled")}" alt="Neo looks puzzled" style="position:absolute;left:96px;top:86px;width:170px;height:170px;object-fit:contain;mix-blend-mode:multiply"><div class="lab vague pop" style="right:16px;bottom:16px">Vague</div></div>`),i=It('<div class="panelL see pop" style="left:500px;top:156px;width:380px;height:300px"><div class="sent pop" id="c1"><span data-w="A">Put</span> <span data-w="O">the apple</span> <span data-w="P">in the basket</span>.</div><div class="lab clear pop" style="right:16px;bottom:16px">Clear</div></div>'),r=It('<div class="pop" style="position:absolute;left:110px;top:476px"><span class="wchip a">Action</span><span class="wchip o">Object</span><span class="wchip p">Place</span></div>');s.append(e,n,i,r);let a=n.querySelector("#v1"),o=n.querySelector(".vague"),c=i.querySelector("#c1"),l=i.querySelector(".clear");rn(e),Ft(n),await lt(150,t),Ft(i),mt("whoosh",.45),await ft("s8a",t),Ft(a),await ft("s8b",t),at.puzzled(!0),mt("boing",.7),Ye("Put what? In where?"),await ft("s8c",t),await lt(200,t),_e(),at.puzzled(!1);let h=at.basket,u=at.apple;h.visible=!0,u.visible=!0,wo(h,790,372,8.4),h.scale.setScalar(.95),h.rotation.set(.25,-.3,0),wo(u,590,360,8.4),u.scale.setScalar(1.35);let f=u.position.clone();u.userData.spin=.8;let d=h.position.clone();d.y+=.45,[h,u].forEach(T=>{let w=T.scale.x;T.scale.setScalar(.01),at.tween(T.scale,{x:w,y:w,z:w},.6,"back")}),Ft(c);let g=ft("s8e",t);await lt(1600,t),u.userData.spin=0,mt("whoosh",.4),await at.tween(u.position,{x:(f.x+d.x)/2,y:f.y+1.3},.45,"out"),await at.tween(u.position,{x:d.x,y:d.y,z:d.z},.45,"inOut"),mt("plop",.8),at.tween(h.scale,{y:.8},.12).then(()=>at.tween(h.scale,{y:.95},.35,"back")),await g,Ye("Got it!","ok"),at.hop(),await ft("s8f",t),_e();let x=fi(s,110,476);await x.set("Which one helps Neo? Tap it.",t),await ft("s8q",t);let m=0,p=[n,i];await new Promise((T,w)=>{let E=!1,S=_=>p.forEach(v=>v.classList.toggle("tapme",_));p.forEach(_=>{_.style.cursor="pointer",_.onclick=async()=>{if(!(E||!t.alive())){if(we(),_===i){S(!1),T();return}E=!0,m++,S(!1),_.classList.remove("shake"),_.offsetWidth,_.classList.add("shake");try{await Ef(t,"s8try")}catch(v){w(v);return}m>=2&&Re(i,.5,.5),S(!0),E=!1}}}),S(!0)}),p.forEach(T=>{T.onclick=null,T.style.cursor=""}),we(),x.hide(),await dr(t,"s8ok","Yes! That one is clear.",!1),Zt.s08=m===0?1:0,Ft(o),mt("pop"),await ft("s8d",t),Ft(l),mt("chime",.5),await lt(300,t),x.e.remove(),Ft(r);let b=ft("s8g",t),M=[...r.children],y=[...c.querySelectorAll("span")];await lt(1300,t);for(let T=0;T<3;T++)M[T].classList.add("lit"),y[T].classList.add("h"+"AOP"[T]),mt("pop",.5),await lt(900,t),M[T].classList.remove("lit");await b,await Co(s,t,{y:560}),Zt.sitting=3,jn.save({loc:Rn,data:Zt})}async function Lb(s,t,e=0){await Pn(),Cn(3.6);let n=Zt.level==="G12",i=It(`<div class="h1 sm" style="left:110px;top:86px;width:780px">${an("Choose the Clear Instruction")}</div>`);s.append(i);let r=fi(s,110,548),a=n?[{goal:"Neo wants the teddy on the blanket.",pics:["teddy","blanket"],ch:["Put it down.","Put the teddy down.","Put the teddy on the blanket."],ok:2,gk:"s9b",ck:"s9c12",cls:"lav"},{goal:"Neo wants the basket by the tree.",pics:["basket","park"],ch:["Put the basket by the tree.","Put it over there.","Put the basket over there."],ok:0,gk:null,ck:"s9d12",cls:"cy"}]:[{goal:"Neo wants the teddy on the blanket.",pics:["teddy","blanket"],ch:["Put it down.","Put <b>the teddy</b> on <b>the blanket</b>."],ok:1,gk:"s9b",ck:"s9c",cls:"lav"},{goal:"Neo wants the basket by the tree.",pics:["basket","park"],ch:["Put <b>the basket</b> by <b>the tree</b>.","Put it over there."],ok:0,gk:null,ck:"s9d",cls:"cy"}];rn(i),mt("whoosh",.45),e||await ft("s9a",t);for(let c=e;c<2;c++){So(c);let l=a[c],h=It(`<div class="panelL ${l.cls} pop" style="left:110px;top:150px;width:770px;height:382px">
+     <button class="lvl" data-l="G12"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>Grades 1 to 2</button></div>`),
+        i = It('<div class="glass see today pop" style="left:566px;top:178px;width:270px;height:278px"><b>Today: a picnic story!</b></div>'),
+        r = It(`<button class="btn pop" style="position:absolute;left:110px;top:490px">Let's go! <svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg></button>`);
+    s.append(e, n, i, r), n.querySelectorAll(".lvl").forEach(h => {
+        h.classList.toggle("sel", h.dataset.l === Zt.level), h.onclick = () => {
+            Zt.level = h.dataset.l, n.querySelectorAll(".lvl").forEach(u => u.classList.toggle("sel", u === h)), mt("tap"), jn.save({
+                loc: Rn,
+                data: Zt
+            }), Ve || Ao(zn, Zt.level === "NK" ? "lvlnk" : "lvlg12").catch(() => {})
+        }
+    }), r.onclick = () => {
+        r.classList.contains("in") && (mt("tap"), we(), Rh("s02"))
+    }, rn(e);
+    let a = at.flyIn(us(3.3, 0, .4), us(8, 7, -3));
+    at.neo.rotation.y = -.35, mt("whoosh", .5), await Promise.race([a, lt(900, t)]), at.wave(6), Ye("Hi! I am Neo."), await ft("w2", t), await lt(800, t), _e(), Ft(n), await lt(300, t), await ft("w3", t), de("#lvlHead").textContent = "Level", Ft(i), await lt(350, t);
+    let o = zg(i),
+        c = at.basket;
+    c.visible = !0, wo(c, o.x, o.y + 62, 7.5);
+    let l = c.position.y;
+    c.position.y += 3, c.scale.setScalar(1.05), c.rotation.set(.25, 0, 0), at.tween(c, {
+        "position.y": l
+    }, .9, "bounce").then(() => {
+        c.userData.bobBase = l, c.userData.bob = .08, c.userData.spin = .6
+    }), mt("pop"), Ye("Today: a picnic story!"), at.hop(), await ft("w4", t), await lt(250, t), _e(), Ft(r), mt("chime", .5), await lt(220, t), Re(r), await ft("w5", t)
+}
+var Eo = {
+        first: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#fff"/></svg>',
+        next: '<svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#fff"/></svg>',
+        last: '<svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.4 4.7 1.7 7.2L12 17.8 5.7 21.5l1.7-7.2L2 9.6 9 9z" fill="#13213a"/></svg>'
+    },
+    To = {
+        first: "First",
+        next: "Next",
+        last: "Last"
+    };
+async function wb(s, t) {
+    await at.setCam([0, 2.6, 11], [0, 1.6, 0], 0), at.neo.position.set(3.35, 0, .4), at.neo.rotation.y = -.4;
+    let e = It(`<div class="h1" style="left:110px;top:84px;width:700px">${an("Remember a Story?")}</div>`),
+        n = [110, 352, 594],
+        i = ["first", "next", "last"],
+        r = n.map((y, T) => It(`<div class="slotF pop" style="left:${y}px;top:170px"><div class="slot"></div></div>`)),
+        a = It('<div class="tray pop" style="left:110px;top:392px;width:704px;height:96px"></div>'),
+        o = {};
+    ["last", "first", "next"].forEach(y => {
+        let T = It(`<button class="chip ${y}" disabled>${Eo[y]}${To[y]}</button>`);
+        o[y] = T, a.appendChild(T)
+    });
+    let c = It('<div class="instr tap pop" style="left:110px;top:510px">Tap the words in order.</div>'),
+        l = It('<div class="instr tell pop" style="left:110px;top:510px">Tell an adult: first, next, last.</div>'),
+        h = It('<button class="btn pop" style="position:absolute;left:612px;top:500px;height:78px;font-size:28px;padding:0 36px">Next <svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg></button>');
+    s.append(e, ...r, a, c, l, h), h.onclick = () => {
+        h.classList.contains("in") && (mt("tap"), we(), Rh("s03"))
+    };
+    let u = at.tokens;
+    rn(e), r.forEach((y, T) => setTimeout(() => Ft(y), 300 + T * 160)), await lt(700, t), i.forEach((y, T) => {
+        let w = u[y],
+            E = zg(r[T]);
+        w.visible = !0, wo(w, E.x, E.y - 38, 9), w.userData.bobBase = w.position.y, w.scale.setScalar(.01), at.tween(w, {
+            "scale.x": .85,
+            "scale.y": .85,
+            "scale.z": .85
+        }, .7, "out", T * .2).then(() => {
+            w.userData.bob = .07, w.userData.ph = T
+        }), w.rotation.y = 0
+    }), at.wave(1.6), await ft("r1", t), Ye("Think of a story you know."), at.puzzled(!0), await ft("r2", t), at.puzzled(!1), await lt(300, t), _e(), Ft(a), await lt(350, t), await ft("r3", t), Ft(c);
+    let f = 0,
+        d = 0,
+        g = !1,
+        x = !1,
+        m = {},
+        p = new Promise(y => m.f = y);
+    async function b(y, T, w) {
+        let E = o[y];
+        E.classList.remove("glow"), E.classList.add("used");
+        let S = It(`<div class="chip ${y} placed">${Eo[y]}${To[y]}</div>`);
+        r[T].appendChild(S), S.animate([{
+            transform: "translateY(160px) scale(.6)",
+            opacity: 0
+        }, {
+            transform: "none",
+            opacity: 1
+        }], {
+            duration: 500,
+            easing: "cubic-bezier(.2,1.4,.4,1)"
+        }), mt("pop");
+        let _ = u[y];
+        _.userData.spin = 6, setTimeout(() => {
+            _.userData.spin = 0, at.tween(_, {
+                "rotation.y": 0
+            }, .3)
+        }, 900), at.tween(_, {
+            "scale.x": 1.05,
+            "scale.y": 1.05,
+            "scale.z": 1.05
+        }, .25, "out").then(() => at.tween(_, {
+            "scale.x": .85,
+            "scale.y": .85,
+            "scale.z": .85
+        }, .3)), w || Ao(zn, "c" + y).catch(() => {})
+    }
+    Object.entries(o).forEach(([y, T]) => T.onclick = async () => {
+        if (!(g || x || T.disabled || !t.alive()))
+            if (we(), Object.values(o).forEach(w => w.classList.remove("glow")), y === i[f]) _e(), at.puzzled(!1), await b(y, f, !1), f++, f === 3 && (x = !0, m.f("correct"));
+            else {
+                g = !0, mt("wrong", .6), T.classList.remove("shake"), T.offsetWidth, T.classList.add("shake"), d++;
+                try {
+                    if (d < 2) {
+                        let w = ["rtry", "rtry2", "rtry3"][f];
+                        at.puzzled(!0), Ye($e[w][1]), o[i[f]].classList.add("glow"), ki(), await ft(w, t), at.puzzled(!1), Re(o[i[f]])
+                    } else x = !0, m.f("show")
+                } catch {}
+                g = !1
+            }
+    }), await ft("r4", t), Object.values(o).forEach(y => y.disabled = !1), f === 0 && !x && Re(o.first);
+    let M = await p;
+    if (dn(t), Object.values(o).forEach(y => y.disabled = !0), we(), ki(), M === "correct") Ye("First, next, last!", "ok"), mt("tada", .6), at.confetti.burst(us(0, 3.5, 1)), at.cheer(8), await ft("rok", t);
+    else {
+        at.puzzled(!0), Ye("First is the start. Last is the end.", "ok");
+        let y = ft("rshow", t);
+        for (let T = f; T < 3; T++) await lt(T === f ? 300 : 900, t), await b(i[T], T, !0);
+        await y, at.puzzled(!1)
+    }
+    await waitContinue(t), _e(), sn(c), await lt(450, t), c.style.display = "none", Ft(l), at.wave(1.6), await ft("rtell", t), Ft(h), mt("chime", .5), await lt(220, t), Re(h)
+}
+var Qn = s => `img/pics/${s}.webp`,
+    Vg = '<svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg>',
+    Gg = '<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v5h5"/></svg>';
+var lr = {
+    pack: "Pack the basket.",
+    walk: "Walk to the park.",
+    blanket: "Spread the blanket.",
+    eat: "Eat the picnic.",
+    bread: "Put out the bread.",
+    cheese: "Add the cheese.",
+    close: "Close the sandwich.",
+    wake: "Wake up",
+    dressed: "Get dressed",
+    go: "Go out the door",
+    apple: "Apple",
+    basket: "Basket",
+    teddy: "Teddy",
+    park: "Park"
+};
+
+function Cn(s = 3.35) {
+    at.neo.position.set(s, 0, .4), at.neo.rotation.y = -.4
+}
+async function Pn() {
+    await at.setCam([0, 2.6, 11], [0, 1.6, 0], 0)
+}
+
+function aa(s, t = {}) {
+    let e = t.w ? `style="width:${t.w}px;height:${t.h||t.w}px${t.pos?`;position:absolute;left:${t.x}px;top:${t.y}px`:""}"` : "";
+    return It(`<div class="pcard ${t.cls||""} ${["apple","basket","blanket"].includes(s)?"trans":""}" data-k="${s}" ${e}><img src="${Qn(s)}" alt="${lr[s]||s}" draggable="false">${t.cap?`<span class="cap">${t.cap}</span>`:""}</div>`)
+}
+
+function ds(s, t, e, n = "Next", i) {
+    let r = It(`<button class="btn mid pop" style="position:absolute;left:${t}px;top:${e}px">${n} ${Vg}</button>`);
+    return s.append(r), r.onclick = () => {
+        !r.classList.contains("in") || r.getAttribute("aria-disabled") === "true" || (mt("tap"), we(), (i || (() => Bi(Rn + 1)))())
+    }, r
+}
+
+function Sb(s, t, e) {
+    let n = It(`<button class="btn mid alt pop" style="position:absolute;left:${t}px;top:${e}px">${Gg} Watch again</button>`);
+    return s.append(n), n.onclick = () => {
+        n.classList.contains("in") && (mt("tap"), we(), Bi(Rn))
+    }, n
+}
+async function Co(s, t, {
+    replay: e = !0,
+    key: n = "wnext",
+    y: i = 548
+} = {}) {
+    let r = e ? Sb(s, 110, i) : null,
+        a = ds(s, e ? 430 : 110, i);
+    r && Ft(r), await lt(150, t), Ft(a), mt("chime", .5), await lt(220, t), Re(a), await ft(n, t)
+}
+
+function fi(s, t, e) {
+    let n = It(`<div class="instr tap pop" style="left:${t}px;top:${e}px"></div>`);
+    return s.append(n), {
+        e: n,
+        async set(i, r, a = "tap") {
+            n.classList.contains("in") && (sn(n), await lt(380, r)), n.className = "instr " + a + " pop", n.textContent = i, Ft(n)
+        },
+        hide() {
+            sn(n)
+        }
+    }
+}
+async function waitContinue(t, y = 548) {
+    let s = document.querySelector("#screens .scr") || document.getElementById("screens");
+    let a = ds(s, 110, y, "Continue");
+    a.onclick = null;
+    Ft(a), mt("chime", .45), await lt(220, t), Re(a);
+    await new Promise((e, n) => {
+        let i = setInterval(() => {
+            if (!t.alive()) {
+                clearInterval(i), n(new ls)
+            }
+        }, 80);
+        a.onclick = () => {
+            if (!a.classList.contains("in") || a.getAttribute("aria-disabled") === "true") return;
+            clearInterval(i), mt("tap"), we(), e()
+        }
+    });
+    sn(a), await lt(280, t), a.remove()
+}
+async function ca(s, t, e) {
+    mt("wrong", .6), ki(), at.puzzled(!0), Ye(e || $e[t][1]);
+    try {
+        await ft(t, s)
+    } finally {
+        at.puzzled(!1)
+    }
+    _e()
+}
+async function dr(s, t, e, n = !0) {
+    ki(), mt("tada", .6), n && at.confetti.burst(us(-1.5, 3.6, 1)), at.cheer(8), Ye(e || $e[t][1], "ok"), await ft(t, s), await waitContinue(s), _e()
+}
+async function hs(s, t, e) {
+    ki(), Ye(e || $e[t][1], "ok"), await ft(t, s), await waitContinue(s), _e()
+}
+
+function Ug(s) {
+    let t = Bn.getBoundingClientRect(),
+        e = t.width / 1280,
+        n = s.getBoundingClientRect();
+    return {
+        x: (n.left - t.left) / e,
+        y: (n.top - t.top) / e,
+        w: n.width / e,
+        h: n.height / e
+    }
+}
+
+function wf(s, t, e = 150) {
+    let n = It(`<div class="ribbon pop${t.length>3?" g4":""}" style="left:110px;top:${e}px"></div>`),
+        i = [],
+        r = [];
+    return t.forEach((a, o) => {
+        if (o) {
+            let l = It('<div class="rlink"><i></i></div>');
+            n.append(l), r.push(l)
+        }
+        let c = It(`<div class="rnode ${a.pos}"><div class="rth"><img src="${Qn(a.k)}" alt="" draggable="false"></div><div class="rtx"><b>${Eo[a.pos]}${To[a.pos]}</b><span>${lr[a.k]}</span></div></div>`);
+        n.append(c), i.push(c)
+    }), s.append(n), {
+        e: n,
+        nodes: i,
+        links: r,
+        light(a) {
+            i.forEach((o, c) => o.classList.toggle("cur", c === a)), a >= 0 && (i[a].classList.add("on"), a > 0 && r[a - 1].classList.add("on"))
+        },
+        allOn() {
+            i.forEach(a => {
+                a.classList.add("on"), a.classList.remove("cur")
+            }), r.forEach(a => a.classList.add("on"))
+        },
+        quiz() {
+            n.classList.add("quiz"), i.forEach(a => {
+                a.classList.remove("on", "cur"), a.classList.add("q"), a.querySelector("span").textContent = ""
+            }), r.forEach(a => a.classList.remove("on"))
+        },
+        cur(a) {
+            i.forEach((o, c) => o.classList.toggle("cur", c === a))
+        },
+        fill(a, o) {
+            let c = i[a];
+            c.querySelector("img").src = Qn(o), c.querySelector("span").textContent = lr[o], c.classList.remove("q", "cur"), c.classList.add("on"), c.animate([{
+                transform: "scale(1.18)"
+            }, {
+                transform: "none"
+            }], {
+                duration: 450,
+                easing: "cubic-bezier(.2,1.4,.4,1)"
+            }), a > 0 && r[a - 1].classList.add("on")
+        },
+        async swap(a) {
+            i.forEach(o => {
+                let c = o.querySelector("img");
+                c.style.opacity = "0"
+            }), await new Promise(o => setTimeout(o, 380)), a.forEach((o, c) => {
+                let l = i[c];
+                l.querySelector("img").src = Qn(o), l.querySelector("span").textContent = lr[o], l.querySelector("img").style.opacity = "", l.animate([{
+                    transform: "translateY(-14px) scale(1.1)"
+                }, {
+                    transform: "none"
+                }], {
+                    duration: 520,
+                    delay: c * 120,
+                    easing: "cubic-bezier(.2,1.4,.4,1)",
+                    fill: "backwards"
+                })
+            })
+        }
+    }
+}
+async function Eb(s, t) {
+    let e = t.querySelector(".rth"),
+        n = Ug(s.querySelector("img")),
+        i = Ug(e),
+        r = It(`<img class="flyer" src="${s.querySelector("img").src}" alt="">`);
+    Object.assign(r.style, {
+        left: n.x + "px",
+        top: n.y + "px",
+        width: n.w + "px",
+        height: n.h + "px"
+    }), Bn.appendChild(r), s.classList.add("used");
+    try {
+        await r.animate([{
+            transform: "none"
+        }, {
+            transform: `translate(${i.x-n.x}px,${i.y-n.y}px) scale(${i.w/n.w},${i.h/n.h})`
+        }], {
+            duration: 650,
+            easing: "cubic-bezier(.5,0,.3,1)",
+            fill: "forwards"
+        }).finished
+    } catch {}
+    r.remove()
+}
+async function Sf(s, t) {
+    de("#fade").classList.add("on"), await lt(480, s), await t(), await lt(80, s), de("#fade").classList.remove("on"), await lt(350, s)
+}
+async function Ef(s, t) {
+    mt("wrong", .6), ki(), at.puzzled(!0), Ye($e[t][1]);
+    try {
+        await ft(t, s)
+    } finally {
+        at.puzzled(!1), _e()
+    }
+}
+
+function Wg({
+    items: s,
+    targets: t,
+    tray: e,
+    onChange: n
+}) {
+    let i = new Map,
+        r = null,
+        a = !1,
+        o = !1,
+        c = d => {
+            for (let [g, x] of i)
+                if (x === d) return g;
+            return null
+        };
+
+    function l(d, g) {
+        let x = Bn.getBoundingClientRect().width / 1280,
+            m = d.getBoundingClientRect();
+        g();
+        let p = d.getBoundingClientRect();
+        d.animate([{
+            transformOrigin: "0 0",
+            transform: `translate(${(m.left-p.left)/x}px,${(m.top-p.top)/x}px) scale(${m.width/Math.max(1,p.width)},${m.height/Math.max(1,p.height)})`
+        }, {
+            transformOrigin: "0 0",
+            transform: "none"
+        }], {
+            duration: 420,
+            easing: "cubic-bezier(.2,1.2,.4,1)"
+        })
+    }
+
+    function h(d, g, x = !0) {
+        let m = i.get(g);
+        m && m !== d && u(m, !1);
+        let p = c(d);
+        if (p && i.delete(p), i.set(g, d), d.classList.remove("sel"), r = null, t.forEach(b => b.classList.remove("hot")), l(d, () => g.appendChild(d)), x) {
+            mt("pop");
+            let b = d.dataset.k;
+            ["first", "next", "last"].includes(b) && Ao(zn, "c" + b).catch(() => {})
+        }
+        n && n("put")
+    }
+
+    function u(d, g = !0) {
+        let x = c(d);
+        x && i.delete(x), d.classList.remove("sel"), l(d, () => e.appendChild(d)), g && mt("tap"), n && n("back")
+    }
+
+    function f(d) {
+        s.forEach(x => x.classList.remove("sel")), r = d, d.classList.add("sel"), mt("tap"), t.forEach(x => x.classList.toggle("hot", !i.get(x)));
+        let g = t.find(x => !i.get(x));
+        g && Re(g, .5, .5), n && n("select")
+    }
+    return s.forEach(d => {
+        d.addEventListener("click", () => {
+            if (o) {
+                o = !1;
+                return
+            }
+            if (!(!a || d.dataset.lock)) {
+                if (we(), c(d)) {
+                    u(d);
+                    return
+                }
+                if (r === d) {
+                    d.classList.remove("sel"), r = null, t.forEach(g => g.classList.remove("hot"));
+                    return
+                }
+                f(d)
+            }
+        }), d.addEventListener("pointerdown", g => {
+            if (!a || d.dataset.lock) return;
+            let x = Bn.getBoundingClientRect().width / 1280,
+                m = Bn.getBoundingClientRect(),
+                p = g.clientX,
+                b = g.clientY,
+                M = null;
+            d.setPointerCapture(g.pointerId);
+            let y = w => {
+                    let E = w.clientX - p,
+                        S = w.clientY - b;
+                    if (!M && Math.hypot(E, S) > 12 * x) {
+                        let _ = d.getBoundingClientRect();
+                        M = d.cloneNode(!0), M.classList.add("ghost"), M.classList.remove("sel"), Object.assign(M.style, {
+                            left: (_.left - m.left) / x + "px",
+                            top: (_.top - m.top) / x + "px",
+                            width: _.width / x + "px",
+                            height: _.height / x + "px"
+                        }), M.dataset.ox = (_.left - m.left) / x, M.dataset.oy = (_.top - m.top) / x, Bn.appendChild(M), d.style.visibility = "hidden", we()
+                    }
+                    if (M) {
+                        M.style.left = +M.dataset.ox + E / x + "px", M.style.top = +M.dataset.oy + S / x + "px";
+                        let _ = t.find(v => {
+                            let C = v.getBoundingClientRect();
+                            return w.clientX > C.left && w.clientX < C.right && w.clientY > C.top && w.clientY < C.bottom
+                        });
+                        t.forEach(v => v.classList.toggle("hot", v === _))
+                    }
+                },
+                T = w => {
+                    if (d.removeEventListener("pointermove", y), d.removeEventListener("pointerup", T), d.removeEventListener("pointercancel", T), !M) return;
+                    o = !0, setTimeout(() => o = !1, 50);
+                    let E = t.find(S => {
+                        let _ = S.getBoundingClientRect();
+                        return w.clientX > _.left && w.clientX < _.right && w.clientY > _.top && w.clientY < _.bottom
+                    });
+                    M.remove(), d.style.visibility = "", t.forEach(S => S.classList.remove("hot")), E && !(i.get(E) && i.get(E).dataset.lock) && h(d, E)
+                };
+            d.addEventListener("pointermove", y), d.addEventListener("pointerup", T), d.addEventListener("pointercancel", T)
+        })
+    }), t.forEach(d => d.addEventListener("click", g => {
+        !a || !r || g.target !== d || i.get(d) && i.get(d).dataset.lock || h(r, d)
+    })), {
+        at: i,
+        put: h,
+        back: u,
+        get full() {
+            return t.every(d => i.get(d))
+        },
+        set enabled(d) {
+            a = d, d || (s.forEach(g => g.classList.remove("sel")), r = null, t.forEach(g => g.classList.remove("hot")))
+        },
+        get enabled() {
+            return a
+        }
+    }
+}
+async function Tb(s, t, e = 0) {
+    let n = Zt.level === "G12",
+        i = [{
+            k: "pack",
+            pos: "first",
+            v: "s3b"
+        }, {
+            k: "walk",
+            pos: "next",
+            v: "s3c"
+        }, ...n ? [{
+            k: "blanket",
+            pos: "next",
+            v: "s3g"
+        }] : [], {
+            k: "eat",
+            pos: "last",
+            v: "s3d"
+        }],
+        r = i.length,
+        a = null;
+    e ? (await Pn(), Cn(3.55)) : (a = Ro.picnic({
+        blanketStep: n
+    }), await a.intro(), dn(t));
+    let o = It(`<div class="h1" style="left:110px;top:84px;width:760px">${an("Story Time: The Picnic")}</div>`);
+    s.append(o);
+    let c = wf(s, i);
+    if (e) rn(o), c.quiz(), Ft(c.e), await lt(400, t);
+    else {
+        rn(o), mt("whoosh", .45), await ft("s3a", t), Ft(c.e), await lt(600, t);
+        let m = {
+            pack: () => a.pack(),
+            walk: () => a.walk(),
+            blanket: () => a.spread(),
+            eat: () => (setTimeout(() => mt("yum", .6), 2200), a.eat())
+        };
+        for (let [p, b] of i.entries()) c.light(p), mt("page", .5), await Promise.all([ft(b.v, t), m[b.k]()]), dn(t), await lt(350, t);
+        c.light(-1), Oi("Yum! A story has steps in order."), at.cheer(6), await ft("s3e", t), _e(), await Sf(t, async () => {
+            a.done(), at.reset(), await Pn(), Cn(3.55), c.quiz()
+        })
+    }
+    So(1);
+    let l = n ? ["walk", "eat", "pack", "blanket"] : ["eat", "pack", "walk"],
+        h = n ? 150 : 168,
+        u = n ? 190 : 236,
+        f = l.map((m, p) => {
+            let b = aa(m, {
+                w: h,
+                pos: 1,
+                x: 110 + p * u,
+                y: 296,
+                cap: lr[m]
+            });
+            return b.classList.add("pop"), b.setAttribute("role", "button"), s.append(b), b
+        }),
+        d = fi(s, 110, 540);
+    f.forEach((m, p) => setTimeout(() => Ft(m), 120 + p * 140)), mt("whoosh", .4), await lt(700, t);
+    let g = r === 3 ? ["s3n1", "s3n2", "s3n3"] : ["s3n1", "s3n2", "s3n2", "s3n3"],
+        x = null;
+    f.forEach(m => m.onclick = () => {
+        x && !m.classList.contains("used") && x(m)
+    });
+    for (let m = 0; m < r; m++) {
+        c.cur(m), await d.set($e[g[m]][1], t), await ft(g[m], t);
+        let p = f.find(T => T.dataset.k === i[m].k),
+            b = m === 0 ? "rtry" : m === r - 1 ? "rtry3" : "rtry2",
+            M = () => f.forEach(T => T.classList.toggle("tapme", !T.classList.contains("used"))),
+            y = 0;
+        M(), await new Promise((T, w) => {
+            let E = !1;
+            x = async S => {
+                if (!(E || !t.alive())) {
+                    if (we(), S === p) {
+                        x = null, T();
+                        return
+                    }
+                    E = !0, y++, S.classList.remove("shake"), S.offsetWidth, S.classList.add("shake"), f.forEach(_ => _.classList.remove("tapme"));
+                    try {
+                        await Ef(t, b)
+                    } catch (_) {
+                        w(_);
+                        return
+                    }
+                    y >= 2 && (p.classList.add("glow"), Re(p, .5, .55)), M(), E = !1
+                }
+            }
+        }), we(), f.forEach(T => T.classList.remove("tapme", "glow")), mt("pop"), Ao(zn, "c" + i[m].pos).catch(() => {}), await Eb(p, c.nodes[m]), c.fill(m, i[m].k), await lt(450, t)
+    }
+    d.hide(), c.cur(-1), ki(), mt("tada", .6), at.confetti.burst(us(-1.5, 3.6, 1)), at.cheer(8), Ye(n ? "Pack, walk, blanket, eat!" : "Pack, walk, eat!", "ok"), await ft(n ? "s6ok12" : "s6ok", t), await waitContinue(t, 330), _e(), f.forEach(m => sn(m)), await lt(400, t), f.forEach(m => m.remove()), d.e.remove(), await Co(s, t, {
+        y: 330
+    })
+}
+async function Ab(s, t) {
+    let e = Ro.picnic({
+        startAtPark: !0
+    });
+    await e.intro(), dn(t);
+    let n = It(`<div class="h1" style="left:110px;top:84px;width:760px">${an("Watch: A Mixed-Up Picnic")}</div>`);
+    s.append(n);
+    let i = ["first", "next", "last"],
+        r = wf(s, ["eat", "pack", "walk"].map((u, f) => ({
+            k: u,
+            pos: i[f]
+        }))),
+        a = fi(s, 110, 548);
+    rn(n), mt("whoosh", .5), await ft("s4a", t), Ft(r.e), await lt(500, t);
+    let o = ft("s4b", t);
+    r.light(0), mt("page", .5);
+    let c = e.eatEmpty();
+    await lt(1700, t), r.light(1), mt("page", .5), await lt(1300, t), r.light(2), mt("page", .5), await Promise.all([o, c]), dn(t), r.light(-1), r.e.classList.add("bad"), at.surprise(3.4), mt("boing", .7), Oi("Oops! My picnic is still at home!"), await ft("s4c", t), await lt(400, t), _e(), at.puzzled(!0), await a.set("A mixed-up order does not work.", t, "tell"), await ft("s4d", t), at.puzzled(!1), await e.standUp(), dn(t), await a.set("Tap what Neo must do first.", t, "tap"), await ft("s4q", t);
+    let l = r.nodes[1],
+        h = 0;
+    await new Promise((u, f) => {
+        let d = !1,
+            g = x => r.nodes.forEach(m => m.classList.toggle("tapme", x));
+        r.nodes.forEach(x => {
+            x.style.cursor = "pointer", x.onclick = async () => {
+                if (!(d || !t.alive())) {
+                    if (we(), x === l) {
+                        g(!1), u();
+                        return
+                    }
+                    d = !0, h++, g(!1), x.classList.remove("shake"), x.offsetWidth, x.classList.add("shake");
+                    try {
+                        await Ef(t, "s4try")
+                    } catch (m) {
+                        f(m);
+                        return
+                    }
+                    h >= 2 && (l.classList.add("glow"), Re(l.querySelector(".rth"), .5, .55)), g(!0), d = !1
+                }
+            }
+        }), g(!0)
+    }), r.nodes.forEach(u => {
+        u.onclick = null, u.style.cursor = "", u.classList.remove("glow")
+    }), we(), ki(), mt("tada", .5), at.cheer(8), Oi("Yes! Pack first.", "ok"), await ft("s4ok", t), await waitContinue(t), _e(), await a.set("Pack first. Eat last.", t, "tap"), mt("whoosh", .55), r.e.classList.remove("bad"), await r.swap(["pack", "walk", "eat"]), r.allOn(), Oi("Pack first. Eat last.", "ok"), at.hop(), await ft("s4e", t), _e(), a.hide(), await lt(400, t), a.e.remove(), await Co(s, t)
+}
+async function Rb(s, t) {
+    await Pn(), Cn(3.5);
+    let e = It(`<div class="h1" style="left:110px;top:84px;width:760px">${an("Which Order Makes Sense?")}</div>`),
+        n = (x, m, p, b) => It(`<button class="row ${p} pop" style="left:110px;top:${b}px;width:720px" disabled><span class="lbl">${x}</span>${m.map((M,y)=>`${y?'<span class="ar">\u203A</span>':""}<div class="pcard" data-k="${M}"><img src="${Qn(M)}" alt="${lr[M]}" draggable="false"></div>`).join("")}</button>`),
+        i = n("Story 1", ["pack", "walk", "eat"], "lav", 166),
+        r = n("Story 2", ["walk", "eat", "pack"], "cy", 326),
+        a = fi(s, 110, 496);
+    s.append(e, i, r), rn(e), Ft(i), await lt(200, t), Ft(r), mt("whoosh", .45), await ft("s5a", t);
+    let o = async (x, m) => {
+        x.classList.add("glow");
+        let p = ft(m, t),
+            b = [...x.querySelectorAll(".pcard")],
+            M = [...x.querySelectorAll(".ar")];
+        await lt(650, t);
+        for (let y = 0; y < b.length; y++) b[y].classList.add("lit"), mt("pop", .35), M[y - 1] && M[y - 1].classList.add("lit"), await lt(480, t);
+        await p, await lt(300, t), x.classList.remove("glow"), b.forEach(y => y.classList.remove("lit")), M.forEach(y => y.classList.remove("lit"))
+    };
+    await o(i, "s5b"), await o(r, "s5c"), await a.set("Tap the story that makes sense.", t), await ft("s5d", t);
+    let c = 0,
+        l, h = new Promise(x => l = x),
+        u = !1;
+    i.onclick = () => {
+        u || (mt("tap"), l("ok"))
+    }, r.onclick = async () => {
+        if (!u)
+            if (u = !0, c++, r.classList.add("shake"), setTimeout(() => r.classList.remove("shake"), 500), c < 2) {
+                [i, r].forEach(x => x.querySelectorAll("[data-k=pack]").forEach(m => m.classList.add("glow")));
+                try {
+                    await ca(t, "s5try", "Can Neo eat before packing?")
+                } catch {}
+                u = !1
+            } else l("show")
+    }, [i, r].forEach(x => {
+        x.disabled = !1, x.classList.add("tapme")
+    });
+    let f = await h;
+    dn(t), u = !0, [i, r].forEach(x => {
+        x.disabled = !0, x.classList.remove("tapme"), x.querySelectorAll(".glow").forEach(m => m.classList.remove("glow"))
+    }), a.hide(), r.classList.add("no"), f === "ok" ? (i.classList.add("bounce", "ok"), await dr(t, "s5ok", "Yes! Pack, walk, then eat.")) : (i.classList.add("ok"), i.style.transform = "scale(1.05)", await hs(t, "s5show", "Story 1 makes sense.")), Zt.level === "G12" && (await a.set("Tell an adult: why can't we swap pack and eat?", t, "tell"), await ft("s5why", t));
+    let d = It('<div class="note pop" style="left:110px;top:494px">Adult: this is a good place for a break.</div>');
+    s.append(d), a.hide(), await lt(300, t), a.e.style.display = "none", Ft(d), await ft("s5brk", t);
+    let g = ds(s, 110, 556);
+    Ft(g), mt("chime", .5), await lt(220, t), Re(g), Zt.sitting = 2, jn.save({
+        loc: Rn,
+        data: Zt
+    })
+}
+async function Cb(s, t) {
+    await Pn(), Cn(3.55);
+    let e = Zt.level === "G12",
+        n = e ? ["pack", "walk", "blanket", "eat"] : ["pack", "walk", "eat"],
+        i = e ? ["walk", "eat", "pack", "blanket"] : ["walk", "eat", "pack"],
+        r = e ? ["first", "next", "next", "last"] : ["first", "next", "last"],
+        a = n.length,
+        o = a === 3 ? 170 : 150,
+        c = a === 3 ? 230 : 186,
+        l = 110 + (a === 3 ? 40 : 10),
+        h = It(`<div class="h1 sm" style="left:110px;top:86px;width:760px">${an("Put the Picnic in Order")}</div>`);
+    s.append(h);
+    let u = [],
+        f = [];
+    r.forEach((S, _) => {
+        let v = l + _ * c,
+            C = It(`<div class="chip sm ${S} pop posAbs" style="left:${v+o/2-75}px;top:150px">${Eo[S]}${To[S]}</div>`),
+            D = It(`<div class="box pop" style="left:${v}px;top:208px;width:${o}px;height:${o}px"></div>`);
+        D.dataset.k = n[_], f.push(C), u.push(D), s.append(C, D)
+    });
+    let d = It(`<div class="tray2 pop" style="left:110px;top:${208+o+18}px;width:${a===3?720:740}px;height:150px"></div>`);
+    s.append(d);
+    let g = i.map(S => {
+            let _ = aa(S);
+            return d.appendChild(_), _
+        }),
+        x = fi(s, 110, 208 + o + 186),
+        m = It(`<button class="btn mid pop" aria-disabled="true" style="position:absolute;left:620px;top:${208+o+180}px">Check</button>`);
+    s.append(m);
+    let p = It('<div class="note pop" style="left:890px;top:96px;width:300px">Adult: you may drag. Your child chooses.</div>');
+    s.append(p);
+    let b;
+    b = Wg({
+        items: g,
+        targets: u,
+        tray: d,
+        onChange: () => {
+            if (!b) return;
+            let S = b.full;
+            m.setAttribute("aria-disabled", S ? "false" : "true"), S && b.enabled ? (Ft(m), x.set("Tap Check.", Kn).catch(() => {}), Re(m), Ve || ft("tcheck", Kn).catch(() => {})) : S || (sn(m), ra === m && we())
+        }
+    }), rn(h), Ft(d), g.forEach((S, _) => S.animate([{
+        transform: "translateY(60px) rotate(8deg)",
+        opacity: 0
+    }, {
+        transform: "none",
+        opacity: 1
+    }], {
+        duration: 600,
+        delay: 200 + _ * 140,
+        easing: "cubic-bezier(.2,1.4,.4,1)",
+        fill: "backwards"
+    })), mt("whoosh", .45), await ft("s6a", t);
+    let y = ft("s6b", t);
+    for (let S of ["walk", "eat", "pack"]) {
+        let _ = g[i.indexOf(S)];
+        _.classList.add("bounce"), setTimeout(() => _.classList.remove("bounce"), 700), await lt(1150, t)
+    }
+    if (await y, e) {
+        let S = g[3];
+        S.classList.add("glow"), await ft("s6g12", t), S.classList.remove("glow")
+    }
+    f.forEach((S, _) => setTimeout(() => Ft(S), _ * 120)), u.forEach((S, _) => setTimeout(() => Ft(S), 100 + _ * 120)), await ft("s6c", t), Ft(p), await ft("s6e", t), await x.set(e ? "Put each picture in its box. Then tap Check." : "Tap a picture, then a box.", t), await ft(e ? "s6d12" : "s6d", t), sn(p), b.enabled = !0, g.forEach(S => S.classList.add("tapme")), Re(g[i.indexOf("pack")] || g[0], .5, .55);
+    let T = () => g.forEach(S => S.classList.remove("tapme"));
+    g.forEach(S => S.addEventListener("pointerdown", T, {
+        once: !0
+    }));
+    let w = 0;
+    for (;;) {
+        if (await new Promise(_ => {
+                m.onclick = () => {
+                    m.getAttribute("aria-disabled") === "true" || !b.enabled || (mt("tap"), we(), _())
+                }
+            }), dn(t), u.every(_ => b.at.get(_) && b.at.get(_).dataset.k === _.dataset.k)) {
+            b.enabled = !1, m.classList.add("hide"), x.hide(), u.forEach((_, v) => setTimeout(() => b.at.get(_).classList.add("bounce"), v * 120)), await dr(t, e ? "s6ok12" : "s6ok", e ? "Pack, walk, blanket, eat. In order!" : "Pack, walk, eat. In order!");
+            break
+        }
+        if (w++, w < 2) {
+            b.enabled = !1, u.forEach(v => {
+                let C = b.at.get(v);
+                C && C.dataset.k !== v.dataset.k && b.back(C, !1)
+            }), m.setAttribute("aria-disabled", "true");
+            let _ = g[i.indexOf("pack")];
+            _.classList.add("glow");
+            try {
+                await ca(t, "s6try", "What do we do before we walk?")
+            } catch (v) {
+                throw v
+            }
+            await x.set("Tap a picture, then a box.", t), b.enabled = !0, setTimeout(() => _.classList.remove("glow"), 2500)
+        } else {
+            b.enabled = !1, m.classList.add("hide"), x.hide();
+            let _ = hs(t, e ? "s6show12" : "s6show", e ? "First pack, next walk, next blanket, last eat." : "First pack, next walk, last eat.");
+            for (let v = 0; v < a; v++) {
+                await lt(350, t);
+                let C = g[i.indexOf(n[v])];
+                b.at.get(u[v]) !== C && b.put(C, u[v])
+            }
+            await _;
+            break
+        }
+    }
+    sn(d);
+    let E = ds(s, 110, 208 + o + 180);
+    Ft(E), mt("chime", .5), await lt(220, t), Re(E)
+}
+async function Pb(s, t) {
+    await Pn(), Cn(3.55);
+    let e = Zt.level !== "G12",
+        n = ["bread", "cheese", "close"],
+        i = ["first", "next", "last"],
+        r = 168,
+        a = 240,
+        o = 130,
+        c = It(`<div class="h1 sm" style="left:110px;top:86px;width:760px">${an("Label First, Next, Last")}</div>`);
+    s.append(c);
+    let l = n.map((E, S) => {
+            let _ = aa(E, {
+                w: r,
+                pos: 1,
+                x: o + S * a,
+                y: 150,
+                cap: lr[E]
+            });
+            return _.classList.add("pop"), s.append(_), _
+        }),
+        h = n.map((E, S) => {
+            let _ = It(`<div class="box lslot pop" style="left:${o+S*a-6}px;top:${150+r+50}px;width:${r+12}px;height:66px"></div>`);
+            return _.dataset.k = i[S], s.append(_), _
+        }),
+        u = It('<div class="tray pop" style="left:110px;top:452px;width:720px;height:92px"></div>');
+    s.append(u);
+    let f = {};
+    ["next", "last", "first"].forEach(E => {
+        let S = It(`<button class="chip ${E}" data-k="${E}">${Eo[E]}${To[E]}</button>`);
+        f[E] = S, u.appendChild(S)
+    });
+    let d = fi(s, 110, 562),
+        g = It('<button class="btn mid pop" aria-disabled="true" style="position:absolute;left:620px;top:556px">Check</button>');
+    s.append(g);
+    let x, m = Object.values(f);
+    x = Wg({
+        items: m,
+        targets: h,
+        tray: u,
+        onChange: () => {
+            if (!x) return;
+            let E = x.full;
+            g.setAttribute("aria-disabled", E ? "false" : "true"), E && x.enabled ? (Ft(g), d.set("Tap Check.", Kn).catch(() => {}), Re(g), Ve || ft("tcheck", Kn).catch(() => {})) : E || (sn(g), ra === g && we())
+        }
+    });
+    let b = Ro.sandwich();
+    await b.camAt(0), dn(t);
+    let M = wf(s, [{
+        k: "bread",
+        pos: "first"
+    }, {
+        k: "cheese",
+        pos: "next"
+    }, {
+        k: "close",
+        pos: "last"
+    }]);
+    rn(c), mt("whoosh", .45), await lt(500, t), Oi("I make a sandwich for the picnic. Watch!"), at.wave(1.6), await ft("s7s0", t), await lt(200, t), _e(), Ft(M.e), await lt(500, t);
+    let y = [() => b.bread(), () => b.cheese(), () => b.close()];
+    for (let E = 0; E < 3; E++) M.light(E), mt("page", .5), await Promise.all([ft("s7s" + (E + 1), t), y[E]()]), dn(t), await lt(350, t);
+    if (M.light(-1), await lt(700, t), await Sf(t, async () => {
+            at.reset(), await Pn(), Cn(3.55), M.e.remove()
+        }), l.forEach((E, S) => setTimeout(() => Ft(E), 150 + S * 160)), mt("whoosh", .45), await ft("s7a", t), h.forEach((E, S) => setTimeout(() => Ft(E), S * 120)), Ft(u), mt("pop"), await ft("s7c", t), e) {
+        let E = f.next;
+        E.dataset.lock = "1", E.classList.add("locked"), x.put(E, h[1], !1)
+    }
+    await d.set(e ? "Tap a word, then a picture." : "Put each word under its picture.", t), await ft(e ? "s7d" : "s7d12", t), x.enabled = !0, m.filter(E => !E.dataset.lock).forEach(E => E.classList.add("tapme")), Re(f.first, .5, .6), m.forEach(E => E.addEventListener("pointerdown", () => m.forEach(S => S.classList.remove("tapme")), {
+        once: !0
+    }));
+    let T = 0;
+    for (;;) {
+        if (await new Promise(S => {
+                g.onclick = () => {
+                    g.getAttribute("aria-disabled") === "true" || !x.enabled || (mt("tap"), we(), S())
+                }
+            }), h.every(S => x.at.get(S) && x.at.get(S).dataset.k === S.dataset.k)) {
+            x.enabled = !1, g.classList.add("hide"), d.hide(), h.forEach((S, _) => setTimeout(() => x.at.get(S).classList.add("bounce"), _ * 120)), await dr(t, "s7ok", "First bread, next cheese, last close!");
+            break
+        }
+        if (T++, T < 2) x.enabled = !1, h.forEach(S => {
+            let _ = x.at.get(S);
+            _ && !_.dataset.lock && _.dataset.k !== S.dataset.k && x.back(_, !1)
+        }), g.setAttribute("aria-disabled", "true"), l[0].classList.add("glow"), await ca(t, "s7try", "Which picture starts the sandwich?"), await d.set("Tap a word, then a picture.", t), x.enabled = !0, setTimeout(() => l[0].classList.remove("glow"), 2500);
+        else {
+            x.enabled = !1, g.classList.add("hide"), d.hide();
+            let S = hs(t, "s7show", "First: bread. Next: cheese. Last: close.");
+            for (let _ = 0; _ < 3; _++) await lt(400, t), x.at.get(h[_]) !== f[i[_]] && x.put(f[i[_]], h[_]);
+            await S;
+            break
+        }
+    }
+    l.forEach(E => E.classList.remove("glow")), sn(u), e || (await d.set("Tell an adult: what must happen before the last step?", t, "tell"), await ft("s7why", t), d.hide(), await lt(350, t));
+    let w = ds(s, 620, 556);
+    Ft(w), mt("chime", .5), await lt(220, t), Re(w)
+}
+async function Ib(s, t) {
+    await Pn(), Cn(3.6);
+    let e = It(`<div class="h1" style="left:110px;top:84px;width:760px">${an("Clear or Vague?")}</div>`),
+        n = It(`<div class="panelL lav pop" style="left:110px;top:156px;width:360px;height:300px"><div class="sent pop" id="v1">Put it in.</div><img src="${Qn("puzzled")}" alt="Neo looks puzzled" style="position:absolute;left:96px;top:86px;width:170px;height:170px;object-fit:contain;mix-blend-mode:multiply"><div class="lab vague pop" style="right:16px;bottom:16px">Vague</div></div>`),
+        i = It('<div class="panelL see pop" style="left:500px;top:156px;width:380px;height:300px"><div class="sent pop" id="c1"><span data-w="A">Put</span> <span data-w="O">the apple</span> <span data-w="P">in the basket</span>.</div><div class="lab clear pop" style="right:16px;bottom:16px">Clear</div></div>'),
+        r = It('<div class="pop" style="position:absolute;left:110px;top:476px"><span class="wchip a">Action</span><span class="wchip o">Object</span><span class="wchip p">Place</span></div>');
+    s.append(e, n, i, r);
+    let a = n.querySelector("#v1"),
+        o = n.querySelector(".vague"),
+        c = i.querySelector("#c1"),
+        l = i.querySelector(".clear");
+    rn(e), Ft(n), await lt(150, t), Ft(i), mt("whoosh", .45), await ft("s8a", t), Ft(a), await ft("s8b", t), at.puzzled(!0), mt("boing", .7), Ye("Put what? In where?"), await ft("s8c", t), await lt(200, t), _e(), at.puzzled(!1);
+    let h = at.basket,
+        u = at.apple;
+    h.visible = !0, u.visible = !0, wo(h, 790, 372, 8.4), h.scale.setScalar(.95), h.rotation.set(.25, -.3, 0), wo(u, 590, 360, 8.4), u.scale.setScalar(1.35);
+    let f = u.position.clone();
+    u.userData.spin = .8;
+    let d = h.position.clone();
+    d.y += .45, [h, u].forEach(T => {
+        let w = T.scale.x;
+        T.scale.setScalar(.01), at.tween(T.scale, {
+            x: w,
+            y: w,
+            z: w
+        }, .6, "back")
+    }), Ft(c);
+    let g = ft("s8e", t);
+    await lt(1600, t), u.userData.spin = 0, mt("whoosh", .4), await at.tween(u.position, {
+        x: (f.x + d.x) / 2,
+        y: f.y + 1.3
+    }, .45, "out"), await at.tween(u.position, {
+        x: d.x,
+        y: d.y,
+        z: d.z
+    }, .45, "inOut"), mt("plop", .8), at.tween(h.scale, {
+        y: .8
+    }, .12).then(() => at.tween(h.scale, {
+        y: .95
+    }, .35, "back")), await g, Ye("Got it!", "ok"), at.cheer(6), at.hop(), await ft("s8f", t), await lt(400, t), _e();
+    let x = fi(s, 110, 476);
+    await x.set("Which one helps Neo? Tap it.", t), await ft("s8q", t);
+    let m = 0,
+        p = [n, i];
+    await new Promise((T, w) => {
+        let E = !1,
+            S = _ => p.forEach(v => v.classList.toggle("tapme", _));
+        p.forEach(_ => {
+            _.style.cursor = "pointer", _.onclick = async () => {
+                if (!(E || !t.alive())) {
+                    if (we(), _ === i) {
+                        S(!1), T();
+                        return
+                    }
+                    E = !0, m++, S(!1), _.classList.remove("shake"), _.offsetWidth, _.classList.add("shake");
+                    try {
+                        await Ef(t, "s8try")
+                    } catch (v) {
+                        w(v);
+                        return
+                    }
+                    m >= 2 && Re(i, .5, .5), S(!0), E = !1
+                }
+            }
+        }), S(!0)
+    }), p.forEach(T => {
+        T.onclick = null, T.style.cursor = ""
+    }), we(), x.hide(), await dr(t, "s8ok", "Yes! That one is clear.", !1), Zt.s08 = m === 0 ? 1 : 0, Ft(o), mt("pop"), await ft("s8d", t), Ft(l), mt("chime", .5), await lt(300, t), x.e.remove(), Ft(r);
+    let b = ft("s8g", t),
+        M = [...r.children],
+        y = [...c.querySelectorAll("span")];
+    await lt(1300, t);
+    for (let T = 0; T < 3; T++) M[T].classList.add("lit"), y[T].classList.add("h" + "AOP" [T]), mt("pop", .5), await lt(900, t), M[T].classList.remove("lit");
+    await b, await Co(s, t, {
+        y: 560
+    }), Zt.sitting = 3, jn.save({
+        loc: Rn,
+        data: Zt
+    })
+}
+async function Lb(s, t, e = 0) {
+    await Pn(), Cn(3.6);
+    let n = Zt.level === "G12",
+        i = It(`<div class="h1 sm" style="left:110px;top:86px;width:780px">${an("Choose the Clear Instruction")}</div>`);
+    s.append(i);
+    let r = fi(s, 110, 548),
+        a = n ? [{
+            goal: "Neo wants the teddy on the blanket.",
+            pics: ["teddy", "blanket"],
+            ch: ["Put it down.", "Put the teddy down.", "Put the teddy on the blanket."],
+            ok: 2,
+            gk: "s9b",
+            ck: "s9c12",
+            cls: "lav"
+        }, {
+            goal: "Neo wants the basket by the tree.",
+            pics: ["basket", "park"],
+            ch: ["Put the basket by the tree.", "Put it over there.", "Put the basket over there."],
+            ok: 0,
+            gk: null,
+            ck: "s9d12",
+            cls: "cy"
+        }] : [{
+            goal: "Neo wants the teddy on the blanket.",
+            pics: ["teddy", "blanket"],
+            ch: ["Put it down.", "Put <b>the teddy</b> on <b>the blanket</b>."],
+            ok: 1,
+            gk: "s9b",
+            ck: "s9c",
+            cls: "lav"
+        }, {
+            goal: "Neo wants the basket by the tree.",
+            pics: ["basket", "park"],
+            ch: ["Put <b>the basket</b> by <b>the tree</b>.", "Put it over there."],
+            ok: 0,
+            gk: null,
+            ck: "s9d",
+            cls: "cy"
+        }];
+    rn(i), mt("whoosh", .45), e || await ft("s9a", t);
+    for (let c = e; c < 2; c++) {
+        So(c);
+        let l = a[c],
+            h = It(`<div class="panelL ${l.cls} pop" style="left:110px;top:150px;width:770px;height:382px">
       <div class="gchip">${l.goal}</div>
-      <div style="position:absolute;left:24px;top:84px;display:flex;align-items:center;gap:20px">${aa(l.pics[0],{w:124}).outerHTML}<span class="ar" style="font-size:40px;color:#8f72e0;font-weight:800">\u203A</span>${aa(l.pics[1],{w:124}).outerHTML}</div></div>`),u=l.ch.length,f=u===2?350:230,d=l.ch.map((T,w)=>It(`<button class="choice" style="left:${24+w*(f+18)}px;top:240px;width:${f}px;min-height:110px${u===3?";font-size:22px;padding:12px 14px":""}" disabled>${T}</button>`));h.append(...d),s.append(h),Ft(h),mt("whoosh",.4);let g=d[l.ok],x=d.filter(T=>T!==g);l.gk&&await ft(l.gk,t),await r.set("Which instruction is clear?",t),await ft(l.ck,t),d.forEach(T=>{T.disabled=!1,T.classList.add("tapme")});let m=0,p,b=!1,M=new Promise(T=>p=T);g.onclick=()=>{b||(mt("tap"),p("ok"))},x.forEach(T=>T.onclick=async()=>{if(!b)if(b=!0,m++,T.classList.add("shake"),setTimeout(()=>T.classList.remove("shake"),500),m<2){n||g.classList.add("glow");try{await ca(t,"s9try","Does it say what and where?")}catch{}setTimeout(()=>g.classList.remove("glow"),2e3),b=!1}else p("show")});let y=await M;dn(t),b=!0,d.forEach(T=>{T.disabled=!0,T.classList.remove("tapme","glow")}),x.forEach(T=>T.classList.add("no")),g.classList.add("ok"),y==="ok"?(g.classList.add("bounce"),await dr(t,"s9ok","Yes! It says what and where.",c===1)):(g.style.transform="scale(1.06)",g.classList.add("hl"),await hs(t,"s9show","The clear one names the thing and the place.")),Zt["s09r"+(c+1)]=y==="ok"&&m===0?1:0,r.hide(),await lt(400,t),c===0&&(sn(h),await lt(450,t),h.remove())}n&&(await r.set("Tell an adult: say a clear instruction for the apple.",t,"tell"),await ft("s9why",t),r.hide(),await lt(350,t)),r.e.style.display="none";let o=ds(s,110,548);Ft(o),mt("chime",.5),await lt(220,t),Re(o),await ft("s9e",t)}async function Nb(s,t,e=0){await Pn(),Cn(3.6);let n=Zt.level==="G12",i=It(`<div class="h1 sm" style="left:110px;top:86px;width:780px">${an(n?"Listen and Do: Three Steps":"Listen and Do: Two Steps")}</div>`),r=It('<div class="strip pop" style="left:110px;top:152px;width:770px;height:92px"></div>'),a=It('<div class="mat pop" style="left:110px;top:262px;width:770px;height:210px"></div>'),o={};["blanket","apple","teddy","basket"].forEach(m=>{let p=aa(m,{cap:m[0].toUpperCase()+m.slice(1)});o[m]=p,a.appendChild(p)});let c=fi(s,110,518);s.append(i,r,a);let l=(m,p)=>{r.innerHTML=m.map((b,M)=>`<div class="it"><span class="nb">${M+1}</span><img src="${Qn(b)}" alt="">${p[M]}</div>`).join("")};rn(i),Ft(a),Object.values(o).forEach((m,p)=>m.animate([{transform:"translateY(-80px) scale(.5)",opacity:0},{transform:"none",opacity:1}],{duration:650,delay:200+p*150,easing:"cubic-bezier(.2,1.5,.4,1)",fill:"backwards"})),mt("pop"),e||await ft(n?"s10a3":"s10a",t);let h=n?[{seq:["apple","basket","teddy"],key:"s10b3",show:"s10show3",st:["First: apple","Next: basket","Last: teddy"],showT:"First the apple, next the basket, last the teddy."},{seq:["blanket","teddy","apple"],key:"s10d3",show:"s10show4",st:null,showT:"First the blanket, next the teddy, last the apple."}]:[{seq:["apple","basket"],key:"s10b",show:"s10show",st:["First, tap the apple.","Next, tap the basket."],showT:"First the apple, next the basket."},{seq:["blanket","teddy"],key:"s10d",show:"s10show2",st:["First, tap the blanket.","Next, tap the teddy."],showT:"First the blanket, next the teddy."}],u=n?"s10try3":"s10try",f=n?"s10ok3":"s10ok";for(let m=e;m<2;m++){So(m);let p=h[m],b=p.seq.length;p.st?(l(p.seq,p.st),r.style.opacity="",Ft(r)):(r.classList.remove("in"),r.style.opacity="0"),m===e?(await c.set("Listen, then tap.",t),await ft("s10c",t)):p.st||(await c.set("Just listen. Then tap.",t),await ft("s10c3",t)),Ye("Listen!"),await ft(p.key,t),_e();let M=0,y=[],T=!1,w,E=new Promise(v=>w=v),S=()=>{y=[],Object.values(o).forEach(v=>v.querySelector(".badge")?.remove())};Object.values(o).forEach(v=>v.classList.add("tapme")),Object.entries(o).forEach(([v,C])=>C.onclick=async()=>{if(!(T||y.includes(v))&&(mt("tap"),y.push(v),C.insertAdjacentHTML("beforeend",`<span class="badge">${y.length}</span>`),C.classList.add("bounce"),setTimeout(()=>C.classList.remove("bounce"),700),!(y.length<b))){if(T=!0,y.join()===p.seq.join()){w("ok");return}if(M++,await lt(350,t),M<2){S();try{await ca(t,u),Ye("Listen!"),await ft(p.key,t),_e()}catch{}T=!1}else S(),w("show")}});let _=await E;if(dn(t),Object.values(o).forEach(v=>v.classList.remove("tapme")),Zt["s10r"+(m+1)]=_==="ok"&&M===0?1:0,_==="ok")await dr(t,f,$e[f][1],m===1);else{let v=hs(t,p.show,p.showT);for(let C=0;C<b;C++){await lt(500,t);let D=o[p.seq[C]];D.insertAdjacentHTML("beforeend",`<span class="badge">${C+1}</span>`),D.classList.add("glow")}await v}await lt(300,t),S(),Object.values(o).forEach(v=>v.classList.remove("glow"))}sn(r),sn(a),c.hide(),await lt(450,t);let d=It('<div class="instr gold pop" style="left:110px;top:250px;font-size:34px;padding:22px 36px">Now do it! Clap, then touch your nose.</div>');s.append(d),Ft(d),at.neo.rotation.y=-.15;let g=ft("s10e",t);await lt(500,t),at.clap(1.8),await lt(2e3,t),at.nose(1.8),await g;let x=ds(s,110,400);Ft(x),mt("chime",.5),await lt(220,t),Re(x)}var gf=s=>{let t;do t=[...s].sort(()=>Math.random()-.5);while(t.join()===s.join());return t};async function Db(s,t,e=0){let n=Zt.level!=="G12",i=It(`<div class="h1 sm" style="left:110px;top:86px;width:560px">${an("Quiz Time!")}</div>`),r=It('<div class="stars pop" style="left:420px;top:92px"><i></i><i></i><i></i></div>'),a=fi(s,110,548);s.append(i,r);let o=e&&Zt.qs||0,c=[...r.children];for(let T=0;T<e;T++)c[T].classList.add(Zt["q"+T]?"full":"half");let l=Ro.garden();await l.camAt(0),dn(t),rn(i),Ft(r),mt("star",.5),await ft(e?"wstory":"s11a",t);let h={},u=()=>{let T=at.worldToStage(us(.4,.95,.9));return yb(T.x,T.y,420)};for(let[T,w,E]of[["dig","s11s1",()=>l.dig()],["plant","s11s2",()=>l.plant()],["water","s11s3",()=>l.water()]])mt("page",.5),await Promise.all([ft(w,t),E()]),dn(t),await lt(200,t),h[T]=u();await lt(400,t),await Sf(t,async()=>{l.hide(),at.reset(),await Pn(),Cn(3.6)});let f=T=>It(`<div class="pcard qcard" data-k="${T}"><img src="${h[T]}" alt="" draggable="false"></div>`);async function d(T,w){So(T);let E=It(`<div class="panelL ${T%2?"cy":"lav"} pop" style="left:110px;top:160px;width:770px;height:368px"></div>`);s.append(E);let S=w(E);Ft(E),mt("whoosh",.4),await a.set(S.ask,t),await ft(S.key,t),S.enable();let _=0,v,C=!1,D=new Promise(U=>v=U);S.onAnswer=async U=>{if(!C){if(U){v("ok");return}if(C=!0,_++,await lt(300,t).catch(()=>{}),_<2){S.reset(),S.hint(!0);try{await ca(t,"s11try","Not yet. Try again!")}catch{}setTimeout(()=>S.hint(!1),2200),C=!1}else v("show")}};let N=await D;dn(t),S.disable(),a.hide(),N==="ok"?(c[T].classList.add(_===0?"full":"half"),mt("star",.7),_===0&&o++,await dr(t,"s11ok","Yes! You got it!",!1)):(c[T].classList.add("half"),await S.showAns()),Zt["q"+T]=N==="ok"&&_===0?1:0,Zt.qs=o,await lt(350,t),sn(E),await lt(450,t),E.remove()}let g=(T,w,E,S,_)=>v=>{v.innerHTML='<div class="cardsRow" style="margin-top:62px"></div>';let C=v.lastChild,D={};E.forEach(U=>{let q=f(U);D[U]=q,C.appendChild(q)});let N={key:T,ask:w};return N.reset=()=>{Object.values(D).forEach(U=>U.classList.remove("sel"))},N.enable=()=>{N.on=!0,Object.values(D).forEach(U=>U.classList.add("tapme"))},N.disable=()=>{N.on=!1,Object.values(D).forEach(U=>U.classList.remove("tapme"))},N.hint=U=>D[S].classList.toggle("glow",U),Object.entries(D).forEach(([U,q])=>q.onclick=()=>{N.on&&(mt("tap"),U===S?(q.classList.add("sel"),N.onAnswer(!0)):(q.classList.remove("shake"),q.offsetWidth,q.classList.add("shake"),N.onAnswer(!1)))}),N.showAns=async()=>{D[S].classList.add("glow"),await hs(t,_),D[S].classList.remove("glow")},N},x=()=>T=>{let w=["dig","plant","water"],E=gf(w);T.innerHTML='<div class="cardsRow" style="margin-top:62px"></div>';let S=T.lastChild,_={};E.forEach(D=>{let N=f(D);_[D]=N,S.appendChild(N)});let v=[],C={key:"s11q1",ask:"Tap them: first, next, last."};return C.reset=()=>{v=[],Object.values(_).forEach(D=>D.querySelector(".badge")?.remove())},C.enable=()=>{Object.values(_).forEach(D=>D.classList.add("tapme")),C.on=!0},C.disable=()=>{C.on=!1,Object.values(_).forEach(D=>D.classList.remove("tapme"))},C.hint=D=>_.dig.classList.toggle("glow",D),Object.entries(_).forEach(([D,N])=>N.onclick=()=>{!C.on||v.includes(D)||v.length>=3||(mt("tap"),v.push(D),N.insertAdjacentHTML("beforeend",`<span class="badge">${v.length}</span>`),v.length===3&&C.onAnswer(v.join()===w.join()))}),C.showAns=async()=>{C.reset();let D=hs(t,"s11show1");w.forEach(N=>S.appendChild(_[N]));for(let N=0;N<3;N++)await lt(450,t),_[w[N]].insertAdjacentHTML("beforeend",`<span class="badge">${N+1}</span>`);await D},C},m=(T,w,E)=>S=>{let _=w.length,v=_===2?350:230,C=w.map((U,q)=>It(`<button class="choice" style="left:${24+q*(v+18)}px;top:118px;width:${v}px;min-height:130px${_===3?";font-size:23px;padding:12px 14px":""}">${U}</button>`));S.append(...C);let D=C[E],N={key:T,ask:"Which one is clear?"};return N.reset=()=>{},N.enable=()=>{N.on=!0,C.forEach(U=>U.classList.add("tapme"))},N.disable=()=>{N.on=!1,C.forEach(U=>U.classList.remove("tapme"))},N.hint=()=>{},C.forEach(U=>U.onclick=()=>{N.on&&(mt("tap"),U===D?(U.classList.add("ok"),N.onAnswer(!0)):(U.classList.add("shake"),setTimeout(()=>U.classList.remove("shake"),500),N.onAnswer(!1)))}),N.showAns=async()=>{D.classList.add("ok"),D.style.transform="scale(1.06)",C.forEach(U=>U!==D&&U.classList.add("no")),await hs(t,"s11show3","It names the action, the object and the place.")},N},p=["dig","plant","water"],b=n?[g("s11q1nk","Which did Neo do first?",gf(p),"dig","s11show1nk"),g("s11q2nk","Which did Neo do last?",gf(p),"water","s11show2nk"),m("s11q3nk",["Put the seed in the hole.","Put it in there."],0)]:[x(),g("s11q2","Tap the step that should be first.",["water","plant","dig"],"dig","s11show2"),m("s11q3",["Put it in there.","Put the seed down.","Put the seed in the hole."],2)];for(let T=e;T<3;T++)await d(T,b[T]);Zt.s11score=o,jn.score(o,3),So(3),n||(await a.set("Tell an adult: why is it clearer?",t,"tell"),await ft("s11why",t),a.hide(),await lt(350,t)),a.e.style.display="none";let M=It('<div class="instr tell pop" style="left:110px;top:220px;font-size:40px;padding:20px 44px">All done!</div>');s.append(M),Ft(M),c.forEach((T,w)=>setTimeout(()=>{T.classList.add("bounce"),mt("star",.4)},w*220)),at.cheer(1.6);let y=ds(s,110,340);Ft(y),mt("chime",.5),await lt(220,t),Re(y),await ft("s11e",t)}async function Ub(s,t){await Pn(),Cn(3.4);let e=It(`<div class="h1" style="left:110px;top:84px;width:780px">${an("Hooray! Story Steps Star!")}</div>`);s.append(e);let n=at.tokens.last;n.visible=!0;{let o=Ah();wo(n,(o.head.left+o.head.right)/2,Math.max(112,o.head.top-96),9)}rn(e),mt("tada",.6),at.confetti.burst(us(-1,4,1)),at.cheer(2.4),at.tween(n.scale,{x:1,y:1,z:1},.9,"back"),n.userData.spin=1.4,Oi("Hooray! Story steps star!","ok"),await ft("s12a",t),await lt(200,t),_e();let i=It(`<div class="proj pop" style="left:110px;top:160px;width:760px;background:rgba(226,250,253,.94)"><h3>My Story-to-Steps Strip</h3><p>Make a three-picture \u201Cgetting ready for a picnic\u201D sequence. Give one precise instruction so another person can follow it.</p><span class="tchip">60 min project + 30 min assessment</span><div class="thumbs"><img src="${Qn("pack")}" alt=""><img src="${Qn("walk")}" alt=""><img src="${Qn("eat")}" alt=""></div><em class="pop" id="prt">No screen? Use the print-and-act cards.</em></div>`);s.append(i),Ft(i),mt("whoosh",.4),await ft("s12b",t),Ft(i.querySelector("#prt")),await ft("s12c",t),await lt(300,t),sn(i),await lt(450,t),i.remove();let r=It('<div class="proj pop" style="left:110px;top:160px;width:760px;background:rgba(238,232,255,.95)"><h3>Quick try, about 1 minute</h3><p>Tell an adult three steps for brushing teeth. Say first, next and last. This is a warm-up, not the project.</p><em>The adult listens; the child says the steps.</em></div>');s.append(r),Ft(r),mt("whoosh",.4),await ft("s12d",t);let a=ds(s,110,420,"Finish",()=>Fb(s));a.classList.add("big"),Ft(a),mt("chime",.5),await lt(450,t),a.classList.add("pulse"),Re(a),Oi("Bye-bye, friend!"),at.wave(3),await ft("s12e",t),await lt(200,t),_e()}var Ob=["s01","s02","s03","s04","s05","s06","s07","s08","s09","s10","s11","s12"];async function Fb(s){let t=Kn,e=Ob.every(i=>Zt.visited[i]);e&&(Zt.complete=!0,jn.save({loc:0,data:Zt}),jn.complete()),s.querySelectorAll(".pop").forEach(i=>sn(i)),await lt(450,t).catch(()=>{});let n=It(`<div class="glass endCard pop" style="left:140px;top:170px;width:640px;height:330px"><b>${e?"Well done, Story Steps Star!":"Almost there!"}</b><span>${e?"You finished Story Steps. You can close this window now.":"Some screens are not visited yet. Use Back to see them."}</span><button class="btn mid alt" id="again">${Gg} Play again</button></div>`);s.append(n),Ft(n),n.querySelector("#again").onclick=()=>{mt("tap"),Bi(0)},at.confetti.burst(us(-1,4,1)),at.cheer(2),mt("tada",.6),e&&(Oi("Well done! See you next time.","ok"),ft("s12done",t).then(()=>{_e(),jn.finish()}).catch(()=>{}))}de("#prevBtn").onclick=()=>{Rn>0&&(mt("tap"),Bi(Rn-1))};de("#replayBtn").onclick=()=>{mt("tap"),Bi(Rn)};de("#pauseBtn").onclick=()=>{di=!di,at.paused=di,de("#pauseBtn").classList.toggle("paused",di),Ve&&(di?Ve.a.pause():Fi||Ve.a.play().catch(()=>{}))};de("#ccBtn").onclick=()=>{or=!or,de("#ccBtn").setAttribute("aria-pressed",or),ui.classList.toggle("hide",!or),ui.textContent=or&&Ve&&ui.dataset.t||""};var Eh=de("#askMenu"),hr=null;function Tf(s){clearTimeout(bo),hr&&(hr.pause(),hr=null,at.setTalking(!1)),Fi&&(Fi=!1,Eh.classList.add("hide"),s||_e(),Ve&&!di&&Ve.a.play().catch(()=>{}))}de("#askBtn").onclick=()=>{if(Fi){Tf();return}_e(),mt("tap"),Fi=!0,Eh.classList.remove("hide"),Ve&&Ve.a.pause()};var bo=0;function xf(){clearTimeout(bo),at.setTalking(!1),hr=null,Fi=!1,setTimeout(()=>{Fi||_e()},900),Ve&&!di&&Ve.a.play().catch(()=>{})}Eh.querySelectorAll("button").forEach(s=>s.onclick=()=>{let t=s.dataset.h;if(mt("tap"),t==="close"){Tf();return}let e=Hg[t];Eh.classList.add("hide"),hr=zn,at.setTalking(!0),Ye($e[e][1]),or&&(ui.textContent=$e[e][1]),zn.onended=xf,clearTimeout(bo),Th?bo=setTimeout(xf,(ur[e]||3)*1e3):Ao(zn,e,!0).catch(()=>{bo=setTimeout(xf,(ur[e]||3)*1e3)})});var Jn=jn.load();if(Jn&&Jn.data){let s=Jn.data;s.level&&(Zt.level=s.level),s.seenHow&&(Zt.seenHow=1),!s.complete&&s.cp&&(Zt.cp=s.cp,Zt.qs=s.qs||0,[0,1,2].forEach(t=>{s["q"+t]!=null&&(Zt["q"+t]=s["q"+t])}))}setTimeout(()=>de("#loading").classList.add("gone"),600);at.neo.position.set(3.1,0,.6);at.neo.rotation.y=-.42;at.wave(3);de("#gateBtn").onclick=()=>{if([Sh,zn].forEach(t=>{t.muted=!0,t.src="audio/sfx_tap.mp3"}),Og=Promise.all([Sh,zn].map(t=>t.play().then(()=>t.pause(),()=>{}).then(()=>{t.muted=!1}))),location.protocol!=="file:")try{cr=new(window.AudioContext||window.webkitAudioContext),cr.resume(),pb.forEach(t=>fetch(`audio/sfx_${t}.mp3`).then(e=>e.arrayBuffer()).then(e=>cr.decodeAudioData(e)).then(e=>{yf[t]=e}).catch(()=>{}))}catch{}de("#gate").classList.add("gone");let s=Jn&&Jn.data&&!Jn.data.complete?+Jn.loc:0;Jn&&Jn.data&&Jn.data.visited&&Object.assign(Zt.visited,Jn.data.visited),s>0&&s<oa.length?(vf=!0,Bi(s,!0)):Bi(0,!0)};window.__course={go:Bi,W:at,S:Zt,vo:Sh,ST:Ro,bubbleSide:Oi,bubbleNeo:Ye,L:$e,SCREENS:oa,bubbleFree:Bg,neoRects:Ah};})();
+      <div style="position:absolute;left:24px;top:84px;display:flex;align-items:center;gap:20px">${aa(l.pics[0],{w:124}).outerHTML}<span class="ar" style="font-size:40px;color:#8f72e0;font-weight:800">\u203A</span>${aa(l.pics[1],{w:124}).outerHTML}</div></div>`),
+            u = l.ch.length,
+            f = u === 2 ? 350 : 230,
+            d = l.ch.map((T, w) => It(`<button class="choice" style="left:${24+w*(f+18)}px;top:240px;width:${f}px;min-height:110px${u===3?";font-size:22px;padding:12px 14px":""}" disabled>${T}</button>`));
+        h.append(...d), s.append(h), Ft(h), mt("whoosh", .4);
+        let g = d[l.ok],
+            x = d.filter(T => T !== g);
+        l.gk && await ft(l.gk, t), await r.set("Which instruction is clear?", t), await ft(l.ck, t), d.forEach(T => {
+            T.disabled = !1, T.classList.add("tapme")
+        });
+        let m = 0,
+            p, b = !1,
+            M = new Promise(T => p = T);
+        g.onclick = () => {
+            b || (mt("tap"), p("ok"))
+        }, x.forEach(T => T.onclick = async () => {
+            if (!b)
+                if (b = !0, m++, T.classList.add("shake"), setTimeout(() => T.classList.remove("shake"), 500), m < 2) {
+                    n || g.classList.add("glow");
+                    try {
+                        await ca(t, "s9try", "Does it say what and where?")
+                    } catch {}
+                    setTimeout(() => g.classList.remove("glow"), 2e3), b = !1
+                } else p("show")
+        });
+        let y = await M;
+        dn(t), b = !0, d.forEach(T => {
+            T.disabled = !0, T.classList.remove("tapme", "glow")
+        }), x.forEach(T => T.classList.add("no")), g.classList.add("ok"), y === "ok" ? (g.classList.add("bounce"), await dr(t, "s9ok", "Yes! It says what and where.", c === 1)) : (g.style.transform = "scale(1.06)", g.classList.add("hl"), await hs(t, "s9show", "The clear one names the thing and the place.")), Zt["s09r" + (c + 1)] = y === "ok" && m === 0 ? 1 : 0, r.hide(), await lt(400, t), c === 0 && (sn(h), await lt(450, t), h.remove())
+    }
+    n && (await r.set("Tell an adult: say a clear instruction for the apple.", t, "tell"), await ft("s9why", t), r.hide(), await lt(350, t)), r.e.style.display = "none";
+    let o = ds(s, 110, 548);
+    Ft(o), mt("chime", .5), await lt(220, t), Re(o), await ft("s9e", t)
+}
+async function Nb(s, t, e = 0) {
+    await Pn(), Cn(3.6);
+    let n = Zt.level === "G12",
+        i = It(`<div class="h1 sm" style="left:110px;top:86px;width:780px">${an(n?"Listen and Do: Three Steps":"Listen and Do: Two Steps")}</div>`),
+        r = It('<div class="strip pop" style="left:110px;top:152px;width:770px;height:92px"></div>'),
+        a = It('<div class="mat pop" style="left:110px;top:262px;width:770px;height:210px"></div>'),
+        o = {};
+    ["blanket", "apple", "teddy", "basket"].forEach(m => {
+        let p = aa(m, {
+            cap: m[0].toUpperCase() + m.slice(1)
+        });
+        o[m] = p, a.appendChild(p)
+    });
+    let c = fi(s, 110, 518);
+    s.append(i, r, a);
+    let l = (m, p) => {
+        r.innerHTML = m.map((b, M) => `<div class="it"><span class="nb">${M+1}</span><img src="${Qn(b)}" alt="">${p[M]}</div>`).join("")
+    };
+    rn(i), Ft(a), Object.values(o).forEach((m, p) => m.animate([{
+        transform: "translateY(-80px) scale(.5)",
+        opacity: 0
+    }, {
+        transform: "none",
+        opacity: 1
+    }], {
+        duration: 650,
+        delay: 200 + p * 150,
+        easing: "cubic-bezier(.2,1.5,.4,1)",
+        fill: "backwards"
+    })), mt("pop"), e || await ft(n ? "s10a3" : "s10a", t);
+    let h = n ? [{
+            seq: ["apple", "basket", "teddy"],
+            key: "s10b3",
+            show: "s10show3",
+            st: ["First: apple", "Next: basket", "Last: teddy"],
+            showT: "First the apple, next the basket, last the teddy."
+        }, {
+            seq: ["blanket", "teddy", "apple"],
+            key: "s10d3",
+            show: "s10show4",
+            st: null,
+            showT: "First the blanket, next the teddy, last the apple."
+        }] : [{
+            seq: ["apple", "basket"],
+            key: "s10b",
+            show: "s10show",
+            st: ["First, tap the apple.", "Next, tap the basket."],
+            showT: "First the apple, next the basket."
+        }, {
+            seq: ["blanket", "teddy"],
+            key: "s10d",
+            show: "s10show2",
+            st: ["First, tap the blanket.", "Next, tap the teddy."],
+            showT: "First the blanket, next the teddy."
+        }],
+        u = n ? "s10try3" : "s10try",
+        f = n ? "s10ok3" : "s10ok";
+    for (let m = e; m < 2; m++) {
+        So(m);
+        let p = h[m],
+            b = p.seq.length;
+        p.st ? (l(p.seq, p.st), r.style.opacity = "", Ft(r)) : (r.classList.remove("in"), r.style.opacity = "0"), m === e ? (await c.set("Listen, then tap.", t), await ft("s10c", t)) : p.st || (await c.set("Just listen. Then tap.", t), await ft("s10c3", t)), Ye("Listen!"), await ft(p.key, t), _e();
+        let M = 0,
+            y = [],
+            T = !1,
+            w, E = new Promise(v => w = v),
+            S = () => {
+                y = [], Object.values(o).forEach(v => v.querySelector(".badge")?.remove())
+            };
+        Object.values(o).forEach(v => v.classList.add("tapme")), Object.entries(o).forEach(([v, C]) => C.onclick = async () => {
+            if (!(T || y.includes(v)) && (mt("tap"), y.push(v), C.insertAdjacentHTML("beforeend", `<span class="badge">${y.length}</span>`), C.classList.add("bounce"), setTimeout(() => C.classList.remove("bounce"), 700), !(y.length < b))) {
+                if (T = !0, y.join() === p.seq.join()) {
+                    w("ok");
+                    return
+                }
+                if (M++, await lt(350, t), M < 2) {
+                    S();
+                    try {
+                        await ca(t, u), Ye("Listen!"), await ft(p.key, t), _e()
+                    } catch {}
+                    T = !1
+                } else S(), w("show")
+            }
+        });
+        let _ = await E;
+        if (dn(t), Object.values(o).forEach(v => v.classList.remove("tapme")), Zt["s10r" + (m + 1)] = _ === "ok" && M === 0 ? 1 : 0, _ === "ok") await dr(t, f, $e[f][1], m === 1);
+        else {
+            let v = hs(t, p.show, p.showT);
+            for (let C = 0; C < b; C++) {
+                await lt(500, t);
+                let D = o[p.seq[C]];
+                D.insertAdjacentHTML("beforeend", `<span class="badge">${C+1}</span>`), D.classList.add("glow")
+            }
+            await v
+        }
+        await lt(300, t), S(), Object.values(o).forEach(v => v.classList.remove("glow"))
+    }
+    sn(r), sn(a), c.hide(), await lt(450, t);
+    let d = It('<div class="instr gold pop" style="left:110px;top:250px;font-size:34px;padding:22px 36px">Now do it! Clap, then touch your nose.</div>');
+    s.append(d), Ft(d), at.neo.rotation.y = -.15;
+    let g = ft("s10e", t);
+    await lt(500, t), at.clap(1.8), await lt(2e3, t), at.nose(1.8), await g;
+    let x = ds(s, 110, 400);
+    Ft(x), mt("chime", .5), await lt(220, t), Re(x)
+}
+var gf = s => {
+    let t;
+    do t = [...s].sort(() => Math.random() - .5); while (t.join() === s.join());
+    return t
+};
+async function Db(s, t, e = 0) {
+    let n = Zt.level !== "G12",
+        i = It(`<div class="h1 sm" style="left:110px;top:86px;width:560px">${an("Quiz Time!")}</div>`),
+        r = It('<div class="stars pop" style="left:420px;top:92px"><i></i><i></i><i></i></div>'),
+        a = fi(s, 110, 548);
+    s.append(i, r);
+    let o = e && Zt.qs || 0,
+        c = [...r.children];
+    for (let T = 0; T < e; T++) c[T].classList.add(Zt["q" + T] ? "full" : "half");
+    let l = Ro.garden();
+    await l.camAt(0), dn(t), rn(i), Ft(r), mt("star", .5), await ft(e ? "wstory" : "s11a", t);
+    let h = {},
+        u = () => {
+            let T = at.worldToStage(us(.4, .95, .9));
+            return yb(T.x, T.y, 420)
+        };
+    for (let [T, w, E] of [
+            ["dig", "s11s1", () => l.dig()],
+            ["plant", "s11s2", () => l.plant()],
+            ["water", "s11s3", () => l.water()]
+        ]) mt("page", .5), await Promise.all([ft(w, t), E()]), dn(t), await lt(200, t), h[T] = u();
+    await lt(400, t), await Sf(t, async () => {
+        l.hide(), at.reset(), await Pn(), Cn(3.6)
+    });
+    let f = T => It(`<div class="pcard qcard" data-k="${T}"><img src="${h[T]}" alt="" draggable="false"></div>`);
+    async function d(T, w) {
+        So(T);
+        let E = It(`<div class="panelL ${T%2?"cy":"lav"} pop" style="left:110px;top:160px;width:770px;height:368px"></div>`);
+        s.append(E);
+        let S = w(E);
+        Ft(E), mt("whoosh", .4), await a.set(S.ask, t), await ft(S.key, t), S.enable();
+        let _ = 0,
+            v, C = !1,
+            D = new Promise(U => v = U);
+        S.onAnswer = async U => {
+            if (!C) {
+                if (U) {
+                    v("ok");
+                    return
+                }
+                if (C = !0, _++, await lt(300, t).catch(() => {}), _ < 2) {
+                    S.reset(), S.hint(!0);
+                    try {
+                        await ca(t, "s11try", "Not yet. Try again!")
+                    } catch {}
+                    setTimeout(() => S.hint(!1), 2200), C = !1
+                } else v("show")
+            }
+        };
+        let N = await D;
+        dn(t), S.disable(), a.hide(), N === "ok" ? (c[T].classList.add(_ === 0 ? "full" : "half"), mt("star", .7), _ === 0 && o++, await dr(t, "s11ok", "Yes! You got it!", !1)) : (c[T].classList.add("half"), await S.showAns()), Zt["q" + T] = N === "ok" && _ === 0 ? 1 : 0, Zt.qs = o, await lt(400, t), sn(E), await lt(450, t), E.remove()
+    }
+    let g = (T, w, E, S, _) => v => {
+            v.innerHTML = '<div class="cardsRow" style="margin-top:62px"></div>';
+            let C = v.lastChild,
+                D = {};
+            E.forEach(U => {
+                let q = f(U);
+                D[U] = q, C.appendChild(q)
+            });
+            let N = {
+                key: T,
+                ask: w
+            };
+            return N.reset = () => {
+                Object.values(D).forEach(U => U.classList.remove("sel"))
+            }, N.enable = () => {
+                N.on = !0, Object.values(D).forEach(U => U.classList.add("tapme"))
+            }, N.disable = () => {
+                N.on = !1, Object.values(D).forEach(U => U.classList.remove("tapme"))
+            }, N.hint = U => D[S].classList.toggle("glow", U), Object.entries(D).forEach(([U, q]) => q.onclick = () => {
+                N.on && (mt("tap"), U === S ? (q.classList.add("sel"), N.onAnswer(!0)) : (q.classList.remove("shake"), q.offsetWidth, q.classList.add("shake"), N.onAnswer(!1)))
+            }), N.showAns = async () => {
+                D[S].classList.add("glow"), await hs(t, _), D[S].classList.remove("glow")
+            }, N
+        },
+        x = () => T => {
+            let w = ["dig", "plant", "water"],
+                E = gf(w);
+            T.innerHTML = '<div class="cardsRow" style="margin-top:62px"></div>';
+            let S = T.lastChild,
+                _ = {};
+            E.forEach(D => {
+                let N = f(D);
+                _[D] = N, S.appendChild(N)
+            });
+            let v = [],
+                C = {
+                    key: "s11q1",
+                    ask: "Tap them: first, next, last."
+                };
+            return C.reset = () => {
+                v = [], Object.values(_).forEach(D => D.querySelector(".badge")?.remove())
+            }, C.enable = () => {
+                Object.values(_).forEach(D => D.classList.add("tapme")), C.on = !0
+            }, C.disable = () => {
+                C.on = !1, Object.values(_).forEach(D => D.classList.remove("tapme"))
+            }, C.hint = D => _.dig.classList.toggle("glow", D), Object.entries(_).forEach(([D, N]) => N.onclick = () => {
+                !C.on || v.includes(D) || v.length >= 3 || (mt("tap"), v.push(D), N.insertAdjacentHTML("beforeend", `<span class="badge">${v.length}</span>`), v.length === 3 && C.onAnswer(v.join() === w.join()))
+            }), C.showAns = async () => {
+                C.reset();
+                let D = hs(t, "s11show1");
+                w.forEach(N => S.appendChild(_[N]));
+                for (let N = 0; N < 3; N++) await lt(450, t), _[w[N]].insertAdjacentHTML("beforeend", `<span class="badge">${N+1}</span>`);
+                await D
+            }, C
+        },
+        m = (T, w, E) => S => {
+            let _ = w.length,
+                v = _ === 2 ? 350 : 230,
+                C = w.map((U, q) => It(`<button class="choice" style="left:${24+q*(v+18)}px;top:118px;width:${v}px;min-height:130px${_===3?";font-size:23px;padding:12px 14px":""}">${U}</button>`));
+            S.append(...C);
+            let D = C[E],
+                N = {
+                    key: T,
+                    ask: "Which one is clear?"
+                };
+            return N.reset = () => {}, N.enable = () => {
+                N.on = !0, C.forEach(U => U.classList.add("tapme"))
+            }, N.disable = () => {
+                N.on = !1, C.forEach(U => U.classList.remove("tapme"))
+            }, N.hint = () => {}, C.forEach(U => U.onclick = () => {
+                N.on && (mt("tap"), U === D ? (U.classList.add("ok"), N.onAnswer(!0)) : (U.classList.add("shake"), setTimeout(() => U.classList.remove("shake"), 500), N.onAnswer(!1)))
+            }), N.showAns = async () => {
+                D.classList.add("ok"), D.style.transform = "scale(1.06)", C.forEach(U => U !== D && U.classList.add("no")), await hs(t, "s11show3", "It names the action, the object and the place.")
+            }, N
+        },
+        p = ["dig", "plant", "water"],
+        b = n ? [g("s11q1nk", "Which did Neo do first?", gf(p), "dig", "s11show1nk"), g("s11q2nk", "Which did Neo do last?", gf(p), "water", "s11show2nk"), m("s11q3nk", ["Put the seed in the hole.", "Put it in there."], 0)] : [x(), g("s11q2", "Tap the step that should be first.", ["water", "plant", "dig"], "dig", "s11show2"), m("s11q3", ["Put it in there.", "Put the seed down.", "Put the seed in the hole."], 2)];
+    for (let T = e; T < 3; T++) await d(T, b[T]);
+    Zt.s11score = o, jn.score(o, 3), So(3), n || (await a.set("Tell an adult: why is it clearer?", t, "tell"), await ft("s11why", t), a.hide(), await lt(350, t)), a.e.style.display = "none";
+    let M = It('<div class="instr tell pop" style="left:110px;top:220px;font-size:40px;padding:20px 44px">All done!</div>');
+    s.append(M), Ft(M), c.forEach((T, w) => setTimeout(() => {
+        T.classList.add("bounce"), mt("star", .4)
+    }, w * 220)), at.cheer(1.6);
+    let y = ds(s, 110, 340);
+    Ft(y), mt("chime", .5), await lt(220, t), Re(y), await ft("s11e", t)
+}
+async function Ub(s, t) {
+    await Pn(), Cn(3.4);
+    let e = It(`<div class="h1" style="left:110px;top:84px;width:780px">${an("Hooray! Story Steps Star!")}</div>`);
+    s.append(e);
+    let n = at.tokens.last;
+    n.visible = !0;
+    {
+        let o = Ah();
+        wo(n, (o.head.left + o.head.right) / 2, Math.max(112, o.head.top - 96), 9)
+    }
+    rn(e), mt("tada", .6), at.confetti.burst(us(-1, 4, 1)), at.cheer(8), at.tween(n.scale, {
+        x: 1,
+        y: 1,
+        z: 1
+    }, .9, "back"), n.userData.spin = 1.4, Oi("Hooray! Story steps star!", "ok"), await ft("s12a", t), _e();
+    let i = It(`<div class="proj pop" style="left:110px;top:160px;width:760px;background:rgba(226,250,253,.94)"><h3>My Story-to-Steps Strip</h3><p>Make a three-picture \u201Cgetting ready for a picnic\u201D sequence. Give one precise instruction so another person can follow it.</p><span class="tchip">60 min project + 30 min assessment</span><div class="thumbs"><img src="${Qn("pack")}" alt=""><img src="${Qn("walk")}" alt=""><img src="${Qn("eat")}" alt=""></div><em class="pop" id="prt">No screen? Use the print-and-act cards.</em></div>`);
+    s.append(i), Ft(i), mt("whoosh", .4), await ft("s12b", t), Ft(i.querySelector("#prt")), await ft("s12c", t), await lt(300, t), sn(i), await lt(450, t), i.remove();
+    let r = It('<div class="proj pop" style="left:110px;top:160px;width:760px;background:rgba(238,232,255,.95)"><h3>Quick try, about 1 minute</h3><p>Tell an adult three steps for brushing teeth. Say first, next and last. This is a warm-up, not the project.</p><em>The adult listens; the child says the steps.</em></div>');
+    s.append(r), Ft(r), mt("whoosh", .4), await ft("s12d", t);
+    let a = ds(s, 110, 420, "Finish", () => Fb(s));
+    a.classList.add("big"), Ft(a), mt("chime", .5), await lt(450, t), a.classList.add("pulse"), Re(a), Oi("Bye-bye, friend!"), at.wave(5), at.wink(3), await ft("s12e", t), _e()
+}
+var Ob = ["s01", "s02", "s03", "s04", "s05", "s06", "s07", "s08", "s09", "s10", "s11", "s12"];
+async function Fb(s) {
+    let t = Kn,
+        e = Ob.every(i => Zt.visited[i]);
+    e && (Zt.complete = !0, jn.save({
+        loc: 0,
+        data: Zt
+    }), jn.complete()), s.querySelectorAll(".pop").forEach(i => sn(i)), await lt(450, t).catch(() => {});
+    let n = It(`<div class="glass endCard pop" style="left:140px;top:170px;width:640px;height:330px"><b>${e?"Well done, Story Steps Star!":"Almost there!"}</b><span>${e?"You finished Story Steps. You can close this window now.":"Some screens are not visited yet. Use Back to see them."}</span><button class="btn mid alt" id="again">${Gg} Play again</button></div>`);
+    s.append(n), Ft(n), n.querySelector("#again").onclick = () => {
+        mt("tap"), Bi(0)
+    }, at.confetti.burst(us(-1, 4, 1)), at.cheer(2), mt("tada", .6), e && (Oi("Well done! See you next time.", "ok"), ft("s12done", t).then(() => {
+        _e(), jn.finish()
+    }).catch(() => {}))
+}
+de("#prevBtn").onclick = () => {
+    Rn > 0 && (mt("tap"), Bi(Rn - 1))
+};
+de("#replayBtn").onclick = () => {
+    mt("tap"), Bi(Rn)
+};
+de("#pauseBtn").onclick = () => {
+    di = !di, at.paused = di, de("#pauseBtn").classList.toggle("paused", di), Ve && (di ? Ve.a.pause() : Fi || Ve.a.play().catch(() => {}))
+};
+de("#ccBtn").onclick = () => {
+    or = !or, de("#ccBtn").setAttribute("aria-pressed", or), ui.classList.toggle("hide", !or), ui.textContent = or && Ve && ui.dataset.t || ""
+};
+var Eh = de("#askMenu"),
+    hr = null;
+
+function Tf(s) {
+    clearTimeout(bo), hr && (hr.pause(), hr = null, at.setTalking(!1)), Fi && (Fi = !1, Eh.classList.add("hide"), s || _e(), Ve && !di && Ve.a.play().catch(() => {}))
+}
+de("#askBtn").onclick = () => {
+    if (Fi) {
+        Tf();
+        return
+    }
+    _e(), mt("tap"), Fi = !0, Eh.classList.remove("hide"), Ve && Ve.a.pause()
+};
+var bo = 0;
+
+function xf() {
+    clearTimeout(bo), at.setTalking(!1), hr = null, Fi = !1, setTimeout(() => {
+        Fi || _e()
+    }, 900), Ve && !di && Ve.a.play().catch(() => {})
+}
+Eh.querySelectorAll("button").forEach(s => s.onclick = () => {
+    let t = s.dataset.h;
+    if (mt("tap"), t === "close") {
+        Tf();
+        return
+    }
+    let e = Hg[t];
+    Eh.classList.add("hide"), hr = zn, at.setTalking(!0), Ye($e[e][1]), or && (ui.textContent = $e[e][1]), zn.onended = xf, clearTimeout(bo), Th ? bo = setTimeout(xf, (ur[e] || 3) * 1e3) : Ao(zn, e, !0).catch(() => {
+        bo = setTimeout(xf, (ur[e] || 3) * 1e3)
+    })
+});
+var Jn = jn.load();
+if (Jn && Jn.data) {
+    let s = Jn.data;
+    s.level && (Zt.level = s.level), s.seenHow && (Zt.seenHow = 1), !s.complete && s.cp && (Zt.cp = s.cp, Zt.qs = s.qs || 0, [0, 1, 2].forEach(t => {
+        s["q" + t] != null && (Zt["q" + t] = s["q" + t])
+    }))
+}
+setTimeout(() => de("#loading").classList.add("gone"), 600);
+at.neo.position.set(3.1, 0, .6);
+at.neo.rotation.y = -.42;
+at.wave(3);
+de("#gateBtn").onclick = () => {
+    if ([Sh, zn].forEach(t => {
+            t.muted = !0, t.src = "audio/sfx_tap.mp3"
+        }), Og = Promise.all([Sh, zn].map(t => t.play().then(() => t.pause(), () => {}).then(() => {
+            t.muted = !1
+        }))), location.protocol !== "file:") try {
+        cr = new(window.AudioContext || window.webkitAudioContext), cr.resume(), pb.forEach(t => fetch(`audio/sfx_${t}.mp3`).then(e => e.arrayBuffer()).then(e => cr.decodeAudioData(e)).then(e => {
+            yf[t] = e
+        }).catch(() => {}))
+    } catch {}
+    de("#gate").classList.add("gone");
+    let s = Jn && Jn.data && !Jn.data.complete ? +Jn.loc : 0;
+    Jn && Jn.data && Jn.data.visited && Object.assign(Zt.visited, Jn.data.visited), s > 0 && s < oa.length ? (vf = !0, Bi(s, !0)) : Bi(0, !0)
+};
+window.__course = {
+go: Bi,
+W: at,
+S: Zt,
+vo: Sh,
+ST: Ro,
+bubbleSide: Oi,
+bubbleNeo: Ye,
+L: $e,
+SCREENS: oa,
+bubbleFree: Bg,
+neoRects: Ah
+};
+})();
 /*! Bundled license information:
 
 three/build/three.module.js:

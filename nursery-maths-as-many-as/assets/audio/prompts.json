@@ -1,0 +1,286 @@
+{
+  "voice": "edge-tts en-IN-NeerjaNeural, rate -18%, pitch +4Hz",
+  "loudness": "about -16 LUFS integrated, true peak <= -1.5 dBTP",
+  "prompts": [
+    {
+      "id": "start_welcome",
+      "group": "start",
+      "text": "Hello, friend! Let's go to the pond with Pip, Pop and Puddle. Tap play!",
+      "file": "audio/prompts/start_welcome.mp3",
+      "duration_s": 9.04
+    },
+    {
+      "id": "explore_intro",
+      "group": "explore",
+      "text": "Tap each duckling to say hello!",
+      "file": "audio/prompts/explore_intro.mp3",
+      "duration_s": 3.7
+    },
+    {
+      "id": "name_pip",
+      "group": "explore",
+      "text": "This is Pip!",
+      "file": "audio/prompts/name_pip.mp3",
+      "duration_s": 2.33
+    },
+    {
+      "id": "name_pop",
+      "group": "explore",
+      "text": "This is Pop!",
+      "file": "audio/prompts/name_pop.mp3",
+      "duration_s": 2.45
+    },
+    {
+      "id": "name_puddle",
+      "group": "explore",
+      "text": "And this is little Puddle!",
+      "file": "audio/prompts/name_puddle.mp3",
+      "duration_s": 2.95
+    },
+    {
+      "id": "explore_pads",
+      "group": "explore",
+      "text": "Now tap each lily pad. Let's count!",
+      "file": "audio/prompts/explore_pads.mp3",
+      "duration_s": 5.59
+    },
+    {
+      "id": "count_1",
+      "group": "explore",
+      "text": "One!",
+      "file": "audio/prompts/count_1.mp3",
+      "duration_s": 1.92
+    },
+    {
+      "id": "count_2",
+      "group": "explore",
+      "text": "Two!",
+      "file": "audio/prompts/count_2.mp3",
+      "duration_s": 1.92
+    },
+    {
+      "id": "count_3",
+      "group": "explore",
+      "text": "Three!",
+      "file": "audio/prompts/count_3.mp3",
+      "duration_s": 1.92
+    },
+    {
+      "id": "explore_done",
+      "group": "explore",
+      "text": "Three ducklings, and three lily pads. Let's give each duckling a pad!",
+      "file": "audio/prompts/explore_done.mp3",
+      "duration_s": 7.82
+    },
+    {
+      "id": "drag_intro",
+      "group": "drag",
+      "text": "Give each duckling a lily pad.",
+      "file": "audio/prompts/drag_intro.mp3",
+      "duration_s": 3.81
+    },
+    {
+      "id": "drag_r1",
+      "group": "drag",
+      "text": "Here are two ducklings and two lily pads. Drag each duckling onto a lily pad.",
+      "file": "audio/prompts/drag_r1.mp3",
+      "duration_s": 8.52
+    },
+    {
+      "id": "drag_r1_hint",
+      "group": "drag",
+      "text": "Watch the little hand. Let's do it together.",
+      "file": "audio/prompts/drag_r1_hint.mp3",
+      "duration_s": 5.49
+    },
+    {
+      "id": "drag_r2",
+      "group": "drag",
+      "text": "Now there are three ducklings and three lily pads. Give each duckling one lily pad.",
+      "file": "audio/prompts/drag_r2.mp3",
+      "duration_s": 8.75
+    },
+    {
+      "id": "drag_r3",
+      "group": "drag",
+      "text": "Three ducklings are here. Give each duckling a lily pad.",
+      "file": "audio/prompts/drag_r3.mp3",
+      "duration_s": 6.61
+    },
+    {
+      "id": "drag_r3_leftover",
+      "group": "drag",
+      "text": "Oh! Puddle has no lily pad. Are there as many pads as ducklings? No!",
+      "file": "audio/prompts/drag_r3_leftover.mp3",
+      "duration_s": 10.4
+    },
+    {
+      "id": "drag_r3_find_one_more",
+      "group": "drag",
+      "text": "Let's find one more pad! Tap the reeds.",
+      "file": "audio/prompts/drag_r3_find_one_more.mp3",
+      "duration_s": 5.62
+    },
+    {
+      "id": "drag_r3_found",
+      "group": "drag",
+      "text": "Look! One more lily pad! Now give it to Puddle.",
+      "file": "audio/prompts/drag_r3_found.mp3",
+      "duration_s": 7.37
+    },
+    {
+      "id": "drag_done",
+      "group": "drag",
+      "text": "As many as! Every duckling has a lily pad.",
+      "file": "audio/prompts/drag_done.mp3",
+      "duration_s": 6.17
+    },
+    {
+      "id": "game_intro",
+      "group": "game",
+      "text": "Tiko's Lily Pad Hop! Give each duckling one cupcake.",
+      "file": "audio/prompts/game_intro.mp3",
+      "duration_s": 6.84
+    },
+    {
+      "id": "game_set_next",
+      "group": "game",
+      "text": "Here come more cupcakes. One cupcake for each duckling.",
+      "file": "audio/prompts/game_set_next.mp3",
+      "duration_s": 6.69
+    },
+    {
+      "id": "game_star",
+      "group": "game",
+      "text": "A star for the jar!",
+      "file": "audio/prompts/game_star.mp3",
+      "duration_s": 2.82
+    },
+    {
+      "id": "game_set4_missing",
+      "group": "game",
+      "text": "Oh! One cupcake is missing. Tap the basket for one more.",
+      "file": "audio/prompts/game_set4_missing.mp3",
+      "duration_s": 8.12
+    },
+    {
+      "id": "game_set4_found",
+      "group": "game",
+      "text": "One more cupcake! Now everyone has one.",
+      "file": "audio/prompts/game_set4_found.mp3",
+      "duration_s": 5.93
+    },
+    {
+      "id": "game_end",
+      "group": "game",
+      "text": "Four stars! What a yummy picnic!",
+      "file": "audio/prompts/game_end.mp3",
+      "duration_s": 5.02
+    },
+    {
+      "id": "check_intro",
+      "group": "check",
+      "text": "Now, let's see what you know.",
+      "file": "audio/prompts/check_intro.mp3",
+      "duration_s": 3.58
+    },
+    {
+      "id": "check_q1",
+      "group": "check",
+      "text": "Tap the pond where every duckling has a pad.",
+      "file": "audio/prompts/check_q1.mp3",
+      "duration_s": 4.47
+    },
+    {
+      "id": "check_q2",
+      "group": "check",
+      "text": "Are there as many hats as frogs? Tap the happy face for yes. Tap the thinking face for no.",
+      "file": "audio/prompts/check_q2.mp3",
+      "duration_s": 10.47
+    },
+    {
+      "id": "check_q3",
+      "group": "check",
+      "text": "Give each duckling one worm.",
+      "file": "audio/prompts/check_q3.mp3",
+      "duration_s": 3.5
+    },
+    {
+      "id": "praise_1",
+      "group": "praise",
+      "text": "Yes! Well done!",
+      "file": "audio/prompts/praise_1.mp3",
+      "duration_s": 4.0
+    },
+    {
+      "id": "praise_2",
+      "group": "praise",
+      "text": "Wonderful! One for each!",
+      "file": "audio/prompts/praise_2.mp3",
+      "duration_s": 4.49
+    },
+    {
+      "id": "praise_3",
+      "group": "praise",
+      "text": "Great job! As many as!",
+      "file": "audio/prompts/praise_3.mp3",
+      "duration_s": 4.75
+    },
+    {
+      "id": "praise_4",
+      "group": "praise",
+      "text": "Yay! You did it!",
+      "file": "audio/prompts/praise_4.mp3",
+      "duration_s": 3.97
+    },
+    {
+      "id": "praise_5",
+      "group": "praise",
+      "text": "Super! Everyone has one!",
+      "file": "audio/prompts/praise_5.mp3",
+      "duration_s": 4.6
+    },
+    {
+      "id": "retry_1",
+      "group": "retry",
+      "text": "Let's try again.",
+      "file": "audio/prompts/retry_1.mp3",
+      "duration_s": 2.72
+    },
+    {
+      "id": "retry_2",
+      "group": "retry",
+      "text": "Oops! Let's try once more.",
+      "file": "audio/prompts/retry_2.mp3",
+      "duration_s": 4.86
+    },
+    {
+      "id": "retry_3",
+      "group": "retry",
+      "text": "Good try! Look carefully, and try again.",
+      "file": "audio/prompts/retry_3.mp3",
+      "duration_s": 6.03
+    },
+    {
+      "id": "idle_reprompt",
+      "group": "idle",
+      "text": "Can you help? Watch the little hand.",
+      "file": "audio/prompts/idle_reprompt.mp3",
+      "duration_s": 4.99
+    },
+    {
+      "id": "celebration",
+      "group": "celebration",
+      "text": "You helped everyone get one. As many as! Well done!",
+      "file": "audio/prompts/celebration.mp3",
+      "duration_s": 8.02
+    },
+    {
+      "id": "celebration_buttons",
+      "group": "celebration",
+      "text": "Tap the star to play again, or tap the house to go home.",
+      "file": "audio/prompts/celebration_buttons.mp3",
+      "duration_s": 5.46
+    }
+  ]
+}

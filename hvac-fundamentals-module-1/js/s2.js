@@ -47,7 +47,7 @@
     }
     m.c('go', ''); m.on('go', 'click', 'button', function () { ph = 2; set = {}; cur = null; m.c('go', ''); side(); spots(); hint(); });
     /* flat view of the same room when 3D is not available */
-    function still(ks, dn) { host.innerHTML = '<img alt="Lecture room, all round view" src="' + A + 'room.jpg" style="position:absolute;left:0;top:28px;width:906px;height:453px">' + FA.filter(function (x) { return ks.indexOf(x.k) >= 0; }).map(function (x) { var l = Math.max(76, Math.min(830, (x.yaw + 180) / 360 * 906)), t = 28 + (90 - x.pitch) / 180 * 453; if (x.k === 'fan') t += 40; if (x.k === 'act') t += 6; return '<button type="button" class="ab pano ' + (dn.indexOf(x.k) >= 0 ? 'good' : '') + '" data-v="' + x.k + '" data-cue="' + x.n.toLowerCase() + '" data-l="' + x.n + '" data-z="15" style="left:' + l.toFixed(0) + 'px;top:' + t.toFixed(0) + 'px;width:' + Math.round(U.tw(x.n, 15, 'i7') + 34) + 'px">' + x.n + '</button>'; }).join(''); }
+    function still(ks, dn) { host.innerHTML = '<img alt="Lecture room, all round view" src="' + A + 'room.jpg" style="position:absolute;left:0;top:28px;width:906px;height:453px">' + FA.filter(function (x) { return ks.indexOf(x.k) >= 0; }).map(function (x) { var l = Math.max(76, Math.min(830, (x.yaw + 180) / 360 * 906)), t = 28 + (90 - x.pitch) / 180 * 453; if (x.k === 'fan') t += 40; if (x.k === 'act') t += 6; return '<button type="button" class="ab pano ' + (dn.indexOf(x.k) >= 0 ? 'good' : '') + '" data-v="' + x.k + '" data-cue="' + x.n.toLowerCase() + '" data-cue-pos="below" data-l="' + x.n + '" data-z="15" style="left:' + l.toFixed(0) + 'px;top:' + t.toFixed(0) + 'px;width:' + Math.round(U.tw(x.n, 15, 'i7') + 34) + 'px">' + x.n + '</button>'; }).join(''); }
     host.addEventListener('click', function (e) { var b = e.target.closest('.pano'); if (b && flat) pick(b.dataset.v); });
     function fall() { if (!ctx.is()) return; api = null; flat = true; spots(); }
     function tools() { if (!api) return; api.xrSupported().then(function (ok) { if (ok && ctx.is()) m.c('vr', U.B(30, 460, 120, 44, 'Enter VR', { k: 'pri', id: 'ev', z: 15 })); }).catch(function () {}); }
@@ -55,7 +55,7 @@
     side(); ctx.hint('Listen first.');
     var ok = false; try { var cv = document.createElement('canvas'); ok = !!(cv.getContext('webgl2') || cv.getContext('webgl')); } catch (e) {}
     if (!ok) fall();
-    else import(new URL('js/pano.js', document.baseURI).href).then(function (mod) { if (!ctx.is()) return; if (!mod.webglOK()) return fall(); api = mod.mount(host, { img: A + 'room.jpg', w: 906, h: 510, spots: FA.map(function (x) { return { k: x.k, n: x.n, yaw: x.yaw, pitch: x.pitch, cue: x.n.toLowerCase() }; }), onPick: pick, onXR: function (on) { var b = m.q('#ev'); if (b) b.textContent = on ? 'Exit VR' : 'Enter VR'; } }); ctx.onLeave(function () { api && api.dispose(); }); spots(); tools(); }).catch(fall);
+    else import(new URL('js/pano.js?v=m1q10', document.baseURI).href).then(function (mod) { if (!ctx.is()) return; if (!mod.webglOK()) return fall(); api = mod.mount(host, { img: A + 'room.jpg', w: 906, h: 510, spots: FA.map(function (x) { return { k: x.k, n: x.n, yaw: x.yaw, pitch: x.pitch, cue: x.n.toLowerCase() }; }), onPick: pick, onXR: function (on) { var b = m.q('#ev'); if (b) b.textContent = on ? 'Exit VR' : 'Enter VR'; } }); ctx.onLeave(function () { api && api.dispose(); }); spots(); tools(); }).catch(fall);
     ctx.say('vr2').then(function () { if (ctx.is()) hint(); });
   } });
 

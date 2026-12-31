@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Qutub Minar VR Field Trip · Grade 7 · The Class of One</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23DA4E4F'/%3E%3Cpath d='M14 6h4l1 4h-6zM13 11h6l1 6h-8zM12 18h8l1 8H11z' fill='white'/%3E%3C/svg%3E">
+<meta name="description" content="A 360° VR field trip to the Qutb complex, Delhi, for Grade 7 Social Science. The Class of One, powered by Edulectual LMS.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="preload" href="assets/panos/inside_3840.jpg" as="image" crossorigin="anonymous">
+<link rel="preload" href="fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<canvas id="gl" aria-label="360 degree view of the Qutb complex"></canvas>
+<div id="photo" aria-hidden="true"><div id="photoMove"><img id="photoImg" alt=""><div id="photoHotspots"></div></div></div>
+<div id="lensFollow" class="lens follow" hidden></div>
+<div class="vig"></div>
+
+<header>
+  <div class="brand">
+    <div class="logo glass"><img src="assets/brand/logo.png" alt="The Class of One"></div>
+    <button class="passport dglass" id="passportStrip" type="button" hidden aria-label="Heritage Passport"></button>
+    <div class="pdots" id="pdots" hidden></div>
+    <div class="chip dglass gradechip" id="gradechip" hidden></div>
+  </div>
+  <div class="btns">
+    <button class="rb" id="btnSound" type="button" aria-label="Sound" title="Sound"></button>
+    <button class="rb" id="btnCC" type="button" aria-pressed="true" title="Captions">CC</button>
+    <button class="rb w" id="btnTeacher" type="button" aria-label="Teacher menu" title="Teacher menu">☰</button>
+    <button class="rb w" id="btnRestart" type="button" aria-label="Restart" title="Restart" hidden></button>
+  </div>
+</header>
+
+<div id="hints"></div>
+<div id="hotspots"></div>
+<div id="stage"></div>
+
+<div class="cap dglass" id="cap" hidden><span class="who">Narrator</span><p id="capText"></p></div>
+<button class="next" id="next" type="button" hidden>Next <span aria-hidden="true">→</span></button>
+
+<footer hidden>
+  <button type="button" id="lnkTeacher">Teacher</button>
+  <button type="button" id="lnkClass">Show on class screen</button>
+  <button type="button" id="lnkCredits">Image credits</button>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet glass" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<div id="cal"></div>
+
+<script src="vendor/three.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

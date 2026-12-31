@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { V3, BENCH, FRAMES, BUILD, rb, cyl, tube, at, steel, word } from './shared/stage.js';
 import { Display, Lead, mat } from './shared/meter.js';
 Object.assign(FRAMES, {
-  clamp: { c: [6.7, 0.4, 0], s: [23, 14.6], pitch: 0.02 }, clampnear: { c: [9, 0.4, 0], s: [9.5, 13], yaw: -0.35, pitch: -0.1 }, clampface: { c: [9, -2.9, 1.5], s: [5.5, 6], pitch: -0.35 },
+  clamp: { c: [7.4, 0.4, 0], s: [27.2, 16.4], pitch: 0.02 }, clampnear: { c: [9, 0.4, 0], s: [9.5, 13], yaw: -0.35, pitch: -0.1 }, clampface: { c: [9, -2.9, 1.5], s: [5.5, 6], pitch: -0.35 },
   field: { c: [0, 0, 0], s: [12, 10.5], yaw: 0.35, pitch: 0.48 }, fieldnear: { c: [0.3, 0, 0], s: [8.4, 7.6], yaw: 0.25, pitch: 0.62 }
 });
 const DARK = '#1c2733', TEAL = '#0b7a75';
