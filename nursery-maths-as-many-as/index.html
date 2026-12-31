@@ -32,8 +32,29 @@
     <footer class="foot">
       <a class="textlink" href="index.html?class=1">Show on class screen</a>
       <a class="textlink" href="teacher/index.html">For teachers</a>
+      <button class="textlink teacher-open" id="teacherBtn" type="button">Teacher</button>
       <a class="textlink" href="nursery-as-many-as-L1-scorm12.zip" download>SCORM</a>
     </footer>
+    <div class="teacher-menu" id="teacherMenu" hidden>
+      <div class="teacher-card" role="dialog" aria-label="Teacher jump menu">
+        <p>Jump to a screen</p>
+        <div class="teacher-grid">
+          <button type="button" data-jump="story" data-scene="0">Story 1</button>
+          <button type="button" data-jump="story" data-scene="1">Story 2</button>
+          <button type="button" data-jump="story" data-scene="2">Story 3</button>
+          <button type="button" data-jump="story" data-scene="3">Story 4</button>
+          <button type="button" data-jump="story" data-scene="4">Story 5</button>
+          <button type="button" data-jump="story" data-scene="5">Story 6</button>
+          <button type="button" data-jump="explore">Explore</button>
+          <button type="button" data-jump="practice">Practice</button>
+          <button type="button" data-jump="game">Game</button>
+          <button type="button" data-jump="check">Check</button>
+          <button type="button" data-jump="end">Celebration</button>
+          <button type="button" data-jump="again">Start again</button>
+        </div>
+        <button class="teacher-close" id="teacherClose" type="button">Close</button>
+      </div>
+    </div>
   </div>
   <script src="js/scorm.js"></script>
   <script src="js/app.js"></script>

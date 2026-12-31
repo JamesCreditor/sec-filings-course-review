@@ -12,23 +12,65 @@
     {
       "id": "explore_intro",
       "group": "explore",
-      "text": "Tap a duckling!",
+      "text": "Tap each duckling to say hello!",
       "file": "audio/prompts/explore_intro.mp3",
-      "duration_s": 2.43
+      "duration_s": 3.7
     },
     {
-      "id": "explore_tap_pad",
+      "id": "name_pip",
       "group": "explore",
-      "text": "Now tap a lily pad. Wobble, wobble!",
-      "file": "audio/prompts/explore_tap_pad.mp3",
-      "duration_s": 5.67
+      "text": "This is Pip!",
+      "file": "audio/prompts/name_pip.mp3",
+      "duration_s": 2.33
     },
     {
-      "id": "explore_line",
+      "id": "name_pop",
       "group": "explore",
-      "text": "Each duckling has one lily pad.",
-      "file": "audio/prompts/explore_line.mp3",
-      "duration_s": 3.84
+      "text": "This is Pop!",
+      "file": "audio/prompts/name_pop.mp3",
+      "duration_s": 2.45
+    },
+    {
+      "id": "name_puddle",
+      "group": "explore",
+      "text": "And this is little Puddle!",
+      "file": "audio/prompts/name_puddle.mp3",
+      "duration_s": 2.95
+    },
+    {
+      "id": "explore_pads",
+      "group": "explore",
+      "text": "Now tap each lily pad. Let's count!",
+      "file": "audio/prompts/explore_pads.mp3",
+      "duration_s": 5.59
+    },
+    {
+      "id": "count_1",
+      "group": "explore",
+      "text": "One!",
+      "file": "audio/prompts/count_1.mp3",
+      "duration_s": 1.92
+    },
+    {
+      "id": "count_2",
+      "group": "explore",
+      "text": "Two!",
+      "file": "audio/prompts/count_2.mp3",
+      "duration_s": 1.92
+    },
+    {
+      "id": "count_3",
+      "group": "explore",
+      "text": "Three!",
+      "file": "audio/prompts/count_3.mp3",
+      "duration_s": 1.92
+    },
+    {
+      "id": "explore_done",
+      "group": "explore",
+      "text": "Three ducklings, and three lily pads. Let's give each duckling a pad!",
+      "file": "audio/prompts/explore_done.mp3",
+      "duration_s": 7.82
     },
     {
       "id": "drag_intro",
