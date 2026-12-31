@@ -45,12 +45,12 @@
   let voiceToken = 0;
   let voicePlaying = false;
   let voiceWaiters = [];
+  let speakGen = 0;
   let idleTimer = 0;
   let idleCount = 0;
   let hintEl = null;
   let screenToken = 0;
   let locked = false;
-  let lastTapAt = 0;
   let sfxNode = null;
   let pendingSave = null;
 
@@ -68,8 +68,13 @@
     return voicePlaying && !voice.paused && !voice.ended;
   }
 
+  function lineCurrent(token, gen) {
+    return token === screenToken && gen === speakGen;
+  }
+
   function stopVoice() {
     voiceToken += 1;
+    speakGen += 1;
     voicePlaying = false;
     voice.onended = null;
     voice.onerror = null;
@@ -96,9 +101,10 @@
     caption(promptText);
     stopVoice();
     clearIdle();
+    const gen = speakGen;
     if (state.muted || !item) {
       if (!opts.idle) scheduleIdle();
-      return Promise.resolve();
+      return Promise.resolve(gen);
     }
     const token = voiceToken;
     voicePlaying = true;
@@ -117,7 +123,7 @@
           if (!opts.idle) scheduleIdle();
           else if (idleCount < 2) scheduleIdle();
         }
-        resolve();
+        resolve(gen);
       }
       voiceWaiters.push(done);
       voice.onended = done;
@@ -261,7 +267,7 @@
     const token = screenToken;
     idleTimer = setTimeout(function () {
       if (token !== screenToken) return;
-      if (voiceIsPlaying() || locked) { scheduleIdle(); return; }
+      if (voiceIsPlaying()) { scheduleIdle(); return; }
       idleCount += 1;
       speak("idle_reprompt", { idle: true });
       showHint();
@@ -286,13 +292,6 @@
   function setHint(el) {
     stage.querySelectorAll("[data-hint]").forEach(function (node) { node.removeAttribute("data-hint"); });
     if (el) el.dataset.hint = "1";
-  }
-
-  function debounceTap() {
-    const now = Date.now();
-    if (now - lastTapAt < 420) return true;
-    lastTapAt = now;
-    return false;
   }
 
   function splashAt(el) {
@@ -378,7 +377,7 @@
   }
 
   function nextButton(id) {
-    return '<button class="nextbtn soft" id="' + id + '" type="button">Next</button>';
+    return '<button class="nextbtn" id="' + id + '" type="button">Next</button>';
   }
   function markNextReady(id) {
     const btn = document.getElementById(id);
@@ -401,7 +400,6 @@
       (resume ? '<div class="resume-row"><button class="textbtn" id="continueBtn" type="button">Continue</button><button class="textbtn" id="startAgainBtn" type="button">Start again</button></div>' : "") +
       "</section>");
     document.getElementById("playBtn").onclick = function () {
-      if (debounceTap()) return;
       state.unlocked = true;
       state.scene = 0;
       state.practice = 0;
@@ -492,7 +490,6 @@
     video.onerror = function () { advance(); };
     video.play().catch(function () {});
     document.getElementById("storyReplay").onclick = function () {
-      if (debounceTap()) return;
       video.currentTime = 0;
       video.play().catch(function () {});
     };
@@ -501,7 +498,6 @@
       else video.pause();
     };
     document.getElementById("storyNext").onclick = function () {
-      if (debounceTap()) return;
       advance();
     };
     const nextFilm = FILMS[state.scene + 1];
@@ -516,13 +512,13 @@
     const mobile = window.innerWidth <= 700;
     if (mobile) {
       return {
-        ducks: [[22, 78], [50, 82], [76, 78]],
-        pads: [[22, 36], [50, 42], [78, 36]]
+        ducks: [[18, 84], [50, 84], [82, 84]],
+        pads: [[22, 34], [50, 40], [78, 34]]
       };
     }
     return {
-      ducks: [[14, 74], [28, 82], [16, 92]],
-      pads: [[62, 40], [80, 50], [66, 64]]
+      ducks: [[14, 84], [30, 84], [46, 84]],
+      pads: [[64, 38], [82, 50], [66, 66]]
     };
   }
 
@@ -543,7 +539,7 @@
       world.appendChild(duck);
       ducks.push(duck);
       duck.onclick = function () {
-        if (locked || debounceTap() || phase !== "ducks" || tappedDucks[who]) return;
+        if (phase !== "ducks" || tappedDucks[who]) return;
         tappedDucks[who] = true;
         duck.classList.remove("bob");
         duck.classList.add("wiggle", "happy", "hop");
@@ -553,22 +549,17 @@
         tag.textContent = who.charAt(0).toUpperCase() + who.slice(1);
         duck.appendChild(tag);
         sfx("quack");
-        locked = true;
         const nextDuck = ducks.find(function (d) { return !tappedDucks[d.dataset.who]; });
         setHint(nextDuck || null);
-        speak("name_" + who).then(function () {
-          if (token !== screenToken) return;
-          locked = false;
-          if (DUCKS.every(function (name) { return tappedDucks[name]; })) {
-            phase = "pads";
+        if (DUCKS.every(function (name) { return tappedDucks[name]; })) phase = "pads";
+        speak("name_" + who).then(function (gen) {
+          if (!lineCurrent(token, gen)) return;
+          if (phase === "pads" && padCount === 0) {
             setHint(pads[0]);
-            locked = true;
-            speak("explore_pads").then(function () {
-              if (token !== screenToken) return;
-              locked = false;
-              showHint();
+            speak("explore_pads").then(function (padGen) {
+              if (lineCurrent(token, padGen)) showHint();
             });
-          } else showHint();
+          } else if (phase === "ducks") showHint();
         });
       };
     });
@@ -579,7 +570,7 @@
       world.appendChild(pad);
       pads.push(pad);
       pad.onclick = function () {
-        if (locked || debounceTap() || phase !== "pads" || pad.dataset.counted === "1") return;
+        if (phase !== "pads" || pad.dataset.counted === "1") return;
         pad.dataset.counted = "1";
         padCount += 1;
         pad.classList.add("wobble", "glow");
@@ -589,22 +580,18 @@
         pad.appendChild(badge);
         sfx("splash");
         splashAt(pad);
-        locked = true;
         const nextPad = pads.find(function (p) { return p.dataset.counted !== "1"; });
         setHint(nextPad || null);
-        speak("count_" + padCount).then(function () {
-          if (token !== screenToken) return;
+        speak("count_" + padCount).then(function (gen) {
+          if (!lineCurrent(token, gen)) return;
           if (padCount === 3) {
             phase = "done";
             markNextReady("exploreNext");
-            speak("explore_done").then(function () {
-              if (token !== screenToken) return;
+            speak("explore_done").then(function (doneGen) {
+              if (!lineCurrent(token, doneGen)) return;
               go("practice");
             });
-          } else {
-            locked = false;
-            showHint();
-          }
+          } else showHint();
         });
       };
     });
@@ -612,22 +599,22 @@
     const tiko = document.createElement("img");
     tiko.src = sprite("tiko_idle");
     tiko.alt = "";
-    tiko.style.cssText = "position:absolute;right:3%;bottom:10%;width:" + (window.innerWidth <= 700 ? 78 : 120) + "px;pointer-events:none";
+    tiko.style.cssText = window.innerWidth <= 700
+      ? "position:absolute;right:3%;top:54%;width:64px;pointer-events:none"
+      : "position:absolute;right:3%;bottom:10%;width:120px;pointer-events:none";
     world.appendChild(tiko);
 
     document.getElementById("exploreNext").onclick = function () {
-      if (debounceTap()) return;
       go("practice");
     };
-    speak("explore_intro").then(function () {
-      if (token !== screenToken) return;
-      showHint();
+    speak("explore_intro").then(function (gen) {
+      if (lineCurrent(token, gen)) showHint();
     });
   }
 
   function bindDrag(item, onDrop) {
     item.addEventListener("pointerdown", function (e) {
-      if (item.dataset.placed === "1" || locked) return;
+      if (item.dataset.placed === "1") return;
       item.setPointerCapture(e.pointerId);
       item.classList.remove("bob");
       const move = function (ev) {
@@ -725,21 +712,17 @@
             if (puddle) puddle.querySelector("img").src = duckImg("puddle", "sad");
             const reedBtn = document.getElementById("reeds");
             setHint(reedBtn);
-            locked = true;
-            speak("drag_r3_leftover").then(function () {
-              if (token !== screenToken) return;
+            speak("drag_r3_leftover").then(function (gen) {
+              if (!lineCurrent(token, gen)) return;
               return speak("drag_r3_find_one_more");
-            }).then(function () {
-              if (token !== screenToken) return;
-              locked = false;
-              showHint();
+            }).then(function (gen) {
+              if (lineCurrent(token, gen)) showHint();
             });
           } else if (matched === names.length) {
             finished = true;
             markNextReady("practiceNext");
-            locked = true;
-            speak("drag_done").then(function () {
-              if (token !== screenToken || !finished) return;
+            speak("drag_done").then(function (gen) {
+              if (!lineCurrent(token, gen) || !finished) return;
               advancePractice();
             });
           } else praise();
@@ -755,7 +738,7 @@
     const reeds = document.getElementById("reeds");
     if (reeds) {
       reeds.onclick = function () {
-        if (locked || debounceTap() || !waitingReeds || pads.length > 2) return;
+        if (!waitingReeds || pads.length > 2) return;
         const pad = makePad();
         place(pad, padPos[2][0], padPos[2][1], padWidth());
         pad.classList.add("glow");
@@ -764,21 +747,19 @@
         waitingReeds = false;
         const puddle = world.querySelector('[data-who="puddle"]');
         setHint(puddle);
-        speak("drag_r3_found").then(function () {
-          if (token !== screenToken) return;
-          showHint();
+        speak("drag_r3_found").then(function (gen) {
+          if (lineCurrent(token, gen)) showHint();
         });
       };
     }
     document.getElementById("practiceNext").onclick = function () {
-      if (debounceTap()) return;
       finished = true;
       advancePractice();
     };
     const intro = round === 0 ? "drag_r1" : round === 1 ? "drag_r2" : "drag_r3";
-    speak(round === 0 ? "drag_intro" : intro).then(function () {
-      if (token !== screenToken) return;
-      if (round === 0) return speak("drag_r1_hint").then(function () { if (token === screenToken) showHint(); });
+    speak(round === 0 ? "drag_intro" : intro).then(function (gen) {
+      if (!lineCurrent(token, gen)) return;
+      if (round === 0) return speak("drag_r1_hint").then(function (hintGen) { if (lineCurrent(token, hintGen)) showHint(); });
       showHint();
     });
   }
@@ -835,8 +816,8 @@
           else if (set === 3 && given === 2) {
             setHint(document.getElementById("basket"));
             document.getElementById("basket").hidden = false;
-            speak("game_set4_missing").then(function () {
-              if (token === screenToken) showHint();
+            speak("game_set4_missing").then(function (gen) {
+              if (lineCurrent(token, gen)) showHint();
             });
           }
         } else {
@@ -852,9 +833,8 @@
       state.stars = Math.max(state.stars, set + 1);
       jar.insertAdjacentHTML("beforeend", '<img alt="" src="' + sprite("star") + '">');
       sfx("sparkle");
-      locked = true;
-      speak("game_star").then(function () {
-        if (token !== screenToken) return;
+      speak("game_star").then(function (gen) {
+        if (!lineCurrent(token, gen)) return;
         if (set < 3) {
           state.gameSet = set + 1;
           save();
@@ -863,15 +843,15 @@
           return;
         }
         markNextReady("gameNext");
-        return speak("game_end").then(function () {
-          if (token !== screenToken) return;
+        return speak("game_end").then(function (endGen) {
+          if (!lineCurrent(token, endGen)) return;
           state.gameSet = 0;
           go("check");
         });
       });
     }
     document.getElementById("basket").onclick = function () {
-      if (debounceTap() || cakes.length >= 3) return;
+      if (cakes.length >= 3) return;
       const cake = document.createElement("button");
       cake.type = "button";
       cake.className = "sprite item bob";
@@ -895,7 +875,6 @@
       });
     };
     document.getElementById("gameNext").onclick = function () {
-      if (debounceTap()) return;
       if (set < 3) {
         state.gameSet = set + 1;
         state.stars = Math.max(state.stars, set + 1);
@@ -907,8 +886,8 @@
         go("check");
       }
     };
-    speak(set === 0 ? "game_intro" : "game_set_next").then(function () {
-      if (token === screenToken) showHint();
+    speak(set === 0 ? "game_intro" : "game_set_next").then(function (gen) {
+      if (lineCurrent(token, gen)) showHint();
     });
   }
 
@@ -927,6 +906,7 @@
     if (idx < 0) idx = Math.min(state.check, 2);
     state.check = idx;
     let token;
+    let answered = false;
     if (idx === 0) {
       token = shell(pondWorld("assets/art/backgrounds/bg_practice_pond_1920x1080.jpg") +
         '<div class="check-row">' +
@@ -964,7 +944,7 @@
         worm.style.transform = "translate(-50%, 0)";
         world.appendChild(worm);
         bindDrag(worm, function (item, x, y) {
-          if (locked) return;
+          if (answered) return;
           const ducks = Array.from(world.querySelectorAll(".sprite")).filter(function (n) { return n.dataset.who; });
           const duck = nearest(ducks, x, y, window.innerWidth <= 700 ? window.innerWidth * 0.34 : 190);
           if (duck) {
@@ -984,13 +964,12 @@
     }
     stage.querySelectorAll("[data-pick]").forEach(function (btn) {
       btn.onclick = function () {
-        if (locked || debounceTap()) return;
+        if (answered) return;
         const expect = idx === 0 ? "yes" : "no";
         answerCheck(btn.dataset.pick === expect);
       };
     });
     document.getElementById("checkNext").onclick = function () {
-      if (debounceTap()) return;
       if (state.answers[idx] === null) state.answers[idx] = false;
       save();
       if (idx < 2) { state.check = idx + 1; renderCheck(); renderStones(); }
@@ -998,11 +977,11 @@
     };
     const key = idx === 0 ? "check_q1" : idx === 1 ? "check_q2" : "check_q3";
     const first = idx === 0 && state.answers[0] === null && state.tries[0] === 0;
-    (first ? speak("check_intro").then(function () {
-      if (token !== screenToken) return;
+    (first ? speak("check_intro").then(function (gen) {
+      if (!lineCurrent(token, gen)) return;
       return speak(key);
-    }) : speak(key)).then(function () {
-      if (token === screenToken) showHint();
+    }) : speak(key)).then(function (gen) {
+      if (lineCurrent(token, gen)) showHint();
     });
   }
   function hatImg() {
@@ -1010,6 +989,7 @@
   }
   function answerCheck(ok) {
     const idx = state.check;
+    if (state.answers[idx] !== null) return;
     if (ok) finishCheck(true);
     else {
       state.tries[idx] += 1;
@@ -1018,7 +998,6 @@
         showHint();
         state.answers[idx] = false;
         save();
-        locked = true;
         const token = screenToken;
         setTimeout(function () {
           if (token !== screenToken) return;
@@ -1030,14 +1009,13 @@
   }
   function finishCheck(ok) {
     const idx = state.check;
-    if (locked) return;
-    locked = true;
-    if (state.answers[idx] === null) state.answers[idx] = !!ok;
+    if (state.answers[idx] !== null) return;
+    state.answers[idx] = !!ok;
     save();
     markNextReady("checkNext");
     const token = screenToken;
-    praise().then(function () {
-      if (token !== screenToken) return;
+    praise().then(function (gen) {
+      if (!lineCurrent(token, gen)) return;
       if (idx < 2) { state.check = idx + 1; renderCheck(); renderStones(); }
       else go("end");
     });

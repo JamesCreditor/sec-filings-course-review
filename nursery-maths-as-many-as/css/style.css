@@ -181,8 +181,7 @@ a { color: var(--coral); }
   min-height: 64px; min-width: 120px; border-radius: 22px; background: var(--coral); color: white;
   font-weight: 800; font-size: 22px; padding: 0 22px;
 }
-.nextbtn.soft { opacity: .55; }
-.nextbtn.ready { opacity: 1; box-shadow: 0 0 0 6px rgba(218, 78, 79, .22), var(--shadow); animation: glowbtn 1.2s ease-in-out infinite; }
+.nextbtn.ready { box-shadow: 0 0 0 6px rgba(218, 78, 79, .22), var(--shadow); animation: glowbtn 1.2s ease-in-out infinite; }
 @keyframes glowbtn { 50% { transform: scale(1.04); } }
 .name-tag {
   position: absolute; left: 50%; top: -8px; transform: translate(-50%, -100%);
