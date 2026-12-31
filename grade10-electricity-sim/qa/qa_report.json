@@ -1,0 +1,256 @@
+{
+  "viewports": {
+    "d1366": {
+      "errors": [],
+      "overlap_screens": {
+        "title": [],
+        "story": [],
+        "warmup": [],
+        "howto": [],
+        "exp1": [],
+        "exp1rec": [],
+        "wrong": [],
+        "worked": [],
+        "quiz_hint": [],
+        "village": [],
+        "cert": [],
+        "download": []
+      },
+      "overlap_count": 0,
+      "shots": [
+        "/opt/cursor/artifacts/d1366_title.png",
+        "/opt/cursor/artifacts/d1366_story.png",
+        "/opt/cursor/artifacts/d1366_warmup.png",
+        "/opt/cursor/artifacts/d1366_howto.png",
+        "/opt/cursor/artifacts/d1366_exp1.png",
+        "/opt/cursor/artifacts/d1366_exp1rec.png",
+        "/opt/cursor/artifacts/d1366_wrong_reading.png",
+        "/opt/cursor/artifacts/d1366_worked.png",
+        "/opt/cursor/artifacts/d1366_quiz_hint.png",
+        "/opt/cursor/artifacts/d1366_village.png",
+        "/opt/cursor/artifacts/d1366_certificate.png",
+        "/opt/cursor/artifacts/d1366_download.png"
+      ],
+      "audio": {
+        "overlap": 0,
+        "playingCount": 0,
+        "log": [
+          {
+            "t": 1798747911820,
+            "id": "q5",
+            "type": "stop"
+          },
+          {
+            "t": 1798747911820,
+            "id": "q_ok5",
+            "type": "play"
+          },
+          {
+            "t": 1798747911853,
+            "id": "q_ok5",
+            "type": "stop"
+          },
+          {
+            "t": 1798747911854,
+            "id": "village",
+            "type": "play"
+          },
+          {
+            "t": 1798747913744,
+            "id": "village",
+            "type": "end"
+          },
+          {
+            "t": 1798747913744,
+            "id": "village",
+            "type": "stop"
+          },
+          {
+            "t": 1798747913745,
+            "id": "cue_next",
+            "type": "play"
+          },
+          {
+            "t": 1798747913787,
+            "id": "cue_next",
+            "type": "stop"
+          },
+          {
+            "t": 1798747913789,
+            "id": "cert",
+            "type": "play"
+          },
+          {
+            "t": 1798747914170,
+            "id": "cert",
+            "type": "stop"
+          },
+          {
+            "t": 1798747914171,
+            "id": "dl",
+            "type": "play"
+          },
+          {
+            "t": 1798747914654,
+            "id": "dl",
+            "type": "stop"
+          }
+        ]
+      },
+      "pdf": "/opt/cursor/artifacts/d1366_lab_manual.pdf"
+    },
+    "d1920": {
+      "errors": [],
+      "overlap_screens": {
+        "title": [],
+        "story": [],
+        "warmup": [],
+        "howto": [],
+        "exp1": [],
+        "exp1rec": [],
+        "wrong": [],
+        "worked": []
+      },
+      "overlap_count": 0,
+      "shots": [
+        "/opt/cursor/artifacts/d1920_title.png",
+        "/opt/cursor/artifacts/d1920_story.png",
+        "/opt/cursor/artifacts/d1920_warmup.png",
+        "/opt/cursor/artifacts/d1920_howto.png",
+        "/opt/cursor/artifacts/d1920_exp1.png",
+        "/opt/cursor/artifacts/d1920_exp1rec.png",
+        "/opt/cursor/artifacts/d1920_wrong_reading.png",
+        "/opt/cursor/artifacts/d1920_worked.png"
+      ],
+      "audio": null,
+      "pdf": null
+    },
+    "t768": {
+      "errors": [],
+      "overlap_screens": {
+        "title": [],
+        "story": [],
+        "warmup": [],
+        "howto": [],
+        "exp1": [],
+        "exp1rec": [],
+        "wrong": [],
+        "worked": []
+      },
+      "overlap_count": 0,
+      "shots": [
+        "/opt/cursor/artifacts/t768_title.png",
+        "/opt/cursor/artifacts/t768_story.png",
+        "/opt/cursor/artifacts/t768_warmup.png",
+        "/opt/cursor/artifacts/t768_howto.png",
+        "/opt/cursor/artifacts/t768_exp1.png",
+        "/opt/cursor/artifacts/t768_exp1rec.png",
+        "/opt/cursor/artifacts/t768_wrong_reading.png",
+        "/opt/cursor/artifacts/t768_worked.png"
+      ],
+      "audio": null,
+      "pdf": null
+    },
+    "p390": {
+      "errors": [],
+      "overlap_screens": {
+        "title": [],
+        "story": [],
+        "warmup": [],
+        "howto": [],
+        "exp1": [],
+        "exp1rec": [],
+        "wrong": [],
+        "worked": [],
+        "quiz_hint": [],
+        "village": [],
+        "cert": [],
+        "download": []
+      },
+      "overlap_count": 0,
+      "shots": [
+        "/opt/cursor/artifacts/p390_title.png",
+        "/opt/cursor/artifacts/p390_story.png",
+        "/opt/cursor/artifacts/p390_warmup.png",
+        "/opt/cursor/artifacts/p390_howto.png",
+        "/opt/cursor/artifacts/p390_exp1.png",
+        "/opt/cursor/artifacts/p390_exp1rec.png",
+        "/opt/cursor/artifacts/p390_wrong_reading.png",
+        "/opt/cursor/artifacts/p390_worked.png",
+        "/opt/cursor/artifacts/p390_quiz_hint.png",
+        "/opt/cursor/artifacts/p390_village.png",
+        "/opt/cursor/artifacts/p390_certificate.png",
+        "/opt/cursor/artifacts/p390_download.png"
+      ],
+      "audio": {
+        "overlap": 0,
+        "playingCount": 0,
+        "log": [
+          {
+            "t": 1798747960851,
+            "id": "q5",
+            "type": "stop"
+          },
+          {
+            "t": 1798747960851,
+            "id": "q_ok5",
+            "type": "play"
+          },
+          {
+            "t": 1798747960885,
+            "id": "q_ok5",
+            "type": "stop"
+          },
+          {
+            "t": 1798747960886,
+            "id": "village",
+            "type": "play"
+          },
+          {
+            "t": 1798747962776,
+            "id": "village",
+            "type": "end"
+          },
+          {
+            "t": 1798747962777,
+            "id": "village",
+            "type": "stop"
+          },
+          {
+            "t": 1798747962777,
+            "id": "cue_next",
+            "type": "play"
+          },
+          {
+            "t": 1798747962818,
+            "id": "cue_next",
+            "type": "stop"
+          },
+          {
+            "t": 1798747962819,
+            "id": "cert",
+            "type": "play"
+          },
+          {
+            "t": 1798747963168,
+            "id": "cert",
+            "type": "stop"
+          },
+          {
+            "t": 1798747963169,
+            "id": "dl",
+            "type": "play"
+          },
+          {
+            "t": 1798747963568,
+            "id": "dl",
+            "type": "stop"
+          }
+        ]
+      },
+      "pdf": "/opt/cursor/artifacts/p390_lab_manual.pdf"
+    }
+  },
+  "overlap_total": 0,
+  "console_errors": []
+}

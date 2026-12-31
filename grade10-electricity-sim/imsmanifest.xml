@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="grade10_electricity_sim" version="1.0"
+  xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+  xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+  </metadata>
+  <organizations default="ORG-1">
+    <organization identifier="ORG-1">
+      <title>Grade 10 Science: Virtual Electricity Lab</title>
+      <item identifier="ITEM-1" identifierref="RES-1" isvisible="true">
+        <title>Virtual Electricity Lab</title>
+        <adlcp:masteryscore>4</adlcp:masteryscore>
+      </item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="RES-1" type="webcontent" adlcp:scormtype="sco" href="index.html">
+      <file href="assets/audio/cert.mp3"/>
+      <file href="assets/audio/cue_badge.mp3"/>
+      <file href="assets/audio/cue_finish.mp3"/>
+      <file href="assets/audio/cue_next.mp3"/>
+      <file href="assets/audio/cue_next_q.mp3"/>
+      <file href="assets/audio/dl.mp3"/>
+      <file href="assets/audio/exp1_1.mp3"/>
+      <file href="assets/audio/exp1_2.mp3"/>
+      <file href="assets/audio/exp1_3.mp3"/>
+      <file href="assets/audio/exp1_4.mp3"/>
+      <file href="assets/audio/exp1_5.mp3"/>
+      <file href="assets/audio/exp1_6.mp3"/>
+      <file href="assets/audio/exp1_open.mp3"/>
+      <file href="assets/audio/exp1_rec_v.mp3"/>
+      <file href="assets/audio/exp1_worked.mp3"/>
+      <file href="assets/audio/exp2_30.mp3"/>
+      <file href="assets/audio/exp2_45.mp3"/>
+      <file href="assets/audio/exp2_60.mp3"/>
+      <file href="assets/audio/exp2_explain.mp3"/>
+      <file href="assets/audio/exp2_open.mp3"/>
+      <file href="assets/audio/exp2_predict.mp3"/>
+      <file href="assets/audio/exp3_explain.mp3"/>
+      <file href="assets/audio/exp3_open.mp3"/>
+      <file href="assets/audio/exp3_predict.mp3"/>
+      <file href="assets/audio/exp3_riya.mp3"/>
+      <file href="assets/audio/exp3_w1.mp3"/>
+      <file href="assets/audio/exp3_w2.mp3"/>
+      <file href="assets/audio/exp3_w3.mp3"/>
+      <file href="assets/audio/exp3_w4.mp3"/>
+      <file href="assets/audio/exp4_explain.mp3"/>
+      <file href="assets/audio/exp4_open.mp3"/>
+      <file href="assets/audio/exp4_predict.mp3"/>
+      <file href="assets/audio/exp4_s1.mp3"/>
+      <file href="assets/audio/exp4_s2.mp3"/>
+      <file href="assets/audio/exp4_s3.mp3"/>
+      <file href="assets/audio/exp5_fuse.mp3"/>
+      <file href="assets/audio/exp5_heater.mp3"/>
+      <file href="assets/audio/exp5_iron.mp3"/>
+      <file href="assets/audio/exp5_open.mp3"/>
+      <file href="assets/audio/exp5_predict.mp3"/>
+      <file href="assets/audio/exp5_safety.mp3"/>
+      <file href="assets/audio/hint_pause.mp3"/>
+      <file href="assets/audio/howto.mp3"/>
+      <file href="assets/audio/lines.json"/>
+      <file href="assets/audio/name_ask.mp3"/>
+      <file href="assets/audio/q1.mp3"/>
+      <file href="assets/audio/q2.mp3"/>
+      <file href="assets/audio/q3.mp3"/>
+      <file href="assets/audio/q4.mp3"/>
+      <file href="assets/audio/q5.mp3"/>
+      <file href="assets/audio/q_bad.mp3"/>
+      <file href="assets/audio/q_ok.mp3"/>
+      <file href="assets/audio/q_ok1.mp3"/>
+      <file href="assets/audio/q_ok2.mp3"/>
+      <file href="assets/audio/q_ok3.mp3"/>
+      <file href="assets/audio/q_ok4.mp3"/>
+      <file href="assets/audio/q_ok5.mp3"/>
+      <file href="assets/audio/rec_copy.mp3"/>
+      <file href="assets/audio/rec_div.mp3"/>
+      <file href="assets/audio/rec_errors.mp3"/>
+      <file href="assets/audio/rec_first.mp3"/>
+      <file href="assets/audio/rec_graph.mp3"/>
+      <file href="assets/audio/rec_i.mp3"/>
+      <file href="assets/audio/rec_ok.mp3"/>
+      <file href="assets/audio/rec_result.mp3"/>
+      <file href="assets/audio/rec_v.mp3"/>
+      <file href="assets/audio/rec_wrong_i.mp3"/>
+      <file href="assets/audio/rec_wrong_v.mp3"/>
+      <file href="assets/audio/review.mp3"/>
+      <file href="assets/audio/story.mp3"/>
+      <file href="assets/audio/sum1.mp3"/>
+      <file href="assets/audio/sum2.mp3"/>
+      <file href="assets/audio/sum3.mp3"/>
+      <file href="assets/audio/title.mp3"/>
+      <file href="assets/audio/village.mp3"/>
+      <file href="assets/audio/warmup.mp3"/>
+      <file href="assets/audio/warmup_bad.mp3"/>
+      <file href="assets/audio/warmup_ok.mp3"/>
+      <file href="assets/brand/logo.png"/>
+      <file href="css/style.css"/>
+      <file href="fonts/poppins-latin-400-normal.woff2"/>
+      <file href="fonts/poppins-latin-500-normal.woff2"/>
+      <file href="fonts/poppins-latin-600-normal.woff2"/>
+      <file href="fonts/poppins-latin-700-normal.woff2"/>
+      <file href="fonts/poppins-latin-800-normal.woff2"/>
+      <file href="id-principles.html"/>
+      <file href="index.html"/>
+      <file href="js/app.js"/>
+      <file href="js/audio.js"/>
+      <file href="js/lines.js"/>
+      <file href="js/pdf.js"/>
+      <file href="js/scorm.js"/>
+      <file href="js/svg.js"/>
+      <file href="overview/index.html"/>
+      <file href="teacher/checklist.html"/>
+      <file href="teacher/index.html"/>
+      <file href="teacher/lesson-plan.html"/>
+      <file href="teacher/sample-manual.html"/>
+      <file href="vendor/jspdf.umd.min.js"/>
+      <file href="why-this-works.html"/>
+    </resource>
+  </resources>
+</manifest>
