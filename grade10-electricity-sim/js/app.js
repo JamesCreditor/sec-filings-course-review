@@ -81,7 +81,12 @@
   }
 
   function tick() { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>'; }
-  function near(a, b, tol) { return Math.abs(Number(a) - Number(b)) <= (tol == null ? 0.05 : tol); }
+  function parseReading(val) {
+    var s = String(val == null ? "" : val).trim().replace(",", ".");
+    if (s.charAt(0) === ".") s = "0" + s;
+    return s;
+  }
+  function near(a, b, tol) { return Math.abs(Number(parseReading(a)) - Number(b)) <= (tol == null ? 0.05 : tol); }
   function filled(v) { return v !== "" && v != null; }
   function isRecordScreen() {
     return S.screen === "exp1rec" || S.screen === "exp2rec" || S.screen === "exp2calc" || S.screen === "exp3rec" || S.screen === "exp4rec" || S.screen === "exp5rec";
@@ -207,6 +212,11 @@
     S.done = false;
     S.cuePlayed = false;
     S.hint = "";
+    S.selectedPart = null;
+    if (screen === "exp1") {
+      S.placed = { battery: false, switch: false, bulb: false, ammeter: false, voltmeter: false };
+      S.switchOn = false;
+    }
     save();
     render();
   }
@@ -251,6 +261,7 @@
   function submitReading(val, field) {
     var rec = S.rec;
     if (field && field !== rec.field) return;
+    val = parseReading(val);
     if (val === "" || val == null) return;
     if (filled(currentCellValue())) return;
     var ok = near(val, rec.expect, rec.unit === "ohm" ? 0.3 : 0.051);
@@ -297,7 +308,7 @@
   function cellHTML(val, active, bad) {
     var has = filled(val);
     var cls = "fld" + (has ? " ok" : active ? " act" : "") + (bad && !has ? " bad" : "");
-    if (active && !has) return '<span class="' + cls + '"><input id="recInput" inputmode="decimal" aria-label="Type the reading" value="' + (bad || "") + '"></span>';
+    if (active && !has) return '<span class="' + cls + '"><input id="recInput" inputmode="decimal" enterkeyhint="done" autocomplete="off" aria-label="Type the reading" value="' + (bad || "") + '"></span>';
     return '<span class="' + cls + '">' + (has ? val : "") + (has ? tick() : "") + "</span>";
   }
 
@@ -378,6 +389,9 @@
         else maybeCue();
       }
     };
+    setTimeout(function () {
+      if ((S.screen === "story" || S.screen === "village") && !S.done) markDone();
+    }, 14000);
   }
 
   function renderWarmup() {
@@ -415,21 +429,40 @@
 
   function bindDrag() {
     var part = $("dragBat") || document.querySelector(".tr.now");
+    var svg = $("stage").querySelector("svg");
     if (part) {
       part.onclick = function () { S.selectedPart = part.dataset.part; };
       part.ondragstart = function (e) { e.dataTransfer.setData("text/plain", part.dataset.part); };
+      part.onpointerdown = function (e) {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        S.selectedPart = part.dataset.part;
+        S.drag = { part: part.dataset.part, x: e.clientX, y: e.clientY, moved: false };
+        try { part.setPointerCapture(e.pointerId); } catch (err) {}
+      };
+      part.onpointermove = function (e) {
+        if (!S.drag) return;
+        if (Math.abs(e.clientX - S.drag.x) + Math.abs(e.clientY - S.drag.y) > 8) S.drag.moved = true;
+      };
+      part.onpointerup = function (e) {
+        if (!S.drag) return;
+        var moved = S.drag.moved;
+        var dragged = S.drag.part;
+        S.drag = null;
+        if (!moved) return;
+        var hit = document.elementFromPoint(e.clientX, e.clientY);
+        if (hit && (hit.closest("[data-slot]") || hit.closest(".bench svg") || hit.closest("svg"))) place(dragged);
+      };
     }
-    var svg = $("stage").querySelector("svg");
     if (!svg) return;
     svg.ondragover = function (e) { e.preventDefault(); };
     svg.ondrop = function (e) {
       e.preventDefault();
       place(e.dataTransfer.getData("text/plain"));
     };
-    svg.onclick = function (e) {
+    function onBenchTap(e) {
       var slot = e.target.closest("[data-slot]");
       var sw = e.target.closest("[data-part=switch], [data-ov=switch]");
-      if (slot && S.selectedPart) place(S.selectedPart);
+      if (slot) place(S.selectedPart || slot.getAttribute("data-slot").toLowerCase());
       if (sw && S.screen === "exp1" && S.step === 5) {
         S.switchOn = true;
         speak("exp1_6", "Narrator", window.LINES.exp1_6);
@@ -446,7 +479,10 @@
           render();
         }
       }
-    };
+    }
+    svg.onclick = onBenchTap;
+    var slotEl = svg.querySelector("[data-slot]");
+    if (slotEl) try { slotEl.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch (e) {}
   }
 
   function renderExp1() {
@@ -489,6 +525,7 @@
     else bench = LabSVG.exp1({ placed: { battery: 1, switch: 1, bulb: 1, ammeter: 1, voltmeter: 1 }, switchOn: true, highlight: S.highlight });
     var title = { e1: "Lab manual · Exp 1 · Observation table", e2: "Lab manual · Exp 2 · Observation table", e3: "Lab manual · Exp 3 · Observation table", e4: "Lab manual · Exp 4 · Observation table", e5: "Lab manual · Exp 5 · Observation table" }[kind];
     var side = "<h3>" + title + "</h3>" + obsTable(kind);
+    if (!filled(currentCellValue())) side += '<button type="button" class="recgo" id="recGo">Record reading</button>';
     if (S.rec.shown) side += '<p class="later">Copy: ' + S.rec.expect + "</p>";
     document.body.classList.add("rec-screen");
     $("stage").innerHTML = '<div class="bench" data-ov="bench">' + bench + '</div><div class="side" data-ov="side">' + side + "</div>";
@@ -498,9 +535,12 @@
     var inp = $("recInput");
     if (inp) {
       inp.focus();
+      try { inp.scrollIntoView({ block: "center", inline: "nearest" }); } catch (e) {}
       var field = S.rec.field;
       inp.onkeydown = function (e) { if (e.key === "Enter") submitReading(inp.value, field); };
       inp.onchange = function () { submitReading(inp.value, field); };
+      var goBtn = $("recGo");
+      if (goBtn) goBtn.onclick = function () { submitReading(inp.value, field); };
     }
   }
 
@@ -758,6 +798,8 @@
       (m.manual.e2.rows || []).map(function (r, i) { return "<tr><td>" + (i + 1) + "</td><td>" + (r.v || "") + "</td><td>" + (r.i || "") + "</td><td>" + (r.r || "") + "</td></tr>"; }).join("") +
       '</table></div><div class="cd"><div class="sh">Calculation</div><p>Mean R = 5.0 Ω</p></div><div class="cd"><div class="sh">Precautions</div><ol><li>Ammeter in series, voltmeter across the wire.</li><li>Read each needle at eye level.</li><li>Close the key only while reading.</li></ol></div></div><div><div class="cd"><div class="sh">Graph · plotted from your table</div>' + LabSVG.graph(m.manual.e2.rows) + '</div><div class="cd"><div class="sh">Result / conclusion</div><p>V ÷ I is constant, so V is proportional to I. The resistance of the wire is 5.0 Ω.</p></div><div class="cd"><div class="sh">Sources of error</div><p>The wire warms up, so its resistance rises slightly. Parallax when reading the needle at an angle.</p></div></div></div></div>';
     $("closeMan").onclick = function () { ov.innerHTML = ""; };
+    var shade = ov.querySelector(".shade");
+    if (shade) shade.onclick = function () { ov.innerHTML = ""; };
   }
 
   function sampleManual() {

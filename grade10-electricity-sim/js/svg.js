@@ -104,8 +104,8 @@
       if (st.active === "battery" && !placed.battery) slot = drop("Battery", 100, 250, 150, 50);
       if (st.active === "switch" && !placed.switch) slot = drop("Switch", 28, 248, 70, 52);
       if (st.active === "bulb" && !placed.bulb) slot = drop("Bulb", 210, 140, 100, 110);
-      if (st.active === "ammeter" && !placed.ammeter) slot = drop("Ammeter", 40, 18, 140, 100);
-      if (st.active === "voltmeter" && !placed.voltmeter) slot = drop("Voltmeter", 190, 18, 140, 100);
+      if (st.active === "ammeter" && !placed.ammeter) slot = drop("Ammeter", 28, 78, 140, 88);
+      if (st.active === "voltmeter" && !placed.voltmeter) slot = drop("Voltmeter", 186, 78, 140, 88);
     } else {
       if (st.active === "battery" && !placed.battery) slot = drop("Battery", 290, 388, 240, 86);
       if (st.active === "switch" && !placed.switch) slot = drop("Switch", 124, 396, 120, 72);
@@ -130,6 +130,12 @@
     svg = svg.replace(/(data-ov="battery"[\s\S]*?<text[^>]*>)[0-9.]+ V/, "$1" + Number(st.voltage || 1.5).toFixed(1) + " V");
     [["1.5", "1.5"], ["3.0", "3.0"], ["4.5", "4.5"], ["6.0", "6.0"]].forEach(function (pair) {
       svg = svg.replace(new RegExp('(font-size="11"[^>]*)>' + pair[0] + " V</text>"), '$1 data-dial="' + pair[1] + '">' + pair[0] + " V</text>");
+    });
+    svg = svg.replace(/<text([^>]*data-dial="([^"]+)"[^>]*)>/g, function (m, attrs, val) {
+      var xm = /x="([^"]+)"/.exec(attrs);
+      var ym = /y="([^"]+)"/.exec(attrs);
+      if (!xm || !ym) return m;
+      return '<circle data-dial="' + val + '" cx="' + xm[1] + '" cy="' + (Number(ym[1]) - 4) + '" r="22" fill="transparent"/>' + m;
     });
     if (st.highlight === "ammeter") svg = svg.replace('data-ov="ammeter"', 'data-ov="ammeter" class="glow"');
     if (st.highlight === "voltmeter") svg = svg.replace('data-ov="voltmeter"', 'data-ov="voltmeter" class="glow"');

@@ -4,7 +4,9 @@
 @font-face{font-family:Poppins;src:url(../fonts/poppins-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:Poppins;src:url(../fonts/poppins-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;overflow:hidden}
+html,body{height:100%;height:100dvh;overflow:hidden}
+button,a,input,.tr,.o,.chips button,.wc.now,.fld,.recgo{touch-action:manipulation}
+.tr.now,.bench svg{touch-action:none}
 [hidden]{display:none!important}
 body{font-family:Poppins,sans-serif;color:#050706;background:#0b0f0e}
 button,input{font-family:inherit}
@@ -27,7 +29,8 @@ header.app-h{flex:none;height:70px;padding:14px 24px 0;display:flex;align-items:
 .rb[aria-pressed="true"]{background:#DA4E4F;border-color:#DA4E4F}
 .mb{height:42px;padding:0 14px 0 12px;border-radius:999px;background:#fff;color:#050706;font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px}
 .mb svg{width:18px;height:18px}
-.task{flex:none;align-self:center;margin-top:14px;display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:8px 14px 8px 10px;z-index:5;min-height:48px;max-width:calc(100% - 48px)}
+.task{flex:none;align-self:center;margin-top:14px;display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:8px 14px 8px 10px;z-index:5;min-height:48px;max-width:calc(100% - 48px);pointer-events:none}
+.task .chips,.task button{pointer-events:auto}
 .task.hint{background:#FFF4C2}
 .task .tag{background:#DA4E4F;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;border-radius:10px;padding:6px 10px;text-transform:uppercase;white-space:nowrap}
 .task .tag.p{background:#050706}
@@ -36,7 +39,8 @@ header.app-h{flex:none;height:70px;padding:14px 24px 0;display:flex;align-items:
 .task .ok{width:26px;height:26px;border-radius:50%;background:#2e9e6a;color:#fff;display:flex;align-items:center;justify-content:center}
 .task .ok svg{width:14px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
-.chips button{font-size:14px;font-weight:600;border:2px solid #050706;border-radius:999px;padding:4px 14px;background:#fff;cursor:pointer}
+.chips button{font-size:14px;font-weight:600;border:2px solid #050706;border-radius:999px;padding:10px 14px;min-height:44px;background:#fff;cursor:pointer}
+.recgo{display:block;width:100%;margin-top:10px;min-height:44px;border:0;border-radius:12px;background:#DA4E4F;color:#fff;font-size:16px;font-weight:600;cursor:pointer}
 .chips button.sel{background:#2e9e6a;border-color:#2e9e6a;color:#fff}
 .chips button:disabled{opacity:.4;cursor:default}
 #stage{flex:1;min-height:0;position:relative;padding:14px 24px 0;display:flex;gap:24px;overflow:hidden}
@@ -44,7 +48,7 @@ header.app-h{flex:none;height:70px;padding:14px 24px 0;display:flex;align-items:
 .bench.full{flex:1}
 .ask{flex:none;height:38px;display:flex;align-items:center;gap:10px;padding:0 18px;background:rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.08);font-size:13.5px;color:#fff}
 .ask b{font-size:10.5px;letter-spacing:.14em;color:#FF9C9C;font-weight:700}
-.bench svg.c{flex:1;width:100%;min-height:0}
+.bench svg.c{flex:1;width:100%;height:100%;min-height:0;object-fit:contain}
 .side{width:min(434px,34vw);flex:none;border-radius:24px;background:#fff;padding:18px 20px;overflow:auto}
 .side h3{font-size:11px;letter-spacing:.12em;font-weight:700;color:#C23F40;text-transform:uppercase;margin-bottom:10px}
 .side h4{font-size:11px;letter-spacing:.12em;font-weight:700;color:#5f5858;text-transform:uppercase;margin:14px 0 8px}
@@ -246,10 +250,10 @@ body.big .task .tx{font-size:20px}
 .worked .k{margin-bottom:4px}
 .phone-only{display:none}
 @media (max-width:900px){
-  header.app-h{height:56px;padding:12px 16px 0;flex-wrap:nowrap}
-  .mb{width:38px;height:38px;padding:0;justify-content:center;font-size:0}
+  header.app-h{height:64px;padding:10px 12px 0;flex-wrap:nowrap}
+  .mb{width:44px;height:44px;padding:0;justify-content:center;font-size:0}
   .mb::after{content:"▣";font-size:16px}
-  .rb{width:38px;height:38px}
+  .rb{width:44px;height:44px}
   .logo{height:44px;padding:4px 10px}.logo img{height:36px}
   .nb{display:none}
   .pnb{display:block;margin:10px 16px 0;background:#fff;border-radius:16px;padding:8px 10px}
@@ -261,18 +265,21 @@ body.big .task .tx{font-size:20px}
   .pnb .s.cur{color:#050706;font-weight:600}.pnb .s.cur i{background:#050706;border:none;color:#fff}
   .task{margin:10px 16px 0;width:calc(100% - 32px);max-width:none;flex-wrap:wrap;border-radius:14px}
   .task .tx{font-size:15.5px}
-  #stage{flex-direction:column;padding:10px 16px 0;gap:8px;overflow:hidden}
-  .bench{min-height:0;height:30vh;flex:none;overflow:hidden}
+  #stage{flex-direction:column;padding:10px 16px 0;gap:8px;overflow:auto}
+  .bench{min-height:0;height:34vh;flex:none;overflow:hidden}
   body.rec-screen .bench{height:22vh}
-  body.rec-screen .side{max-height:210px;overflow:hidden}
+  body.rec-screen .side{max-height:34vh;overflow:auto}
   body.rec-screen h4, body.rec-screen .appg{display:none}
-  body.rec-screen .ot td{height:30px;padding:2px 4px}
-  body.rec-screen .fld{height:26px;width:78px}
+  body.rec-screen .ot td{height:44px;padding:2px 4px}
+  body.rec-screen .fld{height:44px;width:78px}
   .bench svg.c{width:100%;height:100%}
-  .side{max-height:24vh;overflow:hidden;padding:10px 12px}
+  .side{max-height:28vh;overflow:auto;padding:10px 12px}
   .tray{grid-template-columns:1fr 1fr 1fr}
-  .tr{padding:5px 8px;font-size:12px}
-  .dlwrap{max-height:calc(100vh - 280px);overflow:hidden}
+  .tr{padding:8px;font-size:12px;min-height:44px}
+  .o{min-height:44px}
+  .rp{min-height:44px}
+  .ch button,.errpick button{min-height:44px}
+  .dlwrap{max-height:calc(100dvh - 280px);overflow:auto}
   .rc2{max-height:36vh;overflow:hidden;padding:14px}
   .rc2 h1{font-size:20px}
   .ex div{padding:4px 10px;font-size:12px}
@@ -293,9 +300,9 @@ body.big .task .tx{font-size:20px}
   .pv{width:100%;min-height:0}
   footer.app-f{font-size:10px;padding-bottom:6px}
   .qd{display:none}
-  .q{max-height:calc(100vh - 340px);overflow:auto}
-  .hero{max-height:calc(100vh - 180px);overflow:auto}
-  .certwrap{max-height:calc(100vh - 200px);overflow:auto;padding-top:28px}
+  .q{max-height:calc(100dvh - 340px);overflow:auto}
+  .hero{max-height:calc(100dvh - 180px);overflow:auto}
+  .certwrap{max-height:calc(100dvh - 200px);overflow:auto;padding-top:28px}
   .cert{margin-top:16px}
   .cert img{height:42px}
   .pv{display:block;width:100%;min-height:150px;height:150px}
