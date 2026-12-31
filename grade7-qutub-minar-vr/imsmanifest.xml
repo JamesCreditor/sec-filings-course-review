@@ -32,6 +32,7 @@
       <file href="assets/audio/heritage.mp3"/>
       <file href="assets/audio/heritage_fence.mp3"/>
       <file href="assets/audio/heritage_who.mp3"/>
+      <file href="assets/audio/howto.mp3"/>
       <file href="assets/audio/idle.mp3"/>
       <file href="assets/audio/pledge.mp3"/>
       <file href="assets/audio/q1.mp3"/>
@@ -77,6 +78,7 @@
       <file href="assets/audio/stop4.mp3"/>
       <file href="assets/audio/stop5.mp3"/>
       <file href="assets/audio/stop6.mp3"/>
+      <file href="assets/audio/story.mp3"/>
       <file href="assets/audio/story1.mp3"/>
       <file href="assets/audio/story2.mp3"/>
       <file href="assets/audio/story3.mp3"/>
@@ -111,10 +113,14 @@
       <file href="overview/img/title.jpg"/>
       <file href="overview/img/tour.jpg"/>
       <file href="overview/index.html"/>
+      <file href="teacher/checklist.html"/>
+      <file href="teacher/checklist.pdf"/>
       <file href="teacher/index.html"/>
       <file href="teacher/lesson-plan.html"/>
+      <file href="teacher/lesson-plan.pdf"/>
       <file href="vendor/three.min.js"/>
       <file href="why-this-works.html"/>
+      <file href="why-this-works.pdf"/>
     </resource>
   </resources>
 </manifest>
