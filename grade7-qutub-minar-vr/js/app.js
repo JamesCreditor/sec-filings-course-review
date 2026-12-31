@@ -773,6 +773,37 @@
   function setNext(label) {
     nextBtn.hidden = false;
     nextBtn.innerHTML = label + ' <span aria-hidden="true">→</span>';
+    refreshNext();
+  }
+
+  function heritageDone() {
+    return state.sort.every(function (v) { return v != null; });
+  }
+
+  function quizAnswered() {
+    return state.quiz.every(function (v) { return v != null; });
+  }
+
+  function certificateReady() {
+    return state.cases[0] && state.cases[1] && heritageDone() && quizAnswered();
+  }
+
+  function nextBlockReason() {
+    if (state.screen === "case1" && !state.cases[0]) return "Find the inscription band before you continue.";
+    if (state.screen === "case2" && !state.cases[1]) return "Tap the unfinished tower before you continue.";
+    if (state.screen === "heritage" && !heritageDone()) return "Sort all four cards before you continue.";
+    if (state.screen.indexOf("quiz") === 0) {
+      const i = Number(state.screen.slice(4));
+      if (state.quiz[i] == null) return "Choose an answer before you continue.";
+    }
+    if (state.screen === "quiz4" && !certificateReady()) return "Finish the cases, heritage activity and quiz before the certificate.";
+    return "";
+  }
+
+  function refreshNext() {
+    const reason = nextBlockReason();
+    nextBtn.setAttribute("aria-disabled", reason ? "true" : "false");
+    nextBtn.dataset.blocked = reason ? "1" : "0";
   }
 
   function mapSvg(here) {
@@ -955,6 +986,7 @@
     document.body.appendChild(mark);
     setTimeout(function () { lens.remove(); mark.remove(); }, 2400);
     renderDetective(n, true);
+    refreshNext();
   }
 
   function renderDetective(n, solved) {
@@ -1042,10 +1074,17 @@
       '<div class="ncert"><a href="https://ncert.nic.in/textbook.php?gess2=0-8" target="_blank" rel="noopener">NCERT Class 7 · <i>Our Pasts II</i></a> — Ch. 3 The Delhi Sultans · Ch. 5 Rulers and Buildings</div>' +
       '<div class="sub" style="margin-top:12px">By the end, students can</div>' +
       "<ul><li>name the main monuments and the Sultans who built them</li><li>spot Sultanate features: true arches, domes, inscriptions</li><li>explain why heritage sites need protecting</li></ul>" +
-      '<div class="tags"><span>Engage</span><span>Explore</span><span>Explain</span><span>Elaborate</span><span>Evaluate</span></div></div>' +
+      '<div class="tags"><span>Engage</span><span>Explore</span><span>Explain</span><span>Elaborate</span><span>Evaluate</span></div>' +
+      '<button class="more" type="button" id="titleMore">Lesson details</button></div>' +
       '<div class="dev chip dglass"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-4l-2-2.5h-2L9 17H5a2 2 0 0 1-2-2z"/><circle cx="8" cy="12" r="1.6" fill="currentColor"/><circle cx="16" cy="12" r="1.6" fill="currentColor"/></svg></span>Desktop · phone · VR headset — no app needed</div>';
     $("btnVR").onclick = function () { startAmbient(); enterVR(); };
     $("btnStart").onclick = startLesson;
+    const more = $("titleMore");
+    if (more) more.onclick = function () {
+      const card = document.querySelector(".titlecard");
+      const open = card.classList.toggle("open");
+      more.textContent = open ? "Hide details" : "Lesson details";
+    };
     $("studentName").addEventListener("keydown", function (e) { if (e.key === "Enter") startLesson(); });
     if (innerWidth < 820) {
       $("hints").innerHTML = '<button class="chip dglass" type="button" id="teacherChip">Teacher</button>';
@@ -1081,6 +1120,7 @@
 
   function showStop(name) {
     const scene = SCENES[name];
+    if (scene && scene.stop) state.stamps[scene.stop - 1] = true;
     mountScene(scene);
     dots("Stop " + scene.stop + " of 6 · " + STOPS[scene.stop - 1].name, scene.stop);
     stage.innerHTML = stopChrome(scene);
@@ -1188,6 +1228,7 @@
         showHeritageKeep();
       };
     });
+    refreshNext();
   }
 
   function showQuiz(i) {
@@ -1234,6 +1275,7 @@
     const score = state.quiz.filter(function (c, k) { return c && c === QUIZ[k].ans; }).length;
     scorm.score(score);
     if (!silent) speak(item.id + (right ? "_ok" : "_bad"));
+    refreshNext();
   }
 
   function quizScore() {
@@ -1241,6 +1283,11 @@
   }
 
   function showEnd() {
+    if (!certificateReady()) {
+      go("quiz4");
+      toast("Finish the cases, heritage activity and quiz to unlock the certificate.");
+      return;
+    }
     hidePhoto();
     showPano("inside");
     canvas.style.visibility = "visible";
@@ -1326,6 +1373,12 @@
   }
 
   function advance() {
+    const blocked = nextBlockReason();
+    if (blocked) {
+      toast(blocked);
+      refreshNext();
+      return;
+    }
     stopVoice();
     if (state.screen === "story") {
       if (state.storyBeat < 4) {
@@ -1390,6 +1443,8 @@
         if (b.dataset.jump === "end") {
           state.stamps = [true, true, true, true, true, true];
           state.cases = [true, true];
+          state.sort = [true, false, true, false];
+          state.quiz = QUIZ.map(function (q) { return q.ans; });
         }
         $("modal").classList.remove("on");
         go(b.dataset.jump);
@@ -1446,6 +1501,8 @@
     if (jump === "end") {
       state.stamps = [true, true, true, true, true, true];
       state.cases = [true, true];
+      state.sort = [true, false, true, false];
+      state.quiz = QUIZ.map(function (q) { return q.ans; });
     }
     go(jump);
   } else {
