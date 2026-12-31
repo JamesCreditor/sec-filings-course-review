@@ -44,7 +44,7 @@ header{position:absolute;top:14px;left:18px;right:18px;height:56px;display:flex;
 
 #hotspots{position:absolute;inset:0;z-index:5;overflow:hidden;pointer-events:none}
 #hotspots .hs{pointer-events:auto}
-#hints{position:absolute;left:18px;top:84px;z-index:6;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+#hints{position:absolute;left:50%;bottom:118px;transform:translateX(-50%);z-index:7;display:flex;justify-content:center;width:min(640px,calc(100% - 28px));pointer-events:none}
 #hints .chip{font-size:12.5px}
 #hints b{color:#FF8A8B}
 #hints .hi{opacity:.9;font-size:13px}
@@ -64,10 +64,15 @@ header{position:absolute;top:14px;left:18px;right:18px;height:56px;display:flex;
 .cap .who{font-size:11px;font-weight:700;letter-spacing:.12em;color:#FF8A8B;text-transform:uppercase;white-space:nowrap;padding-top:3px}
 .cap p{font-size:17px;line-height:1.45;font-weight:400}
 .next{position:absolute;right:18px;bottom:44px;height:60px;padding:0 28px;border-radius:18px;background:#DA4E4F;color:#fff;font-size:19px;font-weight:600;display:flex;align-items:center;gap:10px;box-shadow:0 10px 28px rgba(218,78,79,.5);z-index:8}
+.next.blocked{background:#8d8d8d;box-shadow:none;animation:none;opacity:.9}
 .next[hidden]{display:none}
-.passport{display:flex;gap:5px;align-items:center;border-radius:999px;padding:6px 8px}
+.passport{display:flex;gap:6px;align-items:flex-end;border-radius:18px;padding:6px 8px}
 .passport .slot,.pslot{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:rgba(255,255,255,.2);color:#fff;border:1.5px dashed rgba(255,255,255,.7)}
-.passport .slot.got,.pslot.got{background:#DA4E4F;border-style:solid;border-color:#DA4E4F}
+.passport .slot{width:auto;min-width:34px;height:auto;border:0;background:transparent;flex-direction:column;gap:2px}
+.passport .slot b{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.2);border:1.5px dashed rgba(255,255,255,.7)}
+.passport .slot small{font-size:9px;font-weight:600;line-height:1;color:#fff;max-width:58px;text-align:center}
+.passport .slot.got b,.pslot.got{background:#DA4E4F;border-style:solid;border-color:#DA4E4F}
+.passport .slot.cur b{box-shadow:0 0 0 3px #fff;animation:pulse 1.1s ease-in-out infinite}
 .pslots{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .pslot{width:42px;height:42px;background:#FEF8F8;color:#DA4E4F;border-color:#DA4E4F;flex-direction:column}
 .pslot small{display:none}
@@ -76,7 +81,14 @@ header{position:absolute;top:14px;left:18px;right:18px;height:56px;display:flex;
 .flystamp{position:fixed;width:44px;height:44px;border-radius:50%;background:#DA4E4F;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;z-index:30;transition:left .7s ease,top .7s ease,transform .7s ease;box-shadow:0 8px 20px rgba(218,78,79,.45)}
 .next.pulse{animation:pulse 1s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.04);box-shadow:0 0 0 8px rgba(218,78,79,.28)}}
-.stepline{font-size:15px;font-weight:600}
+.stepline{font-size:22px;font-weight:700;color:#fff;background:rgba(5,7,6,.72);border-radius:18px;padding:12px 20px;display:flex;gap:12px;align-items:center;justify-content:center;text-align:center}
+.stepline .dots{letter-spacing:3px;color:#FF8A8B;font-size:18px}
+.stampmoment{position:fixed;inset:0;z-index:28;display:flex;align-items:center;justify-content:center;background:rgba(5,7,6,.28);pointer-events:none}
+.bigstamp{position:fixed;left:50%;top:46%;width:210px;height:210px;margin:0;border-radius:50%;background:#DA4E4F;color:#fff;border:8px solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 18px 40px rgba(5,7,6,.35);transform:translate(-50%,-70%) scale(1.25);animation:stampdown .45s ease forwards;transition:left .7s ease,top .7s ease,transform .7s ease}
+.bigstamp span{font-size:18px;font-weight:800;letter-spacing:.04em;padding:0 16px}
+.bigstamp b{font-size:42px;line-height:1}
+.stampmoment.fly{background:transparent}
+@keyframes stampdown{to{transform:translate(-50%,-50%) scale(1)}}
 .howto p{margin-top:8px;font-size:16px}
 .teachacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .teachacts button{background:#FEF8F8;border:1px solid #f0d4d4;border-radius:10px;padding:8px 10px;font-weight:600}
@@ -284,7 +296,11 @@ body[data-screen="case2"] .task{width:min(340px,calc(100% - 36px))}
   .passport .slot{width:22px;height:22px;font-size:10px}
   .pdots{display:none}
   .gradechip{display:none}
-  #hints{left:10px;right:10px;top:60px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px}
+  #hints{left:50%;right:auto;top:auto;bottom:148px;width:calc(100% - 20px)}
+  .stepline{font-size:18px;padding:10px 14px}
+  .passport .slot small{display:none}
+  .passport .slot{min-width:24px}
+  .passport .slot b{width:22px;height:22px;font-size:10px}
   #hints .stopchip{order:1}
   #hints .mapbtn{order:2;margin-left:auto}
   #hints .teacherchip{order:3}

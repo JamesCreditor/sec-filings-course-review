@@ -74,16 +74,18 @@ def find_clues(page, label, shot_prefix):
         spots.first.click(force=True)
         page.wait_for_selector("#closeCard", timeout=5000)
         close_card(page)
+    page.wait_for_selector("#stampMoment", timeout=5000)
+    if shot_prefix:
+        shot(page, shot_prefix + "_stamp.png")
+    if label == "mobile" and shot_prefix == "":
+        pass
     page.wait_for_function(
         """() => {
           const el = document.getElementById('stepLine');
-          return el && el.textContent.indexOf('Stamp earned') >= 0;
+          return el && el.textContent.indexOf('Stamp earned') >= 0 && !document.getElementById('stampMoment');
         }""",
-        timeout=5000,
+        timeout=8000,
     )
-    if shot_prefix:
-        page.wait_for_timeout(800)
-        shot(page, shot_prefix + "_stamp.png")
 
 
 def audio_overlap(page):
@@ -125,7 +127,7 @@ def run_viewport(browser, name, viewport, mobile):
     if prefix:
         shot(page, "g7_desktop_stop1_look.png")
     expect_blocked(page, name)
-    find_clues(page, name, prefix)
+    find_clues(page, name, "g7_mobile_stop1" if name == "mobile" else prefix)
     click_next(page)
 
     for stop in ["stop2", "stop3", "stop4", "stop5", "stop6"]:
@@ -145,13 +147,14 @@ def run_viewport(browser, name, viewport, mobile):
     for i in range(5):
         page.wait_for_function(f"document.body.dataset.screen === 'quiz{i}'")
         expect_blocked(page, name)
-        page.locator("[data-opt]").first.click(force=True)
+        answer = {"quiz0": "B", "quiz1": "C", "quiz2": "B", "quiz3": "B", "quiz4": "B"}[f"quiz{i}"]
+        page.locator(f'[data-opt="{answer}"]').click(force=True)
         page.wait_for_selector("#qfb .qfb", timeout=4000)
         click_next(page)
 
     page.wait_for_function("document.body.dataset.screen === 'end'")
     text = page.locator(".cert").inner_text()
-    for needle in ["Heritage Explorer", "Asha", "6/6"]:
+    for needle in ["Heritage Explorer", "Asha", "6/6", "5/5"]:
         if needle not in text:
             raise AssertionError(f"{name}: certificate missing {needle}: {text}")
     stamps = page.evaluate("window.__g7.state.stamps.filter(Boolean).length")
