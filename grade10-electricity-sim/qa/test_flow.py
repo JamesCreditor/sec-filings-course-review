@@ -100,7 +100,7 @@ def run_viewport(browser, w, h, tag, full=True):
 
     overlaps["exp1rec"] = snap("exp1rec")
     save_reading(page, "3.0")
-    click_next(page)
+    assert page.locator("#next").is_disabled()
     # wrong reading then retry
     page.wait_for_selector("#recInput")
     save_reading(page, "3.0")  # wrong for ammeter
@@ -119,15 +119,18 @@ def run_viewport(browser, w, h, tag, full=True):
     page.click("[data-p='Double']")
     click_next(page)
     # row 1 V I
-    save_reading(page, "1.5"); click_next(page)
+    save_reading(page, "1.5")
+    assert page.locator("#next").is_disabled()
     save_reading(page, "0.30"); click_next(page)
     for v, i in [(3.0, 0.60), (4.5, 0.90), (6.0, 1.20)]:
         page.evaluate(f"() => window.LabApp.setDial({v})")
         page.wait_for_timeout(150)
         click_next(page)
-        save_reading(page, str(v)); click_next(page)
+        save_reading(page, str(v))
+        assert page.locator("#next").is_disabled()
         save_reading(page, f"{i:.2f}"); click_next(page)
     for _ in range(4):
+        assert page.locator("#next").is_disabled()
         save_reading(page, "5"); click_next(page)
     click_next(page)  # graph
     page.click("[data-r='constant']")
@@ -151,7 +154,8 @@ def run_viewport(browser, w, h, tag, full=True):
     page.click("[data-pickbtn='parallel']"); click_next(page)
     page.click("[data-un='series']"); click_next(page)
     page.click("[data-un='parallel']"); click_next(page)
-    save_reading(page, "0.15"); click_next(page)
+    save_reading(page, "0.15")
+    assert page.locator("#next").is_disabled()
     save_reading(page, "0.60"); click_next(page)
     page.click("[data-e='own path']"); click_next(page)
 

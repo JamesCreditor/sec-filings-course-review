@@ -87,6 +87,8 @@
     svg = setBulb(svg, on);
     svg = setSwitch(svg, on);
     svg = setBatteryLabel(svg, placed.battery ? "Battery 3.0 V" : "Battery: drop here");
+    if (st.highlight === "ammeter") svg = svg.replace('data-ov="ammeter"', 'data-ov="ammeter" class="glow"');
+    if (st.highlight === "voltmeter") svg = svg.replace('data-ov="voltmeter"', 'data-ov="voltmeter" class="glow"');
     if (phone() && st.active !== "switch" && st.active !== "switchon") {
       svg = svg.replace(/<g data-ov="switch-active">[\s\S]*?<\/g>/, "");
     } else {
@@ -140,11 +142,20 @@
     var on = I > 0;
     svg = setMeter(svg, "ammeter", on ? Math.min(I, 1.5) : 0, 1.5, "A");
     svg = setFlow(svg, on);
+    if (st.highlight === "ammeter") svg = svg.replace('data-ov="ammeter"', 'data-ov="ammeter" class="glow"');
     return svg;
   }
 
-  function exp4() { return base("exp4"); }
-  function exp5() { return base("exp5"); }
+  function exp4(st) {
+    var svg = base("exp4");
+    if (st && st.highlight === "ammeter") svg = svg.replace('data-ov="ammeter"', 'data-ov="ammeter" class="glow"');
+    return svg;
+  }
+  function exp5(st) {
+    var svg = base("exp5");
+    if (st && st.highlight === "ammeter") svg = svg.replace('data-ov="ammeter"', 'data-ov="ammeter" class="glow"');
+    return svg;
+  }
 
   function graph(rows, w, h) {
     w = w || 390; h = h || 236;
