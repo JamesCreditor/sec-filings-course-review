@@ -8188,7 +8188,7 @@ async function Ib(s, t) {
     let g = ft("s8e", t);
     await lt(1600, t), u.userData.spin = 0, mt("whoosh", .4), await at.tween(u.position, {
         x: (f.x + d.x) / 2,
-        y: f.y + 1.3
+        y: f.y + .38
     }, .45, "out"), await at.tween(u.position, {
         x: d.x,
         y: d.y,
