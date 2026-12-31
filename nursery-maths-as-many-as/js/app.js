@@ -10,12 +10,15 @@
   const STONES = ["story", "explore", "practice", "game", "check", "end"];
   const DUCKS = ["pip", "pop", "puddle"];
   const ART = "assets/art/sprites/";
+  const SAVE_KEY = "nursery-lily-picnic";
 
   const stage = document.getElementById("stage");
   const stonesEl = document.getElementById("stones");
   const soundBtn = document.getElementById("soundBtn");
   const ccBtn = document.getElementById("ccBtn");
   const replayBtn = document.getElementById("replayBtn");
+  const teacherBtn = document.getElementById("teacherBtn");
+  const teacherMenu = document.getElementById("teacherMenu");
   const params = new URLSearchParams(location.search);
   const classMode = params.get("class") === "1";
   if (classMode) document.body.classList.add("class-mode");
@@ -38,8 +41,18 @@
   let promptText = "";
   let cues = [];
   const voice = new Audio();
+  voice.preload = "auto";
+  let voiceToken = 0;
+  let voicePlaying = false;
+  let voiceWaiters = [];
   let idleTimer = 0;
+  let idleCount = 0;
   let hintEl = null;
+  let screenToken = 0;
+  let locked = false;
+  let lastTapAt = 0;
+  let sfxNode = null;
+  let pendingSave = null;
 
   function sprite(name) { return ART + name + ".webp"; }
   function duckImg(who, mood) { return sprite(who + "_" + (mood || "idle")); }
@@ -50,23 +63,88 @@
     cap.hidden = !state.cc || !text;
     cap.textContent = text || "";
   }
-  function stopVoice() { voice.pause(); voice.currentTime = 0; }
-  function speak(id) {
+
+  function voiceIsPlaying() {
+    return voicePlaying && !voice.paused && !voice.ended;
+  }
+
+  function stopVoice() {
+    voiceToken += 1;
+    voicePlaying = false;
+    voice.onended = null;
+    voice.onerror = null;
+    voice.pause();
+    try { voice.currentTime = 0; } catch (e) {}
+    const waiters = voiceWaiters;
+    voiceWaiters = [];
+    waiters.forEach(function (fn) { fn(); });
+  }
+
+  function stopFilm() {
+    const film = document.getElementById("film");
+    if (!film) return;
+    film.onended = null;
+    film.onerror = null;
+    film.ontimeupdate = null;
+    film.pause();
+  }
+
+  function speak(id, opts) {
+    opts = opts || {};
     const item = prompts[id];
     promptText = item ? item.text : "";
     caption(promptText);
     stopVoice();
-    bumpIdle();
-    if (state.muted || !item) return Promise.resolve();
+    clearIdle();
+    if (state.muted || !item) {
+      if (!opts.idle) scheduleIdle();
+      return Promise.resolve();
+    }
+    const token = voiceToken;
+    voicePlaying = true;
     voice.src = item.file;
-    return voice.play().catch(function () {});
+    return new Promise(function (resolve) {
+      let settled = false;
+      let guard = 0;
+      function done() {
+        if (settled) return;
+        settled = true;
+        if (guard) clearTimeout(guard);
+        if (token === voiceToken) {
+          voicePlaying = false;
+          voice.onended = null;
+          voice.onerror = null;
+          if (!opts.idle) scheduleIdle();
+          else if (idleCount < 2) scheduleIdle();
+        }
+        resolve();
+      }
+      voiceWaiters.push(done);
+      voice.onended = done;
+      voice.onerror = done;
+      const waitMs = Math.round(((item.duration_s || 12) + 2) * 1000);
+      guard = setTimeout(function () {
+        if (token === voiceToken) {
+          try { voice.pause(); } catch (e) {}
+        }
+        done();
+      }, waitMs);
+      voice.play().catch(done);
+    });
   }
+
   function sfx(name) {
     if (state.muted) return;
+    if (sfxNode) {
+      sfxNode.pause();
+      sfxNode = null;
+    }
     const a = new Audio("assets/sfx/" + name + ".mp3");
-    a.volume = 0.55;
+    a.volume = voiceIsPlaying() ? 0.35 : 0.55;
+    sfxNode = a;
     a.play().catch(function () {});
   }
+
   function praise() {
     const ids = ["praise_1", "praise_2", "praise_3", "praise_4", "praise_5"];
     return speak(ids[Math.floor(Math.random() * ids.length)]);
@@ -82,22 +160,59 @@
       gameSet: state.gameSet, stars: state.stars, check: state.check,
       answers: state.answers, tries: state.tries
     });
-    try { localStorage.setItem("nursery-lily-picnic", data); } catch (e) {}
+    try { localStorage.setItem(SAVE_KEY, data); } catch (e) {}
     if (window.Scorm && Scorm.active()) {
       Scorm.set("cmi.suspend_data", data);
       Scorm.set("cmi.core.lesson_location", state.screen);
       Scorm.commit();
     }
   }
-  function loadSave() {
+
+  function readSave() {
     let raw = "";
     if (window.Scorm && Scorm.active()) raw = Scorm.get("cmi.suspend_data");
-    if (!raw) { try { raw = localStorage.getItem("nursery-lily-picnic") || ""; } catch (e) {} }
-    if (!raw) return;
+    if (!raw) { try { raw = localStorage.getItem(SAVE_KEY) || ""; } catch (e) {} }
+    if (!raw) return null;
     try {
       const d = JSON.parse(raw);
-      if (d && d.screen && d.screen !== "start") Object.assign(state, d);
-    } catch (e) {}
+      if (!d || !d.screen || d.screen === "start") return null;
+      if (["story", "explore", "practice", "game", "check", "end"].indexOf(d.screen) < 0) return null;
+      return d;
+    } catch (e) { return null; }
+  }
+
+  function clearSave() {
+    pendingSave = null;
+    try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+    if (window.Scorm && Scorm.active()) {
+      Scorm.set("cmi.suspend_data", "");
+      Scorm.set("cmi.core.lesson_location", "start");
+      Scorm.commit();
+    }
+  }
+
+  function applySave(d) {
+    state.screen = d.screen;
+    state.scene = Math.max(0, Math.min(5, Number(d.scene) || 0));
+    state.practice = Math.max(0, Math.min(2, Number(d.practice) || 0));
+    state.gameSet = Math.max(0, Math.min(3, Number(d.gameSet) || 0));
+    state.stars = Math.max(0, Math.min(4, Number(d.stars) || 0));
+    state.check = Math.max(0, Math.min(2, Number(d.check) || 0));
+    state.answers = Array.isArray(d.answers) && d.answers.length === 3 ? d.answers.slice() : [null, null, null];
+    state.tries = Array.isArray(d.tries) && d.tries.length === 3 ? d.tries.slice() : [0, 0, 0];
+    state.unlocked = true;
+  }
+
+  function resetProgress() {
+    state.screen = "start";
+    state.scene = 0;
+    state.practice = 0;
+    state.gameSet = 0;
+    state.stars = 0;
+    state.check = 0;
+    state.answers = [null, null, null];
+    state.tries = [0, 0, 0];
+    clearSave();
   }
 
   function renderStones() {
@@ -110,31 +225,54 @@
     }).join("");
   }
 
-  function shell(html) {
-    clearIdle();
+  function removeHint() {
+    if (hintEl) hintEl.remove();
     hintEl = null;
+  }
+
+  function shell(html) {
+    screenToken += 1;
+    locked = false;
+    stopVoice();
+    stopFilm();
+    clearIdle();
+    idleCount = 0;
+    removeHint();
     stage.innerHTML = html + '<div class="caption" id="caption" hidden></div>';
     caption(promptText);
+    return screenToken;
   }
+
   function go(screen) {
+    stopVoice();
+    stopFilm();
+    clearIdle();
+    removeHint();
+    locked = false;
     state.screen = screen;
     save();
     render();
   }
 
-  function bumpIdle() {
+  function scheduleIdle() {
     clearIdle();
     if (["explore", "practice", "game", "check"].indexOf(state.screen) < 0) return;
+    if (idleCount >= 2) return;
+    const token = screenToken;
     idleTimer = setTimeout(function () {
-      speak("idle_reprompt");
+      if (token !== screenToken) return;
+      if (voiceIsPlaying() || locked) { scheduleIdle(); return; }
+      idleCount += 1;
+      speak("idle_reprompt", { idle: true });
       showHint();
     }, 6000);
   }
   function clearIdle() { if (idleTimer) clearTimeout(idleTimer); idleTimer = 0; }
+
   function showHint() {
     const target = stage.querySelector("[data-hint]");
     if (!target) return;
-    if (hintEl) hintEl.remove();
+    removeHint();
     hintEl = document.createElement("div");
     hintEl.className = "hand";
     hintEl.innerHTML = '<svg viewBox="0 0 64 64"><path d="M28 8c0-3 5-3 5 0v20h2V14c0-3 5-3 5 0v16h2V18c0-3 5-3 5 0v20c0 12-8 18-16 18-9 0-15-7-15-16V28c0-3 5-3 5 0v8h2V8z" fill="#fff" stroke="#DA4E4F" stroke-width="2"/></svg>';
@@ -143,6 +281,18 @@
     hintEl.style.left = (box.left - host.left + box.width * 0.55) + "px";
     hintEl.style.top = (box.top - host.top + box.height * 0.35) + "px";
     stage.appendChild(hintEl);
+  }
+
+  function setHint(el) {
+    stage.querySelectorAll("[data-hint]").forEach(function (node) { node.removeAttribute("data-hint"); });
+    if (el) el.dataset.hint = "1";
+  }
+
+  function debounceTap() {
+    const now = Date.now();
+    if (now - lastTapAt < 420) return true;
+    lastTapAt = now;
+    return false;
   }
 
   function splashAt(el) {
@@ -187,6 +337,9 @@
   function padWidth() {
     return window.innerWidth <= 700 ? Math.max(118, window.innerWidth * 0.30) : 168;
   }
+  function itemWidth() {
+    return window.innerWidth <= 700 ? Math.max(96, window.innerWidth * 0.25) : 110;
+  }
 
   function makeDuck(who, mood) {
     const btn = document.createElement("button");
@@ -208,9 +361,8 @@
     return btn;
   }
 
-  function layoutRow(count, y, kind) {
+  function layoutRow(count, y) {
     const mobile = window.innerWidth <= 700;
-    const xs = [];
     if (mobile && count > 2) {
       const span = 64;
       const start = 50 - span / 2;
@@ -220,11 +372,23 @@
     }
     const span = mobile ? 56 : 62;
     const start = 50 - span / 2;
+    const xs = [];
     for (let i = 0; i < count; i++) xs.push([count === 1 ? 50 : start + (span * i) / (count - 1), y]);
     return xs;
   }
 
+  function nextButton(id) {
+    return '<button class="nextbtn soft" id="' + id + '" type="button">Next</button>';
+  }
+  function markNextReady(id) {
+    const btn = document.getElementById(id);
+    if (!btn) return;
+    btn.classList.remove("soft");
+    btn.classList.add("ready");
+  }
+
   function renderStart() {
+    const resume = pendingSave;
     shell('<section class="screen start-card">' +
       '<img class="plate" alt="" src="assets/art/backgrounds/bg_practice_pond_1920x1080.jpg">' +
       '<div class="hero-row pads">' +
@@ -234,12 +398,38 @@
       '<img class="tiko-hero" alt="" src="' + sprite("tiko_idle") + '">' +
       "</div><h1>As many as</h1><p>Pip, Pop and Puddle</p>" +
       '<button class="playbtn" id="playBtn" type="button" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>' +
+      (resume ? '<div class="resume-row"><button class="textbtn" id="continueBtn" type="button">Continue</button><button class="textbtn" id="startAgainBtn" type="button">Start again</button></div>' : "") +
       "</section>");
     document.getElementById("playBtn").onclick = function () {
+      if (debounceTap()) return;
       state.unlocked = true;
       state.scene = 0;
+      state.practice = 0;
+      state.gameSet = 0;
+      state.stars = 0;
+      state.check = 0;
+      state.answers = [null, null, null];
+      state.tries = [0, 0, 0];
+      pendingSave = null;
       go("story");
     };
+    const cont = document.getElementById("continueBtn");
+    if (cont) {
+      cont.onclick = function () {
+        if (!pendingSave) return;
+        applySave(pendingSave);
+        pendingSave = null;
+        render();
+      };
+    }
+    const again = document.getElementById("startAgainBtn");
+    if (again) {
+      again.onclick = function () {
+        resetProgress();
+        state.unlocked = true;
+        render();
+      };
+    }
     caption(prompts.start_welcome ? prompts.start_welcome.text : "Tap play!");
     promptText = prompts.start_welcome ? prompts.start_welcome.text : "";
   }
@@ -265,7 +455,7 @@
 
   function renderStory() {
     const film = FILMS[state.scene] || FILMS[0];
-    shell('<section class="screen story-screen">' +
+    const token = shell('<section class="screen story-screen">' +
       '<div class="film-frame">' +
       '<video class="film" id="film" playsinline webkit-playsinline preload="auto" src="' + film.file + '"></video>' +
       '<div class="player">' +
@@ -277,28 +467,43 @@
     const video = document.getElementById("film");
     video.muted = state.muted || !state.unlocked;
     video.playsInline = true;
-    fetch(film.vtt).then(function (r) { return r.text(); }).then(function (t) { cues = parseVtt(t); });
-    video.ontimeupdate = function () {
-      if (state.screen !== "story" || !video.isConnected) return;
-      const cue = cues.find(function (c) { return video.currentTime >= c.start && video.currentTime <= c.end; });
-      promptText = cue ? cue.text : "";
-      caption(promptText);
-    };
+    fetch(film.vtt).then(function (r) { return r.text(); }).then(function (t) {
+      if (token !== screenToken) return;
+      cues = parseVtt(t);
+    });
+    let advanced = false;
     const advance = function () {
-      if (state.screen !== "story" || !video.isConnected) return;
+      if (advanced || token !== screenToken || state.screen !== "story" || !video.isConnected) return;
+      advanced = true;
       video.ontimeupdate = null;
       video.onended = null;
+      video.onerror = null;
       if (state.scene < FILMS.length - 1) { state.scene += 1; save(); renderStory(); renderStones(); }
       else go("explore");
     };
+    video.ontimeupdate = function () {
+      if (token !== screenToken || state.screen !== "story" || !video.isConnected) return;
+      const cue = cues.find(function (c) { return video.currentTime >= c.start && video.currentTime <= c.end; });
+      promptText = cue ? cue.text : "";
+      caption(promptText);
+      if (video.duration && video.currentTime >= video.duration - 0.2 && !video.paused) advance();
+    };
     video.onended = advance;
+    video.onerror = function () { advance(); };
     video.play().catch(function () {});
-    document.getElementById("storyReplay").onclick = function () { video.currentTime = 0; video.play().catch(function () {}); };
+    document.getElementById("storyReplay").onclick = function () {
+      if (debounceTap()) return;
+      video.currentTime = 0;
+      video.play().catch(function () {});
+    };
     document.getElementById("storyPause").onclick = function () {
       if (video.paused) video.play().catch(function () {});
       else video.pause();
     };
-    document.getElementById("storyNext").onclick = advance;
+    document.getElementById("storyNext").onclick = function () {
+      if (debounceTap()) return;
+      advance();
+    };
     const nextFilm = FILMS[state.scene + 1];
     if (nextFilm) { const pre = document.createElement("link"); pre.rel = "preload"; pre.as = "video"; pre.href = nextFilm.file; document.head.appendChild(pre); }
   }
@@ -307,52 +512,122 @@
     return '<section class="screen"><img class="plate" alt="" src="' + bg + '"><div class="world" id="world"></div></section>';
   }
 
+  function exploreLayout() {
+    const mobile = window.innerWidth <= 700;
+    if (mobile) {
+      return {
+        ducks: [[22, 78], [50, 82], [76, 78]],
+        pads: [[22, 36], [50, 42], [78, 36]]
+      };
+    }
+    return {
+      ducks: [[14, 74], [28, 82], [16, 92]],
+      pads: [[62, 40], [80, 50], [66, 64]]
+    };
+  }
+
   function renderExplore() {
-    shell(pondWorld("assets/art/backgrounds/bg_practice_pond_1920x1080.jpg") +
-      '<button class="nextbtn" id="exploreNext" type="button" hidden>Next</button>');
+    const token = shell(pondWorld("assets/art/backgrounds/bg_practice_pond_1920x1080.jpg") + nextButton("exploreNext"));
     const world = document.getElementById("world");
-    const pads = layoutRow(3, window.innerWidth <= 700 ? 62 : 70, "pad");
-    const ducks = layoutRow(3, window.innerWidth <= 700 ? 70 : 78, "duck");
-    let tappedDuck = false;
-    let tappedPad = false;
-    pads.forEach(function (pos, i) {
+    const layout = exploreLayout();
+    const ducks = [];
+    const pads = [];
+    let phase = "ducks";
+    const tappedDucks = {};
+    let padCount = 0;
+
+    DUCKS.forEach(function (who, i) {
+      const duck = makeDuck(who, "idle");
+      place(duck, layout.ducks[i][0], layout.ducks[i][1], duckWidth(who));
+      if (i === 0) duck.dataset.hint = "1";
+      world.appendChild(duck);
+      ducks.push(duck);
+      duck.onclick = function () {
+        if (locked || debounceTap() || phase !== "ducks" || tappedDucks[who]) return;
+        tappedDucks[who] = true;
+        duck.classList.remove("bob");
+        duck.classList.add("wiggle", "happy", "hop");
+        duck.querySelector("img").src = duckImg(who, "happy");
+        const tag = document.createElement("span");
+        tag.className = "name-tag";
+        tag.textContent = who.charAt(0).toUpperCase() + who.slice(1);
+        duck.appendChild(tag);
+        sfx("quack");
+        locked = true;
+        const nextDuck = ducks.find(function (d) { return !tappedDucks[d.dataset.who]; });
+        setHint(nextDuck || null);
+        speak("name_" + who).then(function () {
+          if (token !== screenToken) return;
+          locked = false;
+          if (DUCKS.every(function (name) { return tappedDucks[name]; })) {
+            phase = "pads";
+            setHint(pads[0]);
+            locked = true;
+            speak("explore_pads").then(function () {
+              if (token !== screenToken) return;
+              locked = false;
+              showHint();
+            });
+          } else showHint();
+        });
+      };
+    });
+
+    layout.pads.forEach(function (pos, i) {
       const pad = makePad();
       place(pad, pos[0], pos[1], padWidth());
-      pad.onclick = function () {
-        pad.classList.add("wobble", "glow");
-        sfx("splash");
-        speak("explore_tap_pad");
-        tappedPad = true;
-        if (tappedDuck) document.getElementById("exploreNext").hidden = false;
-        bumpIdle();
-      };
       world.appendChild(pad);
-      const duck = makeDuck(DUCKS[i], "happy");
-      duck.dataset.hint = i === 0 ? "1" : "";
-      place(duck, ducks[i][0], ducks[i][1], duckWidth(DUCKS[i]));
-      duck.onclick = function () {
-        duck.classList.add("wiggle", "happy");
-        duck.querySelector("img").src = duckImg(DUCKS[i], "happy");
-        sfx("quack");
-        speak(tappedDuck ? "explore_line" : "explore_intro");
-        tappedDuck = true;
-        if (tappedPad) document.getElementById("exploreNext").hidden = false;
-        bumpIdle();
+      pads.push(pad);
+      pad.onclick = function () {
+        if (locked || debounceTap() || phase !== "pads" || pad.dataset.counted === "1") return;
+        pad.dataset.counted = "1";
+        padCount += 1;
+        pad.classList.add("wobble", "glow");
+        const badge = document.createElement("span");
+        badge.className = "pad-badge";
+        badge.textContent = String(padCount);
+        pad.appendChild(badge);
+        sfx("splash");
+        splashAt(pad);
+        locked = true;
+        const nextPad = pads.find(function (p) { return p.dataset.counted !== "1"; });
+        setHint(nextPad || null);
+        speak("count_" + padCount).then(function () {
+          if (token !== screenToken) return;
+          if (padCount === 3) {
+            phase = "done";
+            markNextReady("exploreNext");
+            speak("explore_done").then(function () {
+              if (token !== screenToken) return;
+              go("practice");
+            });
+          } else {
+            locked = false;
+            showHint();
+          }
+        });
       };
-      world.appendChild(duck);
     });
+
     const tiko = document.createElement("img");
     tiko.src = sprite("tiko_idle");
     tiko.alt = "";
-    tiko.style.cssText = "position:absolute;right:4%;bottom:8%;width:" + (window.innerWidth <= 700 ? 92 : 130) + "px";
+    tiko.style.cssText = "position:absolute;right:3%;bottom:10%;width:" + (window.innerWidth <= 700 ? 78 : 120) + "px;pointer-events:none";
     world.appendChild(tiko);
-    document.getElementById("exploreNext").onclick = function () { go("practice"); };
-    speak("explore_intro").then(function () { bumpIdle(); });
+
+    document.getElementById("exploreNext").onclick = function () {
+      if (debounceTap()) return;
+      go("practice");
+    };
+    speak("explore_intro").then(function () {
+      if (token !== screenToken) return;
+      showHint();
+    });
   }
 
   function bindDrag(item, onDrop) {
     item.addEventListener("pointerdown", function (e) {
-      if (item.dataset.placed === "1") return;
+      if (item.dataset.placed === "1" || locked) return;
       item.setPointerCapture(e.pointerId);
       item.classList.remove("bob");
       const move = function (ev) {
@@ -364,7 +639,6 @@
         item.removeEventListener("pointermove", move);
         item.removeEventListener("pointerup", up);
         onDrop(item, ev.clientX, ev.clientY);
-        bumpIdle();
       };
       item.addEventListener("pointermove", move);
       item.addEventListener("pointerup", up);
@@ -383,21 +657,26 @@
     return best;
   }
 
+  function advancePractice() {
+    if (state.practice < 2) { state.practice += 1; save(); renderPractice(); renderStones(); }
+    else { state.practice = 0; go("game"); }
+  }
+
   function renderPractice() {
     const round = state.practice;
     const duckCount = round === 0 ? 2 : 3;
     const padCount = round === 2 ? 2 : duckCount;
     const names = DUCKS.slice(0, duckCount);
-    shell(pondWorld("assets/art/backgrounds/bg_practice_pond_1920x1080.jpg") +
+    const token = shell(pondWorld("assets/art/backgrounds/bg_practice_pond_1920x1080.jpg") +
       (round === 2 ? '<button class="sprite" id="reeds" type="button" aria-label="Reeds" style="' + (window.innerWidth <= 700 ? "left:4%;top:18%;width:" + Math.max(96, window.innerWidth * 0.25) + "px;transform:none" : "right:2%;bottom:6%;width:150px;left:auto;top:auto;transform:none") + '"><img alt="" src="' + sprite("reed_clump") + '"></button>' : "") +
-      '<button class="nextbtn" id="practiceNext" type="button" hidden>Next</button>');
+      nextButton("practiceNext"));
     const world = document.getElementById("world");
     const mobile = window.innerWidth <= 700;
     const padPos = mobile
-      ? layoutRow(3, 42, "pad")
+      ? layoutRow(3, 42)
       : [[62, 46], [78, 62], [62, 76]];
     const duckPos = mobile
-      ? layoutRow(duckCount, 78, "duck")
+      ? layoutRow(duckCount, 78)
       : names.map(function (_, i) { return [16 + i * 14, 78]; });
     const pads = [];
     for (let i = 0; i < padCount; i++) {
@@ -409,6 +688,7 @@
     let matched = 0;
     let tries = 0;
     let waitingReeds = false;
+    let finished = false;
     const home = [];
     names.forEach(function (who, i) {
       const duck = makeDuck(who, "idle");
@@ -417,6 +697,7 @@
       home.push([duckPos[i][0], duckPos[i][1]]);
       world.appendChild(duck);
       bindDrag(duck, function (item, x, y) {
+        if (finished) return;
         if (waitingReeds && item.dataset.who === "puddle") {
           place(item, home[i][0], home[i][1], duckWidth(who));
           item.classList.add("bob");
@@ -436,16 +717,31 @@
           pad.classList.add("glow");
           sfx("splash"); sfx("quack"); sparkleAt(item); splashAt(pad);
           matched += 1;
+          const nextDuck = world.querySelector('[data-who]:not([data-placed="1"])');
+          setHint(nextDuck);
           if (round === 2 && matched === 2 && pads.length === 2) {
             waitingReeds = true;
             const puddle = world.querySelector('[data-who="puddle"]');
             if (puddle) puddle.querySelector("img").src = duckImg("puddle", "sad");
             const reedBtn = document.getElementById("reeds");
-            if (reedBtn) reedBtn.dataset.hint = "1";
-            speak("drag_r3_leftover").then(function () { speak("drag_r3_find_one_more"); });
+            setHint(reedBtn);
+            locked = true;
+            speak("drag_r3_leftover").then(function () {
+              if (token !== screenToken) return;
+              return speak("drag_r3_find_one_more");
+            }).then(function () {
+              if (token !== screenToken) return;
+              locked = false;
+              showHint();
+            });
           } else if (matched === names.length) {
-            speak("drag_done");
-            document.getElementById("practiceNext").hidden = false;
+            finished = true;
+            markNextReady("practiceNext");
+            locked = true;
+            speak("drag_done").then(function () {
+              if (token !== screenToken || !finished) return;
+              advancePractice();
+            });
           } else praise();
         } else {
           tries += 1;
@@ -459,38 +755,43 @@
     const reeds = document.getElementById("reeds");
     if (reeds) {
       reeds.onclick = function () {
-        if (!waitingReeds || pads.length > 2) return;
+        if (locked || debounceTap() || !waitingReeds || pads.length > 2) return;
         const pad = makePad();
         place(pad, padPos[2][0], padPos[2][1], padWidth());
         pad.classList.add("glow");
         world.appendChild(pad);
         pads.push(pad);
         waitingReeds = false;
-        speak("drag_r3_found");
         const puddle = world.querySelector('[data-who="puddle"]');
-        if (puddle) puddle.dataset.hint = "1";
+        setHint(puddle);
+        speak("drag_r3_found").then(function () {
+          if (token !== screenToken) return;
+          showHint();
+        });
       };
     }
     document.getElementById("practiceNext").onclick = function () {
-      if (state.practice < 2) { state.practice += 1; save(); renderPractice(); }
-      else { state.practice = 0; go("game"); }
+      if (debounceTap()) return;
+      finished = true;
+      advancePractice();
     };
     const intro = round === 0 ? "drag_r1" : round === 1 ? "drag_r2" : "drag_r3";
     speak(round === 0 ? "drag_intro" : intro).then(function () {
-      if (round === 0) { speak("drag_r1_hint"); showHint(); }
-      bumpIdle();
+      if (token !== screenToken) return;
+      if (round === 0) return speak("drag_r1_hint").then(function () { if (token === screenToken) showHint(); });
+      showHint();
     });
   }
 
   function renderGame() {
-    shell(pondWorld("assets/art/backgrounds/bg_cupcake_picnic_1920x1080.jpg") +
+    const token = shell(pondWorld("assets/art/backgrounds/bg_cupcake_picnic_1920x1080.jpg") +
       '<div class="jar" id="jar"></div>' +
-      '<button class="sprite" id="basket" type="button" aria-label="Basket" hidden style="left:12%;top:86%;width:' + (window.innerWidth <= 700 ? Math.max(96, window.innerWidth * 0.25) : 110) + 'px"><svg viewBox="0 0 96 72"><path d="M14 28h68l-8 34H22z" fill="#DA4E4F"/><path d="M28 28c0-14 40-14 40 0" fill="none" stroke="#050706" stroke-width="4"/></svg></button>' +
-      '<button class="nextbtn" id="gameNext" type="button" hidden>Next</button>');
+      '<button class="sprite" id="basket" type="button" aria-label="Basket" hidden style="left:12%;top:86%;width:' + itemWidth() + 'px"><img alt="" src="' + sprite("basket") + '"></button>' +
+      nextButton("gameNext"));
     const world = document.getElementById("world");
     const jar = document.getElementById("jar");
     for (let i = 0; i < state.stars; i++) jar.insertAdjacentHTML("beforeend", '<img alt="" src="' + sprite("star") + '">');
-    const duckPos = layoutRow(3, window.innerWidth <= 700 ? 70 : 72, "duck");
+    const duckPos = layoutRow(3, window.innerWidth <= 700 ? 70 : 72);
     const ducks = DUCKS.map(function (who, i) {
       const duck = makeDuck(who, "idle");
       place(duck, duckPos[i][0], duckPos[i][1], duckWidth(who));
@@ -501,7 +802,13 @@
     const set = state.gameSet;
     const cakeCount = set === 3 ? 2 : 3;
     let given = 0;
+    let finished = false;
     const cakes = [];
+    function placeCake(cake, x) {
+      place(cake, x, 28, window.innerWidth <= 700 ? Math.max(98, window.innerWidth * 0.25) : 96);
+      cake.style.top = "8%";
+      cake.style.transform = "translate(-50%, 0)";
+    }
     for (let i = 0; i < cakeCount; i++) {
       const cake = document.createElement("button");
       cake.type = "button";
@@ -510,14 +817,13 @@
       cake.setAttribute("aria-label", "Cupcake");
       cake.innerHTML = '<img alt="" src="' + sprite("cupcake") + '">';
       const x = (window.innerWidth <= 700 ? 15 : 28) + i * (window.innerWidth <= 700 ? 26 : 22);
-      place(cake, x, 28, window.innerWidth <= 700 ? Math.max(98, window.innerWidth * 0.25) : 96);
-      cake.style.top = "8%";
-      cake.style.transform = "translate(-50%, 0)";
+      placeCake(cake, x);
       world.appendChild(cake);
       cakes.push(cake);
-      bindDrag(cake, function (item, x, y) {
+      bindDrag(cake, function (item, xDrop, yDrop) {
+        if (finished) return;
         const snap = window.innerWidth <= 700 ? window.innerWidth * 0.34 : 190;
-        const duck = nearest(ducks, x, y, snap);
+        const duck = nearest(ducks, xDrop, yDrop, snap);
         if (duck) {
           item.dataset.placed = "1";
           duck.dataset.full = "1";
@@ -527,9 +833,11 @@
           given += 1;
           if (given === 3) finishSet();
           else if (set === 3 && given === 2) {
-            speak("game_set4_missing");
+            setHint(document.getElementById("basket"));
             document.getElementById("basket").hidden = false;
-            document.getElementById("basket").dataset.hint = "1";
+            speak("game_set4_missing").then(function () {
+              if (token === screenToken) showHint();
+            });
           }
         } else {
           item.style.left = ((window.innerWidth <= 700 ? 15 : 28) + cakes.indexOf(item) * (window.innerWidth <= 700 ? 26 : 22)) + "%";
@@ -539,30 +847,37 @@
       });
     }
     function finishSet() {
+      if (finished) return;
+      finished = true;
       state.stars = Math.max(state.stars, set + 1);
       jar.insertAdjacentHTML("beforeend", '<img alt="" src="' + sprite("star") + '">');
       sfx("sparkle");
+      locked = true;
       speak("game_star").then(function () {
+        if (token !== screenToken) return;
         if (set < 3) {
           state.gameSet = set + 1;
           save();
-          speak("game_set_next").then(renderGame);
-        } else {
-          speak("game_end");
-          document.getElementById("gameNext").hidden = false;
+          renderGame();
+          renderStones();
+          return;
         }
+        markNextReady("gameNext");
+        return speak("game_end").then(function () {
+          if (token !== screenToken) return;
+          state.gameSet = 0;
+          go("check");
+        });
       });
     }
     document.getElementById("basket").onclick = function () {
-      if (cakes.length >= 3) return;
+      if (debounceTap() || cakes.length >= 3) return;
       const cake = document.createElement("button");
       cake.type = "button";
       cake.className = "sprite item bob";
       cake.setAttribute("aria-label", "Cupcake");
       cake.innerHTML = '<img alt="" src="' + sprite("cupcake") + '">';
-      place(cake, 72, 28, window.innerWidth <= 700 ? Math.max(98, window.innerWidth * 0.25) : 96);
-      cake.style.top = "8%";
-      cake.style.transform = "translate(-50%, 0)";
+      placeCake(cake, 72);
       world.appendChild(cake);
       cakes.push(cake);
       document.getElementById("basket").hidden = true;
@@ -579,13 +894,27 @@
         }
       });
     };
-    document.getElementById("gameNext").onclick = function () { state.gameSet = 0; go("check"); };
-    speak(set === 0 ? "game_intro" : "game_set_next").then(bumpIdle);
+    document.getElementById("gameNext").onclick = function () {
+      if (debounceTap()) return;
+      if (set < 3) {
+        state.gameSet = set + 1;
+        state.stars = Math.max(state.stars, set + 1);
+        save();
+        renderGame();
+        renderStones();
+      } else {
+        state.gameSet = 0;
+        go("check");
+      }
+    };
+    speak(set === 0 ? "game_intro" : "game_set_next").then(function () {
+      if (token === screenToken) showHint();
+    });
   }
 
   function miniPond(matched) {
     const ducks = matched ? ["pip", "pop"] : ["pip", "pop", "puddle"];
-    const pads = matched ? 2 : 2;
+    const pads = 2;
     return '<span class="mini-ducks">' + ducks.map(function (who) {
       return '<img alt="" src="' + duckImg(who, matched ? "happy" : "sad") + '">';
     }).join("") + '</span><span class="mini-pads">' + Array.from({ length: pads }, function () {
@@ -597,26 +926,27 @@
     let idx = state.answers.findIndex(function (x) { return x === null; });
     if (idx < 0) idx = Math.min(state.check, 2);
     state.check = idx;
+    let token;
     if (idx === 0) {
-      shell(pondWorld("assets/art/backgrounds/bg_practice_pond_1920x1080.jpg") +
+      token = shell(pondWorld("assets/art/backgrounds/bg_practice_pond_1920x1080.jpg") +
         '<div class="check-row">' +
         '<button class="pondpick" data-pick="yes" data-hint="1" type="button" aria-label="Every duckling has a pad">' + miniPond(true) + "</button>" +
         '<button class="pondpick" data-pick="no" type="button" aria-label="A duckling has no pad">' + miniPond(false) + "</button>" +
-        "</div>");
+        "</div>" + nextButton("checkNext"));
     } else if (idx === 1) {
-      shell(pondWorld("assets/art/backgrounds/bg_practice_pond_1920x1080.jpg") +
+      token = shell(pondWorld("assets/art/backgrounds/bg_practice_pond_1920x1080.jpg") +
         '<div class="hatfrog">' +
-        '<img alt="" src="' + sprite("tiko_idle") + '"><img alt="" src="' + sprite("tiko_idle") + '">' +
-        hatSvg() + hatSvg() + hatSvg() +
+        '<div class="hatfrog-row"><img alt="" src="' + sprite("tiko_idle") + '"><img alt="" src="' + sprite("tiko_idle") + '"></div>' +
+        '<div class="hatfrog-row">' + hatImg() + hatImg() + hatImg() + "</div>" +
         "</div>" +
         '<div class="check-row">' +
         '<button class="facebtn" data-pick="yes" type="button" aria-label="Happy face, yes">😊</button>' +
         '<button class="facebtn" data-pick="no" data-hint="1" type="button" aria-label="Thinking face, no">🤔</button>' +
-        "</div>");
+        "</div>" + nextButton("checkNext"));
     } else {
-      shell(pondWorld("assets/art/backgrounds/bg_practice_pond_1920x1080.jpg"));
+      token = shell(pondWorld("assets/art/backgrounds/bg_practice_pond_1920x1080.jpg") + nextButton("checkNext"));
       const world = document.getElementById("world");
-      const duckPos = layoutRow(3, 70, "duck");
+      const duckPos = layoutRow(3, window.innerWidth <= 700 ? 80 : 78);
       DUCKS.forEach(function (who, i) {
         const duck = makeDuck(who, "idle");
         duck.dataset.full = "0";
@@ -629,11 +959,12 @@
         worm.className = "sprite item bob";
         worm.dataset.hint = i === 0 ? "1" : "";
         worm.setAttribute("aria-label", "Worm");
-        worm.innerHTML = '<svg viewBox="0 0 80 36"><path d="M8 22c10-16 18 10 28-4 8-12 16 8 28-2" fill="none" stroke="#DA4E4F" stroke-width="8" stroke-linecap="round"/></svg>';
-        place(worm, 26 + i * 24, 28, window.innerWidth <= 700 ? Math.max(96, window.innerWidth * 0.25) : 110);
+        worm.innerHTML = '<img alt="" src="' + sprite("worm") + '">';
+        place(worm, 22 + i * 28, window.innerWidth <= 700 ? 18 : 16, itemWidth());
         worm.style.transform = "translate(-50%, 0)";
         world.appendChild(worm);
         bindDrag(worm, function (item, x, y) {
+          if (locked) return;
           const ducks = Array.from(world.querySelectorAll(".sprite")).filter(function (n) { return n.dataset.who; });
           const duck = nearest(ducks, x, y, window.innerWidth <= 700 ? window.innerWidth * 0.34 : 190);
           if (duck) {
@@ -653,17 +984,29 @@
     }
     stage.querySelectorAll("[data-pick]").forEach(function (btn) {
       btn.onclick = function () {
+        if (locked || debounceTap()) return;
         const expect = idx === 0 ? "yes" : "no";
-        const ok = btn.dataset.pick === expect;
-        answerCheck(ok);
+        answerCheck(btn.dataset.pick === expect);
       };
     });
+    document.getElementById("checkNext").onclick = function () {
+      if (debounceTap()) return;
+      if (state.answers[idx] === null) state.answers[idx] = false;
+      save();
+      if (idx < 2) { state.check = idx + 1; renderCheck(); renderStones(); }
+      else go("end");
+    };
     const key = idx === 0 ? "check_q1" : idx === 1 ? "check_q2" : "check_q3";
     const first = idx === 0 && state.answers[0] === null && state.tries[0] === 0;
-    (first ? speak("check_intro").then(function () { return speak(key); }) : speak(key)).then(bumpIdle);
+    (first ? speak("check_intro").then(function () {
+      if (token !== screenToken) return;
+      return speak(key);
+    }) : speak(key)).then(function () {
+      if (token === screenToken) showHint();
+    });
   }
-  function hatSvg() {
-    return '<svg class="hat" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 L56 46 H8 Z" fill="#DA4E4F"/><circle cx="32" cy="8" r="5" fill="#FEF8F8"/><ellipse cx="32" cy="50" rx="28" ry="7" fill="#C93E40"/></svg>';
+  function hatImg() {
+    return '<img class="hat" alt="" src="' + sprite("hat") + '">';
   }
   function answerCheck(ok) {
     const idx = state.check;
@@ -675,8 +1018,11 @@
         showHint();
         state.answers[idx] = false;
         save();
+        locked = true;
+        const token = screenToken;
         setTimeout(function () {
-          if (idx < 2) { state.check = idx + 1; renderCheck(); }
+          if (token !== screenToken) return;
+          if (idx < 2) { state.check = idx + 1; renderCheck(); renderStones(); }
           else go("end");
         }, 1600);
       }
@@ -684,17 +1030,22 @@
   }
   function finishCheck(ok) {
     const idx = state.check;
+    if (locked) return;
+    locked = true;
     if (state.answers[idx] === null) state.answers[idx] = !!ok;
     save();
+    markNextReady("checkNext");
+    const token = screenToken;
     praise().then(function () {
-      if (idx < 2) { state.check = idx + 1; renderCheck(); }
+      if (token !== screenToken) return;
+      if (idx < 2) { state.check = idx + 1; renderCheck(); renderStones(); }
       else go("end");
     });
   }
 
   function renderEnd() {
     const score = state.answers.filter(Boolean).length;
-    shell('<section class="screen">' +
+    const token = shell('<section class="screen">' +
       '<img class="plate" alt="" src="assets/art/backgrounds/bg_celebration_1920x1080.jpg">' +
       '<div class="confetti" id="confetti"></div>' +
       '<div class="end-card">' +
@@ -718,19 +1069,20 @@
       bit.style.animationDelay = (i * 0.08) + "s";
       box.appendChild(bit);
     }
-    speak("celebration").then(function () { return speak("celebration_buttons"); });
+    speak("celebration").then(function () {
+      if (token !== screenToken) return;
+      return speak("celebration_buttons");
+    });
     if (window.Scorm) Scorm.finish(score, 3);
     document.getElementById("againBtn").onclick = function () {
-      state.answers = [null, null, null];
-      state.tries = [0, 0, 0];
-      state.stars = 0;
-      state.practice = 0;
-      state.gameSet = 0;
-      state.scene = 0;
-      try { localStorage.removeItem("nursery-lily-picnic"); } catch (e) {}
+      resetProgress();
+      state.unlocked = true;
       go("story");
     };
-    document.getElementById("homeBtn").onclick = function () { go("start"); };
+    document.getElementById("homeBtn").onclick = function () {
+      resetProgress();
+      go("start");
+    };
   }
 
   function placeStoryChrome() {
@@ -767,6 +1119,26 @@
     if (state.screen !== "story") placeStoryChrome();
   }
 
+  function jumpTeacher(screen, scene) {
+    teacherMenu.hidden = true;
+    state.unlocked = true;
+    pendingSave = null;
+    if (screen === "again") {
+      resetProgress();
+      render();
+      return;
+    }
+    if (screen === "story") state.scene = Math.max(0, Math.min(5, Number(scene) || 0));
+    if (screen === "practice") state.practice = 0;
+    if (screen === "game") { state.gameSet = 0; state.stars = 0; }
+    if (screen === "check") {
+      state.check = 0;
+      state.answers = [null, null, null];
+      state.tries = [0, 0, 0];
+    }
+    go(screen);
+  }
+
   soundBtn.onclick = function () {
     state.muted = !state.muted;
     soundBtn.setAttribute("aria-pressed", state.muted ? "false" : "true");
@@ -788,13 +1160,22 @@
       if (id) speak(id);
     }
   };
+  if (teacherBtn) {
+    teacherBtn.onclick = function () { teacherMenu.hidden = false; };
+    document.getElementById("teacherClose").onclick = function () { teacherMenu.hidden = true; };
+    teacherMenu.addEventListener("click", function (e) {
+      if (e.target === teacherMenu) teacherMenu.hidden = true;
+      const btn = e.target.closest("[data-jump]");
+      if (btn) jumpTeacher(btn.dataset.jump, btn.dataset.scene);
+    });
+  }
 
   function preload() {
     const files = [];
     ["pip", "pop", "puddle"].forEach(function (who) {
       ["idle", "happy", "sad"].forEach(function (mood) { files.push(duckImg(who, mood)); });
     });
-    ["tiko_idle", "tiko_cheering", "lily_pad", "cupcake", "star", "reed_clump"].forEach(function (n) { files.push(sprite(n)); });
+    ["tiko_idle", "tiko_cheering", "lily_pad", "cupcake", "star", "reed_clump", "hat", "worm", "basket"].forEach(function (n) { files.push(sprite(n)); });
     files.push("assets/art/backgrounds/bg_practice_pond_1920x1080.jpg");
     files.push("assets/art/backgrounds/bg_cupcake_picnic_1920x1080.jpg");
     files.push("assets/art/backgrounds/bg_celebration_1920x1080.jpg");
@@ -824,7 +1205,10 @@
       state.screen = wanted;
       state.unlocked = true;
       if (params.get("scene")) state.scene = Math.max(0, Math.min(5, Number(params.get("scene")) - 1));
-    } else loadSave();
+    } else {
+      pendingSave = readSave();
+      state.screen = "start";
+    }
     render();
   }).catch(function () {
     document.getElementById("loader").hidden = true;
@@ -836,5 +1220,12 @@
     if (state.screen === "story") placeStoryChrome();
   });
 
-  window.Lesson = { go: go, state: state, films: FILMS };
+  window.Lesson = {
+    go: go,
+    state: state,
+    films: FILMS,
+    idleCount: function () { return idleCount; },
+    voicePlaying: voiceIsPlaying,
+    locked: function () { return locked; }
+  };
 })();

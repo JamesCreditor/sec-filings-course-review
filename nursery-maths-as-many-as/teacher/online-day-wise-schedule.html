@@ -1,0 +1,285 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Day-wise schedule · As many as · Online</title><style><title>For teachers · As many as · Teaching online · The Class of One</title>
+@font-face{font-family:Poppins;src:url(fonts/poppins-latin-500-normal.woff2) format("woff2");font-weight:400 500}
+@font-face{font-family:Poppins;src:url(fonts/poppins-latin-600-normal.woff2) format("woff2");font-weight:600}
+@font-face{font-family:Poppins;src:url(fonts/poppins-latin-700-normal.woff2) format("woff2");font-weight:700}
+@font-face{font-family:Poppins;src:url(fonts/poppins-latin-800-normal.woff2) format("woff2");font-weight:800}
+:root{--coral:#DA4E4F;--ink:#050706;--blush:#FEF8F8;--sun:#F6C445;--sunt:#FFF6DA;--muted:#5d5f5e;--line:#F1DCDC}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;font-weight:500;color:var(--ink);background:var(--blush);line-height:1.5;font-size:15px}
+img{max-width:100%;display:block}
+.ic{width:18px;height:18px;flex:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+/* top bar */
+.topbar{position:sticky;top:0;z-index:5;background:rgba(254,248,248,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:18px;height:64px}
+.topbar .logo{height:34px;width:auto}
+.topbar nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.topbar nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:99px}
+.topbar nav a:hover{background:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:11px 20px;font-weight:700;font-size:14px;text-decoration:none;border:2px solid var(--coral);cursor:pointer;font-family:inherit}
+.btn.primary{background:var(--coral);color:#fff}.btn.ghost{background:#fff;color:var(--coral)}
+/* cover */
+.cover{padding:36px 0 28px}
+.hero{position:relative;border-radius:32px;overflow:hidden;min-height:470px;display:flex;align-items:flex-end;box-shadow:0 24px 60px -30px rgba(218,78,79,.55)}
+.hero>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(254,248,248,.97) 0%,rgba(254,248,248,.9) 38%,rgba(254,248,248,0) 66%)}
+.hero-text{position:relative;z-index:1;padding:44px;max-width:600px}
+.kicker{display:inline-flex;gap:8px;align-items:center;background:#fff;color:var(--coral);font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;border-radius:99px;box-shadow:0 4px 14px -8px rgba(0,0,0,.25)}
+.hero h1{font-size:50px;line-height:1.05;margin:18px 0 10px;font-weight:800;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--coral)}
+.hero p.sub{font-size:17px;color:#2b2d2c;margin:0 0 22px;max-width:480px}
+.facts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.fact{background:#fff;border-radius:16px;padding:9px 12px;white-space:nowrap;display:flex;gap:10px;align-items:center;box-shadow:0 6px 18px -12px rgba(0,0,0,.3)}
+.fact b{font-size:20px;color:var(--coral);font-weight:800;line-height:1}.fact span{font-size:12.5px;line-height:1.2;color:var(--muted)}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+.castcard{background:#fff;border-radius:22px;padding:14px 16px;display:flex;gap:12px;align-items:center}
+.castcard img{width:64px;height:64px;object-fit:contain}
+.castcard b{display:block;font-size:15px}.castcard span{font-size:12.5px;color:var(--muted);line-height:1.3;display:block}
+.bigidea{margin-top:22px;background:var(--ink);color:#fff;border-radius:26px;padding:22px 28px;display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center}
+.bigidea .lbl{color:var(--sun);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.bigidea p{margin:2px 0 0;font-size:19px;font-weight:600}
+.bigidea .pads{display:flex;gap:6px;align-items:flex-end}.bigidea .pads img{width:54px}
+.words{display:flex;gap:8px;flex-wrap:wrap}.word{background:rgba(255,255,255,.12);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600}
+/* sections */
+section.block{padding:46px 0 10px}
+.shead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:20px;flex-wrap:wrap}
+.shead h2{font-size:32px;line-height:1.1;margin:6px 0 0;font-weight:800;letter-spacing:-.01em}
+.shead p{margin:6px 0 0;color:var(--muted);max-width:560px}
+.eyebrow{color:var(--coral);font-weight:700;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase}
+/* 5E ribbon */
+.ribbon{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-bottom:22px}
+.rstep{position:relative;background:var(--t);padding:14px 18px 14px 30px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%,18px 50%)}
+.rstep:first-child{clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%);border-radius:18px 0 0 18px;padding-left:18px}
+.rstep b{display:flex;align-items:center;gap:7px;color:var(--c);font-size:15px;font-weight:800}
+.rstep b .ic{width:18px;height:18px}
+.rstep span{display:block;font-size:12px;color:#333;line-height:1.3;margin-top:2px}
+.rstep small{display:block;font-size:11px;color:var(--c);font-weight:700;margin-top:4px}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--t);color:var(--c);font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px 6px 9px;border-radius:99px;border:1.5px solid var(--c)}
+.badge .ic{width:15px;height:15px}.badge.sm{font-size:10.5px;padding:4px 10px 4px 7px}.badge.sm .ic{width:13px;height:13px}
+/* journey */
+.day{display:grid;grid-template-columns:150px 1fr;gap:18px;background:var(--dc);border-radius:28px;padding:18px;margin-bottom:16px;position:relative}
+.dlabel{display:flex;flex-direction:column;justify-content:center;padding-left:8px}
+.dlabel .dn{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.dlabel .dd{font-size:40px;font-weight:800;line-height:1}
+.dlabel .dt{font-size:14px;font-weight:600;margin-top:6px;line-height:1.3}
+.pcards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pcard{position:relative;background:#fff;border-radius:22px;padding:18px 18px 16px;border-top:6px solid var(--c);box-shadow:0 10px 24px -18px rgba(0,0,0,.35);min-height:220px}
+.pchar{position:absolute;right:12px;top:14px;width:78px;height:78px;object-fit:contain}
+.pcard-top{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.pnum{font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase}
+.dur{display:inline-flex;gap:4px;align-items:center;font-size:12px;font-weight:600;color:var(--muted)}.dur .ic{width:14px;height:14px}
+.pcard h4{font-size:19px;margin:10px 90px 4px 0;line-height:1.2;font-weight:800}
+.pidea{margin:0 90px 10px 0;color:var(--muted);font-size:13.5px}
+.prow{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin-top:6px}.prow .ic{color:var(--c);width:16px;height:16px;margin-top:2px}
+.plink{display:inline-block;margin-top:12px;font-weight:700;font-size:13px;color:var(--c);text-decoration:none}
+.plink.soon{color:#9a9a9a;font-weight:600}
+.outcomes{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:20px}
+.oc{background:#fff;border-radius:18px;padding:14px;font-size:13.5px;line-height:1.35}
+.oc b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--coral);color:#fff;font-size:14px;margin-bottom:8px}
+.assume{margin-top:16px;background:#fff;border:2px dashed var(--line);border-radius:20px;padding:14px 18px;font-size:13.5px;color:#333}
+.assume b{color:var(--coral)}
+/* period page */
+.period{background:#fff;border-radius:34px;overflow:hidden;box-shadow:0 30px 70px -40px rgba(0,0,0,.35);margin-top:10px}
+.phead{background:linear-gradient(120deg,var(--t) 0%,#fff 75%);padding:30px 34px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;border-bottom:1px solid var(--line)}
+.phead .meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.durbig{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:99px;padding:7px 14px;font-weight:700;font-size:13px}
+.durbig .ic{width:16px;height:16px}
+.phead h3{font-size:36px;font-weight:800;margin:12px 0 0;line-height:1.1;letter-spacing:-.01em}
+.phead .dp{font-weight:700;color:var(--c);font-size:14px;letter-spacing:.05em;text-transform:uppercase}
+.speech{display:flex;align-items:flex-end;gap:6px}
+.speech img{width:130px;height:130px;object-fit:contain}
+.bubble{position:relative;background:#fff;border:2.5px solid var(--c);border-radius:24px;padding:14px 18px;max-width:330px;font-weight:600;font-size:15px;line-height:1.4;margin-bottom:60px}
+.bubble::after{content:"";position:absolute;right:-14px;bottom:22px;border:12px solid transparent;border-left-color:var(--c);border-right:0}
+.bubble small{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--c);font-weight:800;margin-bottom:4px}
+.pbody{padding:28px 34px 34px;display:grid;grid-template-columns:1.55fr 1fr;gap:28px}
+h5{font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 12px;display:flex;align-items:center;gap:8px;font-weight:800}
+h5 .ic{color:var(--coral)}
+.objective{background:var(--blush);border-radius:20px;padding:16px 18px;margin-bottom:22px;font-size:15px}
+.objective b{color:var(--coral)}
+/* timeline */
+.tl{position:relative;margin:0;padding:0;list-style:none}
+.tl::before{content:"";position:absolute;left:58px;top:10px;bottom:10px;width:3px;background:repeating-linear-gradient(var(--line) 0 6px,transparent 6px 11px)}
+.tl li{display:grid;grid-template-columns:48px 24px 1fr;gap:12px;margin-bottom:12px;align-items:start;break-inside:avoid}
+.tl .tm{font-weight:800;font-size:12.5px;text-align:right;padding-top:9px;color:var(--muted)}
+.tl .dot{width:24px;height:24px;border-radius:50%;background:var(--sc);display:grid;place-items:center;color:#fff;margin-top:6px;position:relative;z-index:1;box-shadow:0 0 0 4px #fff}
+.tl .dot .ic{width:13px;height:13px}
+.tl .card{background:var(--st);border-radius:16px;padding:10px 14px;border-left:4px solid var(--sc)}
+.tl .card .ttl{display:flex;justify-content:space-between;gap:8px;align-items:center;font-weight:700;font-size:14.5px}
+.tl .card .stg{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--sc)}
+.tl .card p{margin:4px 0 0;font-size:13.2px;line-height:1.45}
+.tl .card p.kid{color:#333}.tl .card p.kid::before{content:"Children: ";font-weight:700;color:var(--sc)}
+/* shots */
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+.shot{background:var(--blush);border-radius:16px;overflow:hidden;position:relative}
+.shot img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.shot .n{position:absolute;top:8px;left:8px;background:var(--coral);color:#fff;font-weight:800;font-size:12px;border-radius:99px;width:24px;height:24px;display:grid;place-items:center}
+.shot div{padding:8px 10px}.shot b{display:block;font-size:12.5px;line-height:1.25}.shot span{font-size:11.5px;color:var(--muted);display:flex;gap:4px;align-items:center}
+.shot span .ic{width:12px;height:12px;color:var(--coral)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--sunt);border:1.5px solid #F3DE9A;border-radius:99px;padding:6px 13px 6px 6px;font-size:13px;font-weight:600}
+.chip i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;font-style:normal}
+.chip i svg{width:18px;height:18px}
+.asks{display:grid;gap:10px;margin-bottom:22px}
+.ask{background:#E1F0FB;border-radius:18px;padding:12px 14px 12px 14px;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
+.ask .q{width:34px;height:34px;border-radius:12px;background:#3A8FD0;color:#fff;display:grid;place-items:center}
+.ask .q .ic{width:18px;height:18px}
+.ask small{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#3A8FD0}
+.ask p{margin:2px 0 0;font-weight:600;font-size:14px;line-height:1.35}
+.ask em{font-style:normal;font-weight:500;color:#555;font-size:12.5px;display:block;margin-top:3px}
+.tips{background:var(--ink);color:#fff;border-radius:22px;padding:18px 20px;margin-bottom:22px}
+.tips h5{color:var(--sun)}.tips h5 .ic{color:var(--sun)}
+.tips ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.tips li{display:grid;grid-template-columns:26px 1fr;gap:8px;font-size:13.2px;line-height:1.4}
+.tips li i{width:26px;height:26px;border-radius:9px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-style:normal}
+.tips li i .ic{width:15px;height:15px;color:var(--sun)}
+.tips li b{color:#fff}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;grid-column:1/-1}
+.lv{border-radius:20px;padding:16px;font-size:13.2px;line-height:1.45}
+.lv b{display:flex;align-items:center;gap:8px;font-size:15px;margin-bottom:6px}
+.lv .lvicon{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:14px;font-weight:800}
+.lv.support{background:#FFF3D6}.lv.support .lvicon{background:#E9A21E}
+.lv.core{background:#FCE4E4}.lv.core .lvicon{background:var(--coral)}
+.lv.stretch{background:#E3F3E4}.lv.stretch .lvicon{background:#4E9F55}
+.bottom{grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
+.look{background:#EFE8FA;border-radius:22px;padding:18px 20px}
+.look h5 .ic{color:#8A63C2}
+.look ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.look li{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;font-size:13.5px;font-weight:600}
+.look li .box{width:20px;height:20px;border:2px solid #8A63C2;border-radius:6px;background:#fff}
+.look li .ref{font-size:10.5px;font-weight:700;color:#8A63C2;background:#fff;border-radius:99px;padding:2px 8px;white-space:nowrap}
+.homework{background:linear-gradient(135deg,#FFF6DA,#FCE4E4);border-radius:22px;padding:18px 20px;position:relative;overflow:hidden}
+.homework img{position:absolute;right:10px;bottom:6px;width:86px;opacity:.95}
+.homework p{margin:0 96px 8px 0;font-size:13.5px}
+.homework h5 .ic{color:var(--coral)}
+.homework .cg{font-size:12.5px;background:#fff;border-radius:14px;padding:9px 12px;margin-right:96px}
+footer{padding:40px 0 60px;color:var(--muted);font-size:13px;text-align:center}
+.next{margin-top:22px;border:2px dashed var(--line);border-radius:22px;padding:18px;text-align:center;color:var(--muted);font-weight:600}
+/* responsive */
+@media screen and (max-width:980px){.pbody{grid-template-columns:1fr}.ribbon{grid-template-columns:1fr 1fr 1fr}.outcomes{grid-template-columns:1fr 1fr}.cast{grid-template-columns:1fr 1fr}.bottom{grid-template-columns:1fr}}
+@media screen and (max-width:700px){
+ body{font-size:14px}.wrap{padding:0 14px}
+ .topbar nav{display:none}.topbar .btn{padding:8px 12px;font-size:12px}
+ .hero{min-height:0;flex-direction:column;align-items:stretch}.hero>img.bg{position:relative;height:200px}
+ .hero::after{display:none}.hero-text{padding:22px;background:var(--blush)}.hero h1{font-size:34px}
+ .bigidea{grid-template-columns:1fr;gap:12px}.bigidea .pads{display:none}
+ .ribbon{grid-template-columns:1fr;gap:6px}.rstep,.rstep:first-child{clip-path:none;border-radius:14px;padding:10px 14px}
+ .day{grid-template-columns:1fr;padding:14px}.dlabel{flex-direction:row;gap:10px;align-items:baseline;flex-wrap:wrap}.dlabel .dd{font-size:28px}
+ .pcards{grid-template-columns:1fr}.outcomes{grid-template-columns:1fr}
+ .phead{grid-template-columns:1fr;padding:22px}.phead h3{font-size:28px}.speech img{width:90px;height:90px}.bubble{margin-bottom:30px}
+ .pbody{padding:20px}.levels{grid-template-columns:1fr}.shots{grid-template-columns:1fr 1fr}
+ .shead h2{font-size:26px}
+}
+@media print{
+ @page{size:A4 landscape;margin:9mm}
+ html{zoom:.7}
+ body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .topbar,.cta,.noprint,footer{display:none!important}
+ .wrap{max-width:none;padding:0}
+ .cover{padding:0}.hero{min-height:560px;box-shadow:none}
+ section.block{padding:0;break-before:page}
+ .period{box-shadow:none;border:1px solid var(--line)}
+ .pcard,.lv,.look,.homework,.tips,.ask,.shot,.day,.tl li,.levels,.bottom,.oc,.assume{break-inside:avoid}
+ .day{margin-bottom:10px;padding:14px}.pcard{min-height:0}
+ .outcomes{margin-top:12px}.days{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.days .day{grid-template-columns:1fr;margin:0;gap:10px}.dlabel{flex-direction:row;gap:10px;align-items:baseline}.dlabel .dd{font-size:30px}.days .pcards{grid-template-columns:1fr;gap:10px}h5{break-after:avoid}.hero{min-height:660px}.assume{margin-top:10px}
+}
+
+a.pcard{display:block;color:inherit;text-decoration:none;transition:transform .15s}a.pcard:hover{transform:translateY(-3px)}
+.rstep small a{color:inherit;text-decoration:none}
+.durbig.light{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.pnav{display:flex;gap:6px;flex-wrap:wrap}.pnav a{display:grid;place-items:center;min-width:40px;height:34px;border-radius:99px;border:2px solid var(--c);color:var(--c);font-weight:800;font-size:13px;text-decoration:none;background:#fff}.pnav a.on{background:var(--c);color:#fff}
+.devfields{display:flex;gap:14px;flex-wrap:wrap}.devfields span{display:flex;align-items:flex-end;gap:6px;font-weight:700;font-size:13px}.devfields i{display:inline-block;width:150px;border-bottom:1.5px solid #bbb;height:18px}
+.devcard{margin-top:22px;background:#fff;border-radius:30px;padding:26px 30px;border:2px solid #EFE8FA;box-shadow:0 20px 50px -40px rgba(0,0,0,.4)}
+.devhead{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;flex-wrap:wrap;margin-bottom:14px}
+.devhead h3{font-size:24px;font-weight:800;margin:4px 0 2px;line-height:1.15}.devhead p{margin:0;color:var(--muted);font-size:13.5px}
+.devscale{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--blush);border-radius:16px;padding:10px 14px;margin-bottom:16px;font-size:12.5px}
+.devscale>b{font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-right:4px}
+.devscale span{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:99px;padding:5px 12px;color:#333}.devscale span .ic{color:var(--rc);width:16px;height:16px}.devscale span b{color:var(--rc)}
+.devgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dom{background:var(--t);border-radius:18px;padding:12px 14px;border-left:6px solid var(--c);break-inside:avoid}
+.domname{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;color:var(--c);margin-bottom:6px}
+.domic{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--c);color:#fff;flex:none}.domic .ic{width:16px;height:16px}
+.ind{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:#fff;border-radius:12px;padding:7px 10px;margin-bottom:6px}
+.it{font-size:13px;font-weight:600;line-height:1.35}
+.rates{display:flex;gap:4px}
+.rb{display:inline-flex;align-items:center;gap:3px;border:1.5px solid color-mix(in srgb,var(--rc) 45%,#fff);border-radius:10px;padding:3px 6px;color:var(--rc)}
+.rb .box{width:13px;height:13px;border:1.8px solid var(--rc);border-radius:4px;background:#fff}
+.rb .ic{width:14px;height:14px}.rb em{font-style:normal;font-size:10.5px;font-weight:700}
+.note{display:flex;gap:8px;align-items:flex-end;font-size:12px;font-weight:700;color:var(--c);padding:2px 4px}.note i{flex:1;border-bottom:1.5px dashed color-mix(in srgb,var(--c) 50%,#fff);height:14px}
+.dchip{display:inline-flex;gap:6px;align-items:center;color:var(--c);background:var(--t);border-radius:99px;padding:4px 10px;font-weight:700;font-size:12px}
+.small{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.checks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:6px}
+.chk{background:#fff;border-radius:22px;overflow:hidden;border-top:6px solid #8A63C2;break-inside:avoid}
+.chkimg{position:relative}.chkimg img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.chkimg .n{position:absolute;left:10px;top:10px;background:#8A63C2;color:#fff;font-weight:800;border-radius:99px;padding:3px 11px;font-size:13px}
+.chkb{padding:12px 16px 14px;font-size:13px}.chkb p{margin:0 0 5px}.cq{font-weight:700;font-size:15px!important;line-height:1.3}
+.ref2{display:inline-block;background:#EFE8FA;color:#8A63C2;font-weight:700;font-size:11px;border-radius:99px;padding:3px 10px;margin:4px 0 8px}
+.tries{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;font-weight:600}.tries span{display:inline-flex;gap:5px;align-items:center}
+i.box{display:inline-block;width:15px;height:15px;border:2px solid #8A63C2;border-radius:4px;background:#fff}
+.two{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin-top:18px}
+.panel{background:#fff;border-radius:24px;padding:18px 20px;break-inside:avoid}
+.scroll{overflow-x:auto}
+table{border-collapse:separate;border-spacing:0;width:100%}
+.obs th,.obs td{padding:8px 6px;font-size:12.5px;border-bottom:1px solid var(--line);text-align:center}.obs th:first-child,.obs td:first-child{text-align:left}.obs th{font-weight:800}
+.dotc{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--c)}
+.rg{display:grid;gap:10px}.rgc{background:var(--rt);border-radius:16px;padding:10px 14px;font-size:12.8px}.rgc b{display:flex;align-items:center;gap:6px;color:var(--rc);font-size:14px}.rgc p{margin:4px 0 0}.rgc .nx b{display:inline;font-size:12.8px}
+.summary{margin-top:18px;background:#fff;border-radius:26px;padding:22px 24px;break-inside:avoid}
+.esd{display:inline-flex;gap:3px}.esd span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid #cfcfcf;font-size:10.5px;font-weight:800;color:#777;background:#fff}
+.esd span:nth-child(1){border-color:#E9C46A;color:#C98A12}.esd span:nth-child(2){border-color:#9CC8EA;color:#3A8FD0}.esd span:nth-child(3){border-color:#A8D5AB;color:#4E9F55}
+.sumt th{font-size:12px;padding:8px 6px;text-align:center;border-bottom:3px solid var(--c,#ddd);color:var(--c,var(--ink))}.sumt th span{display:block;font-weight:800;font-size:14px}.sumt th small{font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+.sumt td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:center;font-size:12.5px}.sumt td.dn2{text-align:left;font-weight:700;color:var(--c);white-space:nowrap}.sumt .dn2 .domic{width:24px;height:24px;margin-right:8px;vertical-align:middle}
+.sumt td.ov{background:var(--blush)}.sumt th.wide{min-width:180px}.sumt tr:nth-child(even) td{background:#FFFCFC}.na{color:#ccc}.muted{color:var(--muted);font-style:italic}
+.chkrow td.dn2{color:#8A63C2}
+.ns{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.nsc{background:var(--t);border-radius:16px;padding:12px;font-size:12.5px}.nsc b{display:flex;gap:8px;align-items:center;color:var(--c);font-size:13px}.nsc .domic{width:24px;height:24px}.nsc p{margin:6px 0 0}
+.rec{background:#fff;border-radius:20px;overflow:hidden}
+.rec th{padding:10px 6px;font-size:11px;vertical-align:bottom;background:var(--t,#FEF8F8);color:var(--c,var(--ink));text-align:center;line-height:1.2}
+.rec th .domic{width:26px;height:26px;margin-bottom:4px}.rec th small{display:block;font-weight:700}
+.rec th.cn{text-align:left;min-width:140px;color:var(--ink)}.rec th.q{color:#8A63C2;background:#EFE8FA}
+.rec td{height:44px;border-bottom:1px solid var(--line);border-right:1px solid #f6eaea;text-align:center;padding:4px}.rec td.num{font-weight:800;color:var(--coral);width:34px}.rec td.q i.box{width:17px;height:17px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:var(--muted)}.legend span{display:inline-flex;gap:5px;align-items:center}.legend .ic{color:var(--rc);width:15px;height:15px}
+.topbar nav a.dl{color:var(--coral)}
+@media screen and (max-width:980px){.devgrid{grid-template-columns:1fr}.checks{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.ns{grid-template-columns:1fr 1fr}}
+@media screen and (max-width:700px){
+ .devcard{padding:18px 14px;border-radius:22px}.devhead h3{font-size:20px}.devfields i{width:110px}
+ .ind{grid-template-columns:1fr}.rates{flex-wrap:wrap}
+ .checks{grid-template-columns:1fr}.ns{grid-template-columns:1fr}
+ .shead .pnav{width:100%}
+ .summary{padding:16px 12px}.sumt,.rec{min-width:760px}
+}
+@media print{
+ .devcard{break-before:page;box-shadow:none;margin-top:0}
+ .summary{break-before:page}
+ .pnav{display:none}
+ .rec td{height:40px}
+ .scroll{overflow:visible}
+ a.pcard{transform:none}
+ .checks{grid-template-columns:repeat(3,1fr)}
+}
+.rec th.cn{min-width:190px}.rec th.cn:last-child{min-width:200px}.rec th:not(.cn):not(.q){width:96px}
+@media screen and (max-width:700px){.dom{padding:10px 8px}.ind{padding:6px 7px}.rates{gap:3px;flex-wrap:nowrap}.rb{padding:2px 4px;gap:2px}.rb em{font-size:9.5px}.rb .box{width:11px;height:11px}.rb .ic{width:12px;height:12px}}
+@media print{.rec td{height:46px}}
+</head><body>
+
+body{background:#fff}.sch{padding:6px 0}
+.shtop{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:14px}
+.shtop img{height:40px}.shtop h1{font-size:30px;font-weight:800;margin:2px 0 0;line-height:1.1}.shtop p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.dcol{background:var(--dc);border-radius:24px;padding:14px}
+.dcol h2{margin:0 0 10px;font-size:20px;font-weight:800;display:flex;align-items:baseline;gap:8px}.dcol h2 small{font-size:13px;font-weight:600;color:#444}
+.sp{background:#fff;border-radius:18px;padding:12px 14px;border-top:5px solid var(--c);margin-bottom:10px;position:relative;font-size:12.5px}
+.sp img.ch{position:absolute;right:10px;top:10px;width:52px;height:52px;object-fit:contain}
+.sp .tm{font-weight:800;font-size:12px;color:var(--muted);display:flex;gap:5px;align-items:center}.sp .tm .ic{width:14px;height:14px}
+.sp h3{margin:6px 60px 6px 0;font-size:16px;font-weight:800;line-height:1.2}
+.sp .r{display:flex;gap:6px;margin-top:4px;line-height:1.35}.sp .r .ic{width:15px;height:15px;color:var(--c);margin-top:1px}
+.brk{text-align:center;font-size:11.5px;font-weight:700;color:#666;margin:-4px 0 6px}
+.foot{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin-top:14px}
+.fbox{background:var(--blush);border-radius:18px;padding:12px 16px;font-size:12.5px}.fbox b.t{color:var(--coral);display:block;margin-bottom:4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.fbox ul{margin:0;padding-left:18px}
+@media print{@page{size:A4 landscape;margin:9mm}html{zoom:.72}.wrap{max-width:none;padding:0}}
+@media screen and (max-width:800px){.cols,.foot{grid-template-columns:1fr}}
+</style></head><body><main class="wrap sch">
+<div class="shtop"><div><span class="eyebrow">Nursery Maths · Lesson 1 · As many as · Teaching online</span><h1>Day-wise schedule</h1><p>3 days · 2 live periods of 25 minutes a day · 5E: Engage, Explore, Explain, Elaborate, Evaluate</p></div><img src="img/logo.png" alt="The Class of One"></div>
+<div class="ribbon"><div class="rstep" style="--c:#DA4E4F;--t:#FCE4E4"><b><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>Engage</b><span>Hook them with the story</span><small>P1</small></div><div class="rstep" style="--c:#E9A21E;--t:#FFF3D6"><b><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Explore</b><span>Hands on, try it out</span><small>P2</small></div><div class="rstep" style="--c:#3A8FD0;--t:#E1F0FB"><b><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Explain</b><span>Name the idea together</span><small>P3</small></div><div class="rstep" style="--c:#4E9F55;--t:#E3F3E4"><b><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 12c0-3 2.5-5 6-5 0 3.5-2.5 5-6 5z"/></svg>Elaborate</b><span>Use it in new places</span><small>P4 · P5</small></div><div class="rstep" style="--c:#8A63C2;--t:#EFE8FA"><b><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>Evaluate</b><span>See what each child knows</span><small>P6</small></div></div>
+<div class="cols"><div class="dcol" style="--dc:#FDE7C8"><h2>Day 1 <small>Story and first matches</small></h2><div class="sp" style="--c:#DA4E4F;--t:#FCE4E4"><img class="ch" src="img/pip_happy.png" alt=""><div class="tm"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg>Period 1 · e.g. 10:00–10:25</div><span class="badge sm" style="--c:#DA4E4F;--t:#FCE4E4"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>Engage</span><h3>Meet the ducklings</h3><div class="r"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Films 1–3 · Morning at the pond, One pad each, Uh-oh Puddle!</span></div><div class="r"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><span>3 small toys, 2 green paper circles or small plates, A towel or cushion for the pond, A caregiver nearby</span></div><div class="r"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>Table helper. At a meal, the child gives one spoon to each person at the table, then tells you if a spoon or a person is left over.</span></div><div class="r"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Developmental checklist for Period 1</span></div></div><div class="brk">15-minute break (or a later slot)</div><div class="sp" style="--c:#E9A21E;--t:#FFF3D6"><img class="ch" src="img/pop_happy.png" alt=""><div class="tm"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg>Period 2 · e.g. 10:45–11:10</div><span class="badge sm" style="--c:#E9A21E;--t:#FFF3D6"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Explore</span><h3>Give each duckling a pad</h3><div class="r"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Explore screen · Drag rounds 1 and 2</span></div><div class="r"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><span>3 small toys, 2 paper lily pads, 3 cups, 3 spoons</span></div><div class="r"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>Shoe pairs. At bedtime the child puts one sock in each shoe, then checks: is there a sock for every shoe?</span></div><div class="r"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Developmental checklist for Period 2</span></div></div></div><div class="dcol" style="--dc:#FCE4E4"><h2>Day 2 <small>Name it and play it</small></h2><div class="sp" style="--c:#3A8FD0;--t:#E1F0FB"><img class="ch" src="img/puddle_happy.png" alt=""><div class="tm"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg>Period 3 · e.g. 10:00–10:25</div><span class="badge sm" style="--c:#3A8FD0;--t:#E1F0FB"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Explain</span><h3>One more makes as many as</h3><div class="r"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Films 4–6 · Drag round 3, find one more pad</span></div><div class="r"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><span>3 small toys, 2 paper pads + 1 hidden pad, A towel or cushion pond, Hand signs (you show them)</span></div><div class="r"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>One more, please. At snack time, give 2 biscuits to 3 teddies. The child spots the teddy that's left over and asks for one more.</span></div><div class="r"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Developmental checklist for Period 3</span></div></div><div class="brk">15-minute break (or a later slot)</div><div class="sp" style="--c:#4E9F55;--t:#E3F3E4"><img class="ch" src="img/tiko_cheering.png" alt=""><div class="tm"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg>Period 4 · e.g. 10:45–11:10</div><span class="badge sm" style="--c:#4E9F55;--t:#E3F3E4"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 12c0-3 2.5-5 6-5 0 3.5-2.5 5-6 5z"/></svg>Elaborate</span><h3>Tiko's Lily Pad Hop</h3><div class="r"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Cupcake game · 4 sets, tap the basket for one more</span></div><div class="r"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><span>3 small toys, 4 paper cupcakes, A bowl or small basket, 3 cups and 3 spoons</span></div><div class="r"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>Bedtime picnic. The child sets one cup for each teddy, then checks that there are as many cups as teddies.</span></div><div class="r"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Developmental checklist for Period 4</span></div></div></div><div class="dcol" style="--dc:#E6F2E2"><h2>Day 3 <small>Use it and show it</small></h2><div class="sp" style="--c:#4E9F55;--t:#E3F3E4"><img class="ch" src="img/cupcake.png" alt=""><div class="tm"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg>Period 5 · e.g. 10:00–10:25</div><span class="badge sm" style="--c:#4E9F55;--t:#E3F3E4"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 12c0-3 2.5-5 6-5 0 3.5-2.5 5-6 5z"/></svg>Elaborate</span><h3>Teddy picnic at home</h3><div class="r"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Film 6 replay · home picnic and Fix it! game</span></div><div class="r"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><span>3 teddies or toys, 3 cups, 3 spoons, 3 + 1 snack pieces, A cloth for a picnic mat</span></div><div class="r"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>Take-home sheet. Colour one cupcake for each duckling, then be the family table helper again: one plate for each person.</span></div><div class="r"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Developmental checklist for Period 5</span></div></div><div class="brk">15-minute break (or a later slot)</div><div class="sp" style="--c:#8A63C2;--t:#EFE8FA"><img class="ch" src="img/star.png" alt=""><div class="tm"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg>Period 6 · e.g. 10:45–11:10</div><span class="badge sm" style="--c:#8A63C2;--t:#EFE8FA"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>Evaluate</span><h3>Show what you know</h3><div class="r"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>3 check questions · star celebration</span></div><div class="r"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><span>3 small toys, 3 paper pads, 3 paper or wool worms, Happy and thinking face cards, Teacher: class record sheet</span></div><div class="r"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>Show your family. At dinner the child sets one plate for each person and says “as many plates as people!”</span></div><div class="r"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Developmental checklist for Period 6</span></div></div></div></div>
+<div class="foot"><div class="fbox"><b class="t">Before Day 1</b><ul><li>Send caregivers the materials list and the class link. Ask for a quiet corner, a table and a camera that shows the child's hands.</li><li>Test screen sharing with sound on.</li><li>Print or open the developmental checklists and the class record sheet.</li></ul></div><div class="fbox"><b class="t">Assessment</b>Period 6: 3 check questions and a quick one-to-one check. After every period: the developmental checklist (Emerging, Developing, Secure). Then fill in the per-child summary and the class record sheet.</div></div>
+</main></body></html>
