@@ -277,7 +277,10 @@
 
   function showHint() {
     const target = stage.querySelector("[data-hint]");
-    if (!target) return;
+    if (!target) {
+      removeHint();
+      return;
+    }
     removeHint();
     hintEl = document.createElement("div");
     hintEl.className = "hand";
@@ -292,6 +295,7 @@
   function setHint(el) {
     stage.querySelectorAll("[data-hint]").forEach(function (node) { node.removeAttribute("data-hint"); });
     if (el) el.dataset.hint = "1";
+    else removeHint();
   }
 
   function splashAt(el) {
@@ -586,6 +590,7 @@
           if (!lineCurrent(token, gen)) return;
           if (padCount === 3) {
             phase = "done";
+            setHint(null);
             markNextReady("exploreNext");
             speak("explore_done").then(function (doneGen) {
               if (!lineCurrent(token, doneGen)) return;
@@ -720,6 +725,7 @@
             });
           } else if (matched === names.length) {
             finished = true;
+            setHint(null);
             markNextReady("practiceNext");
             speak("drag_done").then(function (gen) {
               if (!lineCurrent(token, gen) || !finished) return;
@@ -830,6 +836,7 @@
     function finishSet() {
       if (finished) return;
       finished = true;
+      setHint(null);
       state.stars = Math.max(state.stars, set + 1);
       jar.insertAdjacentHTML("beforeend", '<img alt="" src="' + sprite("star") + '">');
       sfx("sparkle");
@@ -997,6 +1004,7 @@
       if (state.tries[idx] >= 2) {
         showHint();
         state.answers[idx] = false;
+        setHint(null);
         save();
         const token = screenToken;
         setTimeout(function () {
@@ -1012,6 +1020,7 @@
     if (state.answers[idx] !== null) return;
     state.answers[idx] = !!ok;
     save();
+    setHint(null);
     markNextReady("checkNext");
     const token = screenToken;
     praise().then(function (gen) {
