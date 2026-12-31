@@ -38,7 +38,7 @@ def click_next(page):
 def save_reading(page, value):
     page.wait_for_selector("#recInput", timeout=8000)
     page.fill("#recInput", str(value))
-    page.click("#recOk")
+    page.locator("#recInput").press("Enter")
     page.wait_for_timeout(150)
 
 
@@ -88,8 +88,12 @@ def run_viewport(browser, w, h, tag, full=True):
         page.wait_for_timeout(80)
     page.evaluate("""() => {
       const svg=document.querySelector('#stage svg');
-      const sw=svg && svg.querySelector('[data-part=switch]');
+      const sw=svg && (svg.querySelector('[data-part=switch]') || svg.querySelector('[data-ov=switch]'));
       if (sw) sw.dispatchEvent(new MouseEvent('click', {bubbles:true}));
+      else {
+        const btn=document.querySelector('[data-part=switchon]');
+        if (btn) btn.click();
+      }
     }""")
     page.wait_for_timeout(200)
     click_next(page)

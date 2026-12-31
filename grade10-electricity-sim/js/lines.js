@@ -1,4 +1,7 @@
 window.LINES = {
+  "hint_ammeter": "Read the ammeter again: it shows amperes.",
+  "hint_voltmeter": "Read the voltmeter again: it shows volts.",
+  "hint_div": "Divide V by I, then type the value.",
   "title": "Hi! Welcome to the Virtual Electricity Lab. Today you'll help Riya, and pick up four new skills on the way.",
   "story": "Two problems, two days. Let's run five quick experiments and fix them together.",
   "warmup": "Quick warm-up first. You've used cells before, so this is a gentle start.",

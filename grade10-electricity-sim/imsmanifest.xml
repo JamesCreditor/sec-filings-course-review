@@ -60,7 +60,16 @@
       <file href="assets/audio/exp5_open.mp3"/>
       <file href="assets/audio/exp5_predict.mp3"/>
       <file href="assets/audio/exp5_safety.mp3"/>
+      <file href="assets/audio/hint_ammeter.mp3"/>
+      <file href="assets/audio/hint_div.mp3"/>
       <file href="assets/audio/hint_pause.mp3"/>
+      <file href="assets/audio/hint_voltmeter.mp3"/>
+      <file href="assets/bench/exp1-phone.svg"/>
+      <file href="assets/bench/exp1.svg"/>
+      <file href="assets/bench/exp2.svg"/>
+      <file href="assets/bench/exp3.svg"/>
+      <file href="assets/bench/exp4.svg"/>
+      <file href="assets/bench/exp5.svg"/>
       <file href="assets/audio/howto.mp3"/>
       <file href="assets/audio/lines.json"/>
       <file href="assets/audio/name_ask.mp3"/>
@@ -107,6 +116,7 @@
       <file href="id-principles.html"/>
       <file href="index.html"/>
       <file href="js/app.js"/>
+      <file href="js/bench-svg.js"/>
       <file href="js/audio.js"/>
       <file href="js/lines.js"/>
       <file href="js/pdf.js"/>

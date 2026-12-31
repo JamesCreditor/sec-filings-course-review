@@ -160,7 +160,7 @@
 
   function go(screen, step) {
     AudioBus.stop();
-    document.body.classList.remove("title-screen", "cert-screen");
+    document.body.classList.remove("title-screen", "cert-screen", "rec-screen", "dl-screen");
     S.screen = screen;
     S.step = step || 0;
     S.done = false;
@@ -217,12 +217,13 @@
     rec.tries++;
     if (rec.tries === 1) {
       S.hint = rec.unit === "A" ? "Read the ammeter again: it shows amperes." : rec.unit === "V" ? "Read the voltmeter again: it shows volts." : "Divide V by I, then type the value.";
-      speak(rec.unit === "A" ? "rec_wrong_i" : "rec_wrong_v", "Narrator", window.LINES[rec.unit === "A" ? "rec_wrong_i" : "rec_wrong_v"]);
+      var hid = rec.unit === "A" ? "hint_ammeter" : rec.unit === "V" ? "hint_voltmeter" : "hint_div";
+      speak(hid, "Narrator", S.hint);
     } else {
       rec.shown = true;
-      S.hint = "Copy this reading: " + rec.expect;
+      S.hint = (window.LINES && window.LINES.rec_copy) || "Here's the reading. Copy it in, and look at that meter once more.";
       S.logMiss.push({ field: rec.field, expect: rec.expect });
-      speak("rec_copy", "Narrator", window.LINES.rec_copy);
+      speak("rec_copy", "Narrator", S.hint);
     }
     render();
   }
@@ -241,26 +242,64 @@
     save();
   }
 
+  function cellHTML(val, active, bad) {
+    var cls = "fld" + (val ? " ok" : active ? " act" : "") + (bad ? " bad" : "");
+    if (active) return '<span class="' + cls + '"><input id="recInput" inputmode="decimal" aria-label="Type the reading" value="' + (bad || "") + '"></span>';
+    return '<span class="' + cls + '">' + (val || "") + (val ? tick() : "") + "</span>";
+  }
+
+  function apparatusHTML(items) {
+    return '<h4>Apparatus · ticked as you placed it</h4><div class="appg">' + items.map(function (t) {
+      return '<span class="on"><i>' + tick() + "</i>" + t + "</span>";
+    }).join("") + "</div>";
+  }
+
   function obsTable(kind) {
     if (kind === "e2") {
       var rows = S.manual.e2.rows.map(function (r, i) {
-        function cell(val, active) {
-          var cls = "fld" + (val ? " ok" : active ? " act" : "");
-          if (active) return '<span class="' + cls + '"><input id="recInput" inputmode="decimal" aria-label="Type the reading"></span>';
-          return '<span class="' + cls + '">' + (val || "") + "</span>";
-        }
         var recV = S.screen === "exp2rec" && S.rec.field === "e2v" + (i + 1);
         var recI = S.screen === "exp2rec" && S.rec.field === "e2i" + (i + 1);
         var recR = S.screen === "exp2calc" && S.rec.row === i + 1;
-        return "<tr><td>" + (i + 1) + "</td><td>" + cell(r.v, recV) + "</td><td>" + cell(r.i, recI) + "</td><td>" + (S.screen === "exp2calc" || r.r ? cell(r.r, recR) : '<span class="later">after row 4</span>') + "</td></tr>";
+        var badI = recI && S.rec.tries > 0 && !S.done;
+        return "<tr" + (recV || recI || recR ? ' style="background:#fff7f7"' : "") + "><td>" + (i + 1) + "</td><td>" + cellHTML(r.v, recV) + "</td><td>" + cellHTML(r.i, recI, badI ? "3.0" : "") + "</td><td>" + (S.screen === "exp2calc" || r.r ? cellHTML(r.r, recR) : '<span class="later">after row 4</span>') + "</td></tr>";
       }).join("");
-      return '<table class="ot" data-ov="obs-table"><tr><th>S. No.</th><th>V (volts)</th><th>I (amperes)</th><th>V ÷ I (Ω)</th></tr>' + rows + "</table>";
+      return '<table class="ot" data-ov="obs-table"><tr><th>S. No.</th><th>V (volts)</th><th>I (amperes)</th><th>V ÷ I (Ω)</th></tr>' + rows + "</table>" +
+        apparatusHTML(["Battery (4 × 1.5 V cells)", "Plug key", "Nichrome wire", "Ammeter (0–1.5 A)", "Voltmeter (0–6 V)", "Connecting wires"]);
+    }
+    if (kind === "e1") {
+      var aV = S.screen === "exp1rec" && S.rec.field === "e1v";
+      var aI = S.screen === "exp1rec" && S.rec.field === "e1i";
+      return '<table class="ot" data-ov="obs-table"><tr><th>S. No.</th><th>V (volts)</th><th>I (amperes)</th><th>R = V ÷ I (Ω)</th></tr>' +
+        "<tr><td>1</td><td>" + cellHTML(S.manual.e1.v, aV) + "</td><td>" + cellHTML(S.manual.e1.i, aI, aI && S.rec.tries ? "3.0" : "") + "</td><td>" + (S.manual.e1.v && S.manual.e1.i ? "10" : '<span class="later">after readings</span>') + "</td></tr></table>" +
+        apparatusHTML(["Battery 2 × 1.5 V", "Switch", "Bulb 10 Ω", "Ammeter", "Voltmeter", "Connecting wires"]);
+    }
+    if (kind === "e3") {
+      var names = ["Nichrome 50 cm thin", "Nichrome 100 cm thin", "Nichrome 50 cm thick", "Copper 50 cm thin"];
+      var rows3 = names.map(function (n, i) {
+        var active = S.screen === "exp3rec" && S.rec.row === i + 1;
+        return "<tr><td>" + (i + 1) + "</td><td>" + n + "</td><td>" + cellHTML(S.manual.e3.i[i], active) + "</td></tr>";
+      }).join("");
+      return '<table class="ot" data-ov="obs-table"><tr><th>S. No.</th><th>Wire</th><th>I (amperes)</th></tr>' + rows3 + "</table>" +
+        apparatusHTML(["Battery 3.0 V", "Ammeter", "4 wires", "Plug key"]);
+    }
+    if (kind === "e4") {
+      var aS = S.rec.field === "e4s";
+      var aP = S.rec.field === "e4p";
+      return '<table class="ot" data-ov="obs-table"><tr><th>Circuit</th><th>I (amperes)</th></tr>' +
+        "<tr><td>Series</td><td>" + cellHTML(S.manual.e4.series, aS) + "</td></tr>" +
+        "<tr><td>Parallel</td><td>" + cellHTML(S.manual.e4.parallel, aP) + "</td></tr></table>" +
+        apparatusHTML(["Two batteries", "Two bulbs", "Ammeter", "Connecting wires"]);
+    }
+    if (kind === "e5") {
+      return '<table class="ot" data-ov="obs-table"><tr><th>Appliance</th><th>P (W)</th><th>V (volts)</th><th>I = P ÷ V (A)</th></tr>' +
+        "<tr><td>Iron</td><td>1000</td><td>220</td><td>" + cellHTML(S.manual.e5.i, S.rec.field === "e5i") + "</td></tr></table>" +
+        apparatusHTML(["Mains 220 V", "5 A fuse", "Iron 1000 W", "Heater 1000 W"]);
     }
     return "";
   }
 
   function renderTitle() {
-    $("stage").innerHTML = '<div class="hero" data-ov="hero"><div class="copy"><span class="ey">Grade 10 Science · NCERT Chapter 11 · Electricity</span><h1>The Virtual <em>Electricity Lab</em></h1><p class="lead">Help Riya fix her science fair stall, one experiment at a time.</p><ul class="obj"><div class="t">BY THE END, YOU CAN</div><li><i>1</i>Build a circuit with an ammeter and a voltmeter.</li><li><i>2</i>Calculate current using V = I × R.</li><li><i>3</i>Predict how a wire\'s length and thickness change resistance.</li><li><i>4</i>Explain why homes use parallel wiring and fuses.</li></ul><div class="namebox"><input id="nameIn" placeholder="Your name" value="' + (S.name || "") + '"><input id="clsIn" placeholder="Class" value="' + (S.cls || "10") + '"></div><div class="start"><button class="sb" id="startBtn" type="button">Start the lab</button><div class="meta">About 40 minutes<br>Laptop, smartboard or phone</div></div></div><div class="art" data-ov="art">' + LabSVG.exp1({ placed: { battery: 1, switch: 1, bulb: 1, ammeter: 1, voltmeter: 1 }, switchOn: true, highlight: "" }) + "</div></div>";
+    $("stage").innerHTML = '<div class="hero" data-ov="hero"><div class="copy"><span class="ey">Grade 10 Science · NCERT Chapter 11 · Electricity</span><h1>The Virtual <em>Electricity Lab</em></h1><p class="lead">Help Riya fix her science fair stall, one experiment at a time.</p><ul class="obj"><div class="t">BY THE END, YOU CAN</div><li><i>1</i>Build a circuit with an ammeter and a voltmeter.</li><li><i>2</i>Calculate current using V = I × R.</li><li><i>3</i>Predict how a wire\'s length and thickness change resistance.</li><li><i>4</i>Explain why homes use parallel wiring and fuses.</li></ul><div class="namebox"><input id="nameIn" placeholder="Your name" value="' + (S.name || "") + '" aria-label="Your name"><input id="clsIn" placeholder="Class" value="' + (S.cls || "10") + '" aria-label="Class"></div><div class="start"><button class="sb" id="startBtn" type="button">Start the lab</button><div class="meta">About 40 minutes<br>Laptop, smartboard or phone</div></div></div><div class="art" data-ov="art">' + LabSVG.exp1({ placed: { battery: 1, switch: 1, bulb: 1, ammeter: 1, voltmeter: 1 }, switchOn: true, highlight: "" }) + "</div></div>";
     $("task").hidden = true;
     $("bottom").hidden = true;
     document.body.classList.add("title-screen");
@@ -315,7 +354,7 @@
 
   function renderHowto() {
     S.placed = { battery: false, switch: false, bulb: false, ammeter: false, voltmeter: false };
-    $("stage").innerHTML = '<div class="bench full" data-ov="bench"><div class="ask"><b>HOW TO USE</b>Drag, or tap a part then its slot.</div>' + LabSVG.exp1({ placed: S.placed, switchOn: false, active: "battery" }) + '</div><div class="side"><h3>Practice</h3><button class="tr now" id="dragBat" draggable="true" data-part="battery"><b>1</b><span>Battery</span></button></div>';
+    $("stage").innerHTML = '<div class="bench full" data-ov="bench">' + LabSVG.exp1({ placed: S.placed, switchOn: false, active: "battery" }) + '</div><div class="side"><h3>Practice</h3><button class="tr now" id="dragBat" draggable="true" data-part="battery"><b>1</b><span>Battery</span></button></div>';
     setTask("How to use", "Drag the battery onto the bench.");
     speak("howto", "Narrator", window.LINES.howto);
     bindDrag();
@@ -336,7 +375,7 @@
     };
     svg.onclick = function (e) {
       var slot = e.target.closest("[data-slot]");
-      var sw = e.target.closest("[data-part=switch]");
+      var sw = e.target.closest("[data-part=switch], [data-ov=switch]");
       if (slot && S.selectedPart) place(S.selectedPart);
       if (sw && S.screen === "exp1" && S.step === 5) {
         S.switchOn = true;
@@ -364,30 +403,55 @@
       var cls = i < S.step ? "done" : i === S.step ? "now" : "todo";
       return '<button class="tr ' + cls + '" draggable="' + (i === S.step && i < 5) + '" data-part="' + parts[i] + '"><b>' + (i < S.step ? tick() : i + 1) + "</b><span>" + n + "</span></button>";
     }).join("");
-    $("stage").innerHTML = '<div class="bench" data-ov="bench"><div class="ask" data-ov="riya-asks"><b>RIYA ASKS</b>how do I measure what flows in my wires?</div>' + LabSVG.exp1({ placed: S.placed, switchOn: S.switchOn, active: parts[S.step], highlight: S.highlight }) + '</div><div class="side" data-ov="side"><h3>Parts · step ' + (S.step + 1) + ' of 6</h3><div class="tray">' + tray + "</div></div>";
+    $("stage").innerHTML = '<div class="bench" data-ov="bench">' + LabSVG.exp1({ placed: S.placed, switchOn: S.switchOn, active: parts[S.step], highlight: S.highlight }) + '</div><div class="side" data-ov="side"><h3>Parts · step ' + (S.step + 1) + ' of 6</h3><div class="tray">' + tray + "</div></div>";
     setTask("Exp 1 · Step " + (S.step + 1), labels[S.step]);
     if (S.step === 0 && !S.placed.battery) speak("exp1_open", "Riya", window.LINES.exp1_open);
     bindDrag();
+    var swBtn = $("stage").querySelector('[data-part="switchon"]');
+    if (swBtn) swBtn.onclick = function () {
+      if (S.step !== 5) return;
+      S.switchOn = true;
+      speak("exp1_6", "Narrator", window.LINES.exp1_6);
+      markDone();
+      render();
+    };
+    var svg = $("stage").querySelector(".bench svg");
+    if (svg) svg.addEventListener("click", function () {
+      if (S.screen === "exp1" && S.step === 5 && !S.switchOn) {
+        S.switchOn = true;
+        speak("exp1_6", "Narrator", window.LINES.exp1_6);
+        markDone();
+        render();
+      }
+    });
     if (S.step === 5 && S.switchOn) markDone();
   }
 
   function renderRecordScreen(kind) {
-    var bench = kind === "e2" ? LabSVG.exp2({ voltage: S.voltage, dialLocked: true, highlight: S.highlight }) : LabSVG.exp1({ placed: { battery: 1, switch: 1, bulb: 1, ammeter: 1, voltmeter: 1 }, switchOn: true, highlight: S.highlight });
-    var side = kind === "e2" ? '<h3>Lab manual · Exp 2 · Observation table</h3>' + obsTable("e2") : '<h3>Lab manual · Exp 1</h3><p>Type the meter reading.</p><span class="fld act"><input id="recInput" inputmode="decimal"></span>';
+    var bench;
+    if (kind === "e2") bench = LabSVG.exp2({ voltage: S.voltage, dialLocked: true, highlight: S.highlight });
+    else if (kind === "e3") bench = LabSVG.exp3({ current: S.rec.expect });
+    else if (kind === "e4") bench = LabSVG.exp4();
+    else if (kind === "e5") bench = LabSVG.exp5();
+    else bench = LabSVG.exp1({ placed: { battery: 1, switch: 1, bulb: 1, ammeter: 1, voltmeter: 1 }, switchOn: true, highlight: S.highlight });
+    var title = { e1: "Lab manual · Exp 1 · Observation table", e2: "Lab manual · Exp 2 · Observation table", e3: "Lab manual · Exp 3 · Observation table", e4: "Lab manual · Exp 4 · Observation table", e5: "Lab manual · Exp 5 · Observation table" }[kind];
+    var side = "<h3>" + title + "</h3>" + obsTable(kind);
     if (S.rec.shown) side += '<p class="later">Copy: ' + S.rec.expect + "</p>";
-    $("stage").innerHTML = '<div class="bench" data-ov="bench"><div class="ask"><b>RIYA ASKS</b>record what the meter shows</div>' + bench + '</div><div class="side">' + side + '<button class="sb" id="recOk" type="button" style="margin-top:12px;height:44px">Save reading</button></div>';
+    document.body.classList.add("rec-screen");
+    $("stage").innerHTML = '<div class="bench" data-ov="bench">' + bench + '</div><div class="side" data-ov="side">' + side + "</div>";
     var meterName = S.rec.unit === "V" ? "voltmeter" : S.rec.unit === "ohm" ? "V ÷ I" : "ammeter";
-    setTask(S.hint ? "Hint" : "Record", S.hint || ("Record the " + meterName + " reading in row " + S.rec.row + "."), "", !!S.hint);
+    var hintTag = S.hint ? (S.rec.tries === 1 ? "Hint · 1 retry left" : "Hint") : "Record";
+    setTask(hintTag, S.hint || ("Record the " + meterName + " reading in row " + S.rec.row + "."), "", !!S.hint);
     var inp = $("recInput");
     if (inp) {
       inp.focus();
       inp.onkeydown = function (e) { if (e.key === "Enter") submitReading(inp.value); };
+      inp.onchange = function () { submitReading(inp.value); };
     }
-    $("recOk").onclick = function () { submitReading(($("recInput") || {}).value); };
   }
 
   function renderExp2() {
-    $("stage").innerHTML = '<div class="bench" data-ov="bench"><div class="ask"><b>RIYA ASKS</b>does more voltage mean more current?</div>' + LabSVG.exp2({ voltage: S.voltage, dialLocked: S.dialLocked, highlight: S.highlight }) + '</div><div class="side"><h3>Lab manual · your graph and table</h3>' + LabSVG.graph(S.manual.e2.rows) + obsTable("e2") + "</div>";
+    $("stage").innerHTML = '<div class="bench" data-ov="bench">' + LabSVG.exp2({ voltage: S.voltage, dialLocked: S.dialLocked, highlight: S.highlight }) + '</div><div class="side"><h3>Lab manual · your graph and table</h3>' + LabSVG.graph(S.manual.e2.rows) + obsTable("e2") + "</div>";
     if (S.screen === "exp2pred") {
       setTask("Exp 2 · Predict", "Double the voltage. The current will…", '<span class="chips"><button data-p="Halve">Halve</button><button data-p="Stay the same">Stay the same</button><button data-p="Double">Double</button></span>');
       speak("exp2_predict", "Narrator", window.LINES.exp2_predict);
@@ -452,7 +516,7 @@
       return '<div class="wc ' + cls + '"><div class="wn">' + w.n + '</div><div class="wd">' + w.d + '</div><div class="wr">' + reading + "</div></div>";
     }).join("");
     var I = S.exp3w > 0 ? wires[Math.min(S.exp3w, 4) - 1].i : 0;
-    $("stage").innerHTML = '<div class="bench"><div class="ask"><b>RIYA ASKS</b>does the wire itself matter?</div><svg class="c" viewBox="0 0 860 498">' + LabSVG.DEFS + LabSVG.battery(120, 400, 2, "Battery 3.0 V") + LabSVG.sw(166, 135, true) + LabSVG.meter("A", Math.min(I, 1.5), 330, 90, 1, true) + "</svg></div><div class=\"side\"><h3>Wires tested · " + S.exp3w + " of 4</h3><div class=\"wg\">" + cards + "</div></div>";
+    $("stage").innerHTML = '<div class="bench" data-ov="bench">' + LabSVG.exp3({ current: I }) + '</div><div class="side"><h3>Wires tested · ' + S.exp3w + ' of 4</h3><div class="wg">' + cards + "</div></div>";
     if (S.screen === "exp3pred") {
       setTask("Exp 3 · Predict", "A wire twice as long. The current will…", '<span class="chips"><button data-p="less">Less current</button><button data-p="same">Stay the same</button><button data-p="more">More current</button></span>');
       speak("exp3_predict", "Narrator", window.LINES.exp3_predict);
@@ -482,16 +546,7 @@
   function renderExp4() {
     var seriesOpen = S.exp4 >= 2;
     var paraOpen = S.exp4 >= 3;
-    $("stage").innerHTML = '<div class="bench full"><div class="ask"><b>RIYA ASKS</b>why are my lights dim?</div><svg class="c" viewBox="0 0 1318 498">' + LabSVG.DEFS +
-      '<text x="30" y="40" font-size="20" font-weight="700" fill="#fff">Series</text>' +
-      LabSVG.bulb(330, 142, seriesOpen ? "off" : "dim") + LabSVG.bulb(500, 142, seriesOpen ? "off" : "dim") +
-      LabSVG.meter("A", seriesOpen ? 0 : 0.15, 150, 168, 0.7) +
-      '<text x="689" y="40" font-size="20" font-weight="700" fill="#fff">Parallel</text>' +
-      LabSVG.bulb(1084, 142, "on") + LabSVG.bulb(1084, 272, paraOpen ? "off" : "on") +
-      LabSVG.meter("A", paraOpen ? 0.30 : 0.60, 809, 168, 0.7) +
-      '<rect data-pick="parallel" x="667" y="6" width="643" height="486" rx="20" fill="none" stroke="#7CF5B0" stroke-width="3" style="cursor:pointer"/>' +
-      '<rect data-pick="series" x="8" y="6" width="643" height="486" rx="20" fill="none" stroke="transparent" stroke-width="3" style="cursor:pointer"/>' +
-      "</svg></div>";
+    $("stage").innerHTML = '<div class="bench full" data-ov="bench">' + LabSVG.exp4() + "</div>";
     if (S.screen === "exp4pred") {
       setTask("Exp 4 · Predict", "Which pair will glow brighter?", '<span class="chips"><button data-p="series">Series</button><button data-p="parallel">Parallel</button></span>');
       speak("exp4_predict", "Narrator", window.LINES.exp4_predict);
@@ -499,17 +554,14 @@
     } else if (S.screen === "exp4bright") {
       setTask("Exp 4 · Observe", "Tap the circuit with brighter bulbs.", '<span class="chips"><button data-pickbtn="parallel">Parallel</button><button data-pickbtn="series">Series</button></span>');
       function bright() { speak("exp4_s1", "Narrator", window.LINES.exp4_s1); markDone(); }
-      $("stage").querySelector("[data-pick=parallel]").onclick = bright;
       $("task").querySelector("[data-pickbtn=parallel]").onclick = bright;
     } else if (S.screen === "exp4series") {
       setTask("Exp 4 · Observe", "Unscrew one bulb in the series circuit.", '<span class="chips"><button data-un="series">Unscrew series bulb</button></span>');
       function unsS() { S.exp4 = 2; speak("exp4_s2", "Narrator", window.LINES.exp4_s2); markDone(); render(); }
-      $("stage").querySelector("[data-pick=series]").onclick = unsS;
       $("task").querySelector("[data-un=series]").onclick = unsS;
     } else if (S.screen === "exp4para") {
       setTask("Exp 4 · Observe", "Unscrew one bulb in the parallel circuit.", '<span class="chips"><button data-un="parallel">Unscrew parallel bulb</button></span>');
       function unsP() { S.exp4 = 3; speak("exp4_s3", "Narrator", window.LINES.exp4_s3); markDone(); render(); }
-      $("stage").querySelector("[data-pick=parallel]").onclick = unsP;
       $("task").querySelector("[data-un=parallel]").onclick = unsP;
     } else if (S.screen === "exp4explain") {
       setTask("Exp 4 · Explain", "Why did one bulb stay lit? Tap one.", '<span class="chips"><button data-e="own path">Each bulb has its own path</button><button data-e="one path">There is only one path</button></span>');
@@ -523,26 +575,20 @@
 
   function renderExp5() {
     var I = !S.exp5.iron ? 0 : S.exp5.heater ? 9.1 : 4.5;
-    $("stage").innerHTML = '<div class="bench"><div class="ask"><b>RIYA ASKS</b>why is my extension board warm?</div><svg class="c" viewBox="0 0 860 498">' + LabSVG.DEFS +
-      '<rect x="40" y="60" width="210" height="270" rx="16" fill="#e9ecea"/><text x="145" y="92" text-anchor="middle" font-size="13" font-weight="700">MAINS · 220 V</text><text x="145" y="140" text-anchor="middle">FUSE · 5 A</text>' +
-      (S.exp5.heater ? '<text x="145" y="242" text-anchor="middle" fill="#DA4E4F" font-weight="700">Fuse melted</text>' : "") +
-      '<rect x="350" y="410" width="300" height="44" rx="12" fill="#f2f2f2"/>' +
-      '<g data-plug="iron" style="cursor:pointer"><text x="420" y="200" text-anchor="middle" fill="#fff">Iron · 1000 W</text><rect x="360" y="220" width="120" height="70" rx="8" fill="#DA4E4F"/></g>' +
-      '<g data-plug="heater" style="cursor:pointer"><text x="645" y="186" text-anchor="middle" fill="#fff">Heater · 1000 W</text><rect x="560" y="200" width="170" height="120" rx="14" fill="#cfd6d4"/></g>' +
-      '<text x="797" y="80" text-anchor="middle" fill="#fff">CURRENT</text><text x="797" y="157" text-anchor="middle" fill="#fff" font-size="18" font-weight="700">' + I.toFixed(1) + " A</text></svg></div>" +
+    $("stage").innerHTML = '<div class="bench" data-ov="bench">' + LabSVG.exp5() + "</div>" +
       '<div class="side"><h3>P = V × I, so I = P ÷ V</h3><div class="pr"><span>Iron</span><b>1000 W ÷ 220 V</b><em>' + (S.exp5.iron ? "4.5 A" : "–") + '</em></div><div class="pr tot"><span>Total</span><b>2000 W ÷ 220 V</b><em>' + (S.exp5.heater ? "9.1 A" : "–") + "</em></div></div>";
     if (S.screen === "exp5pred") {
       setTask("Exp 5 · Predict", "Add a heater. The 5 A fuse will…", '<span class="chips"><button data-p="hold">Hold</button><button data-p="melt">Melt</button></span>');
       speak("exp5_predict", "Narrator", window.LINES.exp5_predict);
       $("task").querySelectorAll("[data-p]").forEach(function (b) { b.onclick = function () { S.pred.e5 = b.dataset.p; markDone(); }; });
     } else if (S.screen === "exp5iron") {
-      setTask("Exp 5 · Observe", "Drag the iron plug into the board.");
-      $("stage").querySelector("[data-plug=iron]").onclick = function () {
+      setTask("Exp 5 · Observe", "Drag the iron plug into the board.", '<span class="chips"><button data-plug="iron">Iron plug</button></span>');
+      $("task").querySelector("[data-plug=iron]").onclick = function () {
         S.exp5.iron = true; speak("exp5_iron", "Narrator", window.LINES.exp5_iron); markDone(); render();
       };
     } else if (S.screen === "exp5heat") {
-      setTask("Exp 5 · Observe", "Drag the heater plug into the board.");
-      $("stage").querySelector("[data-plug=heater]").onclick = function () {
+      setTask("Exp 5 · Observe", "Drag the heater plug into the board.", '<span class="chips"><button data-plug="heater">Heater plug</button></span>');
+      $("task").querySelector("[data-plug=heater]").onclick = function () {
         S.exp5.heater = true; speak("exp5_heater", "Narrator", window.LINES.exp5_heater); markDone(); render();
       };
     } else if (S.screen === "exp5fuse") {
@@ -635,7 +681,8 @@
   }
 
   function renderDownload() {
-    $("stage").innerHTML = '<div class="dlwrap"><div class="pv" data-ov="pdf-preview"><div class="pg"><img src="assets/brand/logo.png" alt="" style="height:30px"><h5>PRACTICAL RECORD</h5><h2>Virtual Electricity Lab<br>Class 10 Science · Chapter 11</h2><div class="kv">Name: <b>' + (S.name || "Student") + "</b><br>Class: " + S.cls + " · Date: " + S.date + '</div></div></div><div class="rc2"><h1>Your lab manual is ready</h1><div class="s">6-page PDF: cover, then one page per experiment</div><button class="dlb" id="dlPdf" type="button">Download my lab manual (PDF)</button></div></div>';
+    $("stage").innerHTML = '<div class="dlwrap"><div class="pv" data-ov="pdf-preview"><div class="pg back"></div><div class="pg front"><img class="lg" src="assets/brand/logo.png" alt=""><h5>PRACTICAL RECORD</h5><h2>Virtual Electricity Lab<br>Class 10 Science · Chapter 11</h2><div class="kv">Name: <b>' + (S.name || "Student") + "</b><br>Class: " + S.cls + " · Date: " + S.date + '</div><table><tr><th>No.</th><th>Experiment</th><th>Page</th></tr><tr><td>1</td><td>Circuit with ammeter and voltmeter</td><td>2</td></tr><tr><td>2</td><td>Ohm\'s law: V and I</td><td>3</td></tr><tr><td>3</td><td>What changes resistance</td><td>4</td></tr><tr><td>4</td><td>Series and parallel</td><td>5</td></tr><tr><td>5</td><td>Power and the fuse</td><td>6</td></tr></table><div class="pf">Powered by Edulectual LMS</div></div></div><div class="rc2" data-ov="ready-card"><h1>Your lab manual is ready</h1><div class="s">6-page PDF: cover, then one page per experiment</div><div class="ex"><div><i>' + tick() + '</i><b>Exp 1 · Circuit</b><span>apparatus, readings, result</span></div><div><i>' + tick() + '</i><b>Exp 2 · Ohm\'s law</b><span>4 readings, V ÷ I, graph</span></div><div><i>' + tick() + '</i><b>Exp 3 · Resistance</b><span>4 wires, conclusion</span></div><div><i>' + tick() + '</i><b>Exp 4 · Series & parallel</b><span>readings, conclusion</span></div><div><i>' + tick() + '</i><b>Exp 5 · Power & fuse</b><span>calculation, conclusion</span></div></div><div class="who3"><div>Name<b>' + (S.name || "Student") + "</b></div><div>Class<b>" + S.cls + "</b></div><div>Date<b>" + S.date + '</b></div><div>Pages<b>6</b></div></div><button class="dlb" id="dlPdf" type="button">Download my lab manual (PDF)</button><div class="dls">Your teacher can also open it.</div></div></div>';
+    document.body.classList.add("dl-screen");
     setTask("Lab manual", "Tap Download to save your lab manual.");
     speak("dl", "Narrator", window.LINES.dl);
     setNext(S.pdfDone, "Finish");
@@ -652,10 +699,10 @@
     AudioBus.stop();
     var ov = $("overlay");
     var m = sample ? sampleManual() : S;
-    ov.innerHTML = '<div class="shade"></div><div class="mm" data-ov="manual"><div class="mt"><button class="on">Exp 2 · Ohm\'s law</button><span class="ro">Read-only</span><button class="x" id="closeMan">Close ✕</button></div><div class="cols"><div class="cd"><div class="sh">Aim</div><p>To study how current changes with potential difference, and find resistance.</p></div><div class="cd"><div class="sh">Observation table</div>' +
-      "<table class='mo'><tr><th>S.No.</th><th>V</th><th>I</th><th>V÷I</th></tr>" +
+    ov.innerHTML = '<div class="shade"></div><div class="mm" data-ov="manual"><div class="mt"><button class="on">Exp 2 · Ohm\'s law</button><span class="ro">Completed · read-only</span><button class="x" id="closeMan">Close ✕</button></div><div class="cols"><div><div class="cd"><div class="sh">Experiment 2 · Practical record</div><p><b>Ohm\'s law: V and I for a nichrome wire</b></p><p>' + (m.name || S.name || "Student") + " · " + S.date + '</p></div><div class="cd"><div class="sh">Aim</div><p>To study how the current (I) through a nichrome wire changes with the potential difference (V) across it, and find its resistance. (NCERT Activity 11.1)</p></div><div class="cd"><div class="sh">Apparatus</div><p>Battery 4 × 1.5 V, plug key, nichrome wire, ammeter, voltmeter, connecting wires.</p></div></div><div><div class="cd"><div class="sh">Observation table · typed by you</div>' +
+      "<table class='mo'><tr><th>S.No.</th><th>V (volts)</th><th>I (amperes)</th><th>V÷I (Ω)</th></tr>" +
       (m.manual.e2.rows || []).map(function (r, i) { return "<tr><td>" + (i + 1) + "</td><td>" + (r.v || "") + "</td><td>" + (r.i || "") + "</td><td>" + (r.r || "") + "</td></tr>"; }).join("") +
-      "</table></div><div class=\"cd\"><div class=\"sh\">Graph</div>" + LabSVG.graph(m.manual.e2.rows) + "</div></div></div>";
+      '</table></div><div class="cd"><div class="sh">Calculation</div><p>Mean R = 5.0 Ω</p></div><div class="cd"><div class="sh">Precautions</div><ol><li>Ammeter in series, voltmeter across the wire.</li><li>Read each needle at eye level.</li><li>Close the key only while reading.</li></ol></div></div><div><div class="cd"><div class="sh">Graph · plotted from your table</div>' + LabSVG.graph(m.manual.e2.rows) + '</div><div class="cd"><div class="sh">Result / conclusion</div><p>V ÷ I is constant, so V is proportional to I. The resistance of the wire is 5.0 Ω.</p></div><div class="cd"><div class="sh">Sources of error</div><p>The wire warms up, so its resistance rises slightly. Parallax when reading the needle at an angle.</p></div></div></div></div>';
     $("closeMan").onclick = function () { ov.innerHTML = ""; };
   }
 
@@ -760,9 +807,12 @@
     if (sc === "warmup") return renderWarmup();
     if (sc === "howto") return renderHowto();
     if (sc === "exp1") return renderExp1();
-    if (sc === "exp1rec" || sc === "exp2rec" || sc === "exp2calc" || sc === "exp3rec" || sc === "exp4rec" || sc === "exp5rec") return renderRecordScreen(sc.indexOf("exp2") === 0 ? "e2" : "e1");
+    if (sc === "exp1rec" || sc === "exp2rec" || sc === "exp2calc" || sc === "exp3rec" || sc === "exp4rec" || sc === "exp5rec") {
+      var kind = sc.indexOf("exp2") === 0 ? "e2" : sc.indexOf("exp3") === 0 ? "e3" : sc.indexOf("exp4") === 0 ? "e4" : sc.indexOf("exp5") === 0 ? "e5" : "e1";
+      return renderRecordScreen(kind);
+    }
     if (sc === "exp1work") {
-      $("stage").innerHTML = '<div class="bench full"><div class="ask"><b>WORKED EXAMPLE</b></div>' + LabSVG.exp1({ placed: { battery: 1, switch: 1, bulb: 1, ammeter: 1, voltmeter: 1 }, switchOn: true }) + '<div class="worked"><div class="k">WORKED EXAMPLE</div><div style="font-size:20px;font-weight:700">R = V ÷ I = 3.0 ÷ 0.30 = 10 Ω</div></div></div>';
+      $("stage").innerHTML = '<div class="bench" data-ov="bench">' + LabSVG.exp1({ placed: { battery: 1, switch: 1, bulb: 1, ammeter: 1, voltmeter: 1 }, switchOn: true }) + '</div><div class="worked" data-ov="worked-example"><div class="k">WORKED EXAMPLE</div><div style="font-size:20px;font-weight:700">R = V ÷ I = 3.0 ÷ 0.30 = 10 Ω</div><div>Using the two meter readings above</div></div>';
       setTask("Exp 1 · Result", "Read the worked example.");
       speak("exp1_worked", "Narrator", window.LINES.exp1_worked);
       markDone();
