@@ -28,23 +28,25 @@
   /* ---------- 0 Welcome ---------- */
   K.add({ id: 'welcome', g: 'Start', title: 'Welcome', render: function (ctx) {
     var m = U.mount(ctx);
-    m.g('bg', U.img(0, 0, 1280, 584, A + 'glass.jpg', 0) + R(0, 0, 1280, 584, '#f6f8fb', { r: 0, op: .28 }) + R(56, 96, 540, 330, '#fff', { r: 24, op: .95 }));
-    m.g('t', T(92, 126, 470, 'HVAC Fundamentals · Module 1', { z: 15, f: 'i7', c: C.acc }) + T(92, 156, 470, 'The refrigeration cycle, moist air and refrigerants', { z: 32, f: 'j8', lh: 40 }) + T(92, 290, 470, 'Three lab simulations. Your own readings. One lab report.', { z: 18, c: C.mute, lh: 26 }));
-    m.c('go', U.B(92, 354, 180, 50, 'Start', { k: 'pri', z: 18, pos: 'side' }));
+    m.g('bg', U.img(0, 0, 1280, 584, A + 'glass.jpg', 0) + R(0, 0, 1280, 584, '#f6f8fb', { r: 0, op: .28 }));
+    m.c('go', '<div class="welcome-card"><p class="kicker">HVAC Fundamentals · Module 1</p><h2>The refrigeration cycle, moist air and refrigerants</h2><p>Three lab simulations. Your own readings. One lab report.</p>' + U.B(0, 0, 180, 50, 'Start', { k: 'pri', z: 18, pos: 'side' }) + '</div>');
     ctx.hint('Select Start.');
     m.on('go', 'click', 'button', function () { APP.unlock(); m.c('go', ''); ctx.hint('Listen first.'); ctx.say('w').then(function () { ctx.done(); }); });
   } });
 
   /* ---------- 1 Path ---------- */
   K.add({ id: 'path', g: 'Start', title: 'How each topic works', render: function (ctx) {
-    var m = U.mount(ctx), P = [['See it', '3D film', 'glass.jpg', '38% 0'], ['Explore it', 'AR or VR', 'room.jpg'], ['Practise it', 'Simulation lab', 'trainer.jpg'], ['Do it', 'Actual lab', 'split.jpg'], ['Show it', 'Check', '']];
+    var m = U.mount(ctx), P = [['See it', 'Watch the loop', 'glass.jpg', '38% 0'], ['Explore it', 'Look and tap', 'room.jpg'], ['Practise it', 'Simulation lab', 'trainer.jpg'], ['Do it', 'Home activity', 'split.jpg'], ['Show it', 'Check', '']];
     m.g('h', U.head('MODULE 1', 'Five steps in every topic'));
     function draw(k) {
       m.g('b', P.map(function (p, i) { var x = 28 + i * 247, on = i <= k; return '<g opacity="' + (on ? 1 : .25) + '">' + U.card(x, 84, 235, 244, { s: i === k ? C.acc : C.line }) + (p[2] ? U.img(x + 8, 92, 219, 140, A + p[2], 10) : R(x + 8, 92, 219, 140, C.soft, { r: 10 }) + U.tick(x + 117, 162, 40)) + U.dot(x + 32, 258, 15, i + 1) + T(x + 56, 245, 170, p[0], { z: 20, f: 'j8' }) + T(x + 56, 276, 170, p[1], { z: 16, c: C.mute }) + '</g>'; }).join(''));
     }
-    m.g('tp', [['1.1', 'The refrigeration cycle and heat transfer', 'AR'], ['1.2', 'HVAC principles: moist air and comfort', 'VR'], ['1.3', 'Refrigerants and system operation', 'AR']].map(function (t, i) { var x = 28 + i * 412; return U.card(x, 356, 400, 112) + T(x + 22, 374, 360, 'Topic ' + t[0] + ' · with ' + t[2], { z: 14, f: 'i7', c: C.acc }) + T(x + 22, 396, 356, t[1], { z: 20, f: 'j7', lh: 27, max: 2 }); }).join(''));
-    draw(-1); ctx.hint('Watch and listen.'); var mk = {}; [1, 2, 3, 4, 5].forEach(function (s, i) { mk['s' + s] = function () { if (ctx.is()) draw(i); }; });
-    ctx.say('path', mk).then(function () { if (ctx.is()) { draw(4); ctx.done(); } });
+    m.g('tp', [['1.1', 'The refrigeration cycle and heat transfer'], ['1.2', 'HVAC principles: moist air and comfort'], ['1.3', 'Refrigerants and system operation']].map(function (t, i) { var x = 28 + i * 412; return U.card(x, 348, 400, 100) + T(x + 22, 358, 360, 'Topic ' + t[0], { z: 14, f: 'i7', c: C.acc }) + T(x + 22, 380, 356, t[1], { z: 18, f: 'j7', lh: 24, max: 2 }); }).join(''));
+    draw(-1); ctx.hint('Watch and listen.'); var mk = {}, seen = {};
+    [1, 2, 3, 4, 5].forEach(function (s, i) { mk['s' + s] = function () { if (ctx.is()) draw(i); }; });
+    m.c('steps', P.map(function (p, i) { return U.B(28 + i * 247, 460, 235, 40, 'Open ' + p[0], { v: i, z: 14 }); }).join(''));
+    m.on('steps', 'click', 'button', function (b) { var i = +b.dataset.v; seen[i] = 1; draw(i); if (Object.keys(seen).length === 5) ctx.done('All five steps opened. Select Next.'); else ctx.hint('Tap each of the five steps.'); });
+    ctx.say('path', mk).then(function () { if (ctx.is()) { draw(4); ctx.hint('Tap each of the five steps.'); } });
   } });
 
   /* ---------- 2 Safety ---------- */
@@ -79,36 +81,7 @@
       { s: 5, t: 'Evaporator', d: 'Cold refrigerant takes heat from the room and boils.', c: COOL, at: [21.6, 41, 196, 200] },
       { s: 6, t: 'Back to the start', d: 'The cool vapour returns to the compressor.', c: COOL, at: [40, 58, 112, 90] }] });
 
-  /* ---------- 1.1 Explore: walk the loop in the 3D home ---------- */
-  K.add({ id: 't1_walk', g: G, title: 'Explore it: walk the loop in a home', render: function (ctx) {
-    var m = U.mount(ctx, 'walk3'), api = null, nx = 0, ST = [['Compressor', HOT, 'Cool vapour in, hot gas out', 'about 2,520 kPa (365 psi)', 'about 71 °C (160 °F)'], ['Condenser coil', WARM, 'Gas turns into warm liquid', 'about 2,520 kPa (365 psi)', 'about 43 °C (110 °F)'], ['Expansion valve', COLD, 'Pressure and temperature drop', 'about 815 kPa (118 psi)', 'about 4 °C (40 °F)'], ['Evaporator coil', COOL, 'Room heat boils the refrigerant', 'about 815 kPa (118 psi)', 'about 4 °C (40 °F)']], cur = -1;
-    m.m('<div class="scene3" tabindex="0" aria-label="3D home with an air conditioner. The indoor unit is on the wall, the outdoor unit is outside, and pipes join them." style="' + U.box(16, 6, 906, 510) + '"></div>'); var host = m.q('.scene3');
-    function side() {
-      var s = U.card(938, 6, 326, 510) + T(960, 22, 282, 'EXPLORE IT', { z: 13, f: 'i7', c: C.acc }) + T(960, 42, 282, 'Follow the loop in a real home', { z: 21, f: 'j8', lh: 27 });
-      if (cur >= 0) { var t = ST[cur]; s += R(954, 324, 294, 180, C.panel, { r: 14 }) + R(970, 340, 12, 12, t[1], { r: 6 }) + T(990, 335, 250, t[0], { z: 17, f: 'i7' }) + T(970, 362, 268, t[2], { z: 15, c: C.mute, max: 1 }) + T(970, 392, 268, 'Gauge pressure', { z: 13, f: 'i6', c: C.dim }) + T(970, 410, 268, t[3], { z: 16, f: 'i7', max: 1 }) + T(970, 442, 268, 'Temperature', { z: 13, f: 'i6', c: C.dim }) + T(970, 460, 268, t[4], { z: 16, f: 'i7', max: 1 }); }
-      else s += T(970, 340, 262, 'Typical values for R-410A on a hot day, 35 °C outside.', { z: 16, c: C.mute, lh: 23 });
-      m.g('side', s);
-      m.c('st', ST.map(function (t, i) { return U.B(954, 108 + i * 52, 294, 46, t[0], { k: 'step' + (i < nx ? ' seen' : '') + (i === cur ? ' on' : ''), v: i, z: 16, off: i > nx, cue: 'stop ' + (i + 1), pos: 'left' }); }).join(''));
-    }
-    function pick(k) {
-      if (k > nx || APP.voLocked()) return; cur = k; if (api) { api.select(k); } var first = k === nx; if (first) { nx++; if (api) { api.upTo(Math.min(nx, 3)); } } if (api && api.setNext) api.setNext(nx < 4 ? nx : -1); side(); if (!api) flat();
-      ctx.hint('Listen first.'); ctx.say('w3d_' + (k + 1)).then(function () { if (!ctx.is()) return; if (nx < 4) ctx.hint('Tap stop ' + (nx + 1) + ', the ' + ST[nx][0].toLowerCase() + '.'); else { tools(); ctx.done(); } });
-    }
-    function flat() { var g = R(16, 6, 906, 510, C.soft, { r: 14 }) + U.img(91, 6, 756, 510, A + 'trainer.jpg', 0); if (cur >= 0) { var a = [[50, 80], [78.4, 41], [50, 16], [21.6, 41]][cur], x = 91 + 7.56 * a[0], y = 6 + 5.1 * a[1]; g += '<circle cx="' + x + '" cy="' + y + '" r="60" fill="none" stroke="#fff" stroke-width="9"/><circle class="ringp" cx="' + x + '" cy="' + y + '" r="60" fill="none" stroke="' + ST[cur][1] + '" stroke-width="5"/>'; } g += R(159, 478, 620, 32, '#fff', { r: 16 }) + T(169, 484, 600, 'This device cannot show 3D. The lab trainer has the same four parts.', { z: 15, f: 'i6', c: C.mute, a: 'middle', max: 1 }); m.g('flat', g); }
-    function tools() { if (!api) return; m.c('tl', U.B(30, 458, 120, 44, 'X-ray', { k: 'white', id: 'tx', z: 15 }) + U.B(158, 458, 130, 44, 'Reset view', { k: 'white', id: 'th', z: 15 }) + '<span id="vrs"></span>'); api.xrSupported().then(function (ok) { if (ok && ctx.is()) { m.q('#vrs').innerHTML = U.B(296, 458, 120, 44, 'Enter VR', { k: 'pri', id: 'tv', z: 15 }); } }).catch(function () {}); }
-    m.c('st', ''); m.c('tl', ''); side(); m.on('st', 'click', 'button', function (b) { pick(+b.dataset.v); });
-    var xr = false; m.on('tl', 'click', 'button', function (b) { if (b.id === 'tx') { xr = !xr; api.setXray(xr); b.classList.toggle('on', xr); } if (b.id === 'th') api.home(); if (b.id === 'tv') { if (api.inVR()) api.exitVR(); else api.enterVR().catch(function () { ctx.toast('VR could not start on this device. The 3D view works here.'); }); } });
-    function go() { if (ctx.is()) ctx.hint('Tap stop 1, the compressor.'); }
-    function fall() { if (!ctx.is()) return; api = null; host.hidden = true; flat(); ctx.say('w3d').then(go); }
-    var ok = false; try { var cv = document.createElement('canvas'); ok = !!(cv.getContext('webgl2') || cv.getContext('webgl')); } catch (e) {}
-    ctx.hint('Listen first.');
-    if (!ok) return fall();
-    import(new URL('js/split3d.js', document.baseURI).href).then(function (mod) {
-      if (!ctx.is()) return; if (!mod.webglOK()) return fall();
-      api = mod.mount(host, { mode: 'walk', glb: A + 'outdoor-unit.glb', keyTarget: host, onPick: pick, onLook: function () {}, stops: false, onXR: function (on) { var b = m.q('#tv'); if (b) b.textContent = on ? 'Exit VR' : 'Enter VR'; } });
-      ctx.onLeave(function () { api && api.dispose(); }); api.upTo(-1); ctx.say('w3d').then(function () { if (!ctx.is()) return; api.upTo(0); if (api.setNext) api.setNext(0); go(); });
-    }).catch(fall);
-  } });
+  /* Topic 1.1 explores the trainer in AR. The cut-away home scene is not in the lesson. */
 
   /* ---------- AR screen shared by 1.1 and 1.3: find the part ---------- */
   K.ar = function (o) {

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#DA4E4F">
+  <title>As many as · Pip, Pop and Puddle</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="loader" class="loader" role="status" aria-live="polite">
+    <img src="assets/art/brand/classofone_logo_transparent.png" alt="">
+    <p>Getting the pond ready…</p>
+    <div class="loadbar"><i id="loadFill"></i></div>
+  </div>
+  <div id="app" hidden>
+    <header class="top">
+      <img class="logo" src="assets/art/brand/classofone_logo_transparent.png" alt="">
+      <div class="stones" id="stones" aria-label="Lesson progress"></div>
+      <div class="tools">
+        <button class="iconbtn" id="soundBtn" type="button" aria-pressed="true" aria-label="Sound on">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>
+        </button>
+        <button class="iconbtn" id="ccBtn" type="button" aria-pressed="true" aria-label="Captions on">CC</button>
+        <button class="iconbtn" id="replayBtn" type="button" aria-label="Replay audio">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg>
+        </button>
+      </div>
+    </header>
+    <main id="stage"></main>
+    <footer class="foot">
+      <a class="textlink" href="index.html?class=1">Show on class screen</a>
+      <a class="textlink" href="teacher/index.html">For teachers</a>
+      <button class="textlink teacher-open" id="teacherBtn" type="button">Teacher</button>
+      <a class="textlink" href="nursery-as-many-as-L1-scorm12.zip" download>SCORM</a>
+    </footer>
+    <div class="teacher-menu" id="teacherMenu" hidden>
+      <div class="teacher-card" role="dialog" aria-label="Teacher jump menu">
+        <p>Jump to a screen</p>
+        <div class="teacher-grid">
+          <button type="button" data-jump="story" data-scene="0">Story 1</button>
+          <button type="button" data-jump="story" data-scene="1">Story 2</button>
+          <button type="button" data-jump="story" data-scene="2">Story 3</button>
+          <button type="button" data-jump="story" data-scene="3">Story 4</button>
+          <button type="button" data-jump="story" data-scene="4">Story 5</button>
+          <button type="button" data-jump="story" data-scene="5">Story 6</button>
+          <button type="button" data-jump="explore">Explore</button>
+          <button type="button" data-jump="practice">Practice</button>
+          <button type="button" data-jump="game">Game</button>
+          <button type="button" data-jump="check">Check</button>
+          <button type="button" data-jump="end">Celebration</button>
+          <button type="button" data-jump="again">Start again</button>
+        </div>
+        <button class="teacher-close" id="teacherClose" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+  <script src="js/scorm.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
