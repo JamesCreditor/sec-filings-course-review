@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="grade7_qutub_minar_vr" version="1.0"
+  xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+  xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+  </metadata>
+  <organizations default="ORG-1">
+    <organization identifier="ORG-1">
+      <title>Grade 7 Social Science: Qutub Minar VR Field Trip</title>
+      <item identifier="ITEM-1" identifierref="RES-1" isvisible="true">
+        <title>Qutub Minar VR Field Trip</title>
+        <adlcp:masteryscore>3</adlcp:masteryscore>
+      </item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="RES-1" type="webcontent" adlcp:scormtype="sco" href="index.html">
+      <file href="assets/audio/ambient.mp3"/>
+      <file href="assets/audio/case1.mp3"/>
+      <file href="assets/audio/case1_bad.mp3"/>
+      <file href="assets/audio/case1_h1.mp3"/>
+      <file href="assets/audio/case1_ok.mp3"/>
+      <file href="assets/audio/case2.mp3"/>
+      <file href="assets/audio/case2_bad.mp3"/>
+      <file href="assets/audio/case2_done.mp3"/>
+      <file href="assets/audio/case2_ok.mp3"/>
+      <file href="assets/audio/end.mp3"/>
+      <file href="assets/audio/heritage.mp3"/>
+      <file href="assets/audio/heritage_fence.mp3"/>
+      <file href="assets/audio/heritage_who.mp3"/>
+      <file href="assets/audio/idle.mp3"/>
+      <file href="assets/audio/pledge.mp3"/>
+      <file href="assets/audio/q1.mp3"/>
+      <file href="assets/audio/q1_bad.mp3"/>
+      <file href="assets/audio/q1_ok.mp3"/>
+      <file href="assets/audio/q2.mp3"/>
+      <file href="assets/audio/q2_bad.mp3"/>
+      <file href="assets/audio/q2_ok.mp3"/>
+      <file href="assets/audio/q3.mp3"/>
+      <file href="assets/audio/q3_bad.mp3"/>
+      <file href="assets/audio/q3_ok.mp3"/>
+      <file href="assets/audio/q4.mp3"/>
+      <file href="assets/audio/q4_bad.mp3"/>
+      <file href="assets/audio/q4_ok.mp3"/>
+      <file href="assets/audio/q5.mp3"/>
+      <file href="assets/audio/q5_bad.mp3"/>
+      <file href="assets/audio/q5_ok.mp3"/>
+      <file href="assets/audio/s1_city.mp3"/>
+      <file href="assets/audio/s1_listen.mp3"/>
+      <file href="assets/audio/s1_map.mp3"/>
+      <file href="assets/audio/s1_unesco.mp3"/>
+      <file href="assets/audio/s2_balc.mp3"/>
+      <file href="assets/audio/s2_insc.mp3"/>
+      <file href="assets/audio/s2_top.mp3"/>
+      <file href="assets/audio/s2_who.mp3"/>
+      <file href="assets/audio/s3_early.mp3"/>
+      <file href="assets/audio/s3_pillars.mp3"/>
+      <file href="assets/audio/s3_screen.mp3"/>
+      <file href="assets/audio/s4_arches.mp3"/>
+      <file href="assets/audio/s4_insc.mp3"/>
+      <file href="assets/audio/s4_pillar.mp3"/>
+      <file href="assets/audio/s4_rust.mp3"/>
+      <file href="assets/audio/s5_arch.mp3"/>
+      <file href="assets/audio/s5_colour.mp3"/>
+      <file href="assets/audio/s5_dome.mp3"/>
+      <file href="assets/audio/s5_gate.mp3"/>
+      <file href="assets/audio/s6_one.mp3"/>
+      <file href="assets/audio/s6_plan.mp3"/>
+      <file href="assets/audio/stamp.mp3"/>
+      <file href="assets/audio/stop1.mp3"/>
+      <file href="assets/audio/stop2.mp3"/>
+      <file href="assets/audio/stop3.mp3"/>
+      <file href="assets/audio/stop4.mp3"/>
+      <file href="assets/audio/stop5.mp3"/>
+      <file href="assets/audio/stop6.mp3"/>
+      <file href="assets/audio/story1.mp3"/>
+      <file href="assets/audio/story2.mp3"/>
+      <file href="assets/audio/story3.mp3"/>
+      <file href="assets/audio/story4.mp3"/>
+      <file href="assets/audio/story5.mp3"/>
+      <file href="assets/brand/logo.png"/>
+      <file href="assets/panos/inside_3840.jpg"/>
+      <file href="assets/panos/inside_4096.jpg"/>
+      <file href="assets/panos/inside_7680.jpg"/>
+      <file href="assets/panos/outside_3840.jpg"/>
+      <file href="assets/panos/outside_4096.jpg"/>
+      <file href="assets/panos/outside_7680.jpg"/>
+      <file href="assets/photos/alai_darwaza.jpg"/>
+      <file href="assets/photos/alai_darwaza_ext.jpg"/>
+      <file href="assets/photos/alai_minar_close.jpg"/>
+      <file href="assets/photos/alai_pair.jpg"/>
+      <file href="assets/photos/courtyard.jpg"/>
+      <file href="assets/photos/iron.jpg"/>
+      <file href="assets/photos/iron_detail.jpg"/>
+      <file href="assets/photos/minar_detail.jpg"/>
+      <file href="assets/photos/minar_look.jpg"/>
+      <file href="css/style.css"/>
+      <file href="fonts/poppins-latin-400-normal.woff2"/>
+      <file href="fonts/poppins-latin-500-normal.woff2"/>
+      <file href="fonts/poppins-latin-600-normal.woff2"/>
+      <file href="fonts/poppins-latin-700-normal.woff2"/>
+      <file href="fonts/poppins-latin-800-normal.woff2"/>
+      <file href="index.html"/>
+      <file href="js/app.js"/>
+      <file href="overview/img/og.jpg"/>
+      <file href="overview/img/story.jpg"/>
+      <file href="overview/img/title.jpg"/>
+      <file href="overview/img/tour.jpg"/>
+      <file href="overview/index.html"/>
+      <file href="teacher/index.html"/>
+      <file href="teacher/lesson-plan.html"/>
+      <file href="vendor/three.min.js"/>
+      <file href="why-this-works.html"/>
+    </resource>
+  </resources>
+</manifest>
