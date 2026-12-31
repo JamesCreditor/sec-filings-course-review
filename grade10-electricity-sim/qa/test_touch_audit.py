@@ -79,6 +79,51 @@ def state(page):
     return page.evaluate("() => window.LabApp ? LabApp.state() : null")
 
 
+CLIP_JS = """() => {
+  const sels = ['#task', '.meterstrip', '.side', '#recInput', '#recGo', '#cap', '#next', '.mtr.on'];
+  const els = sels.map(s => document.querySelector(s)).filter(Boolean);
+  const issues = [];
+  const boxes = els.map(el => ({ el, r: el.getBoundingClientRect(), name: el.id || el.className }));
+  for (const item of boxes) {
+    const r = item.r;
+    if (r.width < 2 || r.height < 2) { issues.push('hidden ' + item.name); continue; }
+    if (r.top < -1 || r.bottom > innerHeight + 1 || r.left < -1 || r.right > innerWidth + 1) issues.push('offscreen ' + item.name);
+    let p = item.el.parentElement;
+    while (p && p !== document.body) {
+      const cs = getComputedStyle(p);
+      if (/(hidden|auto|scroll)/.test(cs.overflow + cs.overflowY + cs.overflowX)) {
+        const pr = p.getBoundingClientRect();
+        if (r.top < pr.top - 1 || r.bottom > pr.bottom + 1 || r.left < pr.left - 1 || r.right > pr.right + 1) {
+          issues.push('clipped ' + item.name);
+          break;
+        }
+      }
+      p = p.parentElement;
+    }
+    const hit = document.elementFromPoint(r.left + r.width / 2, r.top + Math.min(r.height / 2, 12));
+    if (hit && item.el !== hit && !item.el.contains(hit) && !hit.contains(item.el)) issues.push('covered ' + item.name);
+  }
+  for (let i = 0; i < boxes.length; i++) {
+    for (let j = i + 1; j < boxes.length; j++) {
+      const a = boxes[i].r, b = boxes[j].r;
+      const w = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+      const h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+      if (w > 2 && h > 2 && !boxes[i].el.contains(boxes[j].el) && !boxes[j].el.contains(boxes[i].el)) issues.push(boxes[i].name + ' x ' + boxes[j].name);
+    }
+  }
+  const meter = document.querySelector('.meterstrip');
+  if (meter && !/A|V/.test(meter.innerText)) issues.push('meter unreadable');
+  return issues;
+}"""
+
+
+def check_record_layout(page, device, screen):
+    if not device["touch"]:
+        return
+    issues = page.evaluate(CLIP_JS)
+    log(device["name"], screen, "Recording layout visible without overlap", not issues, "; ".join(issues[:6]))
+
+
 def header_suite(page, device, screen):
     name = device["name"]
     # Manual
@@ -303,6 +348,7 @@ def walk_lesson(page, device):
 
     try:
         type_reading(page, device, "3.0")
+        check_record_layout(page, device, "exp1rec")
         log(name, "exp1rec", "Record V 3.0", str(state(page)["manual"]["e1"]["v"]) in ("3.0", "3"))
         log(name, "exp1rec", "Next stays grey after V", page.locator("#next").is_disabled())
         type_reading(page, device, ".3")
@@ -329,7 +375,7 @@ def walk_lesson(page, device):
     for idx, (v, i) in enumerate(rows, start=1):
         if idx > 1:
             try:
-                dial = page.locator(f'circle[data-dial="{v}"], [data-dial="{v}"]').first
+                dial = page.locator(f'.dialpad [data-dial="{v}"], circle[data-dial="{v}"], [data-dial="{v}"]').first
                 dial.scroll_into_view_if_needed(timeout=5000)
                 box = dial.bounding_box()
                 if box:
@@ -342,6 +388,7 @@ def walk_lesson(page, device):
             except Exception as e:
                 log(name, "exp2", f"Dial {v} V", False, str(e)[:160])
         try:
+            check_record_layout(page, device, "exp2rec")
             type_reading(page, device, v)
             log(name, "exp2rec", f"Row {idx} V {v}", bool(state(page)["manual"]["e2"]["rows"][idx - 1].get("v")))
             log(name, "exp2rec", f"Row {idx} Next grey after V", page.locator("#next").is_disabled())
@@ -354,6 +401,7 @@ def walk_lesson(page, device):
 
     for idx in range(1, 5):
         try:
+            check_record_layout(page, device, "exp2calc")
             log(name, "exp2calc", f"V÷I row {idx} Next grey", page.locator("#next").is_disabled())
             type_reading(page, device, "5")
             log(name, "exp2calc", f"V÷I row {idx}", bool(state(page)["manual"]["e2"]["rows"][idx - 1].get("r")))
@@ -387,6 +435,7 @@ def walk_lesson(page, device):
             log(name, "exp3", f"Select wire {n+1}", state(page)["exp3w"] == n + 1)
             wait_next(page, 5000)
             act(page, page.locator("#next"), device)
+            check_record_layout(page, device, "exp3rec")
             type_reading(page, device, val)
             log(name, "exp3rec", f"Record I {val}", str(state(page)["manual"]["e3"]["i"][n]) not in ("", None))
             wait_next(page, 8000)
@@ -411,6 +460,7 @@ def walk_lesson(page, device):
         act(page, page.locator("[data-un='parallel']"), device)
         wait_next(page, 5000)
         act(page, page.locator("#next"), device)
+        check_record_layout(page, device, "exp4rec")
         type_reading(page, device, "0.15")
         log(name, "exp4rec", "Series I", str(state(page)["manual"]["e4"]["series"]) not in ("", None))
         log(name, "exp4rec", "Next grey after series", page.locator("#next").is_disabled())
@@ -431,6 +481,7 @@ def walk_lesson(page, device):
         act(page, page.locator("[data-plug='iron']"), device)
         wait_next(page, 5000)
         act(page, page.locator("#next"), device)
+        check_record_layout(page, device, "exp5rec")
         type_reading(page, device, "4.5")
         log(name, "exp5rec", "Iron current", str(state(page)["manual"]["e5"]["i"]) not in ("", None))
         wait_next(page, 8000)
@@ -607,8 +658,17 @@ def run_device(browser, device):
 def main():
     with sync_playwright() as p:
         devices = []
+        se = dict(p.devices["iPhone SE"])
+        se["viewport"] = {"width": 375, "height": 667}
         iphone = p.devices["iPhone 13"]
         pixel = p.devices["Pixel 7"]
+        devices.append({
+            "name": "iPhoneSE",
+            "touch": True,
+            "browser": "webkit",
+            "context": se,
+            "landscape": {"width": 667, "height": 375},
+        })
         devices.append({
             "name": "iPhone13",
             "touch": True,

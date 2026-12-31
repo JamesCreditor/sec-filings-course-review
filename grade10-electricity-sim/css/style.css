@@ -41,6 +41,16 @@ header.app-h{flex:none;height:70px;padding:14px 24px 0;display:flex;align-items:
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chips button{font-size:14px;font-weight:600;border:2px solid #050706;border-radius:999px;padding:10px 14px;min-height:44px;background:#fff;cursor:pointer}
 .recgo{display:block;width:100%;margin-top:10px;min-height:44px;border:0;border-radius:12px;background:#DA4E4F;color:#fff;font-size:16px;font-weight:600;cursor:pointer}
+.meterstrip{display:none}
+body.rec-screen .meterstrip{display:flex;gap:8px;align-items:stretch;justify-content:center;flex:none;width:100%;background:linear-gradient(160deg,#26312e,#141a18);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:8px}
+.meterstrip .mtr{flex:1;min-width:0;background:#fff;border-radius:14px;padding:6px 6px 8px;text-align:center;border:2px solid transparent}
+.meterstrip .mtr.on{border-color:#FF8A8B;box-shadow:0 0 0 3px rgba(255,138,139,.45)}
+.meterstrip .mtr svg{width:100%;height:52px;display:block}
+.meterstrip .mtr b{display:block;font-size:22px;line-height:1.1;color:#050706}
+.meterstrip .mtr span{display:block;font-size:12px;font-weight:600;color:#5f5858}
+.meterstrip .mnote{flex:none;align-self:center;color:#fff;font-size:13px;font-weight:600;padding:0 6px;max-width:88px}
+.dialpad{display:flex;gap:8px;width:100%;flex:none}
+.dialpad button{flex:1;min-height:44px;border:2px solid #050706;border-radius:12px;background:#fff;font-size:15px;font-weight:700;cursor:pointer}
 .chips button.sel{background:#2e9e6a;border-color:#2e9e6a;color:#fff}
 .chips button:disabled{opacity:.4;cursor:default}
 #stage{flex:1;min-height:0;position:relative;padding:14px 24px 0;display:flex;gap:24px;overflow:hidden}
@@ -267,11 +277,24 @@ body.big .task .tx{font-size:20px}
   .task .tx{font-size:15.5px}
   #stage{flex-direction:column;padding:10px 16px 0;gap:8px;overflow:auto}
   .bench{min-height:0;height:34vh;flex:none;overflow:hidden}
-  body.rec-screen .bench{height:22vh}
-  body.rec-screen .side{max-height:34vh;overflow:auto}
+  body.rec-screen .bench{display:none}
+  body.rec-screen #stage{overflow:hidden;gap:6px;padding-top:6px}
+  body.rec-screen .side{max-height:none;overflow:hidden;padding:8px 10px;flex:none}
+  body.rec-screen h3{margin-bottom:4px;font-size:10px}
   body.rec-screen h4, body.rec-screen .appg{display:none}
-  body.rec-screen .ot td{height:44px;padding:2px 4px}
-  body.rec-screen .fld{height:44px;width:78px}
+  body.rec-screen .ot td{height:34px;padding:1px 4px}
+  body.rec-screen .fld{height:34px;width:74px}
+  body.rec-screen .recgo{margin-top:6px;min-height:44px}
+  body.rec-screen .pnb{margin-top:6px;padding:4px 8px}
+  body.rec-screen .task{margin-top:6px;min-height:40px;padding:6px 10px}
+  body.rec-screen .bottom{padding:6px 16px 6px}
+  body.rec-screen footer.app-f{display:none}
+  body.rec-screen .cap{min-height:44px;padding:6px 10px}
+  body.rec-screen .cap p{font-size:12.5px}
+  body.rec-screen .meterstrip{min-height:100px;padding:6px}
+  body.rec-screen .meterstrip .mtr svg{height:42px}
+  body.rec-screen .meterstrip .mtr b{font-size:20px}
+  body.rec-screen .next{min-height:48px}
   .bench svg.c{width:100%;height:100%}
   .side{max-height:28vh;overflow:auto;padding:10px 12px}
   .tray{grid-template-columns:1fr 1fr 1fr}
@@ -329,4 +352,19 @@ body.big .task .tx{font-size:20px}
 }
 @media (min-width:901px){
   .pnb{display:none}
+}
+@media (max-height:520px) and (max-width:980px){
+  header.app-h{height:52px;padding:6px 12px 0}
+  .pnb{display:block;margin:6px 12px 0}
+  .nb{display:none}
+  body.rec-screen #stage{flex-direction:row;align-items:stretch;overflow:hidden;padding:6px 12px 0}
+  body.rec-screen .meterstrip{width:46%;min-height:0;flex-wrap:wrap}
+  body.rec-screen .side{flex:1;width:auto;overflow:auto}
+  body.rec-screen .bottom{flex-direction:row;padding:4px 12px;gap:8px}
+  body.rec-screen .cap{min-height:40px}
+  body.rec-screen .next{width:140px;min-height:44px}
+  body.rec-screen footer.app-f{display:none}
+  body.rec-screen .side{padding:6px 8px}
+  body.rec-screen .recgo{margin-top:4px;min-height:40px}
+  body.rec-screen .ot td{height:30px}
 }

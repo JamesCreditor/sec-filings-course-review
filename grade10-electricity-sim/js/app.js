@@ -319,8 +319,10 @@
   }
 
   function obsTable(kind) {
+    var phoneRec = phoneLayout() && isRecordScreen();
     if (kind === "e2") {
       var rows = S.manual.e2.rows.map(function (r, i) {
+        if (phoneRec && S.rec.row !== i + 1) return "";
         var recV = S.screen === "exp2rec" && S.rec.field === "e2v" + (i + 1);
         var recI = S.screen === "exp2rec" && S.rec.field === "e2i" + (i + 1);
         var recR = S.screen === "exp2calc" && S.rec.row === i + 1;
@@ -340,6 +342,7 @@
     if (kind === "e3") {
       var names = ["Nichrome 50 cm thin", "Nichrome 100 cm thin", "Nichrome 50 cm thick", "Copper 50 cm thin"];
       var rows3 = names.map(function (n, i) {
+        if (phoneRec && S.rec.row !== i + 1) return "";
         var active = S.screen === "exp3rec" && S.rec.row === i + 1;
         return "<tr><td>" + (i + 1) + "</td><td>" + n + "</td><td>" + cellHTML(S.manual.e3.i[i], active) + "</td></tr>";
       }).join("");
@@ -350,8 +353,9 @@
       var aS = S.rec.field === "e4s";
       var aP = S.rec.field === "e4p";
       return '<table class="ot" data-ov="obs-table"><tr><th>Circuit</th><th>I (amperes)</th></tr>' +
-        "<tr><td>Series</td><td>" + cellHTML(S.manual.e4.series, aS) + "</td></tr>" +
-        "<tr><td>Parallel</td><td>" + cellHTML(S.manual.e4.parallel, aP) + "</td></tr></table>" +
+        (phoneRec && S.rec.field === "e4p" ? "" : "<tr><td>Series</td><td>" + cellHTML(S.manual.e4.series, aS) + "</td></tr>") +
+        (phoneRec && S.rec.field === "e4s" ? "" : "<tr><td>Parallel</td><td>" + cellHTML(S.manual.e4.parallel, aP) + "</td></tr>") +
+        "</table>" +
         apparatusHTML(["Two batteries", "Two bulbs", "Ammeter", "Connecting wires"]);
     }
     if (kind === "e5") {
@@ -516,6 +520,50 @@
     if (S.step === 5 && S.switchOn) markDone();
   }
 
+  function phoneLayout() {
+    return window.LabSVG && LabSVG.phone ? LabSVG.phone() : window.innerWidth <= 900;
+  }
+
+  function recordMeters(kind) {
+    var hi = S.highlight;
+    if (kind === "e1") {
+      return { items: [
+        { label: "Ammeter", val: 0.30, max: 1.5, unit: "A", on: hi === "ammeter" },
+        { label: "Voltmeter", val: 3.0, max: 6, unit: "V", on: hi === "voltmeter" }
+      ] };
+    }
+    if (kind === "e2") {
+      var row = S.manual.e2.rows[S.rec.row - 1] || {};
+      var V = Number(S.voltage || 1.5);
+      var I = V / 5;
+      if (S.screen === "exp2calc") {
+        return { items: [
+          { label: "V", val: Number(row.v || V), max: 6, unit: "V", on: false },
+          { label: "I", val: Number(row.i || I), max: 1.5, unit: "A", on: false }
+        ], note: "V ÷ I for row " + S.rec.row };
+      }
+      return { items: [
+        { label: "Ammeter", val: I, max: 1.5, unit: "A", on: hi === "ammeter" },
+        { label: "Voltmeter", val: V, max: 6, unit: "V", on: hi === "voltmeter" }
+      ], note: "Dial " + V.toFixed(1) + " V" };
+    }
+    if (kind === "e3") return { items: [{ label: "Ammeter", val: Math.min(Number(S.rec.expect) || 0, 1.5), max: 1.5, unit: "A", on: true }], note: Number(S.rec.expect) >= 1.5 ? "Needle at full scale" : "" };
+    if (kind === "e4") return { items: [{ label: "Ammeter", val: Number(S.rec.expect) || 0, max: 1.5, unit: "A", on: true }], note: S.rec.field === "e4p" ? "Parallel" : "Series" };
+    if (kind === "e5") return { items: [{ label: "Current", val: 4.5, max: 10, unit: "A", on: true }], note: "Iron 1000 W · 220 V" };
+    return { items: [] };
+  }
+
+  function keepRecordVisible() {
+    if (!document.body.classList.contains("rec-screen")) return;
+    var strip = document.querySelector(".meterstrip");
+    var inp = $("recInput");
+    var vv = window.visualViewport;
+    var keyboard = vv && vv.height < window.innerHeight - 80;
+    if (!keyboard) return;
+    if (strip) try { strip.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch (e) {}
+    if (inp) try { inp.scrollIntoView({ block: "center", inline: "nearest" }); } catch (e) {}
+  }
+
   function renderRecordScreen(kind) {
     var bench;
     if (kind === "e2") bench = LabSVG.exp2({ voltage: S.voltage, dialLocked: true, highlight: S.highlight });
@@ -528,14 +576,18 @@
     if (!filled(currentCellValue())) side += '<button type="button" class="recgo" id="recGo">Record reading</button>';
     if (S.rec.shown) side += '<p class="later">Copy: ' + S.rec.expect + "</p>";
     document.body.classList.add("rec-screen");
-    $("stage").innerHTML = '<div class="bench" data-ov="bench">' + bench + '</div><div class="side" data-ov="side">' + side + "</div>";
+    var visual = phoneLayout()
+      ? LabSVG.meterStrip(recordMeters(kind))
+      : '<div class="bench" data-ov="bench">' + bench + "</div>";
+    $("stage").innerHTML = visual + '<div class="side" data-ov="side">' + side + "</div>";
     var meterName = S.rec.unit === "V" ? "voltmeter" : S.rec.unit === "ohm" ? "V ÷ I" : "ammeter";
     var hintTag = S.hint ? (S.rec.tries === 1 ? "Hint · 1 retry left" : "Hint") : "Record";
     setTask(hintTag, S.hint || ("Record the " + meterName + " reading in row " + S.rec.row + "."), "", !!S.hint);
     var inp = $("recInput");
     if (inp) {
       inp.focus();
-      try { inp.scrollIntoView({ block: "center", inline: "nearest" }); } catch (e) {}
+      keepRecordVisible();
+      inp.addEventListener("focus", keepRecordVisible);
       var field = S.rec.field;
       inp.onkeydown = function (e) { if (e.key === "Enter") submitReading(inp.value, field); };
       inp.onchange = function () { submitReading(inp.value, field); };
@@ -555,6 +607,23 @@
     } else if (S.screen === "exp2dial") {
       setTask("Exp 2 · Observe", "Tap " + S.needDial.toFixed(1) + " V on the dial.");
       S.dialLocked = false;
+      if (phoneLayout()) {
+        var pad = '<div class="dialpad" data-ov="dial-pad">' + [1.5, 3, 4.5, 6].map(function (v) {
+          return '<button type="button" data-dial="' + v.toFixed(1) + '">' + v.toFixed(1) + " V</button>";
+        }).join("") + "</div>";
+        $("stage").insertAdjacentHTML("afterbegin", pad);
+        $("stage").querySelectorAll(".dialpad [data-dial]").forEach(function (btn) {
+          btn.onclick = function () {
+            var v = Number(btn.getAttribute("data-dial"));
+            if (v === Number(S.needDial)) {
+              S.voltage = v;
+              S.dialLocked = true;
+              markDone();
+              render();
+            }
+          };
+        });
+      }
       bindDrag();
     } else if (S.screen === "exp2graph") {
       setTask("Exp 2 · Graph", "Look at your graph.");
@@ -931,6 +1000,8 @@
     }
     load();
     $("next").onclick = nextScreen;
+    if (window.visualViewport) window.visualViewport.addEventListener("resize", keepRecordVisible);
+    window.addEventListener("resize", keepRecordVisible);
     $("btnReplay").onclick = function () {
       if (S.lastLine) speak(S.lastLine.id, S.lastLine.who, S.lastLine.text);
     };

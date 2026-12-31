@@ -4,7 +4,9 @@
     '<linearGradient id="cellC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8792f"/><stop offset=".45" stop-color="#f3c47c"/><stop offset="1" stop-color="#7a4b16"/></linearGradient>' +
     "</defs>";
 
-  function phone() { return window.innerWidth <= 900; }
+  function phone() {
+    return window.innerWidth <= 900 || (window.innerHeight <= 520 && window.innerWidth <= 980);
+  }
 
   function base(name) {
     var svg = (global.BENCH_SVG && global.BENCH_SVG[name]) || "";
@@ -212,6 +214,27 @@
     return '<svg viewBox="0 0 120 120" width="88" height="88"><circle cx="60" cy="60" r="60" fill="#FDE3E3"/><path d="M22 120c2-26 18-38 38-38s36 12 38 38z" fill="#fff"/><path d="M50 84l10 14 10-14" fill="#DA4E4F"/><ellipse cx="60" cy="54" rx="20" ry="23" fill="#c68a63"/><path d="M33 50c0-20 12-31 27-31s27 11 27 31c0 6-1 12-3 16H36c-2-4-3-10-3-16z" fill="#2b1d16"/><circle cx="52" cy="55" r="2.6" fill="#2b1d16"/><circle cx="68" cy="55" r="2.6" fill="#2b1d16"/><path d="M53 66c4 3 10 3 14 0" fill="none" stroke="#7a3b2a" stroke-width="2.2"/></svg>';
   }
 
+  function meterFace(val, max, unit, label, on) {
+    var t = Math.max(0, Math.min(1, Number(val) / max));
+    var a = (-60 + t * 120) * Math.PI / 180;
+    var x = 46 + Math.sin(a) * 28;
+    var y = 40 - Math.cos(a) * 28;
+    var shown = unit === "A" ? Number(val).toFixed(2) + " A" : unit === "V" ? Number(val).toFixed(1) + " V" : String(val);
+    return '<div class="mtr' + (on ? " on" : "") + '" data-ov="meter-' + label.toLowerCase().replace(/[^a-z0-9]+/g, "-") + '">' +
+      '<svg viewBox="0 0 92 58" aria-hidden="true"><path d="M14 46 A32 32 0 0 1 78 46" fill="none" stroke="#d9caca" stroke-width="6" stroke-linecap="round"/>' +
+      '<line x1="46" y1="46" x2="' + x + '" y2="' + y + '" stroke="#DA4E4F" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<circle cx="46" cy="46" r="3.2" fill="#050706"/></svg>' +
+      "<b>" + shown + "</b><span>" + label + "</span></div>";
+  }
+
+  function meterStrip(st) {
+    st = st || {};
+    var items = st.items || [];
+    return '<div class="meterstrip" data-ov="meter-strip">' + items.map(function (it) {
+      return meterFace(it.val, it.max || 1, it.unit || "", it.label, !!it.on);
+    }).join("") + (st.note ? '<div class="mnote" data-ov="meter-note">' + st.note + "</div>" : "") + "</div>";
+  }
+
   function dryCell() {
     return '<svg viewBox="0 0 420 280" data-ov="cell-art"><rect x="70" y="78" width="250" height="110" rx="18" fill="#3a3a3a"/>' +
       '<rect x="250" y="78" width="70" height="110" fill="#e0a24a"/>' +
@@ -231,6 +254,8 @@
     village: village,
     riya: riya,
     dryCell: dryCell,
+    meterStrip: meterStrip,
+    phone: phone,
     meter: function () { return ""; },
     battery: function () { return ""; },
     sw: function () { return ""; }
