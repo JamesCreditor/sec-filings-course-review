@@ -82,6 +82,43 @@
 
   function tick() { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>'; }
   function near(a, b, tol) { return Math.abs(Number(a) - Number(b)) <= (tol == null ? 0.05 : tol); }
+  function filled(v) { return v !== "" && v != null; }
+  function isRecordScreen() {
+    return S.screen === "exp1rec" || S.screen === "exp2rec" || S.screen === "exp2calc" || S.screen === "exp3rec" || S.screen === "exp4rec" || S.screen === "exp5rec";
+  }
+  function currentCellValue() {
+    var f = S.rec.field;
+    var row = (S.manual.e2.rows[S.rec.row - 1] || {});
+    if (f === "e1v") return S.manual.e1.v;
+    if (f === "e1i") return S.manual.e1.i;
+    if (f && f.indexOf("e2v") === 0) return row.v;
+    if (f && f.indexOf("e2i") === 0) return row.i;
+    if (f && f.indexOf("e2r") === 0) return row.r;
+    if (f && f.indexOf("e3i") === 0) return S.manual.e3.i[S.rec.row - 1];
+    if (f === "e4s") return S.manual.e4.series;
+    if (f === "e4p") return S.manual.e4.parallel;
+    if (f === "e5i") return S.manual.e5.i;
+    return "";
+  }
+  function recordStepComplete() {
+    if (S.screen === "exp1rec") return filled(S.manual.e1.v) && filled(S.manual.e1.i);
+    if (S.screen === "exp2rec") {
+      var row = S.manual.e2.rows[S.rec.row - 1] || {};
+      return filled(row.v) && filled(row.i);
+    }
+    if (S.screen === "exp2calc") return filled((S.manual.e2.rows[S.rec.row - 1] || {}).r);
+    if (S.screen === "exp3rec") return filled(S.manual.e3.i[S.rec.row - 1]);
+    if (S.screen === "exp4rec") return filled(S.manual.e4.series) && filled(S.manual.e4.parallel);
+    if (S.screen === "exp5rec") return filled(S.manual.e5.i);
+    return true;
+  }
+  function nextRecordInStep() {
+    var f = S.rec.field;
+    if (f === "e1v") return { field: "e1i", expect: 0.30, unit: "A", row: 1, meter: "ammeter" };
+    if (f && f.indexOf("e2v") === 0) return { field: "e2i" + S.rec.row, expect: S.rec.row * 0.3, unit: "A", row: S.rec.row, meter: "ammeter" };
+    if (f === "e4s") return { field: "e4p", expect: 0.60, unit: "A", row: 2, meter: "ammeter" };
+    return null;
+  }
 
   function notebookHTML(phone) {
     var cur = currentPage();
@@ -106,7 +143,8 @@
     var el = $("task");
     el.hidden = S.screen === "title" || S.screen === "cert";
     el.className = "task" + (hint ? " hint" : "");
-    el.innerHTML = '<span class="tag' + (hint ? "" : "") + '">' + tag + '</span><span class="tx">' + text + "</span>" + (extra || "") + (S.done ? '<span class="ok">' + tick() + "</span>" : "");
+    var showTick = S.done && (!isRecordScreen() || (recordStepComplete() && filled(currentCellValue())));
+    el.innerHTML = '<span class="tag' + (hint ? "" : "") + '">' + tag + '</span><span class="tx">' + text + "</span>" + (extra || "") + (showTick ? '<span class="ok">' + tick() + "</span>" : "");
   }
 
   function setNext(on, label) {
@@ -127,6 +165,7 @@
 
   function maybeCue() {
     if (!S.done || S.cuePlayed || AudioBus.isSpeaking()) return;
+    if (isRecordScreen() && !(recordStepComplete() && filled(currentCellValue()))) return;
     S.cuePlayed = true;
     var cue = "cue_next", line = "Now click on the Next button.";
     if (S.screen === "quiz") {
@@ -155,7 +194,9 @@
   function renderChrome() {
     $("nb").innerHTML = '<div class="t">LAB<br>MANUAL</div>' + notebookHTML(false);
     $("pnb").innerHTML = '<div class="t">LAB MANUAL</div><div class="r">' + notebookHTML(true) + "</div>";
-    setNext(S.done && !(S.screen === "download" && !S.pdfDone), S.screen === "download" ? "Finish" : "Next");
+    var ready = S.done && !(S.screen === "download" && !S.pdfDone);
+    if (isRecordScreen()) ready = ready && recordStepComplete() && filled(currentCellValue());
+    setNext(ready, S.screen === "download" ? "Finish" : "Next");
   }
 
   function go(screen, step) {
@@ -198,18 +239,28 @@
 
   function startRecord(field, expect, unit, row, meter) {
     S.rec = { tries: 0, shown: false, field: field, expect: expect, unit: unit, row: row, meter: meter };
-    S.highlight = meter;
+    S.highlight = meter || "";
     S.done = false;
+    S.cuePlayed = false;
+    S.hint = "";
     render();
-    var id = unit === "V" ? "rec_v" : "rec_i";
+    var id = unit === "V" ? "rec_v" : unit === "ohm" ? "rec_div" : "rec_i";
     speak(id, "Narrator", window.LINES[id]);
   }
 
-  function submitReading(val) {
+  function submitReading(val, field) {
     var rec = S.rec;
+    if (field && field !== rec.field) return;
+    if (val === "" || val == null) return;
+    if (filled(currentCellValue())) return;
     var ok = near(val, rec.expect, rec.unit === "ohm" ? 0.3 : 0.051);
     if (ok || rec.shown) {
-      applyReading(val);
+      applyReading(ok ? val : rec.expect);
+      var nxt = nextRecordInStep();
+      if (nxt && !recordStepComplete()) {
+        startRecord(nxt.field, nxt.expect, nxt.unit, nxt.row, nxt.meter);
+        return;
+      }
       speak("rec_ok", "Narrator", "Recorded.");
       markDone();
       render();
@@ -244,9 +295,10 @@
   }
 
   function cellHTML(val, active, bad) {
-    var cls = "fld" + (val ? " ok" : active ? " act" : "") + (bad ? " bad" : "");
-    if (active) return '<span class="' + cls + '"><input id="recInput" inputmode="decimal" aria-label="Type the reading" value="' + (bad || "") + '"></span>';
-    return '<span class="' + cls + '">' + (val || "") + (val ? tick() : "") + "</span>";
+    var has = filled(val);
+    var cls = "fld" + (has ? " ok" : active ? " act" : "") + (bad && !has ? " bad" : "");
+    if (active && !has) return '<span class="' + cls + '"><input id="recInput" inputmode="decimal" aria-label="Type the reading" value="' + (bad || "") + '"></span>';
+    return '<span class="' + cls + '">' + (has ? val : "") + (has ? tick() : "") + "</span>";
   }
 
   function apparatusHTML(items) {
@@ -431,9 +483,9 @@
   function renderRecordScreen(kind) {
     var bench;
     if (kind === "e2") bench = LabSVG.exp2({ voltage: S.voltage, dialLocked: true, highlight: S.highlight });
-    else if (kind === "e3") bench = LabSVG.exp3({ current: S.rec.expect });
-    else if (kind === "e4") bench = LabSVG.exp4();
-    else if (kind === "e5") bench = LabSVG.exp5();
+    else if (kind === "e3") bench = LabSVG.exp3({ current: S.rec.expect, highlight: S.highlight });
+    else if (kind === "e4") bench = LabSVG.exp4({ highlight: S.highlight });
+    else if (kind === "e5") bench = LabSVG.exp5({ highlight: S.highlight });
     else bench = LabSVG.exp1({ placed: { battery: 1, switch: 1, bulb: 1, ammeter: 1, voltmeter: 1 }, switchOn: true, highlight: S.highlight });
     var title = { e1: "Lab manual · Exp 1 · Observation table", e2: "Lab manual · Exp 2 · Observation table", e3: "Lab manual · Exp 3 · Observation table", e4: "Lab manual · Exp 4 · Observation table", e5: "Lab manual · Exp 5 · Observation table" }[kind];
     var side = "<h3>" + title + "</h3>" + obsTable(kind);
@@ -446,8 +498,9 @@
     var inp = $("recInput");
     if (inp) {
       inp.focus();
-      inp.onkeydown = function (e) { if (e.key === "Enter") submitReading(inp.value); };
-      inp.onchange = function () { submitReading(inp.value); };
+      var field = S.rec.field;
+      inp.onkeydown = function (e) { if (e.key === "Enter") submitReading(inp.value, field); };
+      inp.onchange = function () { submitReading(inp.value, field); };
     }
   }
 
@@ -716,6 +769,7 @@
 
   function nextScreen() {
     if (!S.done && S.screen !== "title") return;
+    if (isRecordScreen() && !(recordStepComplete() && filled(currentCellValue()))) return;
     AudioBus.stop();
     var sc = S.screen;
     if (sc === "story") return go("warmup");
@@ -725,23 +779,21 @@
       S.screen = "exp1rec"; startRecord("e1v", 3.0, "V", 1, "voltmeter"); speak("rec_first", "Narrator", (window.LINES || {}).rec_first); return;
     }
     if (sc === "exp1rec") {
-      if (S.rec.field === "e1v") { startRecord("e1i", 0.30, "A", 1, "ammeter"); return; }
       S.screen = "exp1work"; S.done = false; render(); return;
     }
     if (sc === "exp1work") { S.pagesDone[0] = true; S.voltage = 1.5; return go("exp2pred"); }
     if (sc === "exp2pred") { S.screen = "exp2rec"; startRecord("e2v1", 1.5, "V", 1, "voltmeter"); return; }
     if (sc === "exp2rec") {
       var row = S.rec.row;
-      if (String(S.rec.field).indexOf("e2v") === 0) { startRecord("e2i" + row, row * 0.3, "A", row, "ammeter"); S.screen = "exp2rec"; return; }
       if (row < 4) { S.needDial = [0, 1.5, 3, 4.5, 6][row + 1]; S.screen = "exp2dial"; S.done = false; S.dialLocked = false; render(); return; }
-      S.screen = "exp2calc"; startRecord("e2r1", 5, "ohm", 1, "ammeter"); return;
+      S.screen = "exp2calc"; startRecord("e2r1", 5, "ohm", 1, ""); return;
     }
     if (sc === "exp2dial") {
       var r = S.voltage === 3 ? 2 : S.voltage === 4.5 ? 3 : 4;
       S.screen = "exp2rec"; startRecord("e2v" + r, S.voltage, "V", r, "voltmeter"); return;
     }
     if (sc === "exp2calc") {
-      if (S.rec.row < 4) { startRecord("e2r" + (S.rec.row + 1), 5, "ohm", S.rec.row + 1, "ammeter"); S.screen = "exp2calc"; return; }
+      if (S.rec.row < 4) { startRecord("e2r" + (S.rec.row + 1), 5, "ohm", S.rec.row + 1, ""); S.screen = "exp2calc"; return; }
       return go("exp2graph");
     }
     if (sc === "exp2graph") return go("exp2result");
@@ -775,7 +827,6 @@
       S.screen = "exp4rec"; startRecord("e4s", 0.15, "A", 1, "ammeter"); return;
     }
     if (sc === "exp4rec") {
-      if (S.rec.field === "e4s") { startRecord("e4p", 0.60, "A", 2, "ammeter"); S.screen = "exp4rec"; return; }
       return go("exp4explain");
     }
     if (sc === "exp4explain") { S.pagesDone[3] = true; return go("exp5pred"); }
