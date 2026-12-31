@@ -53,7 +53,10 @@
     stamp3: "Stamp 3 of 6 collected!",
     stamp4: "Stamp 4 of 6 collected!",
     stamp5: "Stamp 5 of 6 collected!",
-    stamp6: "Stamp 6 of 6 collected!"
+    stamp6: "Stamp 6 of 6 collected!",
+    cue_next: "Now click on the Next button.",
+    cue_next_question: "Now click on Next question.",
+    cue_badge: "Now click on See my badge."
   };
 
   const STOPS = [
@@ -212,7 +215,7 @@
   const audioLog = [];
   window.__g7audio = audioLog;
   function logAudio(ev, id) {
-    audioLog.push({ t: Date.now(), ev: ev, id: id || "", playing: speaking && !voice.paused });
+    audioLog.push({ t: Date.now(), ev: ev, id: id || "", screen: state.screen, playing: speaking && !voice.paused });
   }
 
   function stopVoice() {
@@ -243,6 +246,8 @@
     if (!state.sound) {
       lineEndedAt = Date.now();
       if (opts.then) opts.then();
+      if (id.indexOf("cue_") !== 0) holdCue = false;
+      maybeCueNext();
       return;
     }
     const token = voiceToken;
@@ -258,6 +263,8 @@
       lineEndedAt = Date.now();
       logAudio("error", id);
       if (opts.then) opts.then();
+      if (id.indexOf("cue_") !== 0) holdCue = false;
+      maybeCueNext();
     });
     voice.onended = function () {
       if (token !== voiceToken) return;
@@ -266,7 +273,24 @@
       lineEndedAt = Date.now();
       logAudio("ended", id);
       if (opts.then) opts.then();
+      if (id.indexOf("cue_") !== 0) holdCue = false;
+      maybeCueNext();
     };
+  }
+
+  let cueScreen = "";
+  let holdCue = true;
+  function maybeCueNext() {
+    if (holdCue || nextBtn.hidden || speaking) return;
+    if (state.screen === "title" || state.screen === "howto" || state.screen === "end") return;
+    if (nextBlockReason()) return;
+    if (document.getElementById("stampMoment")) return;
+    if (cueScreen === state.screen) return;
+    const label = (nextBtn.textContent || "").replace("→", "").trim();
+    const id = label === "See my badge" ? "cue_badge" : label === "Next question" ? "cue_next_question" : "cue_next";
+    cueScreen = state.screen;
+    speak(id);
+    nextBtn.classList.add("pulse");
   }
 
   function startAmbient() {
@@ -790,6 +814,7 @@
     nextBtn.dataset.blocked = reason ? "1" : "0";
     nextBtn.classList.toggle("blocked", !!reason);
     if (reason) nextBtn.classList.remove("pulse");
+    else maybeCueNext();
   }
 
   function mapSvg(here) {
@@ -1045,6 +1070,8 @@
     clearTimeout(idleTimer);
     clearMarks();
     state.screen = name;
+    holdCue = true;
+    cueScreen = "";
     state.idleCount = 0;
     document.body.dataset.screen = name;
     document.body.classList.remove("endscene");
@@ -1405,6 +1432,7 @@
       refreshNext();
       return;
     }
+    cueScreen = state.screen;
     stopVoice();
     const i = ORDER.indexOf(state.screen);
     if (i >= 0 && i < ORDER.length - 1) go(ORDER[i + 1]);
