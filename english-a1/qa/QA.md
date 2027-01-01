@@ -24,10 +24,18 @@ The tested patch was applied, then reviewed and extended:
 - At 360×740, screen 08 shows the slots and the tiles together.
 - Finish shows “Lesson complete. You can close this window.”
 
-## Retest
-Local Chromium skip walk at 1366×768 completed with no page errors, max 1 media sound, no raw caption tags, and no overlap, off-screen, horizontal-scroll, or clipped-text findings.
+## Live retest
+`walk.py` skip walks against https://jamescreditor.github.io/sec-filings-course-review/english-a1/ :
 
-Live walks are recorded below after the review-preview publish.
+| Viewport | Result |
+|---|---|
+| 1366×768, mouse drag on screen 08 | Pass. max sound 1, no layout findings, no raw VTT tags |
+| 1024×768 | Pass. max sound 1, no layout findings |
+| 768×1024 | Pass. max sound 1, no layout findings |
+| 390×844 | Pass after the caption and slot fix. max sound 1, no layout findings |
+| 360×740 | First live walk found a clipped caption and slot 4 past the right edge. After the fix, the walk passed with no layout findings |
+
+The 1366 walk used drag to build Omar's sentence. Phrasebook and certificate PDFs downloaded.
 
 ## Deviations
 - Phone title photo stays hidden so Start remains tappable.
