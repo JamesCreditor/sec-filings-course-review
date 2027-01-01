@@ -65,7 +65,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 
 .capbar{flex:none;margin:0 20px 4px;min-height:48px;display:flex;align-items:center;gap:10px}
 .rp{width:46px;height:46px;border-radius:12px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--navy);flex:none}
-.cap{flex:1;min-height:46px;border-radius:12px;background:var(--navy);color:#fff;display:flex;align-items:center;padding:8px 16px;font-size:15px;gap:12px;overflow:hidden}
+.cap{flex:1;min-height:46px;border-radius:12px;background:var(--navy);color:#fff;display:flex;align-items:center;padding:8px 16px;font-size:15px;gap:12px;overflow:visible}
 .cap b{font-size:11px;letter-spacing:.12em;color:var(--gold);font-weight:700;flex:none}
 .cap span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 body.cc-off .cap span,body.cc-off .cap b{visibility:hidden}
@@ -306,7 +306,8 @@ table.pb td.a{text-align:right;color:var(--teal);font-weight:600}
   [data-ov="sentence-card"] img.avi{width:64px;height:64px}
   .sl,.tl{min-width:44px;height:44px;font-size:14px;padding:0 6px}
   .tiles{gap:6px;flex-wrap:nowrap}
-  .slots{flex-wrap:nowrap}
+  .slots{flex-wrap:wrap}
+  .slots .sl{flex:1 1 60px;min-width:0}
   .bs{display:none}
   .stage{margin-top:4px;margin-bottom:4px}
 }
