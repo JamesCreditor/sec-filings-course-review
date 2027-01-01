@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>SCORM 1.2 harness</title></head>
+<body>
+  <h1>SCORM 1.2 local harness</h1>
+  <pre id="log"></pre>
+  <iframe id="sco" src="../index.html" style="width:100%;height:768px;border:1px solid #ccc"></iframe>
+  <script>
+    var data = { "cmi.core.lesson_status":"not attempted", "cmi.suspend_data":"", "cmi.core.lesson_location":"", "cmi.core.student_name":"Qahtani, Abdullah" };
+    function log(m){ document.getElementById("log").textContent += m + "\n"; }
+    window.API = {
+      LMSInitialize: function(){ log("Initialize"); return "true"; },
+      LMSFinish: function(){ log("Finish status="+data["cmi.core.lesson_status"]+" score="+data["cmi.core.score.raw"]); window.__scormDone = data; return "true"; },
+      LMSGetValue: function(k){ return data[k] || ""; },
+      LMSSetValue: function(k,v){ data[k]=String(v); log("Set "+k+"="+v); return "true"; },
+      LMSCommit: function(){ log("Commit"); window.__scormData = data; return "true"; },
+      LMSGetLastError: function(){ return "0"; },
+      LMSGetErrorString: function(){ return ""; },
+      LMSGetDiagnostic: function(){ return ""; }
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,423 @@
+{
+  "overlap": {
+    "1366x768-01": {
+      "n": 16,
+      "out": [],
+      "scroll": false
+    },
+    "1366x768-02": {
+      "n": 18,
+      "out": [],
+      "scroll": false
+    },
+    "1366x768-03": {
+      "n": 21,
+      "out": [],
+      "scroll": false
+    },
+    "1366x768-04": {
+      "n": 24,
+      "out": [],
+      "scroll": false
+    },
+    "1366x768-05": {
+      "n": 24,
+      "out": [],
+      "scroll": false
+    },
+    "1366x768-06": {
+      "n": 21,
+      "out": [],
+      "scroll": false
+    },
+    "1366x768-07": {
+      "n": 22,
+      "out": [],
+      "scroll": false
+    },
+    "1366x768-08": {
+      "n": 23,
+      "out": [],
+      "scroll": false
+    },
+    "1366x768-09": {
+      "n": 23,
+      "out": [],
+      "scroll": false
+    },
+    "1366x768-10": {
+      "n": 21,
+      "out": [],
+      "scroll": false
+    },
+    "1366x768-11": {
+      "n": 23,
+      "out": [],
+      "scroll": false
+    },
+    "1366x768-12": {
+      "n": 17,
+      "out": [],
+      "scroll": false
+    },
+    "1366x768-14": {
+      "n": 20,
+      "out": [],
+      "scroll": false
+    },
+    "1366x768-15": {
+      "n": 19,
+      "out": [],
+      "scroll": false
+    },
+    "1024x768-01": {
+      "n": 16,
+      "out": [],
+      "scroll": false
+    },
+    "1024x768-02": {
+      "n": 18,
+      "out": [],
+      "scroll": false
+    },
+    "1024x768-03": {
+      "n": 21,
+      "out": [],
+      "scroll": false
+    },
+    "1024x768-04": {
+      "n": 24,
+      "out": [],
+      "scroll": false
+    },
+    "1024x768-05": {
+      "n": 24,
+      "out": [],
+      "scroll": false
+    },
+    "1024x768-06": {
+      "n": 21,
+      "out": [],
+      "scroll": false
+    },
+    "1024x768-07": {
+      "n": 22,
+      "out": [],
+      "scroll": false
+    },
+    "1024x768-08": {
+      "n": 23,
+      "out": [],
+      "scroll": false
+    },
+    "1024x768-09": {
+      "n": 22,
+      "out": [],
+      "scroll": false
+    },
+    "1024x768-10": {
+      "n": 21,
+      "out": [],
+      "scroll": false
+    },
+    "1024x768-11": {
+      "n": 23,
+      "out": [],
+      "scroll": false
+    },
+    "1024x768-12": {
+      "n": 17,
+      "out": [],
+      "scroll": false
+    },
+    "1024x768-15": {
+      "n": 19,
+      "out": [],
+      "scroll": false
+    },
+    "768x1024-01": {
+      "n": 16,
+      "out": [],
+      "scroll": false
+    },
+    "768x1024-02": {
+      "n": 18,
+      "out": [],
+      "scroll": false
+    },
+    "768x1024-03": {
+      "n": 20,
+      "out": [],
+      "scroll": false
+    },
+    "768x1024-04": {
+      "n": 24,
+      "out": [],
+      "scroll": false
+    },
+    "768x1024-05": {
+      "n": 24,
+      "out": [],
+      "scroll": false
+    },
+    "768x1024-06": {
+      "n": 21,
+      "out": [],
+      "scroll": false
+    },
+    "768x1024-07": {
+      "n": 22,
+      "out": [],
+      "scroll": false
+    },
+    "768x1024-08": {
+      "n": 23,
+      "out": [],
+      "scroll": false
+    },
+    "768x1024-09": {
+      "n": 22,
+      "out": [],
+      "scroll": false
+    },
+    "768x1024-10": {
+      "n": 21,
+      "out": [],
+      "scroll": false
+    },
+    "768x1024-11": {
+      "n": 23,
+      "out": [],
+      "scroll": false
+    },
+    "768x1024-12": {
+      "n": 17,
+      "out": [],
+      "scroll": false
+    },
+    "768x1024-15": {
+      "n": 19,
+      "out": [],
+      "scroll": false
+    },
+    "390x844-01": {
+      "n": 11,
+      "out": [],
+      "scroll": false
+    },
+    "390x844-02": {
+      "n": 13,
+      "out": [],
+      "scroll": false
+    },
+    "390x844-03": {
+      "n": 16,
+      "out": [],
+      "scroll": false
+    },
+    "390x844-04": {
+      "n": 20,
+      "out": [],
+      "scroll": false
+    },
+    "390x844-05": {
+      "n": 20,
+      "out": [],
+      "scroll": false
+    },
+    "390x844-06": {
+      "n": 16,
+      "out": [],
+      "scroll": false
+    },
+    "390x844-07": {
+      "n": 17,
+      "out": [],
+      "scroll": false
+    },
+    "390x844-08": {
+      "n": 18,
+      "out": [],
+      "scroll": false
+    },
+    "390x844-09": {
+      "n": 17,
+      "out": [],
+      "scroll": false
+    },
+    "390x844-10": {
+      "n": 15,
+      "out": [],
+      "scroll": false
+    },
+    "390x844-11": {
+      "n": 15,
+      "out": [],
+      "scroll": false
+    },
+    "390x844-12": {
+      "n": 13,
+      "out": [],
+      "scroll": false
+    },
+    "360x740-01": {
+      "n": 11,
+      "out": [],
+      "scroll": false
+    },
+    "360x740-02": {
+      "n": 13,
+      "out": [],
+      "scroll": false
+    },
+    "360x740-03": {
+      "n": 16,
+      "out": [],
+      "scroll": false
+    },
+    "360x740-04": {
+      "n": 18,
+      "out": [],
+      "scroll": false
+    },
+    "360x740-05": {
+      "n": 20,
+      "out": [],
+      "scroll": false
+    },
+    "360x740-06": {
+      "n": 14,
+      "out": [],
+      "scroll": false
+    },
+    "360x740-07": {
+      "n": 16,
+      "out": [],
+      "scroll": false
+    },
+    "360x740-08": {
+      "n": 17,
+      "out": [
+        "slot-2 x tray (70x3)",
+        "slot-3 x tray (70x21)"
+      ],
+      "scroll": false
+    },
+    "360x740-09": {
+      "n": 17,
+      "out": [],
+      "scroll": false
+    },
+    "360x740-10": {
+      "n": 14,
+      "out": [],
+      "scroll": false
+    },
+    "360x740-11": {
+      "n": 13,
+      "out": [],
+      "scroll": false
+    },
+    "360x740-12": {
+      "n": 13,
+      "out": [],
+      "scroll": false
+    }
+  },
+  "overlap_fail": [
+    {
+      "360x740-08": {
+        "n": 17,
+        "out": [
+          "slot-2 x tray (70x3)",
+          "slot-3 x tray (70x21)"
+        ],
+        "scroll": false
+      }
+    }
+  ],
+  "audio": {
+    "1366x768": {
+      "maxConcurrent": 1,
+      "nextCueCount": {
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 1,
+        "9": 1,
+        "10": 1,
+        "11": 1,
+        "13": 2
+      }
+    },
+    "1024x768": {
+      "maxConcurrent": 1,
+      "nextCueCount": {
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 1,
+        "9": 1,
+        "10": 1,
+        "11": 1,
+        "13": 1
+      }
+    },
+    "768x1024": {
+      "maxConcurrent": 1,
+      "nextCueCount": {
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 1,
+        "9": 1,
+        "10": 1,
+        "11": 1,
+        "13": 1
+      }
+    }
+  },
+  "console": [],
+  "failed": [],
+  "viewports": [
+    {
+      "vp": "1366x768",
+      "ok": true,
+      "fail_path": true
+    },
+    {
+      "vp": "1024x768",
+      "ok": true,
+      "fail_path": false
+    },
+    {
+      "vp": "768x1024",
+      "ok": true,
+      "fail_path": false
+    },
+    {
+      "vp": "390x844",
+      "ok": false,
+      "error": "Page.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#btn-ar\")\n    - locator resolved to <button id=\"btn-ar\" class=\"tb tog\" data-ov=\"ar-toggle\" aria-pressed=\"false\">\u2026</button>\n  - attempting click action\n    2 \u00d7 waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 \u00d7 waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 \u00d7 waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying click action\n       - waiting 500ms\n"
+    },
+    {
+      "vp": "360x740",
+      "ok": false,
+      "error": "Page.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#btn-ar\")\n    - locator resolved to <button id=\"btn-ar\" class=\"tb tog\" data-ov=\"ar-toggle\" aria-pressed=\"false\">\u2026</button>\n  - attempting click action\n    2 \u00d7 waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 \u00d7 waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 \u00d7 waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying click action\n       - waiting 500ms\n"
+    }
+  ],
+  "arabic_on": true,
+  "touch": {
+    "tap": true,
+    "drag": true
+  }
+}

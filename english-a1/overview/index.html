@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About this sample</title>
+  <link rel="stylesheet" href="../css/trainer.css">
+</head>
+<body>
+  <div class="tband">
+    <header>
+      <div class="brand">
+        <div class="mk">ES</div>
+        <div>
+          <div class="bn"><span data-course-name></span> · About this sample</div>
+          <div class="bs">Unit 1 · Lesson 1 · Hello! Nice to meet you</div>
+        </div>
+      </div>
+      <nav class="tabs2">
+        <a href="../index.html">Lesson</a>
+        <a href="../trainer/index.html">Trainer view</a>
+      </nav>
+    </header>
+  </div>
+  <main class="wrap">
+    <div class="pt"><h1>About this sample · instructional design</h1></div>
+    <div class="layout">
+      <div class="cardp">
+        <div class="lbl">Overview</div>
+        <p><b>Audience.</b> Adult Arabic-speaking professionals, beginner level (Pre-A1 / A1).</p>
+        <p><b>Lesson.</b> Unit 1 · Lesson 1 “Hello! Nice to meet you”, 15–20 minutes self-paced, or a 40-minute trainer-led class.</p>
+        <p><b>Skills.</b> Listening, speaking, reading and writing at A1.</p>
+        <p><b>Devices.</b> Laptop, smart screen and phone.</p>
+        <p><b>Support.</b> English with optional Arabic help; audio on every phrase.</p>
+        <p><b>Standards.</b> SCORM 1.2 / 2004 and xAPI-ready: completion, score and can-do results report to any LMS.</p>
+        <p><b>Built with.</b> Our Lesson Editor on Edulectual LMS.</p>
+      </div>
+      <div class="grid9">
+        <div class="cardp"><b>1 · Gagné's 9 events</b><p>Attention, objectives, recall, presentation, guidance, practice, feedback, assessment, transfer.</p></div>
+        <div class="cardp"><b>2 · One action, one instruction</b><p>Every step asks for one tap, drag or recording, with a single instruction line.</p></div>
+        <div class="cardp"><b>3 · Story carries the flow</b><p>Each step gets Omar through a real moment on his first day in Riyadh.</p></div>
+        <div class="cardp"><b>4 · Single audio channel</b><p>Narrator, Sarah and Omar never overlap. Captions show only the line being spoken.</p></div>
+        <div class="cardp"><b>5 · Next is gated</b><p>Next stays grey until the step is done, then the narrator says “Now click on the Next button.”</p></div>
+        <div class="cardp"><b>6 · Presentation → guided → free</b><p>Phrase cards, then match / listen / build / reply, then your own sentences and a role-play.</p></div>
+        <div class="cardp"><b>7 · Elaborative feedback</b><p>Explains why, gives a hint that replaces the instruction, and allows one retry.</p></div>
+        <div class="cardp"><b>8 · Mastery 80% + review</b><p>Role-play check passes at 4 of 5; below that, a short review path and new questions.</p></div>
+        <div class="cardp"><b>9 · UDL and Arabic support</b><p>Tap-to-hear, Slow speed, captions, optional Arabic (RTL) help, mic optional, keyboard access.</p></div>
+      </div>
+    </div>
+  </main>
+  <footer class="ft" data-footer>Sample built on Edulectual LMS</footer>
+  <script>
+    fetch("../config.json").then(function(r){return r.json();}).then(function(cfg){
+      document.querySelectorAll("[data-course-name]").forEach(function(e){ e.textContent = cfg.courseName; });
+      document.querySelectorAll(".mk").forEach(function(e){ e.textContent = cfg.initials; });
+      document.title = cfg.courseName + " · About this sample";
+      document.querySelector("[data-footer]").textContent = cfg.footer;
+    });
+  </script>
+</body>
+</html>

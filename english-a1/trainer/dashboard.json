@@ -1,0 +1,28 @@
+{
+  "label": "SAMPLE DATA",
+  "cohort": "Riyadh A",
+  "updated": "1 Jan 2027, 3:00 PM",
+  "kpis": {
+    "completed": "9 / 12",
+    "passed": "8 / 12",
+    "average": "84%",
+    "time": "18 min",
+    "speaking": "75%"
+  },
+  "learners": [
+    {"name":"Abdullah Al-Qahtani","progress":100,"check":"4/5","status":"Passed","speaking":"Recorded 3","passedOn":"2nd try"},
+    {"name":"Noura Al-Harbi","progress":100,"check":"5/5","status":"Passed","speaking":"Recorded 2","passedOn":"1st try"},
+    {"name":"Faisal Al-Otaibi","progress":100,"check":"4/5","status":"Passed","speaking":"Skipped","passedOn":"1st try"},
+    {"name":"Reem Al-Dosari","progress":80,"check":"3/5","status":"Review path","speaking":"Recorded 1","passedOn":"—"},
+    {"name":"Khalid Al-Shehri","progress":100,"check":"5/5","status":"Passed","speaking":"Recorded 3","passedOn":"1st try"},
+    {"name":"Lama Al-Zahrani","progress":60,"check":"—","status":"In progress","speaking":"—","passedOn":"—"},
+    {"name":"Saad Al-Mutairi","progress":100,"check":"4/5","status":"Passed","speaking":"Recorded 2","passedOn":"2nd try"},
+    {"name":"Hessa Al-Subaie","progress":30,"check":"—","status":"In progress","speaking":"—","passedOn":"—"}
+  ],
+  "mastery": [
+    {"label":"Say hello and goodbye","pct":92},
+    {"label":"Say my name","pct":83},
+    {"label":"Say where I am from","pct":67},
+    {"label":"Ask name and country","pct":58}
+  ]
+}
