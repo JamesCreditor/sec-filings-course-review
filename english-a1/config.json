@@ -1,0 +1,15 @@
+{
+  "courseName": "English Start",
+  "initials": "ES",
+  "logo": null,
+  "footer": "Sample built on Edulectual LMS",
+  "colors": {
+    "navy": "#0F2A4A",
+    "gold": "#E3A23B",
+    "sand": "#F5F2EC",
+    "ink": "#13233A",
+    "ok": "#1E7F52",
+    "warn": "#B4500C",
+    "teal": "#1F6F7D"
+  }
+}

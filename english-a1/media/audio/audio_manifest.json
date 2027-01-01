@@ -1,0 +1,1211 @@
+{
+ "voices": {
+  "narrator": "en-US-AndrewNeural",
+  "sarah": "en-US-AvaNeural",
+  "omar": "en-GB-OliverNeural"
+ },
+ "slow_rate": "-30%",
+ "loudness": "-16 LUFS integrated, -1.5 dBTP, mono 24 kHz MP3 64 kbps",
+ "items": [
+  {
+   "id": "n00_next",
+   "file": "audio/narration/n00_next.mp3",
+   "text": "Now click on the Next button.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "n00_next_result",
+   "file": "audio/narration/n00_next_result.mp3",
+   "text": "Now click on Next to see your result.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 2.26
+  },
+  {
+   "id": "n00_show_answer",
+   "file": "audio/narration/n00_show_answer.mp3",
+   "text": "Here is the right answer. Tap it to continue.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 2.93
+  },
+  {
+   "id": "n01_welcome",
+   "file": "audio/narration/n01_welcome.mp3",
+   "text": "Welcome. In this lesson, you will learn to greet people, say your name, and say where you are from, in English.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 6.79
+  },
+  {
+   "id": "n02_intro",
+   "file": "audio/narration/n02_intro.mp3",
+   "text": "This is Omar. Today is his first day at a new job in Riyadh. His colleagues come from many countries, so everyone speaks English at work.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 8.83
+  },
+  {
+   "id": "n02_after",
+   "file": "audio/narration/n02_after.mp3",
+   "text": "Sarah works at the front desk. Omar wants to answer her. Let's help him.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 4.78
+  },
+  {
+   "id": "n03_intro",
+   "file": "audio/narration/n03_intro.mp3",
+   "text": "Here are your goals for today. You may already know the first one: Hello.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 4.34
+  },
+  {
+   "id": "n04_intro",
+   "file": "audio/narration/n04_intro.mp3",
+   "text": "Tap a card. Listen, then say it quietly to yourself.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 3.86
+  },
+  {
+   "id": "n04_done",
+   "file": "audio/narration/n04_done.mp3",
+   "text": "Good. You know eight phrases now.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 2.52
+  },
+  {
+   "id": "n05_intro",
+   "file": "audio/narration/n05_intro.mp3",
+   "text": "Look at each picture, then find its words.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 2.81
+  },
+  {
+   "id": "n05_ok_hello",
+   "file": "audio/narration/n05_ok_hello.mp3",
+   "text": "Yes. Hello is good at any time of day.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 3.0
+  },
+  {
+   "id": "n05_ok_morning",
+   "file": "audio/narration/n05_ok_morning.mp3",
+   "text": "Yes. We say Good morning at the start of the day.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 3.24
+  },
+  {
+   "id": "n05_ok_name",
+   "file": "audio/narration/n05_ok_name.mp3",
+   "text": "Yes. The name badge goes with: My name is.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 3.55
+  },
+  {
+   "id": "n05_ok_from",
+   "file": "audio/narration/n05_ok_from.mp3",
+   "text": "Yes. The globe goes with: I am from.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 3.22
+  },
+  {
+   "id": "n05_try",
+   "file": "audio/narration/n05_try.mp3",
+   "text": "Not quite. Tap the words to hear them, then try again.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 3.65
+  },
+  {
+   "id": "n06_intro",
+   "file": "audio/narration/n06_intro.mp3",
+   "text": "It is nine o'clock in the morning. Omar arrives at work.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 3.55
+  },
+  {
+   "id": "n06_ok",
+   "file": "audio/narration/n06_ok.mp3",
+   "text": "Right. Good morning is for the morning.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 2.5
+  },
+  {
+   "id": "n06_try",
+   "file": "audio/narration/n06_try.mp3",
+   "text": "Not quite. Listen again. Is it morning, evening, or time to go home?",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 5.09
+  },
+  {
+   "id": "n07_intro",
+   "file": "audio/narration/n07_intro.mp3",
+   "text": "Sarah comes to meet Omar. Watch and listen.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 3.05
+  },
+  {
+   "id": "n07_ok",
+   "file": "audio/narration/n07_ok.mp3",
+   "text": "Good. Sarah asked his name, so Omar says his name.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 3.98
+  },
+  {
+   "id": "n07_try",
+   "file": "audio/narration/n07_try.mp3",
+   "text": "Not quite. Sarah asked: What's your name? Listen again.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 4.27
+  },
+  {
+   "id": "n08_intro",
+   "file": "audio/narration/n08_intro.mp3",
+   "text": "Now build Omar's answer, one word at a time.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 3.0
+  },
+  {
+   "id": "n08_try",
+   "file": "audio/narration/n08_try.mp3",
+   "text": "Not quite. The sentence starts with: My.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 3.14
+  },
+  {
+   "id": "n08_ok",
+   "file": "audio/narration/n08_ok.mp3",
+   "text": "Well done. Now listen to Omar.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 2.66
+  },
+  {
+   "id": "n09_try",
+   "file": "audio/narration/n09_try.mp3",
+   "text": "Where asks about a place. Listen to Sarah again.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 3.29
+  },
+  {
+   "id": "n09_ok",
+   "file": "audio/narration/n09_ok.mp3",
+   "text": "Right. Omar says his city: I am from Riyadh.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 3.65
+  },
+  {
+   "id": "n10_intro",
+   "file": "audio/narration/n10_intro.mp3",
+   "text": "Now it's your turn to speak. First, listen to Omar.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 3.89
+  },
+  {
+   "id": "n10_tip",
+   "file": "audio/narration/n10_tip.mp3",
+   "text": "Clear is better than perfect. Say each word slowly and clearly.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 4.1
+  },
+  {
+   "id": "n10_skip",
+   "file": "audio/narration/n10_skip.mp3",
+   "text": "No problem. You can practise speaking later, from your phrasebook.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 3.98
+  },
+  {
+   "id": "n11_ok",
+   "file": "audio/narration/n11_ok.mp3",
+   "text": "Good. Now the sentences are about you, not Omar.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 3.67
+  },
+  {
+   "id": "n11_saved",
+   "file": "audio/narration/n11_saved.mp3",
+   "text": "Saved. You can find them in My Phrasebook.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 2.88
+  },
+  {
+   "id": "n12_open",
+   "file": "audio/narration/n12_open.mp3",
+   "text": "This is your phrasebook. Tap any phrase to hear it again.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 3.5
+  },
+  {
+   "id": "n13_intro",
+   "file": "audio/narration/n13_intro.mp3",
+   "text": "The next day, Sarah introduces Omar to the team. You are Omar. There are no hints in this check.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 6.12
+  },
+  {
+   "id": "n13_pass",
+   "file": "audio/narration/n13_pass.mp3",
+   "text": "Well done. You passed the check.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 2.47
+  },
+  {
+   "id": "n14_fail",
+   "file": "audio/narration/n14_fail.mp3",
+   "text": "Almost there. You need four out of five. Let's practise the ones that were tricky.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 5.14
+  },
+  {
+   "id": "n14_retry",
+   "file": "audio/narration/n14_retry.mp3",
+   "text": "Now try the check again. The questions are new.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 2.9
+  },
+  {
+   "id": "n15_done",
+   "file": "audio/narration/n15_done.mp3",
+   "text": "Well done. Omar is ready for his first week, and so are you.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 4.18
+  },
+  {
+   "id": "g1",
+   "file": "audio/narration/g1.mp3",
+   "text": "I can say hello and goodbye.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 1.97
+  },
+  {
+   "id": "g2",
+   "file": "audio/narration/g2.mp3",
+   "text": "I can say my name.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "g3",
+   "file": "audio/narration/g3.mp3",
+   "text": "I can say where I am from.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "g4",
+   "file": "audio/narration/g4.mp3",
+   "text": "I can ask: What's your name? and: Where are you from? And I can answer.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 5.04
+  },
+  {
+   "id": "i01",
+   "file": "audio/instructions/i01.mp3",
+   "text": "Press Start to begin.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "i02",
+   "file": "audio/instructions/i02.mp3",
+   "text": "Tap Sarah to hear her.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "i03",
+   "file": "audio/instructions/i03.mp3",
+   "text": "Tap each goal to hear it.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "i04",
+   "file": "audio/instructions/i04.mp3",
+   "text": "Tap each card to hear it.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "i05",
+   "file": "audio/instructions/i05.mp3",
+   "text": "Match each picture to its words.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 2.26
+  },
+  {
+   "id": "i06",
+   "file": "audio/instructions/i06.mp3",
+   "text": "Listen, then choose the picture.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 2.16
+  },
+  {
+   "id": "i07",
+   "file": "audio/instructions/i07.mp3",
+   "text": "Choose Omar's reply to Sarah.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 2.26
+  },
+  {
+   "id": "i08",
+   "file": "audio/instructions/i08.mp3",
+   "text": "Drag the words to make Omar's sentence.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 2.5
+  },
+  {
+   "id": "i09_hint",
+   "file": "audio/instructions/i09_hint.mp3",
+   "text": "Hint: Start with: I am from. Then try again.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 3.67
+  },
+  {
+   "id": "i10a",
+   "file": "audio/instructions/i10a.mp3",
+   "text": "Watch Omar.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "i10b",
+   "file": "audio/instructions/i10b.mp3",
+   "text": "Press the mic and say the sentence.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 2.16
+  },
+  {
+   "id": "i10c",
+   "file": "audio/instructions/i10c.mp3",
+   "text": "Compare, then choose Yes or Try again.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 2.74
+  },
+  {
+   "id": "i11a",
+   "file": "audio/instructions/i11a.mp3",
+   "text": "Write your name.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "i11b",
+   "file": "audio/instructions/i11b.mp3",
+   "text": "Choose your country.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "i11c",
+   "file": "audio/instructions/i11c.mp3",
+   "text": "Save your sentences to My Phrasebook.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 2.28
+  },
+  {
+   "id": "i12",
+   "file": "audio/instructions/i12.mp3",
+   "text": "Tap a phrase to hear it again.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 1.99
+  },
+  {
+   "id": "i13",
+   "file": "audio/instructions/i13.mp3",
+   "text": "Listen to Sarah, then choose the best reply.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 2.93
+  },
+  {
+   "id": "i14",
+   "file": "audio/instructions/i14.mp3",
+   "text": "Tap each card to hear it again.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 1.99
+  },
+  {
+   "id": "i15",
+   "file": "audio/instructions/i15.mp3",
+   "text": "Download your certificate and your phrasebook.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%",
+   "duration": 2.59
+  },
+  {
+   "id": "s_good_morning",
+   "file": "audio/sarah/s_good_morning.mp3",
+   "text": "Good morning!",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "s_good_morning_omar",
+   "file": "audio/sarah/s_good_morning_omar.mp3",
+   "text": "Good morning, Omar!",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "s_whats_your_name",
+   "file": "audio/sarah/s_whats_your_name.mp3",
+   "text": "What's your name?",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "s_nice_to_meet_you_omar",
+   "file": "audio/sarah/s_nice_to_meet_you_omar.mp3",
+   "text": "Nice to meet you, Omar.",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "s_where_are_you_from",
+   "file": "audio/sarah/s_where_are_you_from.mp3",
+   "text": "Where are you from?",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "s_goodbye_omar",
+   "file": "audio/sarah/s_goodbye_omar.mp3",
+   "text": "Goodbye, Omar! See you tomorrow.",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 2.93
+  },
+  {
+   "id": "s_hello_im_sarah",
+   "file": "audio/sarah/s_hello_im_sarah.mp3",
+   "text": "Hello! I'm Sarah.",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 2.18
+  },
+  {
+   "id": "s_nice_to_meet_you",
+   "file": "audio/sarah/s_nice_to_meet_you.mp3",
+   "text": "Nice to meet you.",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "o_hello_sarah",
+   "file": "audio/omar/o_hello_sarah.mp3",
+   "text": "Hello, Sarah!",
+   "voice": "en-GB-OliverNeural",
+   "rate": "+0%",
+   "duration": 2.23
+  },
+  {
+   "id": "o_nice_to_meet_you_too",
+   "file": "audio/omar/o_nice_to_meet_you_too.mp3",
+   "text": "Nice to meet you too.",
+   "voice": "en-GB-OliverNeural",
+   "rate": "+0%",
+   "duration": 2.23
+  },
+  {
+   "id": "p_hello",
+   "file": "audio/phrases/normal/p_hello.mp3",
+   "text": "Hello!",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "p_hello",
+   "file": "audio/phrases/slow/p_hello.mp3",
+   "text": "Hello!",
+   "voice": "en-US-AvaNeural",
+   "rate": "-30%",
+   "duration": 1.92
+  },
+  {
+   "id": "p_good_morning",
+   "file": "audio/phrases/normal/p_good_morning.mp3",
+   "text": "Good morning!",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "p_good_morning",
+   "file": "audio/phrases/slow/p_good_morning.mp3",
+   "text": "Good morning!",
+   "voice": "en-US-AvaNeural",
+   "rate": "-30%",
+   "duration": 1.92
+  },
+  {
+   "id": "p_goodbye",
+   "file": "audio/phrases/normal/p_goodbye.mp3",
+   "text": "Goodbye!",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "p_goodbye",
+   "file": "audio/phrases/slow/p_goodbye.mp3",
+   "text": "Goodbye!",
+   "voice": "en-US-AvaNeural",
+   "rate": "-30%",
+   "duration": 1.92
+  },
+  {
+   "id": "p_whats_your_name",
+   "file": "audio/phrases/normal/p_whats_your_name.mp3",
+   "text": "What's your name?",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "p_whats_your_name",
+   "file": "audio/phrases/slow/p_whats_your_name.mp3",
+   "text": "What's your name?",
+   "voice": "en-US-AvaNeural",
+   "rate": "-30%",
+   "duration": 1.94
+  },
+  {
+   "id": "p_my_name_is",
+   "file": "audio/phrases/normal/p_my_name_is.mp3",
+   "text": "My name is ...",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "p_my_name_is",
+   "file": "audio/phrases/slow/p_my_name_is.mp3",
+   "text": "My name is ...",
+   "voice": "en-US-AvaNeural",
+   "rate": "-30%",
+   "duration": 1.92
+  },
+  {
+   "id": "p_where_are_you_from",
+   "file": "audio/phrases/normal/p_where_are_you_from.mp3",
+   "text": "Where are you from?",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "p_where_are_you_from",
+   "file": "audio/phrases/slow/p_where_are_you_from.mp3",
+   "text": "Where are you from?",
+   "voice": "en-US-AvaNeural",
+   "rate": "-30%",
+   "duration": 1.94
+  },
+  {
+   "id": "p_i_am_from",
+   "file": "audio/phrases/normal/p_i_am_from.mp3",
+   "text": "I am from ...",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "p_i_am_from",
+   "file": "audio/phrases/slow/p_i_am_from.mp3",
+   "text": "I am from ...",
+   "voice": "en-US-AvaNeural",
+   "rate": "-30%",
+   "duration": 1.94
+  },
+  {
+   "id": "p_nice_to_meet_you",
+   "file": "audio/phrases/normal/p_nice_to_meet_you.mp3",
+   "text": "Nice to meet you.",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "p_nice_to_meet_you",
+   "file": "audio/phrases/slow/p_nice_to_meet_you.mp3",
+   "text": "Nice to meet you.",
+   "voice": "en-US-AvaNeural",
+   "rate": "-30%",
+   "duration": 2.14
+  },
+  {
+   "id": "p_nice_to_meet_you_too",
+   "file": "audio/phrases/normal/p_nice_to_meet_you_too.mp3",
+   "text": "Nice to meet you too.",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "p_nice_to_meet_you_too",
+   "file": "audio/phrases/slow/p_nice_to_meet_you_too.mp3",
+   "text": "Nice to meet you too.",
+   "voice": "en-US-AvaNeural",
+   "rate": "-30%",
+   "duration": 2.21
+  },
+  {
+   "id": "p_good_evening",
+   "file": "audio/phrases/normal/p_good_evening.mp3",
+   "text": "Good evening!",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "p_good_evening",
+   "file": "audio/phrases/slow/p_good_evening.mp3",
+   "text": "Good evening!",
+   "voice": "en-US-AvaNeural",
+   "rate": "-30%",
+   "duration": 1.92
+  },
+  {
+   "id": "p_my_name_is_omar",
+   "file": "audio/phrases/normal/p_my_name_is_omar.mp3",
+   "text": "My name is Omar.",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "p_my_name_is_omar",
+   "file": "audio/phrases/slow/p_my_name_is_omar.mp3",
+   "text": "My name is Omar.",
+   "voice": "en-US-AvaNeural",
+   "rate": "-30%",
+   "duration": 2.28
+  },
+  {
+   "id": "p_i_am_from_riyadh",
+   "file": "audio/phrases/normal/p_i_am_from_riyadh.mp3",
+   "text": "I am from Riyadh.",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "p_i_am_from_riyadh",
+   "file": "audio/phrases/slow/p_i_am_from_riyadh.mp3",
+   "text": "I am from Riyadh.",
+   "voice": "en-US-AvaNeural",
+   "rate": "-30%",
+   "duration": 2.35
+  },
+  {
+   "id": "p_hello_sarah",
+   "file": "audio/phrases/normal/p_hello_sarah.mp3",
+   "text": "Hello, Sarah!",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "p_hello_sarah",
+   "file": "audio/phrases/slow/p_hello_sarah.mp3",
+   "text": "Hello, Sarah!",
+   "voice": "en-US-AvaNeural",
+   "rate": "-30%",
+   "duration": 1.92
+  },
+  {
+   "id": "p_goodbye_see_you_tomorrow",
+   "file": "audio/phrases/normal/p_goodbye_see_you_tomorrow.mp3",
+   "text": "Goodbye! See you tomorrow.",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 2.45
+  },
+  {
+   "id": "p_goodbye_see_you_tomorrow",
+   "file": "audio/phrases/slow/p_goodbye_see_you_tomorrow.mp3",
+   "text": "Goodbye! See you tomorrow.",
+   "voice": "en-US-AvaNeural",
+   "rate": "-30%",
+   "duration": 3.48
+  },
+  {
+   "id": "p_see_you_tomorrow",
+   "file": "audio/phrases/normal/p_see_you_tomorrow.mp3",
+   "text": "See you tomorrow!",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "p_see_you_tomorrow",
+   "file": "audio/phrases/slow/p_see_you_tomorrow.mp3",
+   "text": "See you tomorrow!",
+   "voice": "en-US-AvaNeural",
+   "rate": "-30%",
+   "duration": 2.14
+  },
+  {
+   "id": "p_good_morning_sarah",
+   "file": "audio/phrases/normal/p_good_morning_sarah.mp3",
+   "text": "Good morning, Sarah!",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "p_good_morning_sarah",
+   "file": "audio/phrases/slow/p_good_morning_sarah.mp3",
+   "text": "Good morning, Sarah!",
+   "voice": "en-US-AvaNeural",
+   "rate": "-30%",
+   "duration": 2.14
+  },
+  {
+   "id": "p_hello_im_sarah",
+   "file": "audio/phrases/normal/p_hello_im_sarah.mp3",
+   "text": "Hello! I'm Sarah.",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 2.18
+  },
+  {
+   "id": "p_hello_im_sarah",
+   "file": "audio/phrases/slow/p_hello_im_sarah.mp3",
+   "text": "Hello! I'm Sarah.",
+   "voice": "en-US-AvaNeural",
+   "rate": "-30%",
+   "duration": 3.1
+  },
+  {
+   "id": "w_my",
+   "file": "audio/phrases/normal/w_my.mp3",
+   "text": "My",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "w_my",
+   "file": "audio/phrases/slow/w_my.mp3",
+   "text": "My",
+   "voice": "en-US-AvaNeural",
+   "rate": "-30%",
+   "duration": 1.92
+  },
+  {
+   "id": "w_name",
+   "file": "audio/phrases/normal/w_name.mp3",
+   "text": "name",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "w_name",
+   "file": "audio/phrases/slow/w_name.mp3",
+   "text": "name",
+   "voice": "en-US-AvaNeural",
+   "rate": "-30%",
+   "duration": 1.92
+  },
+  {
+   "id": "w_is",
+   "file": "audio/phrases/normal/w_is.mp3",
+   "text": "is",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "w_is",
+   "file": "audio/phrases/slow/w_is.mp3",
+   "text": "is",
+   "voice": "en-US-AvaNeural",
+   "rate": "-30%",
+   "duration": 1.92
+  },
+  {
+   "id": "w_omar",
+   "file": "audio/phrases/normal/w_omar.mp3",
+   "text": "Omar.",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "w_omar",
+   "file": "audio/phrases/slow/w_omar.mp3",
+   "text": "Omar.",
+   "voice": "en-US-AvaNeural",
+   "rate": "-30%",
+   "duration": 1.92
+  },
+  {
+   "id": "w_from",
+   "file": "audio/phrases/normal/w_from.mp3",
+   "text": "from",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "w_from",
+   "file": "audio/phrases/slow/w_from.mp3",
+   "text": "from",
+   "voice": "en-US-AvaNeural",
+   "rate": "-30%",
+   "duration": 1.92
+  },
+  {
+   "id": "w_i",
+   "file": "audio/phrases/normal/w_i.mp3",
+   "text": "I",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 0.86
+  },
+  {
+   "id": "w_i",
+   "file": "audio/phrases/slow/w_i.mp3",
+   "text": "I",
+   "voice": "en-US-AvaNeural",
+   "rate": "-30%",
+   "duration": 1.92
+  },
+  {
+   "id": "w_am",
+   "file": "audio/phrases/normal/w_am.mp3",
+   "text": "am",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "w_am",
+   "file": "audio/phrases/slow/w_am.mp3",
+   "text": "am",
+   "voice": "en-US-AvaNeural",
+   "rate": "-30%",
+   "duration": 1.92
+  },
+  {
+   "id": "w_riyadh",
+   "file": "audio/phrases/normal/w_riyadh.mp3",
+   "text": "Riyadh.",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "w_riyadh",
+   "file": "audio/phrases/slow/w_riyadh.mp3",
+   "text": "Riyadh.",
+   "voice": "en-US-AvaNeural",
+   "rate": "-30%",
+   "duration": 1.92
+  },
+  {
+   "id": "c_saudi_arabia",
+   "file": "audio/phrases/normal/c_saudi_arabia.mp3",
+   "text": "I am from Saudi Arabia.",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 2.04
+  },
+  {
+   "id": "c_saudi_arabia",
+   "file": "audio/phrases/slow/c_saudi_arabia.mp3",
+   "text": "I am from Saudi Arabia.",
+   "voice": "en-US-AvaNeural",
+   "rate": "-30%",
+   "duration": 2.86
+  },
+  {
+   "id": "c_egypt",
+   "file": "audio/phrases/normal/c_egypt.mp3",
+   "text": "I am from Egypt.",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "c_egypt",
+   "file": "audio/phrases/slow/c_egypt.mp3",
+   "text": "I am from Egypt.",
+   "voice": "en-US-AvaNeural",
+   "rate": "-30%",
+   "duration": 2.35
+  },
+  {
+   "id": "c_jordan",
+   "file": "audio/phrases/normal/c_jordan.mp3",
+   "text": "I am from Jordan.",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "c_jordan",
+   "file": "audio/phrases/slow/c_jordan.mp3",
+   "text": "I am from Jordan.",
+   "voice": "en-US-AvaNeural",
+   "rate": "-30%",
+   "duration": 2.38
+  },
+  {
+   "id": "c_the_uae",
+   "file": "audio/phrases/normal/c_the_uae.mp3",
+   "text": "I am from the UAE.",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "c_the_uae",
+   "file": "audio/phrases/slow/c_the_uae.mp3",
+   "text": "I am from the UAE.",
+   "voice": "en-US-AvaNeural",
+   "rate": "-30%",
+   "duration": 2.35
+  },
+  {
+   "id": "c_kuwait",
+   "file": "audio/phrases/normal/c_kuwait.mp3",
+   "text": "I am from Kuwait.",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "c_kuwait",
+   "file": "audio/phrases/slow/c_kuwait.mp3",
+   "text": "I am from Kuwait.",
+   "voice": "en-US-AvaNeural",
+   "rate": "-30%",
+   "duration": 2.35
+  },
+  {
+   "id": "c_bahrain",
+   "file": "audio/phrases/normal/c_bahrain.mp3",
+   "text": "I am from Bahrain.",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "c_bahrain",
+   "file": "audio/phrases/slow/c_bahrain.mp3",
+   "text": "I am from Bahrain.",
+   "voice": "en-US-AvaNeural",
+   "rate": "-30%",
+   "duration": 2.42
+  },
+  {
+   "id": "c_qatar",
+   "file": "audio/phrases/normal/c_qatar.mp3",
+   "text": "I am from Qatar.",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "c_qatar",
+   "file": "audio/phrases/slow/c_qatar.mp3",
+   "text": "I am from Qatar.",
+   "voice": "en-US-AvaNeural",
+   "rate": "-30%",
+   "duration": 2.38
+  },
+  {
+   "id": "c_oman",
+   "file": "audio/phrases/normal/c_oman.mp3",
+   "text": "I am from Oman.",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "c_oman",
+   "file": "audio/phrases/slow/c_oman.mp3",
+   "text": "I am from Oman.",
+   "voice": "en-US-AvaNeural",
+   "rate": "-30%",
+   "duration": 2.3
+  },
+  {
+   "id": "c_yemen",
+   "file": "audio/phrases/normal/c_yemen.mp3",
+   "text": "I am from Yemen.",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "c_yemen",
+   "file": "audio/phrases/slow/c_yemen.mp3",
+   "text": "I am from Yemen.",
+   "voice": "en-US-AvaNeural",
+   "rate": "-30%",
+   "duration": 2.14
+  },
+  {
+   "id": "c_sudan",
+   "file": "audio/phrases/normal/c_sudan.mp3",
+   "text": "I am from Sudan.",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "c_sudan",
+   "file": "audio/phrases/slow/c_sudan.mp3",
+   "text": "I am from Sudan.",
+   "voice": "en-US-AvaNeural",
+   "rate": "-30%",
+   "duration": 2.42
+  },
+  {
+   "id": "c_pakistan",
+   "file": "audio/phrases/normal/c_pakistan.mp3",
+   "text": "I am from Pakistan.",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "c_pakistan",
+   "file": "audio/phrases/slow/c_pakistan.mp3",
+   "text": "I am from Pakistan.",
+   "voice": "en-US-AvaNeural",
+   "rate": "-30%",
+   "duration": 2.62
+  },
+  {
+   "id": "c_india",
+   "file": "audio/phrases/normal/c_india.mp3",
+   "text": "I am from India.",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "c_india",
+   "file": "audio/phrases/slow/c_india.mp3",
+   "text": "I am from India.",
+   "voice": "en-US-AvaNeural",
+   "rate": "-30%",
+   "duration": 2.16
+  },
+  {
+   "id": "c_the_philippines",
+   "file": "audio/phrases/normal/c_the_philippines.mp3",
+   "text": "I am from the Philippines.",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 2.04
+  },
+  {
+   "id": "c_the_philippines",
+   "file": "audio/phrases/slow/c_the_philippines.mp3",
+   "text": "I am from the Philippines.",
+   "voice": "en-US-AvaNeural",
+   "rate": "-30%",
+   "duration": 2.88
+  },
+  {
+   "id": "c_the_uk",
+   "file": "audio/phrases/normal/c_the_uk.mp3",
+   "text": "I am from the UK.",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "c_the_uk",
+   "file": "audio/phrases/slow/c_the_uk.mp3",
+   "text": "I am from the UK.",
+   "voice": "en-US-AvaNeural",
+   "rate": "-30%",
+   "duration": 2.26
+  },
+  {
+   "id": "c_the_usa",
+   "file": "audio/phrases/normal/c_the_usa.mp3",
+   "text": "I am from the USA.",
+   "voice": "en-US-AvaNeural",
+   "rate": "+0%",
+   "duration": 1.92
+  },
+  {
+   "id": "c_the_usa",
+   "file": "audio/phrases/slow/c_the_usa.mp3",
+   "text": "I am from the USA.",
+   "voice": "en-US-AvaNeural",
+   "rate": "-30%",
+   "duration": 2.52
+  }
+ ]
+}
