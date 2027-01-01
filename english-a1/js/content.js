@@ -130,6 +130,6 @@ window.CONTENT = {
     A2:{ sarah:"What's your name?", you:"My name is Omar.", youAudio:"p_my_name_is_omar", sarahAudio:"s_whats_your_name" },
     A3:{ sarah:"Nice to meet you, Omar.", you:"Nice to meet you too.", youAudio:"o_nice_to_meet_you_too", sarahAudio:"s_nice_to_meet_you_omar", omar:true },
     A4:{ sarah:"Where are you from?", you:"I am from Riyadh.", youAudio:"p_i_am_from_riyadh", sarahAudio:"s_where_are_you_from" },
-    A5:{ sarah:"See you tomorrow!", you:"Goodbye! See you tomorrow.", youAudio:"p_goodbye_see_you_tomorrow", sarahAudio:null }
+    A5:{ sarah:"See you tomorrow!", you:"Goodbye! See you tomorrow.", youAudio:"p_goodbye_see_you_tomorrow", sarahAudio:"p_see_you_tomorrow", sarahPhrase:true }
   }
 };

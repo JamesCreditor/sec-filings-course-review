@@ -19,7 +19,6 @@
   </organizations>
   <resources>
     <resource identifier="RES-1" type="webcontent" adlcp:scormtype="sco" href="index.html">
-      <file href="index.html"/>
       <file href="config.json"/>
       <file href="css/app.css"/>
       <file href="css/trainer.css"/>

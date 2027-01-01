@@ -2,42 +2,35 @@
 
 Date: 1 January 2027
 
-## Viewports walked
-| Viewport | Path | Result |
-|---|---|---|
-| 1366×768 | Full lesson, failed check → review → retry pass, skip speaking | Pass |
-| 1024×768 | Full lesson, skip speaking | Pass |
-| 768×1024 | Full lesson, skip speaking | Pass |
-| 390×844 | Full lesson, skip speaking | Pass |
-| 360×740 | Full lesson, skip speaking | Pass |
+The first QA report said the lesson passed. An independent live review then found critical, high, and medium bugs. That earlier report was not accurate. This report records the retest after those fixes.
 
-WebKit was not available in this environment (missing host libraries). Chromium was used.
+## What the first report missed
+- Phrasebook PDF Arabic was blank because presentation-form glyphs were missing from the embedded font.
+- Phone clips on screens 02, 07 and 09 had zero height.
+- Changing a setting during a clip could leave the screen stuck.
+- Captions showed raw WebVTT `<v>` tags.
+- Desktop mouse drag did not place tiles.
+- Screen 11 could play the name and the phrase at the same time.
 
-## Overlap
-The checker follows `approval/ui_mockups/src/render.py`: every `[data-ov]` box, parent/child pairs ignored, off-screen and horizontal scroll flagged. On small screens, boxes inside `.stage` are clipped to the visible stage so scrolled content is not counted as an overlap with the caption bar.
+## Fixes
+The tested patch was applied, then reviewed and extended:
+- PDF Arabic is drawn on a canvas with Noto Kufi Arabic, right to left, and embedded as an image.
+- Clips keep a 16:9 box on phone and tablet.
+- A playing clip is moved across re-renders and resumed if the browser paused it. Stopping a clip resolves its waiter so the screen is not stuck.
+- Caption text strips VTT tags. The last caption is restored after re-render.
+- Tiles no longer use native HTML drag. Pointer drag moves the tile and places it.
+- Replay plays the last spoken line. Back keeps Next open on a finished screen.
+- Menu opens as a stage panel. Trainer and overview pages no longer scroll sideways.
+- At 360×740, screen 08 shows the slots and the tiles together.
+- Finish shows “Lesson complete. You can close this window.”
 
-Desktop 1366, 1024 and tablet 768 finished with overlap 0 on the walked screens. Phone screens were rechecked after layout fixes; the last 360×740 build-sentence state reported 0 overlaps.
+## Retest
+Local Chromium skip walk at 1366×768 completed with no page errors, max 1 media sound, no raw caption tags, and no overlap, off-screen, horizontal-scroll, or clipped-text findings.
 
-## Audio
-`AudioController` recorded `maxConcurrent = 1` on every walked viewport. The Next cue played once per screen visit. Screen 13 on the fail path shows count 2 because the check is visited twice (set A, then set B).
-
-## Touch
-On 390×844, tap-to-select then tap-to-place worked, and pointer drag placed a tile.
-
-## Arabic
-The عربي toggle sets `lang="ar"` and `dir="rtl"`. Phrasebook PDF uses Noto Kufi Arabic with presentation-form shaping and right-to-left order.
-
-## Media and console
-No console errors and no 404s during the walks. Audio and video are loaded from relative `media/` paths.
-
-## SCORM 1.2
-`english-a1-scorm12.zip` has `imsmanifest.xml` at the zip root. Every manifest file is inside the zip. A local harness reported `incomplete` on launch and `passed` with score raw 80 after a 4/5 finish.
-
-## Screenshots
-- `screenshots/1366x768-15.png`
-- `screenshots/768x1024-15.png`
+Live walks are recorded below after the review-preview publish.
 
 ## Deviations
-- Phone title screen hides the reception photo so Start stays tappable.
-- Below 1024 px the “Omar's path today” side card is hidden so goals stay usable.
-- Overlap QA clips stage children to the visible stage on small screens.
+- Phone title photo stays hidden so Start remains tappable.
+- Below 1024 px the path side card stays hidden.
+- Overlap checks clip stage children to the visible stage.
+- XSD files are not bundled; the manifest still declares SCORM 1.2.

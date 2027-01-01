@@ -16,7 +16,7 @@
     pbOpen:false, pbTab:"all", pbHeardOnce:false, menuOpen:false,
     checkSet:"A", checkIndex:0, checkAnswers:[], checkScore:0, bestScore:0, attempts:0,
     missed:[], reviewHeard:{}, pendingCert:false, passed:false,
-    recordings:0, startedAt:Date.now(),
+    recordings:0, startedAt:Date.now(), completed:{},
     settings:{ arabic:false, slow:false, cc:true, large:false, contrast:false }
   };
 
@@ -60,7 +60,9 @@
     document.body.classList.toggle("cc-off", !state.settings.cc);
     AudioController.setSlow(state.settings.slow);
   }
+  var lastCap = { speaker:"", text:"" };
   function caption(speaker, text){
+    lastCap = { speaker:speaker, text:text };
     var b = $("#cap-speaker"), s = $("#cap-text");
     if (!b) return;
     b.textContent = speaker || "";
@@ -115,7 +117,9 @@
       if (state.nextCuePlayed) { state.nextReady = true; renderChrome(); return; }
       state.nextCuePlayed = true;
       var file = cue === "result" ? "audio/narration/n00_next_result.mp3" : "audio/narration/n00_next.mp3";
+      var scr = state.screen;
       AudioController.play(file, { text:textOf(file), speaker:"NARRATOR", screen:state.screen }).then(function(){
+        state.completed[scr] = true;
         state.nextReady = true; renderChrome(); persist();
       });
       renderChrome();
@@ -128,11 +132,12 @@
     state.pbOpen = false; state.menuOpen = false;
     state.screen = n; state.done = false; state.nextReady = false; state.nextCuePlayed = false;
     state.hint = false; state.tries = 0; state.showAnswer = false;
+    if (state.completed[n] && n!==13 && n!==14) { state.done = true; state.nextReady = true; state.nextCuePlayed = true; }
     persist();
     if (n===5) shuffleWords();
     if (n===8) resetBuild(CONTENT.tiles08, CONTENT.answer08);
     render();
-    enterScreen();
+    if (!(state.completed[n] && n!==13 && n!==14)) enterScreen();
     Scorm.track("experienced", "screen-"+n);
   }
 
@@ -183,13 +188,15 @@
     var end = box.querySelector("img.end");
     if (end) end.style.display = "none";
     video.style.display = "block";
-    return AudioController.playVideo(video, { speaker: meta.speaker.toUpperCase(), file: meta.file }).then(function(){
+    return AudioController.playVideo(video, { speaker: meta.speaker.toUpperCase(), file: meta.file }).then(function(why){
+      if (why === "stopped") { render(); return why; }
       video.style.display = "none";
       if (end) end.style.display = "block";
       if (id==="s1_welcome") {
         state.doneWatch = true;
         playId("n02_after").then(function(){ unlockNext(); render(); });
       }
+      return why;
     });
   }
 
@@ -226,6 +233,8 @@
     if (kind==="name") return '<svg width="56" height="56" viewBox="0 0 64 64"><rect x="6" y="14" width="52" height="38" rx="6" fill="#fff" stroke="#0F2A4A" stroke-width="3"/><rect x="6" y="14" width="52" height="12" fill="#0F2A4A"/></svg>';
     if (kind==="moon") return '<svg width="80" height="80" viewBox="0 0 64 64"><path d="M40 12 a20 20 0 1 0 14 34 a16 16 0 1 1 -14 -34Z" fill="#0F2A4A"/></svg>';
     if (kind==="door") return '<svg width="80" height="80" viewBox="0 0 64 64"><rect x="8" y="8" width="26" height="48" rx="3" fill="#DCE6F2" stroke="#0F2A4A" stroke-width="3"/></svg>';
+    if (kind==="ask" || kind==="fromq") return '<svg width="56" height="56" viewBox="0 0 64 64"><circle cx="28" cy="32" r="18" fill="#DCE6F2" stroke="#0F2A4A" stroke-width="3"/><text x="46" y="22" font-size="18" font-weight="700" fill="#0F2A4A">?</text></svg>';
+    if (kind==="meet") return '<svg width="56" height="56" viewBox="0 0 64 64"><circle cx="22" cy="20" r="8" fill="#0F2A4A"/><circle cx="42" cy="20" r="8" fill="#1F6F7D"/><path d="M8 50 Q10 32 22 32 Q34 32 36 50" fill="#0F2A4A"/><path d="M28 50 Q30 32 42 32 Q54 32 56 50" fill="#1F6F7D"/></svg>';
     return "";
   }
 
@@ -255,18 +264,20 @@
   }
 
   function capHtml(){
-    var nextLabel = state.pbOpen ? "Back to lesson" : (state.screen===15 ? "Finish" : "Next");
+    var panel = state.pbOpen || state.menuOpen;
+    var nextLabel = panel ? "Back to lesson" : (state.screen===15 ? (state.finished ? "Done" : "Finish") : "Next");
     var showNav = state.screen !== 1 || state.started;
     var locked = !state.nextReady;
-    if (state.pbOpen) locked = false;
+    if (panel) locked = false;
     return '<div class="capbar"><button class="rp" data-ov="replay" id="btn-replay" aria-label="Replay">'+ICONS.replay+'</button>'+
       '<div class="cap" data-ov="caption"><b id="cap-speaker"></b><span id="cap-text"></span></div>'+
-      (state.screen>1 && !state.pbOpen ? '<button class="back" data-ov="back" id="btn-back">Back</button>' : '')+
+      (state.screen>1 && !panel ? '<button class="back" data-ov="back" id="btn-back">Back</button>' : '')+
       (showNav && state.screen!==1 ? '<button class="next '+(locked?"locked":"active")+'" data-ov="next" id="btn-next" '+(locked?"disabled":"")+'>'+(locked?ICONS.lock:"")+nextLabel+(locked?"":ICONS.next)+'</button>' : '')+
       '</div><footer class="ft" data-ov="footer">'+CFG.footer+'</footer>';
   }
 
   function screenHtml(){
+    if (state.menuOpen) return menuPanelHtml();
     if (state.pbOpen) return phrasebookHtml();
     var s = state.screen;
     if (s===1) return screen01();
@@ -299,7 +310,7 @@
       '<div class="card" data-ov="story-card" style="width:min(418px,100%);padding:22px"><div class="lbl">Omar\'s first day</div><h2 style="margin:8px 0;color:var(--navy)">A new job in Riyadh</h2>'+
       '<p style="line-height:1.55;margin-bottom:14px">Omar is from Riyadh. Today he starts a new job at an international company. His colleagues come from many countries. Sarah works at the front desk.</p>'+
       '<div class="st"><div class="n">1</div>Say hello</div><div class="st"><div class="n">2</div>Say his name</div><div class="st"><div class="n">3</div>Say where he is from</div>'+
-      (state.doneWatch?'<div style="color:var(--ok);font-weight:600;margin-top:10px">You watched Sarah.</div>':'<button class="btn pri" id="btn-watch">'+ICONS.play+'Play Sarah</button>')+
+      (state.doneWatch?'<div style="color:var(--ok);font-weight:600;margin-top:10px">✓ You watched Sarah.</div>':'<button class="btn pri" id="btn-watch">'+ICONS.play+'Play Sarah</button>')+
       '</div></div>';
   }
   function screen03(){
@@ -308,13 +319,13 @@
     }).join("");
     return '<div class="stage-inner"><div class="card grow" data-ov="objectives" style="padding:20px"><div class="lbl">Today\'s goals · CEFR A1 can-do</div><h2 style="margin:8px 0 14px;color:var(--navy)">By the end, you can:</h2>'+rows+'</div>'+
       '<div class="card" data-ov="path" style="width:min(420px,100%);padding:20px"><div class="lbl">Omar\'s path today</div><h3 style="margin:8px 0 14px;color:var(--navy)">5 short steps · about 17 minutes</h3>'+
-      '<div class="st"><div class="n">1</div><div>Learn the words</div></div><div class="st"><div class="n">2</div><div>Practise with Sarah</div></div><div class="st"><div class="n">3</div><div>Speak</div></div><div class="st"><div class="n">4</div><div>Role-play check</div></div><div class="st"><div class="n">5</div><div>Can-do certificate</div></div></div></div>';
+      '<div class="st"><div class="n">1</div><div><div>Learn the words</div><div style="font-size:13px;color:var(--muted)">Tap to hear 8 phrases</div></div></div><div class="st"><div class="n">2</div><div><div>Practise with Sarah</div><div style="font-size:13px;color:var(--muted)">Match, listen, build, reply</div></div></div><div class="st"><div class="n">3</div><div><div>Speak</div><div style="font-size:13px;color:var(--muted)">Record and compare (optional)</div></div></div><div class="st"><div class="n">4</div><div><div>Role-play check</div><div style="font-size:13px;color:var(--muted)">Pass with 4 of 5</div></div></div><div class="st"><div class="n">5</div><div><div>Can-do certificate</div><div style="font-size:13px;color:var(--muted)">Plus your phrasebook as a PDF</div></div></div></div></div>';
   }
   function screen04(){
     var n = Object.keys(state.heardCards).length;
     var cards = CONTENT.phrases.map(function(p,i){
       var heard = !!state.heardCards[p.id];
-      return '<button class="vc'+(heard?"":"")+'" data-card="'+p.id+'" data-ov="card-'+i+'"><div class="pi">'+picSvg(["hello","morning","door","name","name","from","from","hello"][i])+'</div><div class="ph">'+p.text+'</div>'+
+      return '<button class="vc'+(heard?"":"")+'" data-card="'+p.id+'" data-ov="card-'+i+'"><div class="pi">'+picSvg(["hello","morning","door","ask","name","fromq","from","meet"][i])+'</div><div class="ph">'+p.text+'</div>'+
         (state.settings.arabic?'<div class="gl" lang="ar" dir="rtl">'+p.ar+'</div>':'')+
         '<div class="bt"><span class="spk">'+ICONS.spk+'</span><span style="font-size:13px;font-weight:600;color:'+(heard?"var(--ok)":"var(--muted)")+'">'+(heard?"Heard":"Tap to hear")+'</span></div></button>';
     }).join("");
@@ -328,9 +339,9 @@
     var words = (state.wordOrder.length?state.wordOrder:[0,1,2,3]).map(function(wi,i){
       var m = CONTENT.match[wi];
       var ok = state.matched[m.pic];
-      return '<div class="wd'+(ok?" ok":"")+'" data-ov="word-'+i+'"><button class="spk" data-hear="'+m.audio+'" aria-label="Hear '+m.word+'">'+ICONS.spk+'</button><button class="t" data-word="'+m.pic+'" style="flex:1;text-align:left;background:none">'+m.word+'</button>'+(ok?'<span class="tick">'+ICONS.tick+'</span>':'')+'</div>';
+      return '<div class="wd'+(ok?" ok":"")+(state.matchWord===m.pic?" sel":"")+'" data-ov="word-'+i+'"><button class="spk" data-hear="'+m.audio+'" aria-label="Hear '+m.word+'">'+ICONS.spk+'</button><button class="t" data-word="'+m.pic+'" style="flex:1;text-align:left;background:none">'+m.word+'</button>'+(ok?'<span class="tick">'+ICONS.tick+'</span>':'')+'</div>';
     }).join("");
-    return '<div class="match" data-ov="match"><div class="side">'+pics+'</div><div></div><div class="side">'+words+'</div></div>';
+    return '<div class="match" data-ov="match"><svg class="match-lines" id="match-lines" aria-hidden="true"></svg><div class="side">'+pics+'</div><div></div><div class="side">'+words+'</div></div>';
   }
   function screen06(){
     return '<div class="stage-inner"><div class="card" data-ov="listen-card" style="width:min(420px,100%);padding:20px;display:flex;flex-direction:column;align-items:center;text-align:center">'+
@@ -366,9 +377,9 @@
     var slots = state.slots.map(function(t,i){ return '<button class="sl'+(t?" f":"")+'" data-slot="'+i+'" data-ov="slot-'+(i+1)+'">'+(t||"")+'</button>'; }).join("");
     var tiles = state.tiles.map(function(t){
       var used = state.slots.indexOf(t.text)>=0;
-      return used ? '<div class="tl ghost">'+t.text+'</div>' : '<button class="tl'+(state.tileSel===t.text?" sel":"")+'" draggable="true" data-tile="'+t.text+'" data-hear-tile="'+t.id+'" data-ov="tile-'+t.id+'">'+t.text+'</button>';
+      return used ? '<div class="tl ghost">'+t.text+'</div>' : '<button class="tl'+(state.tileSel===t.text?" sel":"")+'" data-tile="'+t.text+'" data-hear-tile="'+t.id+'" data-ov="tile-'+t.id+'">'+t.text+'</button>';
     }).join("");
-    var pic = state.builtOk ? '<div style="width:160px;height:110px;flex:none;overflow:hidden;border-radius:14px">'+videoBox("o_my_name_is_omar_v2","Omar · video")+'</div>' : '<img class="avi" src="media/images/omar_closeup.jpg" width="110" height="110" alt="Omar">';
+    var pic = state.builtOk ? '<div style="width:120px;height:80px;flex:none;overflow:hidden;border-radius:14px">'+videoBox("o_my_name_is_omar_v2","Omar · video")+'</div>' : '<img class="avi" src="media/images/omar_closeup.jpg" width="72" height="72" alt="Omar">';
     return '<div class="col" style="height:100%;gap:16px"><div class="card" data-ov="sentence-card" style="padding:18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap">'+pic+
       '<div class="grow"><div style="margin-bottom:12px"><span class="lbl">SARAH ASKED</span> "What\'s your name?" <button class="spk" id="btn-replay-sarah" style="display:inline-flex;vertical-align:middle">'+ICONS.spk+'</button></div><div class="slots">'+slots+'</div></div>'+
       '<button class="btn '+(state.builtOk?"pri":"dis")+'" id="btn-hear-built" '+(state.builtOk?"":"disabled")+'>Hear it</button></div>'+
@@ -407,10 +418,13 @@
     if (state.speakDone && !state.skipped) rows.push(CONTENT.extraPhrases[0]);
     if (state.saved) {
       var c = CONTENT.countries.filter(function(x){return x.id===state.country;})[0];
-      rows.push({ id:"p_my_name_is", text:"My name is "+state.name+".", ar:"اسمي …", tab:"mine", from:"Your turn" });
+      rows.push({ id:"p_my_name_is", text:"My name is "+state.name+".", ar:"اسمي "+state.name, tab:"mine", from:"Your turn" });
       rows.push({ id: state.country, text:"I am from "+(c?c.name:"")+".", ar:c?c.ar:"", tab:"mine", from:"Your turn" });
     }
     var tab = state.pbTab;
+    var greetN = rows.filter(function(r){return r.tab==="greetings";}).length;
+    var aboutN = rows.filter(function(r){return r.tab==="about";}).length;
+    var mineN = rows.filter(function(r){return r.tab==="mine" || r.from==="Your turn";}).length;
     var shown = rows.filter(function(r){
       if (tab==="all") return true;
       if (tab==="greetings") return r.tab==="greetings";
@@ -423,16 +437,16 @@
         (state.settings.arabic?'<td class="a" lang="ar" dir="rtl">'+r.ar+'</td>':'<td></td>')+'<td>'+r.from+'</td></tr>';
     }).join("");
     return '<div class="panel" data-ov="phrasebook"><div class="card grow" style="padding:16px;overflow:auto"><div class="lbl">My Phrasebook · Unit 1 Lesson 1</div>'+
-      '<div class="tabs"><button data-tab="all" class="'+(tab==="all"?"on":"")+'">All ('+rows.length+')</button><button data-tab="greetings" class="'+(tab==="greetings"?"on":"")+'">Greetings</button><button data-tab="about" class="'+(tab==="about"?"on":"")+'">About me</button><button data-tab="mine" class="'+(tab==="mine"?"on":"")+'">My sentences</button></div>'+
+      '<div class="tabs"><button data-tab="all" class="'+(tab==="all"?"on":"")+'">All ('+rows.length+')</button><button data-tab="greetings" class="'+(tab==="greetings"?"on":"")+'">Greetings ('+greetN+')</button><button data-tab="about" class="'+(tab==="about"?"on":"")+'">About me ('+aboutN+')</button><button data-tab="mine" class="'+(tab==="mine"?"on":"")+'">My sentences ('+mineN+')</button></div>'+
       '<table class="pb"><tr><th>LISTEN</th><th>PHRASE</th><th>المعنى</th><th>SAVED FROM</th></tr>'+body+'</table></div>'+
-      '<div class="card" data-ov="download" style="width:min(360px,100%);padding:16px"><div class="lbl">Take it with you</div><p style="margin:12px 0;color:var(--muted)">A one-page PDF with every phrase, the Arabic meaning, and a QR code to hear each phrase on your phone.</p>'+
+      '<div class="card" data-ov="download" style="width:min(360px,100%);padding:16px"><div class="lbl">Take it with you</div><div class="pdfprev" data-ov="pdf-preview" aria-hidden="true"><div class="h"></div><div class="r"></div><div class="r"></div><div class="r"></div><div class="r"></div></div><p style="margin:12px 0;color:var(--muted)">A one-page PDF with every phrase, the Arabic meaning, and a QR code to hear each phrase on your phone.</p>'+
       '<button class="btn pri" id="btn-dl-pb" data-ov="dl-btn">Download My Phrasebook (PDF)</button></div></div>';
   }
   function currentCheck(){ return (state.checkSet==="A"?CONTENT.checkA:CONTENT.checkB)[state.checkIndex]; }
   function screen13(){
     var item = currentCheck();
     if (!item) return '<div class="card" style="padding:20px">Scoring…</div>';
-    var left = item.clip ? videoBox(item.clip,"Sarah · video") : '<img class="avi" src="media/images/sarah_hijab_closeup.jpg" width="120" height="120" alt="Sarah" style="margin:12px auto">';
+    var left = item.clip ? '<div style="aspect-ratio:16/9;width:100%;border-radius:12px;overflow:hidden">'+videoBox(item.clip,"Sarah · video")+'</div>' : '<img class="avi" src="media/images/sarah_hijab_closeup.jpg" width="120" height="120" alt="Sarah" style="margin:12px auto">';
     var dots = [0,1,2,3,4].map(function(i){ return '<i class="'+(i<state.checkIndex?"d":i===state.checkIndex?"c":"")+'">'+(i+1)+'</i>'; }).join("");
     var body;
     if (item.type==="build") {
@@ -454,18 +468,23 @@
       '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px"><span style="color:var(--muted);font-size:13px">Answers are checked at the end of the role-play.</span><button class="btn pri" id="btn-confirm" data-ov="confirm">Confirm answer</button></div></div></div>';
   }
   function screen14(){
+    var heardN = Object.keys(state.reviewHeard).length;
     var cards = state.missed.map(function(id,i){
       var info = CONTENT.reviewYou[id] || {};
       var heard = state.reviewHeard[id];
       return '<button class="card" data-review="'+id+'" data-ov="review-'+(i+1)+'" style="padding:16px;text-align:left"><div class="lbl">Review '+(i+1)+'</div>'+
-        '<div style="color:var(--warn);margin:8px 0">You chose: "'+(state.checkAnswers.filter(function(a){return a.id===id;})[0]||{}).response+'"</div>'+
-        '<div>SARAH: '+(info.sarah||"")+'</div><div>YOU: '+(info.you||"")+'</div><div style="margin-top:8px;font-weight:600;color:'+(heard?"var(--ok)":"var(--gold2)")+'">'+(heard?"Heard":"Tap to hear")+'</div></button>';
+        '<div style="color:var(--warn);margin:8px 0">You chose: "'+((state.checkAnswers.filter(function(a){return a.id===id;})[0]||{}).response||"")+'"</div>'+
+        '<div class="pr"><span class="w">SARAH</span><span class="spk">'+ICONS.spk+'</span><span>'+(info.sarah||"")+'</span></div>'+
+        '<div class="pr"><span class="w">YOU</span><span class="spk">'+ICONS.spk+'</span><span>'+(info.you||"")+'</span></div>'+
+        '<div style="margin-top:8px;font-weight:600;color:'+(heard?"var(--ok)":"var(--gold2)")+'">'+(heard?"Heard":"Tap to hear")+'</div></button>';
     }).join("");
+    var allHeard = heardN>=state.missed.length && state.missed.length;
     return '<div class="col" style="height:100%;gap:12px"><div class="card" data-ov="result" style="padding:16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap">'+
       '<div class="ring" style="background:conic-gradient(var(--gold) 0 '+(state.checkScore*20)+'%,#EEE9E0 0)"><div>'+state.checkScore+'/5<small style="font-size:12px;color:var(--muted)">'+(state.checkScore*20)+'%</small></div></div>'+
-      '<div><h2 style="color:var(--navy)">Almost there!</h2><p>You need 4 of 5 to get your certificate. Let\'s review, then try again.</p></div></div>'+
+      '<div><h2 style="color:var(--navy)">Almost there!</h2><p>You need 4 of 5 to get your certificate. Let\'s review, then try again.</p></div>'+
+      '<div class="path" style="display:flex;gap:8px;margin-left:auto;flex-wrap:wrap"><div class="ps on" data-ov="path-1"><b>1 · Review</b><div>'+state.missed.length+' phrases</div></div><div class="ps'+(allHeard?"":" lk")+'" data-ov="path-2"><b>2 · Practise</b><div>2 quick items</div></div><div class="ps lk" data-ov="path-3"><b>3 · Check again</b><div>new questions</div></div></div></div>'+
       '<div class="stage-inner" style="flex:1">'+cards+'</div>'+
-      (Object.keys(state.reviewHeard).length>=state.missed.length && state.missed.length ? '<button class="btn gold" id="btn-retry-check">Try the check again</button>' : '')+'</div>';
+      (allHeard ? '<button class="btn gold" id="btn-retry-check">Try the check again</button>' : '')+'</div>';
   }
   function screen15(){
     var learner = state.name || Scorm.learnerName() || "Learner";
@@ -475,9 +494,12 @@
       '<div style="color:var(--muted)">This certifies that</div><h2>'+learner+'</h2>'+
       '<p>can greet people, say their name and say where they are from in English, and ask others the same questions.</p>'+
       (state.pendingCert?'<p style="color:var(--warn);font-weight:700">Certificate pending</p>':'')+
-      '<p style="margin-top:auto;color:var(--muted)">Check score: '+score+' / 5 ('+(score*20)+'%)</p></div></div>'+
+      '<div style="display:flex;gap:24px;margin-top:12px;color:var(--muted);font-size:13px"><div style="border-top:1px solid #B9C3CF;padding-top:6px;min-width:120px">Trainer signature</div><div style="border-top:1px solid #B9C3CF;padding-top:6px">Verification ID · '+(state.verifyId||"EA1")+'</div></div>'+
+      '<div style="display:flex;gap:16px;margin-top:auto;flex-wrap:wrap;font-size:13px;color:var(--muted)"><div>Lesson<b style="display:block;color:var(--navy)">Unit 1 · Lesson 1</b></div><div>Level<b style="display:block;color:var(--navy)">CEFR A1</b></div><div>Date<b style="display:block;color:var(--navy)">'+today()+'</b></div><div>Check score<b style="display:block;color:var(--navy)">'+score+' / 5 ('+(score*20)+'%)</b></div></div></div></div>'+
       '<div class="card" data-ov="summary" style="width:min(480px,100%);padding:18px"><div class="lbl">Your progress</div><h3 style="margin:8px 0;color:var(--navy)">4 of 4 can-do goals</h3>'+
-      CONTENT.goals.map(function(g){ return '<div style="padding:6px 0;border-bottom:1px solid #EFEBE3">'+g.text+'</div>'; }).join("")+
+      CONTENT.goals.map(function(g){ return '<div style="display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #EFEBE3"><span class="tick">'+ICONS.tick+'</span>'+g.text+'</div>'; }).join("")+
+      '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0"><div style="background:#F6F4EF;border-radius:12px;padding:8px"><b>'+Math.max(1, Math.round((Date.now()-state.startedAt)/60000))+' min</b><div style="font-size:12px;color:var(--muted)">time</div></div><div style="background:#F6F4EF;border-radius:12px;padding:8px"><b>'+phraseCount()+'</b><div style="font-size:12px;color:var(--muted)">phrases saved</div></div><div style="background:#F6F4EF;border-radius:12px;padding:8px"><b>'+state.recordings+'</b><div style="font-size:12px;color:var(--muted)">recordings</div></div><div style="background:#F6F4EF;border-radius:12px;padding:8px"><b>'+(state.attempts>1?"2nd try":"1st try")+'</b><div style="font-size:12px;color:var(--muted)">check passed</div></div></div>'+
+      (state.finished?'<p data-ov="finish-msg" style="margin:8px 0;color:var(--ok);font-weight:700">Lesson complete. You can close this window.</p>':'')+
       '<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn gold" id="btn-dl-cert" data-ov="dl-cert">Certificate (PDF)</button><button class="btn pri" id="btn-dl-pb2" data-ov="dl-pb">My Phrasebook (PDF)</button></div>'+
       '<p style="margin-top:12px;color:var(--muted)">Next lesson: <b>Numbers 1 to 10 and phone numbers</b></p></div></div>';
   }
@@ -485,9 +507,12 @@
   function renderChrome(){
     var next = $("#btn-next");
     if (!next) return;
-    var locked = state.pbOpen ? false : !state.nextReady;
+    var panel = state.pbOpen || state.menuOpen;
+    var locked = panel ? false : !state.nextReady;
     next.className = "next " + (locked ? "locked" : "active");
     next.disabled = locked;
+    var nextLabel = panel ? "Back to lesson" : (state.screen===15 ? (state.finished ? "Done" : "Finish") : "Next");
+    next.innerHTML = (locked?ICONS.lock:"") + nextLabel + (locked?"":ICONS.next);
   }
   function fillNames(){
     document.querySelectorAll("[data-course-name]").forEach(function(e){ e.textContent = CFG.courseName; });
@@ -498,16 +523,52 @@
   }
   function render(){
     var app = $("#app");
+    var liveVid = document.querySelector("[data-clip] video");
+    var liveId = (liveVid && !liveVid.paused && !liveVid.ended) ? liveVid.closest("[data-clip]").getAttribute("data-clip") : null;
     app.innerHTML = headerHtml() + instrHtml() + '<div class="stage" data-ov="stage">'+screenHtml()+'</div>' + capHtml() +
-      (state.menuOpen ? menuHtml() : "");
+      "";
     fillNames();
     bind();
+    if (liveId) {
+      var nb = document.querySelector('[data-clip="'+liveId+'"]');
+      var nv = nb && nb.querySelector("video");
+      if (nv) {
+        nv.replaceWith(liveVid);
+        liveVid.style.display = "block";
+        var ne = nb.querySelector("img.end"); if (ne) ne.style.display = "none";
+        if (liveVid.paused && !liveVid.ended) liveVid.play().catch(function(){});
+      }
+    }
+    caption(lastCap.speaker, lastCap.text);
+    drawMatchLines();
   }
-  function menuHtml(){
-    return '<div class="menu-pop" data-ov="menu-pop" role="dialog" aria-label="Menu">'+
-      '<button id="m-large">Larger text</button><button id="m-contrast">High contrast</button>'+
-      '<button id="m-restart">Restart lesson</button><a href="trainer/index.html">Trainer pages</a>'+
-      '<p style="font-size:12px;color:var(--muted);padding:8px">Keyboard: Tab to move, Enter or Space to activate.</p></div>';
+  function drawMatchLines(){
+    var svg = document.getElementById("match-lines");
+    if (!svg) return;
+    var stage = svg.parentElement.getBoundingClientRect();
+    svg.setAttribute("viewBox", "0 0 "+stage.width+" "+stage.height);
+    svg.innerHTML = "";
+    Object.keys(state.matched).forEach(function(pic){
+      var a = document.querySelector('[data-pic="'+pic+'"]');
+      var b = document.querySelector('[data-word="'+pic+'"]');
+      if (!a || !b) return;
+      var ra=a.getBoundingClientRect(), rb=b.getBoundingClientRect();
+      var line=document.createElementNS("http://www.w3.org/2000/svg","path");
+      var x1=ra.right-stage.left, y1=ra.top+ra.height/2-stage.top, x2=rb.left-stage.left, y2=rb.top+rb.height/2-stage.top;
+      line.setAttribute("d","M"+x1+" "+y1+" C "+(x1+40)+" "+y1+", "+(x2-40)+" "+y2+", "+x2+" "+y2);
+      line.setAttribute("stroke","#1E7F52"); line.setAttribute("stroke-width","4"); line.setAttribute("fill","none");
+      svg.appendChild(line);
+    });
+  }
+  function menuPanelHtml(){
+    var trainer = Scorm.active() ? "" : '<a class="btn ghost" href="trainer/index.html">Trainer pages</a>';
+    return '<div class="panel" data-ov="menu-panel"><div class="card grow" style="padding:20px"><div class="lbl">Menu</div>'+
+      '<div style="display:flex;flex-direction:column;gap:10px;margin-top:12px;max-width:360px">'+
+      '<button class="btn ghost" id="m-large">Larger text</button>'+
+      '<button class="btn ghost" id="m-contrast">High contrast</button>'+
+      '<button class="btn ghost" id="m-restart">Restart lesson</button>'+trainer+
+      '<p style="font-size:13px;color:var(--muted)">Keyboard: Tab to move, Enter or Space to activate.</p>'+
+      '<button class="btn pri" id="m-back">Back to lesson</button></div></div></div>';
   }
 
   function bind(){
@@ -519,7 +580,7 @@
     ["btn-pb","btn-pb-p"].forEach(function(id){ var b=$("#"+id); if(b) b.onclick=openPhrasebook; });
     ["btn-menu","btn-menu-p"].forEach(function(id){ var b=$("#"+id); if(b) b.onclick=function(){ AudioController.stop(); state.menuOpen=!state.menuOpen; render(); }; });
     var ins = $("#btn-ins"); if (ins) ins.onclick = function(){ var k=currentInstr(); playId(k.file || CONTENT.instructions[instrKey()].file); };
-    var rp = $("#btn-replay"); if (rp) rp.onclick = function(){ /* last line stays in caption; replay instruction audio as fallback */ var k=currentInstr(); playId(k.file || "i01"); };
+    var rp = $("#btn-replay"); if (rp) rp.onclick = function(){ /* last line stays in caption; replay instruction audio as fallback */ if (AudioController.lastItem()) AudioController.replayLast(); else { var k=currentInstr(); playId(k.file || "i01"); } };
     var back = $("#btn-back"); if (back) back.onclick = function(){ if (state.screen>1) go(state.screen===14?13:state.screen-1); };
     var next = $("#btn-next"); if (next) next.onclick = onNext;
     var watch = $("#btn-watch"); if (watch) watch.onclick = function(){ playClip("s1_welcome"); };
@@ -537,8 +598,19 @@
       if (Object.keys(state.heardCards).length===8 && !state.done) { render(); playId("n04_done").then(function(){ unlockNext(); }); }
       else render();
     }; });
-    document.querySelectorAll("[data-pic]").forEach(function(b){ b.onclick=function(){ state.matchSel=b.getAttribute("data-pic"); render(); }; });
-    document.querySelectorAll("[data-word]").forEach(function(b){ b.onclick=function(){ tryMatch(b.getAttribute("data-word")); }; });
+    document.querySelectorAll("[data-pic]").forEach(function(b){
+      b.onclick=function(){
+        var pic=b.getAttribute("data-pic");
+        if (state.matchWord) { state.matchSel=pic; tryMatch(state.matchWord); state.matchWord=null; }
+        else { state.matchSel=pic; render(); }
+      };
+      b.addEventListener("pointerdown", function(e){ state.matchDrag=b.getAttribute("data-pic"); });
+    });
+    document.querySelectorAll("[data-word]").forEach(function(b){ b.onclick=function(){
+      var word=b.getAttribute("data-word");
+      if (state.matchSel) tryMatch(word);
+      else { state.matchWord=word; render(); }
+    }; });
     document.querySelectorAll("[data-hear]").forEach(function(b){ b.onclick=function(e){ e.stopPropagation(); var id=b.getAttribute("data-hear");
       if (id.indexOf("s_")==0 || id.indexOf("o_")==0 || id.indexOf("p_")==0 || id.indexOf("c_")==0 || id.indexOf("w_")==0) {
         if (id.indexOf("s_")==0) playId(id); else if (id.indexOf("o_")==0) playId(id); else AudioController.play(phraseFile(id), {text:textOf(phraseFile(id)), speaker:"SARAH"});
@@ -556,7 +628,8 @@
     var rs = $("#btn-replay-sarah"); if (rs) rs.onclick=function(){ playId("s_whats_your_name"); };
     var wo = $("#btn-watch-omar"); if (wo) wo.onclick=function(){ playClip("o_i_am_from_riyadh_final"); };
     var mic = $("#btn-mic"); if (mic) mic.onclick=startRec;
-    var pm = $("#btn-play-mine"); if (pm) pm.onclick=function(){ if(state.recUrl){ AudioController.stop(); var a=new Audio(state.recUrl); a.play(); } };
+    var pm = $("#btn-play-mine"); if (pm) pm.onclick=function(){ if(state.recUrl) AudioController.playUrl(state.recUrl, "Your recording"); };
+    var mb = $("#m-back"); if (mb) mb.onclick=function(){ state.menuOpen=false; render(); };
     var yes = $("#btn-yes"); if (yes) yes.onclick=function(){ state.speakDone=true; unlockNext(); };
     var ag = $("#btn-again"); if (ag) ag.onclick=function(){ state.speakStep="b"; render(); };
     var sk = $("#btn-skip"); if (sk) sk.onclick=skipSpeak;
@@ -577,6 +650,7 @@
   }
 
   function onNext(){
+    if (state.menuOpen) { state.menuOpen=false; render(); return; }
     if (state.pbOpen) { state.pbOpen=false; AudioController.stop(); render(); return; }
     if (!state.nextReady) return;
     AudioController.stop();
@@ -588,7 +662,15 @@
       playId("n14_retry").then(function(){ state.checkSet="B"; go(13); });
       return;
     }
-    if (state.screen===15) { Scorm.finish(state.bestScore, state.passed, state.pendingCert); Scorm.track("completed","lesson"); return; }
+    if (state.screen===15) {
+      if (!state.finished) {
+        state.finished = true;
+        Scorm.finish(state.bestScore, state.passed, state.pendingCert);
+        Scorm.track("completed","lesson");
+        render();
+      }
+      return;
+    }
     if (state.screen===11) go(13);
     else go(state.screen+1);
   }
@@ -667,8 +749,12 @@
       if (state.tries>=2) { state.slots=CONTENT.answer08.slice(); state.builtOk=true; playId("n00_show_answer").then(function(){ playClip("o_my_name_is_omar_v2").then(function(){ unlockNext(); }); }); }
     }
   }
-  var dragTile=null, dragX=0, dragY=0, dragMoved=false;
+  var dragTile=null, dragX=0, dragY=0, dragMoved=false, dragEl=null;
+  function dragEnd(){ if (dragEl) { dragEl.style.transform=""; dragEl.style.pointerEvents=""; dragEl.style.zIndex=""; } dragEl=null; dragTile=null; }
+  document.addEventListener("pointercancel", dragEnd);
   function dragStart(e){
+    e.preventDefault();
+    dragEl = e.currentTarget;
     dragTile = e.currentTarget.getAttribute("data-tile");
     dragX = e.clientX; dragY = e.clientY; dragMoved=false;
     try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
@@ -679,11 +765,18 @@
     var slot = el && el.closest("[data-slot]");
     if (slot && dragMoved) { state.tileSel=dragTile; placeTile(+slot.getAttribute("data-slot")); }
     else if (!dragMoved && dragTile) { playId(tileId(dragTile)); state.tileSel=dragTile; render(); }
-    dragTile=null;
+    else if (dragEl) { dragEl.style.transform=""; }
+    dragEnd();
+    if (state.matchDrag) {
+      var word = el && el.closest("[data-word]");
+      if (word) { state.matchSel = state.matchDrag; tryMatch(word.getAttribute("data-word")); }
+      state.matchDrag = null;
+    }
   });
   document.addEventListener("pointermove", function(e){
     if (!dragTile) return;
     if (Math.abs(e.clientX-dragX)>4 || Math.abs(e.clientY-dragY)>4) dragMoved=true;
+    if (dragMoved && dragEl) { dragEl.style.transform="translate("+(e.clientX-dragX)+"px,"+(e.clientY-dragY)+"px)"; dragEl.style.pointerEvents="none"; dragEl.style.zIndex="20"; dragEl.style.position="relative"; }
   });
 
   var mediaRec=null, chunks=[], recTimer=null, recStart=0;
@@ -715,21 +808,25 @@
     playId("n10_skip").then(function(){ unlockNext(); });
     render();
   }
+  var hearTok = 0;
   function hearMine(){
-    var c = state.country;
-    AudioController.enqueue([
-      { file: phraseFile("p_my_name_is"), text:"My name is ...", speaker:"SARAH" }
-    ]);
-    setTimeout(function(){
-      if (window.speechSynthesis && state.name) {
-        var u = new SpeechSynthesisUtterance(state.name); u.lang="en-US"; speechSynthesis.speak(u);
-      }
-    }, 1600);
-    setTimeout(function(){
-      if (c) AudioController.play(phraseFile(c), { text:textOf(phraseFile(c)), speaker:"SARAH" }).then(function(){
-        state.heardMine=true; playId("n11_ok");
+    var c = state.country, tok = ++hearTok;
+    var alive = function(){ return tok===hearTok && state.screen===11 && !state.pbOpen; };
+    AudioController.play(phraseFile("p_my_name_is"), { text:"My name is "+(state.name||"…")+".", speaker:"SARAH" }).then(function(){
+      return new Promise(function(res){
+        if (!alive() || !window.speechSynthesis || !state.name) return res();
+        var u = new SpeechSynthesisUtterance(state.name); u.lang = "en-US";
+        u.rate = state.settings.slow ? 0.8 : 1;
+        var t = setTimeout(res, 4000); u.onend = u.onerror = function(){ clearTimeout(t); res(); };
+        speechSynthesis.speak(u);
       });
-    }, 2800);
+    }).then(function(){
+      if (!alive() || !c) return;
+      return AudioController.play(phraseFile(c), { text:textOf(phraseFile(c)), speaker:"SARAH" });
+    }).then(function(){
+      if (!alive()) return;
+      state.heardMine = true; playId("n11_ok");
+    });
   }
   function saveMine(){
     var n = (state.name||"").trim();
@@ -781,7 +878,7 @@
       state.pendingCert=true;
       unlockNext("result");
     } else {
-      unlockNext();
+      unlockNext("result");
     }
     persist(); render();
   }
@@ -790,7 +887,7 @@
     state.reviewHeard[id]=true;
     if (!info) { render(); return; }
     var seq=[];
-    if (info.sarahAudio) seq.push({ file:"audio/sarah/"+info.sarahAudio+".mp3", text:info.sarah, speaker:"SARAH" });
+    if (info.sarahAudio) seq.push({ file: info.sarahPhrase ? phraseFile(info.sarahAudio) : ("audio/sarah/"+info.sarahAudio+".mp3"), text:info.sarah, speaker:"SARAH" });
     if (info.omar) seq.push({ file:"audio/omar/"+info.youAudio+".mp3", text:info.you, speaker:"OMAR" });
     else seq.push({ file: phraseFile(info.youAudio), text:info.you, speaker:"SARAH" });
     AudioController.enqueue(seq);
@@ -802,7 +899,7 @@
     CONTENT.phrases.forEach(function(p){ if(state.heardCards[p.id]) rows.push(p); });
     if (state.saved) {
       var c = CONTENT.countries.filter(function(x){return x.id===state.country;})[0];
-      rows.push({id:"p_my_name_is", text:"My name is "+state.name+".", ar:"اسمي …"});
+      rows.push({id:"p_my_name_is", text:"My name is "+state.name+".", ar:"اسمي "+state.name});
       rows.push({id:state.country, text:"I am from "+(c?c.name:"")+".", ar:c?c.ar:""});
     }
     return rows;
