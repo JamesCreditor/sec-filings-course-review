@@ -40,7 +40,6 @@ manifest = f'''<?xml version="1.0" encoding="UTF-8"?>
   </organizations>
   <resources>
     <resource identifier="RES-1" type="webcontent" adlcp:scormtype="sco" href="index.html">
-      <file href="index.html"/>
 {file_xml}
     </resource>
   </resources>

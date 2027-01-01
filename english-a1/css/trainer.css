@@ -1,5 +1,11 @@
 @import url("app.css");
-body{overflow:auto}
+html,body{overflow-x:hidden;max-width:100%}
+body{overflow-y:auto}
+.table-scroll{overflow-x:auto;max-width:100%}
+.layout{grid-template-columns:minmax(0,1fr) minmax(0,340px)}
+.grid9{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wrap,.cardp,.tband{max-width:100%}
+img,svg,table{max-width:100%}
 .tband{background:var(--navy);color:#fff;padding:14px 24px}
 .tband header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .tabs2{display:flex;gap:6px;flex-wrap:wrap}

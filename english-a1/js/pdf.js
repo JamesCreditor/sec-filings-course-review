@@ -13,6 +13,18 @@
     qr.make();
     return qr.createDataURL(4, 2);
   }
+  function arabicImage(text, color) {
+    var px = 64, font = px + 'px "Noto Kufi Arabic"';
+    return (document.fonts && document.fonts.load ? document.fonts.load(font, text) : Promise.resolve()).then(function () {
+      var c = document.createElement("canvas"), x = c.getContext("2d");
+      x.font = font;
+      var w = Math.ceil(x.measureText(text).width) + 16, h = Math.ceil(px * 1.9);
+      c.width = w; c.height = h;
+      x = c.getContext("2d"); x.font = font; x.direction = "rtl"; x.textAlign = "right"; x.textBaseline = "middle";
+      x.fillStyle = color || "#1F6F7D"; x.fillText(text, w - 8, h / 2);
+      return { url: c.toDataURL("image/png"), ratio: w / h };
+    });
+  }
   function liveBase() {
     return "https://jamescreditor.github.io/sec-filings-course-review/english-a1/";
   }
@@ -52,11 +64,9 @@
       doc.setTextColor(15, 42, 74);
       doc.text(row.text, 28, y + 8);
       if (row.ar) {
-        doc.setFont("NotoKufi", "normal");
-        doc.setFontSize(11);
-        doc.setTextColor(31, 111, 125);
-        var shaped = Arabic.toPdfRtl(row.ar);
-        doc.text(shaped, 198, y + 8, { align:"right" });
+        var img = await arabicImage(row.ar, "#1F6F7D");
+        var ih = 7, iw = ih * img.ratio;
+        doc.addImage(img.url, "PNG", 198 - iw, y + 8 - ih * 0.62, iw, ih);
       }
       y += 16;
     }

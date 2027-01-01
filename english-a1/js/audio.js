@@ -11,10 +11,12 @@
   var log = [];
   var nextCueCount = {};
   var gen = 0;
+  var lastItem = null;
+  var videoDone = null;
 
   function mediaPath(file) {
     if (!file) return "";
-    if (file.indexOf("media/") === 0) return file;
+    if (file.indexOf("blob:") === 0 || file.indexOf("media/") === 0) return file;
     if (file.indexOf("audio/") === 0 || file.indexOf("video/") === 0) return "media/" + file;
     return file;
   }
@@ -39,8 +41,10 @@
     }
     if (videoEl) {
       try { videoEl.pause(); } catch (e) {}
+      if (videoDone) { var done = videoDone; videoDone = null; done("stopped"); }
     }
     playingCount = 0;
+    try { if (global.speechSynthesis) global.speechSynthesis.cancel(); } catch (e) {}
   }
   var qaBoost = /(?:\?|&)qa=1(?:&|$)/.test(location.search) ? 6 : 1;
   function applyRate(el) {
@@ -57,6 +61,7 @@
       audio.preload = "auto";
       onCaption(item.speaker || speakerOf(item.file), item.text || "");
       log.push({ type:"audio", file:item.file, t:Date.now() });
+      if (item.file && item.file.indexOf("n00_") < 0) lastItem = item;
       if (item.file && item.file.indexOf("n00_next") >= 0) {
         var k = item.screen || "x";
         nextCueCount[k] = (nextCueCount[k] || 0) + 1;
@@ -102,20 +107,34 @@
       track.mode = "hidden";
       track.oncuechange = function () {
         var c = track.activeCues && track.activeCues[0];
-        if (c) onCaption(meta.speaker || "SARAH", c.text);
+        if (c) onCaption(meta.speaker || "SARAH", String(c.text).replace(/<[^>]*>/g, "").trim());
       };
     }
+    video.ontimeupdate = function () {
+      var box = video.closest && video.closest(".vid");
+      if (!box || !video.duration) return;
+      var bar = box.querySelector(".vt i"), lbl = box.querySelector(".vl");
+      if (bar) bar.style.width = Math.min(100, video.currentTime / video.duration * 100) + "%";
+      if (lbl) lbl.textContent = fmt(video.currentTime) + " / " + fmt(video.duration);
+    };
     bump();
     return new Promise(function (resolve) {
       var my = gen;
+      videoDone = function (why) { if (my !== gen && why !== "stopped") return; bump(); resolve(why || "ended"); };
       video.onended = function () {
-        if (my !== gen) return resolve();
-        bump();
-        resolve();
+        if (videoDone) { var done = videoDone; videoDone = null; done("ended"); }
       };
       var p = video.play();
-      if (p && p.catch) p.catch(function () { resolve(); });
+      if (p && p.catch) p.catch(function () { if (videoDone) { var done = videoDone; videoDone = null; done("error"); } });
     });
+  }
+  function fmt(t) {
+    t = Math.max(0, Math.floor(t || 0));
+    return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0");
+  }
+  function playUrl(url, text) {
+    stopAll();
+    return playFile({ file: url, text: text || "Your recording", speaker: "YOU" }).then(function () { onIdle(); });
   }
   function unlock() {
     unlocked = true;
@@ -127,8 +146,8 @@
   function isPlaying() { return !!(current && !current.paused) || !!(videoEl && !videoEl.paused && !videoEl.ended); }
 
   global.AudioController = {
-    play: play, enqueue: enqueue, playVideo: playVideo, stop: stopAll, unlock: unlock,
-    setSlow: setSlow, isPlaying: isPlaying, mediaPath: mediaPath,
+    play: play, playUrl: playUrl, enqueue: enqueue, playVideo: playVideo, stop: stopAll, unlock: unlock,
+    setSlow: setSlow, lastItem: function () { return lastItem; }, replayLast: function () { return lastItem ? play(lastItem.file, lastItem) : Promise.resolve(); }, isPlaying: isPlaying, mediaPath: mediaPath,
     setCaptionHandler: function (fn) { onCaption = fn; },
     setIdleHandler: function (fn) { onIdle = fn; },
     stats: function () { return { maxConcurrent: maxConcurrent, log: log, nextCueCount: nextCueCount, playingCount: playingCount }; },
