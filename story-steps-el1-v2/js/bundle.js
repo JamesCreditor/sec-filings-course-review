@@ -4724,7 +4724,7 @@ function Ig(s, t = {}) {
             side: mh.DoubleSide
         }));
     neoPlane.position.set(0, 1.72, .2), neoPlane.renderOrder = 4, N.add(neoPlane), N.userData.sprite = neoPlane;
-    ["stand", "wave", "happy", "laugh", "thinking", "surprised", "neutral", "wink"].forEach(R => {
+    ["stand", "wave", "happy", "laugh", "thinking", "surprised", "neutral", "wink", "sit", "sitHappy"].forEach(R => {
         new ho().load("img/neo/" + R + ".png", H => {
             H.colorSpace = Le, neoTex[R] = H, neoPlane.material.map || (neoPlane.material.map = H, neoPlane.material.needsUpdate = !0)
         })
@@ -4968,7 +4968,7 @@ function Ig(s, t = {}) {
             } = Lt, F = Math.sin(k * 2.2);
             if (K.position.y = Lt.bodyY + F * .03, K.position.x = Math.sin(k * 1.15) * .04, K.rotation.z = Math.sin(k * 1.15) * .05, $.position.y = Lt.headY + F * .04, $.rotation.z = Math.sin(k * 1.1) * .06 + (_t.puzzled ? .18 : 0), $.rotation.x = _t.puzzled ? -.06 : Math.sin(k * .9) * .035, _t.surprised > 0 && (_t.surprised -= H), _t.wink > 0 && (_t.wink -= H), Ag(Lt, _t, k, H), N.userData.sprite && (N.traverse(et => {
                 (() => { if (!et.isMesh || et === N.userData.sprite) return; let p = et, held = !1; while (p) { if (p === U) held = !0; p = p.parent } held || (et.visible = !1) })()
-            }), N.userData.sprite.visible = !0, (() => { let neoQ = new mh.Quaternion, camQ = new mh.Quaternion; N.getWorldQuaternion(neoQ), st.getWorldQuaternion(camQ), N.userData.sprite.quaternion.copy(neoQ.invert().multiply(camQ)), N.userData.sprite.position.x = 0, N.userData.sprite.position.z = 0 })(), N.userData.setSprite(_t.wave > 0 ? "wave" : _t.cheer > 0 || _t.clap > 0 ? "laugh" : _t.puzzled ? "thinking" : _t.surprised > 0 ? "surprised" : _t.wink > 0 ? "wink" : _t.talk ? "happy" : "stand"), (() => { let R = N.userData.sprite.userData.key || "stand", H = neoTex[R] || neoTex.stand; if (!H) return; let k = H.image ? H.image.width / H.image.height : .48, base = R === "wave" ? 3.22 : 3.62, dist = st.position.distanceTo(N.position), mul = Math.max(1, dist / 10.6); N.userData.sprite.scale.set(base * k * mul, base * mul, 1) })(), N.userData.sprite.position.y = N.userData.sprite.scale.y / 2 + F * .045, U.userData.follow && U.parent === N && (U.position.y = 1.05 + F * .045)), _t.wave > 0 && (_t.wave -= H, tt.R.rotation.z = 2.15 + Math.sin(k * 7.2) * .18, tt.R.rotation.x = -.15, tt.R.rotation.y = .35, tt.R.userData.hand.rotation.x = .12, tt.R.userData.hand.rotation.z = .2 + Math.sin(k * 9) * .28, tt.R.userData.hand.rotation.y = -.15, _t.wave <= 0 && (tt.R.rotation.z = .42, tt.R.rotation.x = -.38, tt.R.rotation.y = 0, tt.R.userData.hand.rotation.x = 0, tt.R.userData.hand.rotation.z = 0, tt.R.userData.hand.rotation.y = 0)), _t.cheer > 0) {
+            }), N.userData.sprite.visible = !0, (() => { let neoQ = new mh.Quaternion, camQ = new mh.Quaternion; N.getWorldQuaternion(neoQ), st.getWorldQuaternion(camQ), N.userData.sprite.quaternion.copy(neoQ.invert().multiply(camQ)), N.userData.sprite.position.x = 0, N.userData.sprite.position.z = 0 })(), N.userData.setSprite(_t.sit ? (_t.talk ? "sitHappy" : "sit") : _t.wave > 0 ? "wave" : _t.cheer > 0 || _t.clap > 0 ? "laugh" : _t.puzzled ? "thinking" : _t.surprised > 0 ? "surprised" : _t.wink > 0 ? "wink" : _t.talk ? "happy" : "stand"), (() => { let R = N.userData.sprite.userData.key || "stand", H = neoTex[R] || neoTex.stand; if (!H) return; let k = H.image ? H.image.width / H.image.height : .48, base = R === "wave" ? 3.22 : 3.62, dist = st.position.distanceTo(N.position), mul = Math.max(1, dist / 10.6); N.userData.sprite.scale.set(base * k * mul, base * mul, 1) })(), N.userData.sprite.position.y = N.userData.sprite.scale.y / 2 + F * .045, U.userData.follow && U.parent === N && (U.position.y = 1.05 + F * .045)), _t.wave > 0 && (_t.wave -= H, tt.R.rotation.z = 2.15 + Math.sin(k * 7.2) * .18, tt.R.rotation.x = -.15, tt.R.rotation.y = .35, tt.R.userData.hand.rotation.x = .12, tt.R.userData.hand.rotation.z = .2 + Math.sin(k * 9) * .28, tt.R.userData.hand.rotation.y = -.15, _t.wave <= 0 && (tt.R.rotation.z = .42, tt.R.rotation.x = -.38, tt.R.rotation.y = 0, tt.R.userData.hand.rotation.x = 0, tt.R.userData.hand.rotation.z = 0, tt.R.userData.hand.rotation.y = 0)), _t.cheer > 0) {
                 _t.cheer -= H;
                 let et = 2.6 + Math.sin(k * 10) * .2;
                 _t.wave <= 0 && (tt.R.rotation.z = et, tt.L.rotation.z = -et), N.position.y = Math.abs(Math.sin(k * 6)) * .35, _t.cheer <= 0 && _t.wave <= 0 && (tt.R.rotation.z = .42, tt.L.rotation.z = U.userData.follow ? .5 : -.42, tt.R.rotation.x = -.38, tt.L.rotation.x = -.38, N.position.y = 0)
@@ -5320,8 +5320,8 @@ function Lg(s) {
         let U = s.blanket;
         U.visible = !0, U.position.set(4.45, .025, -.05);
         let q = 1.35;
-        U.scale.set(T ? .01 : q, 1, T ? .2 : q), w ? (v.visible = !1, C.visible = !1, N.visible = !1, m.position.set(2.6, 0, 1.05), m.rotation.y = -.25) : (m.position.set(-2.55, 0, 1), m.rotation.y = -.35);
-        let V = (it, X = 0) => s.setCam([it + .15, 3.1, 13.2], [it - .1, 2.45, 0], X);
+        U.scale.set(T ? .01 : q, 1, T ? .2 : q), w ? (v.visible = !1, C.visible = !1, N.visible = !1, m.position.set(3.65, 0, 1.05), m.rotation.y = -.25) : (m.position.set(-2.55, 0, 1), m.rotation.y = -.35);
+        let V = (it, X = 0) => it > 0 ? s.setCam([it - 1.55, 3.15, 12.6], [it - 2.05, 2.25, 0], X) : s.setCam([it + .15, 3.1, 13.2], [it - .1, 2.45, 0], X);
         return {
             camAt: V,
             house: S,
@@ -5359,29 +5359,26 @@ function Lg(s) {
                 }, .55, "back", .3)]), await c(.3), s.point(null)
             },
             async eat() {
-                await p(Math.PI / 2, .3), s.walk(!0),                 await o(m.position, {
-                    x: 2.55,
-                    z: .3
-                }, .6, "linear"), s.walk(!1), m.position.y = 0, s.holdBasket(!1), v.scale.setScalar(.85), v.position.set(3.35, .03, .75), v.rotation.set(0, -.4, 0), await p(-.15, .3), s.sit(!0), await o(m.position, {
-                    y: -(m.userData.sitDrop || .6)
-                }, .4, "out");
-                let it = m.userData.arms.R.userData.hand;
-                C.visible = !0, it.add(C), C.position.set(0, -.12, .18), C.scale.setScalar(.55);
-                for (let X = 0; X < 2; X++) s.nose(.75), await c(.55), C.scale.multiplyScalar(.82), x(m.position.clone().add(new t.Vector3(.2, 2.9, .4))), await c(.45);
-                s.scene.add(C), C.visible = !1
+                await p(-.2, .3), s.walk(!0), await o(m.position, {
+                    x: 3.55,
+                    z: .55
+                }, .45, "linear"), s.walk(!1), m.position.y = 0, s.holdBasket(!1), v.scale.setScalar(.85), v.position.set(4.15, .03, .85), v.rotation.set(0, -.4, 0), U.position.set(3.55, .025, .35), await p(-.15, .3), s.sit(!0), m.position.y = 0;
+                C.visible = !0, C.renderOrder = 8, s.scene.add(C), C.scale.setScalar(.52), C.position.set(m.position.x - .48, 1.08, m.position.z + .62), await c(.8);
+                for (let X = 0; X < 2; X++) await o(C.position, {
+                    y: 1.28
+                }, .35, "out"), C.scale.multiplyScalar(.86), x(m.position.clone().add(new t.Vector3(-.42, 1.15, .7))), await c(.4), await o(C.position, {
+                    y: 1.08
+                }, .25, "in");
+                C.visible = !1
             },
             async eatEmpty() {
-                await p(Math.PI / 2, .3), s.walk(!0),                 await o(m.position, {
-                    x: 2.55,
-                    z: .3
-                }, .7, "linear"), s.walk(!1), m.position.y = 0, await p(-.15, .3), s.sit(!0), await o(m.position, {
-                    y: -(m.userData.sitDrop || .6)
-                }, .4, "out"), s.nose(.7), await c(.8), s.nose(.6), await c(.7)
+                await p(-.2, .3), s.walk(!0), await o(m.position, {
+                    x: 3.65,
+                    z: .55
+                }, .45, "linear"), s.walk(!1), m.position.y = 0, U.position.set(3.65, .025, .35), await p(-.15, .3), s.sit(!0), m.position.y = 0, await c(.8), await c(.7)
             },
             async standUp() {
-                s.sit(!1), await o(m.position, {
-                    y: 0
-                }, .35, "out")
+                s.sit(!1), m.position.y = 0
             },
             done() {
                 s.sit(!1), m.position.y = 0, s.holdBasket(!1)
@@ -5464,7 +5461,7 @@ function Lg(s) {
         let q = r(U, i(.035, .055, .55, N, 16), -.36, .12, 0);
         q.rotation.z = 1;
         let V = new t.Mesh(new t.TorusGeometry(.17, .035, 10, 24, Math.PI), N);
-        V.position.set(.02, .22, 0), U.add(V), U.position.set(w + .95, 1.55, .95), U.visible = !1, T.add(U);
+        V.position.set(.02, .22, 0), U.add(V), U.position.set(-.22, 1.22, 1.28), U.visible = !1, T.add(U);
         let it = [],
             X = new t.MeshBasicMaterial({
                 color: 5945599,
@@ -5534,14 +5531,14 @@ function Lg(s) {
                 C.visible = !1, D.visible = !0, D.scale.set(2.2, 2.8, 2.2), D.position.set(1, 1.75, 1.15), s.point("left"), await l(D, new t.Vector3(w, .3, .88), 1, .9), s.point(null), await c(.35)
             },
             async water() {
-                U.visible = !0, U.scale.setScalar(.01), await o(U.scale, {
+                U.visible = !0, U.scale.setScalar(.01), U.position.set(-.22, 1.22, 1.28), U.rotation.z = 0, await o(U.scale, {
                     x: 1,
                     y: 1,
                     z: 1
                 }, .35, "back"), s.point("left"), await o(U.rotation, {
-                    z: .55
-                }, .35, "inOut");
-                let Ct = new t.Vector3(w + .3, 1.55, .95);
+                    z: .85
+                }, .4, "inOut");
+                let Ct = new t.Vector3(-.62, 1.02, 1.16);
                 it.forEach((Ot, Y) => {
                     Ot.visible = !0, Ot.position.copy(Ct).add(new t.Vector3((Y % 3 - 1) * .07, 0, Y % 2 * .06)), o(Ot.position, {
                         y: .2,
@@ -5648,7 +5645,7 @@ var de = (s, t = document) => t.querySelector(s),
         h3c: 5.40,
         h4a: 2.47,
         h4b: 3.94,
-        h4c: 5.23,
+        h4c: 3.46,
         h5b: 3.10,
         h5c: 4.30,
         h6b: 4.13,
@@ -5769,7 +5766,7 @@ var de = (s, t = document) => t.querySelector(s),
         s5d: 2.56,
         s5ok: 5.04,
         s5show: 5.09,
-        s5try: 3.82,
+        s5try: 2.59,
         s5why: 4.13,
         s6a: 3.00,
         s6b: 4.13,
@@ -5778,7 +5775,7 @@ var de = (s, t = document) => t.querySelector(s),
         s6d12: 3.84,
         s6e: 3.00,
         s6g12: 4.68,
-        s6ok: 3.62,
+        s6ok: 2.59,
         s6ok12: 4.32,
         s6show: 2.64,
         s6show12: 4.26,
@@ -5793,7 +5790,7 @@ var de = (s, t = document) => t.querySelector(s),
         s7s1: 2.59,
         s7s2: 2.14,
         s7s3: 2.17,
-        s7show: 4.73,
+        s7show: 2.59,
         s7try: 3.14,
         s7why: 4.15,
         s8a: 1.46,
@@ -5830,7 +5827,7 @@ var de = (s, t = document) => t.querySelector(s),
         tcheck: 1.33,
         w1: 1.75,
         w1b: 2.59,
-        w2: 4.25,
+        w2: 3.02,
         w3: 5.09,
         w4: 2.45,
         w5: 1.33,
@@ -5950,7 +5947,7 @@ Object.assign(ur, {
     h3c: 5.40,
     h4a: 2.47,
     h4b: 3.96,
-    h4c: 5.23,
+    h4c: 3.46,
     h5b: 3.10,
     h5c: 4.30,
     h6b: 4.13,
@@ -6071,7 +6068,7 @@ Object.assign(ur, {
     s5d: 2.56,
     s5ok: 5.04,
     s5show: 5.09,
-    s5try: 3.82,
+    s5try: 2.59,
     s5why: 4.13,
     s6a: 3.00,
     s6b: 4.13,
@@ -6080,7 +6077,7 @@ Object.assign(ur, {
     s6d12: 3.84,
     s6e: 3.00,
     s6g12: 4.68,
-    s6ok: 3.65,
+    s6ok: 2.59,
     s6ok12: 4.32,
     s6show: 2.66,
     s6show12: 4.26,
@@ -6095,7 +6092,7 @@ Object.assign(ur, {
     s7s1: 2.59,
     s7s2: 2.14,
     s7s3: 2.19,
-    s7show: 4.73,
+    s7show: 2.59,
     s7try: 3.17,
     s7why: 4.15,
     s8a: 1.49,
@@ -6132,7 +6129,7 @@ Object.assign(ur, {
     tcheck: 1.36,
     w1: 1.78,
     w1b: 2.61,
-    w2: 4.25,
+    w2: 3.02,
     w3: 5.09,
     w4: 2.45,
     w5: 1.36,
@@ -6317,7 +6314,7 @@ Object.assign(ur, {
     h3c: 5.40,
     h4a: 2.47,
     h4b: 3.96,
-    h4c: 5.23,
+    h4c: 3.46,
     h5b: 3.10,
     h5c: 4.30,
     h6b: 4.13,
@@ -6438,7 +6435,7 @@ Object.assign(ur, {
     s5d: 2.56,
     s5ok: 5.04,
     s5show: 5.09,
-    s5try: 3.82,
+    s5try: 2.59,
     s5why: 4.13,
     s6a: 3.00,
     s6b: 4.13,
@@ -6447,7 +6444,7 @@ Object.assign(ur, {
     s6d12: 3.84,
     s6e: 3.00,
     s6g12: 4.68,
-    s6ok: 3.65,
+    s6ok: 2.59,
     s6ok12: 4.32,
     s6show: 2.66,
     s6show12: 4.26,
@@ -6462,7 +6459,7 @@ Object.assign(ur, {
     s7s1: 2.59,
     s7s2: 2.14,
     s7s3: 2.19,
-    s7show: 4.73,
+    s7show: 2.59,
     s7try: 3.17,
     s7why: 4.15,
     s8a: 1.49,
@@ -6499,7 +6496,7 @@ Object.assign(ur, {
     tcheck: 1.36,
     w1: 1.78,
     w1b: 2.61,
-    w2: 4.25,
+    w2: 3.02,
     w3: 5.09,
     w4: 2.45,
     w5: 1.36,
@@ -6524,7 +6521,7 @@ Object.assign(ur, {
     h3c: 5.40,
     h4a: 2.47,
     h4b: 3.96,
-    h4c: 5.23,
+    h4c: 3.46,
     h5b: 3.10,
     h5c: 4.30,
     h6b: 4.13,
@@ -6572,8 +6569,8 @@ Object.assign(ur, {
     s4ok: 2.38,
     s4try: 2.28,
     s5ok: 5.04,
-    s5try: 3.82,
-    s6ok: 3.65,
+    s5try: 2.59,
+    s6ok: 2.59,
     s6ok12: 4.32,
     s6try: 3.36,
     s7b: 7.01,
@@ -6587,7 +6584,7 @@ Object.assign(ur, {
     s9ok: 2.76,
     s9try: 2.93,
     t3: 2.09,
-    w2: 4.25,
+    w2: 3.02,
     w4: 2.45,
     wback: 2.3,
     wstory: 2.95
@@ -6912,12 +6909,8 @@ function bf(s, t, e, n = "side", i = !1) {
     if (hit(box) || box.left < 12) {
         ge.classList.add("tight"), c = ge.offsetWidth, l = ge.offsetHeight, box = place()
     }
-    let guard = 0;
-    while ((hit(box) || box.left < 12) && at.neo && at.neo.position.x < 4.35 && guard < 14) {
-        at.neo.position.x = Math.min(4.35, at.neo.position.x + .12), ({
-            body: h,
-            head: u
-        } = Ah()), f = (u.top + u.bottom) / 2, box = place(), guard++
+    if (hit(box) || box.left < 12) {
+        ge.classList.add("tight"), c = ge.offsetWidth, l = ge.offsetHeight, box = place()
     }
     let cls = "sideR";
     if (hit(box) || box.left < 12) {
@@ -7211,7 +7204,7 @@ async function Bi(s, t = !1) {
     }
 }
 async function _b(s, t) {
-    await at.setCam([0, 4.2, 15], [0, 2, 0], 0), at.neo.position.set(3.55, 0, .6), at.neo.rotation.y = -.42, at.holdBasket(!0), at.blanket.visible = !0, at.blanket.position.set(1.6, .02, 2.2), at.blanket.rotation.y = .3, at.apple.visible = !0, at.apple.position.set(1.3, .02, 2.8), at.apple.scale.setScalar(1.2);
+    await at.setCam([0, 4.2, 15], [0, 2, 0], 0), at.neo.position.set(3.55, 0, .6), at.neo.rotation.y = -.42, at.holdBasket(!0), at.blanket.visible = !0, at.blanket.position.set(1.6, .02, 2.2), at.blanket.rotation.y = .3, at.apple.visible = !0, at.apple.position.set(1.72, .48, 2.28), at.apple.scale.setScalar(1.2);
     let e = It('<div class="kicker pop" style="left:110px;top:150px">Stories, songs and patterns</div>'),
         n = It(`<div class="h1" style="left:110px;top:225px;width:512px;font-size:68px">${an("Story Steps:")}<br>${an("First, Next and Last")}</div>`),
         i = It('<button class="btn big pop" style="position:absolute;left:110px;top:470px">Next <svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg></button>');
@@ -7502,10 +7495,33 @@ function fi(s, t, e) {
 }
 async function waitContinue(t, y = 548) {
     let s = document.querySelector("#screens .scr") || document.getElementById("screens");
-    let a = ds(s, 96, 548, "Continue");
+    let prompt = document.querySelector("#screens .instr.in");
+    let top = y;
+    if (prompt) {
+        let stage = document.getElementById("stage").getBoundingClientRect();
+        let scale = stage.width / 1280;
+        let bottom = (prompt.getBoundingClientRect().bottom - stage.top) / scale;
+        if (bottom + 20 > top) top = Math.min(600, bottom + 20)
+    }
+    let a = ds(s, 96, top, "Continue");
     a.id = "continueBtn";
     a.onclick = null;
-    Ft(a), mt("chime", .45), await lt(220, t), Re(a);
+    Ft(a), mt("chime", .45), await lt(220, t), Re(a, .58, -.18);
+    {
+        let hand = document.getElementById("hand");
+        let foot = document.getElementById("foot") || document.getElementById("dock");
+        if (hand && foot) {
+            let stage = document.getElementById("stage").getBoundingClientRect();
+            let scale = stage.width / 1280;
+            let fr = foot.getBoundingClientRect();
+            let limit = fr.top - 12 * scale;
+            let hr = hand.getBoundingClientRect();
+            if (hr.bottom + 12 * scale > limit) {
+                let top = (limit - hand.offsetHeight * scale - stage.top) / scale - 12;
+                hand.style.top = top + "px"
+            }
+        }
+    }
     await new Promise((e, n) => {
         let i = setInterval(() => {
             if (!t.alive()) {
@@ -8110,6 +8126,7 @@ async function Pb(s, t) {
         }
     });
     let b = Ro.sandwich();
+    at.neo.position.set(2.35, 0, .85), at.neo.rotation.y = -.55;
     await b.camAt(0), dn(t);
     let M = wf(s, [{
         k: "bread",
@@ -8177,7 +8194,9 @@ async function Ib(s, t) {
     let f = u.position.clone();
     u.userData.spin = .8;
     let d = h.position.clone();
-    d.y += .45, [h, u].forEach(T => {
+    d.y += .72, u.renderOrder = 6, h.traverse(T => {
+        T.isMesh && (T.renderOrder = 3)
+    }), [h, u].forEach(T => {
         let w = T.scale.x;
         T.scale.setScalar(.01), at.tween(T.scale, {
             x: w,
@@ -8241,7 +8260,7 @@ async function Ib(s, t) {
 async function Lb(s, t, e = 0) {
     await Pn(), Cn(3.95);
     let n = Zt.level === "G12",
-        i = It(`<div class="h1 sm" style="left:80px;top:78px;width:560px">${an("Choose the Clear Instruction")}</div>`);
+        i = It(`<div class="h1 sm" style="left:72px;top:70px;width:700px">${an("Choose the Clear Instruction")}</div>`);
     s.append(i);
     let r = fi(s, 80, 492),
         a = n ? [{
@@ -8281,7 +8300,7 @@ async function Lb(s, t, e = 0) {
     for (let c = e; c < 2; c++) {
         So(c);
         let l = a[c],
-            h = It(`<div class="panelL ${l.cls} pop" style="left:72px;top:136px;width:580px;height:348px">
+            h = It(`<div class="panelL ${l.cls} pop" style="left:72px;top:148px;width:580px;height:336px">
       <div class="gchip">${l.goal}</div>
       <div style="position:absolute;left:24px;top:72px;display:flex;align-items:center;gap:20px">${aa(l.pics[0],{w:112}).outerHTML}<span class="ar" style="font-size:40px;color:#8f72e0;font-weight:800">\u203A</span>${aa(l.pics[1],{w:112}).outerHTML}</div></div>`),
             u = l.ch.length,
@@ -8320,7 +8339,7 @@ async function Lb(s, t, e = 0) {
 async function Nb(s, t, e = 0) {
     await Pn(), Cn(3.95);
     let n = Zt.level === "G12",
-        i = It(`<div class="h1 sm" style="left:80px;top:78px;width:560px">${an(n?"Listen and Do: Three Steps":"Listen and Do: Two Steps")}</div>`),
+        i = It(`<div class="h1 sm" style="left:72px;top:70px;width:700px">${an(n?"Listen and Do: Three Steps":"Listen and Do: Two Steps")}</div>`),
         r = It('<div class="strip pop" style="left:72px;top:142px;width:580px;height:84px"></div>'),
         a = It('<div class="mat pop" style="left:72px;top:240px;width:580px;height:200px"></div>'),
         o = {};
@@ -8454,7 +8473,7 @@ async function Db(s, t, e = 0) {
     let f = T => It(`<div class="pcard qcard" data-k="${T}"><img src="${h[T]}" alt="" draggable="false"></div>`);
     async function d(T, w) {
         So(T);
-        let E = It(`<div class="panelL ${T%2?"cy":"lav"} pop" style="left:72px;top:142px;width:580px;height:340px"></div>`);
+        let E = It(`<div class="panelL quiz ${T%2?"cy":"lav"} pop" style="left:72px;top:142px;width:580px;height:340px"></div>`);
         s.append(E);
         let S = w(E);
         Ft(E), mt("whoosh", .4), await a.set(S.ask, t), await ft(S.key, t), S.enable();
@@ -8536,8 +8555,8 @@ async function Db(s, t, e = 0) {
         },
         m = (T, w, E) => S => {
             let _ = w.length,
-                v = _ === 2 ? 350 : 230,
-                C = w.map((U, q) => It(`<button class="choice" style="left:${24+q*(v+18)}px;top:118px;width:${v}px;min-height:130px${_===3?";font-size:23px;padding:12px 14px":""}">${U}</button>`));
+                v = _ === 2 ? 252 : 168,
+                C = (S.style.height = "214px", w.map((U, q) => It(`<button class="choice" style="left:${24+q*(v+16)}px;top:40px;width:${v}px;min-height:130px${_===3?";font-size:22px;padding:12px 10px":""}">${U}</button>`)));
             S.append(...C);
             let D = C[E],
                 N = {
@@ -8573,12 +8592,12 @@ async function Ub(s, t) {
     n.visible = !0;
     {
         let o = Ah();
-        wo(n, (o.head.left + o.head.right) / 2, Math.max(112, o.head.top - 96), 9)
+        wo(n, Math.max(86, o.head.left - 92), Math.min(o.head.bottom - 18, Math.max(148, o.head.top + 52)), 9), n.scale.setScalar(.58)
     }
     rn(e), mt("tada", .6), at.confetti.burst(us(-1, 4, 1)), at.cheer(8), at.tween(n.scale, {
-        x: 1,
-        y: 1,
-        z: 1
+        x: .58,
+        y: .58,
+        z: .58
     }, .9, "back"), n.userData.spin = 1.4, Oi("Hooray! Story steps star!", "ok"), await ft("s12a", t), _e();
     let i = It(`<div class="proj pop" style="left:72px;top:168px;width:580px;background:rgba(226,250,253,.94)"><h3>My Story-to-Steps Strip</h3><p>Make a three-picture \u201Cgetting ready for a picnic\u201D sequence. Give one precise instruction so another person can follow it.</p><span class="tchip">60 min project + 30 min assessment</span><div class="thumbs"><img src="${Qn("pack")}" alt=""><img src="${Qn("walk")}" alt=""><img src="${Qn("eat")}" alt=""></div><em class="pop" id="prt">No screen? Use the print-and-act cards.</em></div>`);
     s.append(i), Ft(i), mt("whoosh", .4), await ft("s12b", t), Ft(i.querySelector("#prt")), await ft("s12c", t), await lt(300, t), sn(i), await lt(450, t), i.remove();
