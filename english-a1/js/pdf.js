@@ -14,8 +14,13 @@
     return qr.createDataURL(4, 2);
   }
   function arabicImage(text, color) {
-    var px = 64, font = px + 'px "Noto Kufi Arabic"';
-    return (document.fonts && document.fonts.load ? document.fonts.load(font, text) : Promise.resolve()).then(function () {
+    var px = 64, font = px + 'px "Noto Kufi Arabic", Inter, Poppins, sans-serif';
+    var ready = document.fonts && document.fonts.load ? Promise.all([
+      document.fonts.load(px + 'px "Noto Kufi Arabic"', text),
+      document.fonts.load(px + "px Inter", text),
+      document.fonts.load(px + "px Poppins", text)
+    ]) : Promise.resolve();
+    return ready.then(function () {
       var c = document.createElement("canvas"), x = c.getContext("2d");
       x.font = font;
       var w = Math.ceil(x.measureText(text).width) + 16, h = Math.ceil(px * 1.9);
