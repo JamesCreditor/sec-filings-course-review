@@ -26,7 +26,7 @@
     }
     function pill(x, y, r, on) { return R(x, y, 100, 25, r.c, { r: 12, s: on ? C.ink : r.c, sw: on ? 2.5 : 1 }) + T(x, y + 3, 100, r.n, { z: 14, f: 'i7', c: '#fff', a: 'middle', lh: 18 }); }
     function bars() {
-      var x = 520, w = 420, s = T(x, 78, 420, 'Climate effect (GWP, 100 years)', { z: 17, f: 'j7' }) + T(x, 106, 440, 'Warming from 1 kg, compared with 1 kg of CO2', { z: 14, c: C.mute });
+      var x = 520, w = 420, s = T(x, 78, 420, 'Climate effect (GWP, 100 years)', { z: 17, f: 'j7' }) + T(x, 106, 440, 'IPCC AR4, 100-year GWP. Warming from 1 kg, compared with 1 kg of CO2.', { z: 14, c: C.mute });
       RF.forEach(function (r, i) { var y = Y + i * 54, on = seen[i], L = Math.max(3, r.g / 2088 * (w - 130)) * (i === cur ? an : 1); s += T(x, y + 9, 66, r.n, { z: 15, f: 'i7', c: on ? C.ink : C.dim }) + R(x + 72, y, w - 72, 38, C.panel, { r: 8 }); if (on) s += R(x + 72, y, L.toFixed(1), 38, r.c, { r: 8 }) + (i !== cur || an >= 1 ? T(x + 80 + L, y + 9, 60, r.g.toLocaleString('en-US'), { z: 15, f: 'i7' }) : ''); });
       m.g('bars', s);
     }

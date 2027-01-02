@@ -4,7 +4,8 @@ import { POS } from './meter.js';
 export const CIRCUITS = {
   pp3: { e: 9.42, r: 1.5, el: [], n: { p: 'P', n: 'N' } }, bank: { e: 38.42, r: 0.1, el: [], n: { p: 'P', n: 'N' } },
   s100: { e: 6.243, r: 0.3, el: [['A', 'M', 100.1], ['M', 'G', 219.66]] }, s1M: { e: 6.243, r: 0.3, el: [['A', 'M', 1e6], ['M', 'G', 1e6]] },
-  s330: { e: 6.243, r: 0.3, el: [['A', 'M', 330.6], ['M', 'G', 149.3]] }
+  s330: { e: 6.243, r: 0.3, el: [['A', 'M', 330.6], ['M', 'G', 149.3]] },
+  shome: { e: 3.12, r: 0.3, el: [['A', 'M', 1000], ['M', 'G', 2200]] }
 };
 const SER = { bp: 'A', A: 'A', M: 'M', B: 'G', ga: 'G', gb: 'N', bn: 'N' };
 /* node voltages of a small circuit: conductances and one battery with its own resistance */

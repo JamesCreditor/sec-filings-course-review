@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HVAC Fundamentals, Module 1: How cooling works</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="University module with three lab simulations: refrigeration cycle, moist air and refrigerants. 3D, AR and VR views, learner readings, and a printable lab report.">
+<meta name="description" content="HVAC Fundamentals Module 1: refrigeration cycle, moist air and refrigerants. Interactive lab simulations, learner readings, and a printable lab report.">
 <link rel="icon" href="assets/athena-mark.png">
-<link rel="stylesheet" href="css/app.css?v=1798439205">
-<link rel="stylesheet" href="css/lab.css?v=1798439205">
+<link rel="stylesheet" href="css/app.css?v=m1q10">
+<link rel="stylesheet" href="css/lab.css?v=m1q4">
 <script type="importmap">
 {"imports":{
   "three":"./vendor/three/three.module.js",
@@ -25,10 +25,11 @@
       <h1 id="scr-title">Welcome</h1>
     </div>
     <div class="prog" aria-hidden="true"><div class="segs" id="segs"></div><span id="prog-txt"></span></div>
+    <button type="button" class="btn ghost" id="b-map">Map</button>
     <button type="button" class="btn ghost" id="b-menu" aria-expanded="false" aria-controls="menu">Menu</button>
   </header>
 
-  <main class="content" id="content" tabindex="-1"><p class="cap" id="cap" hidden></p></main>
+  <main class="content" id="content" tabindex="-1"><p class="pan-hint">Swipe sideways to read the rest of this screen.</p><p class="cap" id="cap" hidden></p><button type="button" class="pan-jump" id="pan-jump" hidden>Show the rest →</button></main>
 
   <footer class="bottom">
     <button type="button" class="btn ghost" id="b-back">Back</button>
@@ -50,31 +51,37 @@
     <ol id="menu-list"></ol>
     <p class="menu-note" id="menu-note"></p>
   </nav>
-  <div class="dialog" id="resume" role="dialog" aria-modal="true" aria-labelledby="resume-t" hidden>
-    <div class="dialog-card">
-      <h2 id="resume-t">Pick up where you left off?</h2>
-      <p id="resume-p"></p>
-      <div class="row"><button type="button" class="btn primary" id="resume-yes">Resume</button><button type="button" class="btn ghost" id="resume-no">Start over</button></div>
-    </div>
-  </div>
-  <p class="turn-phone" id="turn-phone" hidden>Turn your phone sideways for a bigger picture.</p>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="sr-only" id="live" aria-live="polite"></div>
 </div>
+<div class="dialog" id="resume" role="dialog" aria-modal="true" aria-labelledby="resume-t" hidden>
+  <div class="dialog-card">
+    <h2 id="resume-t">Pick up where you left off?</h2>
+    <p id="resume-p"></p>
+    <div class="row"><button type="button" class="btn primary" id="resume-yes">Resume</button><button type="button" class="btn ghost" id="resume-no">Start over</button></div>
+  </div>
+</div>
+<div class="turn-phone" id="turn-phone" hidden>
+  <p>Turn the phone sideways for the full lab. You can also continue upright and swipe sideways.</p>
+  <button type="button" class="btn primary" id="turn-go">Continue upright</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="map-layer" id="map-layer" hidden></div>
 <noscript>This lesson needs JavaScript.</noscript>
-<script src="js/clips.js?v=1798439205"></script>
-<script src="js/scorm.js?v=1798439205"></script>
-<script src="js/app.js?v=1798439205"></script>
-<script src="js/data.js?v=1798439205"></script>
-<script src="js/models.js?v=1798439205"></script>
-<script src="js/rig.js?v=1798439205"></script>
-<script src="js/ui.js?v=1798439205"></script>
-<script src="js/lab.js?v=1798439205"></script>
-<script src="js/s1.js?v=1798439205"></script>
-<script src="js/s2.js?v=1798439205"></script>
-<script src="js/s3.js?v=1798439205"></script>
-<script src="js/s4.js?v=1798439205"></script>
-<script src="js/review.js?v=1798439205"></script>
+<script src="js/clips.js?v=m1q"></script>
+<script src="js/scorm.js?v=m1q"></script>
+<script src="js/app.js?v=m1q11"></script>
+<script src="js/data.js?v=m1q"></script>
+<script src="js/models.js?v=m1q"></script>
+<script src="js/rig.js?v=m1q"></script>
+<script src="js/ui.js?v=m1q10"></script>
+<script src="js/lab.js?v=m1q10"></script>
+<script src="js/s1.js?v=m1q10"></script>
+<script src="js/s2.js?v=m1q10"></script>
+<script src="js/s3.js?v=m1q"></script>
+<script src="js/s4.js?v=m1q"></script>
+<script src="js/course.js?v=m1q8"></script>
+<script src="js/doit.js?v=m1q12"></script>
+<script src="js/review.js?v=m1q"></script>
 <script>addEventListener('DOMContentLoaded', function () { APP.boot(); });</script>
 </body>
 </html>

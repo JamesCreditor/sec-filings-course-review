@@ -94,8 +94,26 @@ BUILD.cell = G => { G.add(at(rb(7, 2.4, 0.9, 0.2, mat('#2b3645', 0.6)), 11, 1.6,
 BUILD.r470 = G => { resistor(G, 11, 2, ['#e3c21f', '#7a3fb5', BR, GD]); G.add(at(word('470 Ω  ±5%', 5, 1.1, K, 72), 11, 4.4, -2)); return { a: post(G, 7.9, 2, -1.3), b: post(G, 14.1, 2, -1.3) }; };
 /* the home circuit: battery, resistor, LED */
 BUILD.led = (G, st) => {
-  cells(G, 11, -3.6, 2); const w = mat(ORG, 0.5), k = mat(BLK, 0.5); resist(G, 13.6, 4.2, [BR, K, BR, GD], 4.6, 0.9); G.add(at(word('Resistor', 3.6, 0.95, K, 58), 13.6, 5.7, -2), at(word('LED', 2, 0.95, K, 58), 8, 7.1, -2), at(word('+', 1, 1, RED, 90), 15.4, -4.5, -1.9), at(word('−', 1, 1, K, 90), 6.6, -4.5, -1.9));
+  cells(G, 11, -3.6, 2); const w = mat(ORG, 0.5), k = mat(BLK, 0.5);
+  const hold = new THREE.Group(); G.add(hold);
+  const paintR = bands => { while (hold.children.length) hold.remove(hold.children[0]); resist(hold, 13.6, 4.2, bands, 4.6, 0.9); };
+  paintR([BR, K, BR, GD]);
+  G.add(at(word('Resistor', 3.6, 0.95, K, 58), 13.6, 5.7, -2), at(word('LED', 2, 0.95, K, 58), 8, 7.1, -2), at(word('+', 1, 1, RED, 90), 15.4, -4.5, -1.9), at(word('−', 1, 1, K, 90), 6.6, -4.5, -1.9));
   G.add(tube([[14.2, -2.7, -1.2], [16, -2, -1.5], [16.6, 2, -1.5], [15.9, 4.2, -1.3]], 0.14, w), tube([[7.8, -2.8, -1.2], [5.9, -2, -1.5], [5.6, 0.4, -1.5], [7.3, 1.6, -1.4]], 0.14, k));
-  const m = mat('#e0463c', 0.25, 0, { transparent: true, opacity: 0.85, emissive: '#ff2a1a', emissiveIntensity: 0 }); const d = new THREE.Mesh(new THREE.CapsuleGeometry(0.85, 0.9, 10, 28), m); d.castShadow = true; G.add(at(d, 8, 4.9, -1), at(cyl(0.98, 0.35, m), 8, 4.1, -1), tube([[8.35, 4, -1], [8.35, 3.2, -1.1], [9, 3.1, -1.2], [10.2, 3.9, -1.3], [11.3, 4.2, -1.3]], 0.08, steel()), tube([[7.65, 4, -1], [7.65, 2.6, -1.2], [7.3, 1.6, -1.4]], 0.08, steel()), at(word('long leg', 2.6, 0.7, '#52607a', 40), 9.7, 2.5, -1.9));
-  st.lit = 0; let v = 0; st.tick = (dt, c) => { v += (st.lit - v) * Math.min(1, dt * 4); m.emissiveIntensity = v * 2.2; }; return {};
+  const m = mat('#e0463c', 0.25, 0, { transparent: true, opacity: 0.85, emissive: '#ff2a1a', emissiveIntensity: 0 }); const d = new THREE.Mesh(new THREE.CapsuleGeometry(0.85, 0.9, 10, 28), m); d.castShadow = true;
+  const led = new THREE.Group(); led.add(at(d, 8, 4.9, -1), at(cyl(0.98, 0.35, m), 8, 4.1, -1), tube([[8.35, 4, -1], [8.35, 3.2, -1.1], [9, 3.1, -1.2], [10.2, 3.9, -1.3], [11.3, 4.2, -1.3]], 0.08, steel()), tube([[7.65, 4, -1], [7.65, 2.6, -1.2], [7.3, 1.6, -1.4]], 0.08, steel()), at(word('long leg', 2.6, 0.7, '#52607a', 40), 9.7, 2.5, -1.9));
+  G.add(led);
+  const P = [[14.2, -2.7, -1.0], [16.2, 0.4, -1.2], [15.9, 4.2, -1.1], [11.3, 4.2, -1.1], [8.2, 3.4, -1.1], [7.3, 1.6, -1.2], [6.2, -1.2, -1.2], [7.8, -2.8, -1.0]];
+  const curve = new THREE.CatmullRomCurve3(P.map(p => V3(...p)), true, 'centripetal');
+  const dots = Array.from({ length: 18 }, () => { const q = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), new THREE.MeshBasicMaterial({ color: '#f5b82e' })); q.userData.nohit = true; G.add(q); return q; });
+  const BAND = { 100: [BR, K, BR, GD], 220: [RED, RED, BR, GD], 470: ['#e3c21f', '#7a3fb5', BR, GD] };
+  st.lit = 0; st.r = 100; st.batt = true; st.fwd = true; let v = 0, lastR = 100;
+  st.tick = (dt, c) => {
+    if (st.r !== lastR && BAND[st.r]) { paintR(BAND[st.r]); lastR = st.r; }
+    led.rotation.z = st.fwd === false ? Math.PI : 0;
+    const on = st.batt !== false && st.fwd !== false ? st.lit : 0;
+    v += (on - v) * Math.min(1, dt * 4); m.emissiveIntensity = v * 2.2;
+    dots.forEach((q, i) => { q.visible = on > 0.04; if (q.visible) curve.getPointAt((i / 18 + c * 0.08 * (0.4 + on)) % 1, q.position); });
+  };
+  return {};
 };
