@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trainer view</title>
+  <link rel="icon" href="../favicon.svg">
+  <link rel="stylesheet" href="../css/trainer.css">
+</head>
+<body>
+  <div class="tband">
+    <header>
+      <div class="brand">
+        <div class="mk">ES</div>
+        <div>
+          <div class="bn"><span data-course-name></span> · Trainer view <span class="tchip">TRAINER</span></div>
+          <div class="bs">Unit 1 · Lesson 1 · Hello! Nice to meet you</div>
+        </div>
+      </div>
+      <nav class="tabs2" aria-label="Trainer sections">
+        <a href="#plan">Lesson plan</a>
+        <a href="#checklist">Learner checklist</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#about">About this sample</a>
+      </nav>
+    </header>
+  </div>
+
+  <main class="wrap" data-panel="plan">
+    <div class="pt">
+      <h1>Lesson plan · PPP · 40 minutes</h1>
+      <div class="chips"><span>Live or blended class</span><span>CEFR A1</span><span>6–16 adult learners</span><span>Arabic L1</span></div>
+    </div>
+    <div class="layout">
+      <div class="cardp table-scroll">
+        <table>
+          <thead><tr><th>Stage</th><th>Min</th><th>Trainer does</th><th>Learners do</th><th>Screens</th></tr></thead>
+          <tbody>
+            <tr><td><b>Warm-up</b></td><td>5</td><td>Greets each learner by name. Asks in English, with gesture: “How do you say hello at work?” Writes answers on the board.</td><td>Share the greetings they know. Hear the lesson goals.</td><td>01–03</td></tr>
+            <tr><td><b>Presentation</b></td><td>10</td><td>Plays the story. Models the 8 phrases with stress and intonation. Checks meaning with pictures and concept questions, not translation.</td><td>Tap to hear; repeat in chorus, then alone. Use Slow speed if needed.</td><td>04</td></tr>
+            <tr><td><b>Practice (controlled)</b></td><td>12</td><td>Monitors, drills “Where are you from?” / “I am from …”, corrects pronunciation gently and in private.</td><td>Match, listen and choose, reply to Sarah, build the sentence. Pair drill: A asks, B answers, swap.</td><td>05–10</td></tr>
+            <tr><td><b>Production (free)</b></td><td>10</td><td>Sets a mingle: “First day at the office.” Learners use their own name and country. Notes errors for later.</td><td>Introduce themselves to 4 colleagues. Save own sentences. Take the role-play check.</td><td>11, 13, 14</td></tr>
+            <tr><td><b>Wrap-up</b></td><td>3</td><td>Feedback on 2 common errors. Reviews the can-do list. Homework: phrasebook audio, 5 minutes a day.</td><td>Tick the checklist. Download certificate and phrasebook.</td><td>15, 12</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="cardp" style="margin-bottom:12px"><div class="lbl">Blended option</div><p>Learners complete screens 01–10 online before class (about 12 minutes). Class time goes to the pair drill, the mingle and the role-play check.</p></div>
+        <div class="cardp" style="margin-bottom:12px"><div class="lbl">Materials</div><p>Projector or smart screen, phones or laptops, name cards, 1 checklist per learner, speakers.</p></div>
+        <div class="cardp"><div class="lbl">Arabic (L1) support tips</div><p>Arabic only for instructions, never for the target phrases. Watch /p/ vs /b/ and the extra vowel before “sp-”. Learners switch Arabic help off when ready.</p></div>
+      </div>
+    </div>
+  </main>
+
+  <main class="wrap" data-panel="checklist" hidden>
+    <div class="pt">
+      <h1>Learner checklist · can-do by skill</h1>
+      <div class="chips">
+        <span>Learner: <input id="learner-name" value="Abdullah Al-Qahtani" aria-label="Learner name"></span>
+        <span>Cohort: Riyadh A</span>
+        <span>1 January 2027</span>
+      </div>
+    </div>
+    <div class="layout">
+      <div class="cardp table-scroll">
+        <table id="check-table">
+          <thead><tr><th>Skill</th><th>Can-do statement (CEFR A1)</th><th>Evidence</th><th>Not yet</th><th>Getting there</th><th>Got it</th></tr></thead>
+          <tbody>
+            <tr><td>Listening</td><td>I can understand hello, good morning and goodbye.</td><td>Screen 06 listen-and-choose</td><td><input type="radio" name="c1" value="Not yet"></td><td><input type="radio" name="c1" value="Getting there"></td><td><input type="radio" name="c1" value="Got it" checked></td></tr>
+            <tr><td>Listening</td><td>I can understand “What's your name?” and “Where are you from?”</td><td>Screen 08 dialogue, role-play check</td><td><input type="radio" name="c2" value="Not yet"></td><td><input type="radio" name="c2" value="Getting there"></td><td><input type="radio" name="c2" value="Got it" checked></td></tr>
+            <tr><td>Speaking</td><td>I can say my name: “My name is …”</td><td>Screen 10 recording, mingle</td><td><input type="radio" name="c3" value="Not yet"></td><td><input type="radio" name="c3" value="Getting there"></td><td><input type="radio" name="c3" value="Got it" checked></td></tr>
+            <tr><td>Speaking</td><td>I can say where I am from: “I am from …”</td><td>Trainer observation in mingle</td><td><input type="radio" name="c4" value="Not yet"></td><td><input type="radio" name="c4" value="Getting there" checked></td><td><input type="radio" name="c4" value="Got it"></td></tr>
+            <tr><td>Speaking</td><td>I can ask someone's name and country.</td><td>Pair drill</td><td><input type="radio" name="c5" value="Not yet"></td><td><input type="radio" name="c5" value="Getting there" checked></td><td><input type="radio" name="c5" value="Got it"></td></tr>
+            <tr><td>Reading</td><td>I can read the 8 greeting phrases.</td><td>Screen 05 picture-word match</td><td><input type="radio" name="c6" value="Not yet"></td><td><input type="radio" name="c6" value="Getting there"></td><td><input type="radio" name="c6" value="Got it" checked></td></tr>
+            <tr><td>Writing</td><td>I can write my name and country in a sentence.</td><td>Screen 11 “About me”</td><td><input type="radio" name="c7" value="Not yet"></td><td><input type="radio" name="c7" value="Getting there"></td><td><input type="radio" name="c7" value="Got it" checked></td></tr>
+            <tr><td>Writing</td><td>I can use a capital letter and a full stop.</td><td>Screen 11 “About me”</td><td><input type="radio" name="c8" value="Not yet" checked></td><td><input type="radio" name="c8" value="Getting there"></td><td><input type="radio" name="c8" value="Got it"></td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:12px">Trainer note: <input id="trainer-note" style="width:100%;min-height:44px;margin-top:6px" value="Confident with greetings. Practise I am from in full sentences."></p>
+      </div>
+      <div>
+        <div class="cardp" style="margin-bottom:12px"><div class="lbl">How to use</div><p>Mark each can-do after the lesson. Colour is paired with the text labels Not yet / Getting there / Got it.</p></div>
+        <div class="cardp noprint">
+          <button class="btn pri" id="print-check">Print checklist</button>
+          <button class="btn ghost" id="csv-check" style="margin-top:10px">Export class (CSV)</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <main class="wrap" data-panel="dashboard" hidden>
+    <div class="pt"><h1>Cohort dashboard · Riyadh A · 12 learners</h1></div>
+    <div id="dash-root"></div>
+  </main>
+
+  <main class="wrap" data-panel="about" hidden>
+    <div class="pt"><h1>About this sample · instructional design</h1></div>
+    <p>The full About page, including standards notes, is at <a href="../overview/index.html">overview/index.html</a>.</p>
+    <p><a href="../index.html">Open the learner lesson</a></p>
+  </main>
+
+  <footer class="ft" data-footer>Sample created by JFKC</footer>
+  <script src="../js/trainer.js"></script>
+</body>
+</html>
