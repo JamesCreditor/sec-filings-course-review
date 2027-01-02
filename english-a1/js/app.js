@@ -1,5 +1,5 @@
 (function () {
-  var CFG = { courseName:"", initials:"ES", logo:null, footer:"Sample built on Edulectual LMS" };
+  var CFG = { courseName:"", initials:"ES", logo:null, footer:"Sample created by JFKC" };
   var MANIFEST = {};
   var CLIPS = {};
   var qa = /(?:\?|&)qa=1(?:&|$)/.test(location.search);

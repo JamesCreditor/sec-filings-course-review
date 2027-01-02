@@ -78,7 +78,7 @@
     doc.setFont("Poppins", "normal");
     doc.setFontSize(8);
     doc.setTextColor(127, 136, 150);
-    doc.text(opts.footer || "Sample built on Edulectual LMS", 12, 290);
+    doc.text(opts.footer || "Sample created by JFKC", 12, 290);
     doc.save("my-phrasebook.pdf");
     return doc;
   }
@@ -129,7 +129,7 @@
     doc.text("Check score: " + (opts.score || ""), 220, 176);
     doc.setFontSize(8);
     doc.setTextColor(127, 136, 150);
-    doc.text(opts.footer || "Sample built on Edulectual LMS", 148, 192, { align:"center" });
+    doc.text(opts.footer || "Sample created by JFKC", 148, 192, { align:"center" });
     doc.save("can-do-certificate.pdf");
     return doc;
   }
