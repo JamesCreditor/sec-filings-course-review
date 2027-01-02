@@ -300,6 +300,8 @@ button{font-family:inherit;border:0;cursor:pointer;color:inherit;background:none
 /* Module 2 picture strips */
 .picStrip{position:absolute;display:flex;align-items:flex-start;gap:18px;padding:14px 16px 58px;border-radius:26px;background:rgba(255,255,255,.94);border:4px solid #37D3E6;box-shadow:0 10px 24px rgba(94,78,154,.22)}
 .picStrip .pcard{width:148px;height:148px;flex:none}
+.recallStrip .pcard{width:210px;height:168px}
+.recallStrip .pcard .cap{font-size:24px;white-space:nowrap}
 .picStrip .pcard .cap{font-size:26px}
 .picStrip .arrowR{position:relative;width:28px;height:28px;flex:none;align-self:center;margin-top:52px}
 .picStrip .gap{width:148px;height:148px;border:4px dashed #a48ee6;border-radius:22px;display:grid;place-items:center;font-size:64px;font-weight:800;color:#7C5CC4;background:rgba(238,232,255,.7);flex:none}
@@ -328,10 +330,13 @@ button{font-family:inherit;border:0;cursor:pointer;color:inherit;background:none
 .yesno .choice{position:relative;left:auto;top:auto;width:160px;min-height:72px}
 .choice.wide{font-size:22px;white-space:nowrap}
 @media (max-width:699px) and (orientation:portrait){
-  .orderBoxes{top:448px!important}
-  .orderTray{top:176px!important}
+  .orderBoxes{top:478px!important}
+  .orderTray{top:252px!important;padding-bottom:78px}
+  .orderTray{left:16px!important;width:1248px;gap:8px}
+  .orderTray .pcard{width:292px;height:112px}
+  .orderTray .pcard .cap{white-space:nowrap;font-size:46px}
   .pcard .cap,.picStrip .pcard .cap,.orderTray .pcard .cap,.choiceCard .pcard .cap,.quizStrip .pcard .cap{font-size:46px;line-height:1.05;padding:6px}
-  .picStrip,.orderTray{padding-bottom:112px}
+  .picStrip{padding-bottom:120px}
   .h1.sm{font-size:46px}
   .goalChip,.instr{font-size:30px}
   .btn.mid{font-size:32px}
@@ -342,5 +347,5 @@ button{font-family:inherit;border:0;cursor:pointer;color:inherit;background:none
   .goalChip,.instr,.qtxt{font-size:26px}
 }
 @media (max-height:430px) and (orientation:landscape){
-  .pcard .cap,.picStrip .pcard .cap,.orderTray .pcard .cap,.choiceCard .pcard .cap,.quizStrip .pcard .cap{font-size:28px}
+  .pcard .cap,.picStrip .pcard .cap,.orderTray .pcard .cap,.choiceCard .pcard .cap,.quizStrip .pcard .cap{font-size:32px}
 }
