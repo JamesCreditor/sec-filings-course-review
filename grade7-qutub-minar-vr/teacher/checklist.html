@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Class checklist · Qutub Minar VR · The Class of One</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+html,body{height:auto;overflow:auto;background:#FEF8F8;color:#050706}
+.wrap{max-width:980px;margin:0 auto;padding:22px 18px 40px}
+header{position:static;height:auto;display:flex;justify-content:space-between;align-items:center}
+header img{height:42px}
+h1{font-size:28px;margin:12px 0 6px}
+p{font-size:14px}
+table{width:100%;border-collapse:collapse;background:#fff;margin-top:12px}
+th,td{border:1px solid #f0e4e4;padding:8px;text-align:left;font-size:13px}
+th{font-size:12px;color:#555}
+select{width:100%;border:1px solid #f0d4d4;border-radius:8px;padding:6px;background:#fff}
+.actions a,.actions button{display:inline-block;margin:12px 8px 0 0;background:#DA4E4F;color:#fff;border-radius:10px;padding:8px 12px;text-decoration:none;font-weight:600}
+@media print{.actions,select{border:0} body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="../assets/brand/logo.png" alt="The Class of One">
+    <div><a href="index.html">Dashboard</a> · <a href="lesson-plan.html">Lesson plan</a></div>
+  </header>
+  <h1>Class checklist</h1>
+  <p>Mark each skill: Not yet, Getting there, or Got it. Print this page for the class.</p>
+  <table>
+    <tr>
+      <th>Student name</th>
+      <th>Identifies monuments and builders</th>
+      <th>Explains one architectural feature</th>
+      <th>Explains why heritage must be protected</th>
+    </tr>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="actions">
+    <button type="button" id="add">Add student</button>
+    <a href="checklist.pdf">Download PDF</a>
+    <button type="button" onclick="window.print()">Print</button>
+  </div>
+</div>
+<script>
+const skills = 3;
+function row(name) {
+  const opts = ["Not yet", "Getting there", "Got it"].map(function (v) { return "<option>" + v + "</option>"; }).join("");
+  return "<tr><td><input value=\"" + name + "\" style=\"width:100%;border:0\"></td>" +
+    "<td><select>" + opts + "</select></td><td><select>" + opts + "</select></td><td><select>" + opts + "</select></td></tr>";
+}
+const body = document.getElementById("rows");
+for (let i = 1; i <= 8; i++) body.insertAdjacentHTML("beforeend", row(""));
+document.getElementById("add").onclick = function () { body.insertAdjacentHTML("beforeend", row("")); };
+</script>
+</body>
+</html>

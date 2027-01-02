@@ -1,0 +1,148 @@
+[
+ {
+  "id": "s1_welcome",
+  "speaker": "Sarah",
+  "file": "video/s1_welcome.mp4",
+  "captions": "video/s1_welcome.vtt",
+  "poster": "video/s1_welcome_poster.jpg",
+  "end_frame": "video/s1_welcome_end.jpg",
+  "duration": 5.06,
+  "text": "Hello! Welcome to the team.",
+  "size": "736x400",
+  "cues": [
+   [
+    0,
+    2.69,
+    "Hello! Welcome to the team."
+   ]
+  ]
+ },
+ {
+  "id": "s2_hello_name",
+  "speaker": "Sarah",
+  "file": "video/s2_hello_name.mp4",
+  "captions": "video/s2_hello_name.vtt",
+  "poster": "video/s2_hello_name_poster.jpg",
+  "end_frame": "video/s2_hello_name_end.jpg",
+  "duration": 6.06,
+  "text": "Hello! I'm Sarah. What's your name?",
+  "size": "736x400",
+  "cues": [
+   [
+    0,
+    2.23,
+    "Hello! I'm Sarah."
+   ],
+   [
+    2.6,
+    3.71,
+    "What's your name?"
+   ]
+  ]
+ },
+ {
+  "id": "o_my_name_is_omar_v2",
+  "speaker": "Omar",
+  "file": "video/o_my_name_is_omar_v2.mp4",
+  "captions": "video/o_my_name_is_omar_v2.vtt",
+  "poster": "video/o_my_name_is_omar_v2_poster.jpg",
+  "end_frame": "video/o_my_name_is_omar_v2_end.jpg",
+  "duration": 4.05,
+  "text": "My name is Omar.",
+  "size": "736x400",
+  "cues": [
+   [
+    0,
+    2.17,
+    "My name is Omar."
+   ]
+  ]
+ },
+ {
+  "id": "s3_where_from",
+  "speaker": "Sarah",
+  "file": "video/s3_where_from.mp4",
+  "captions": "video/s3_where_from.vtt",
+  "poster": "video/s3_where_from_poster.jpg",
+  "end_frame": "video/s3_where_from_end.jpg",
+  "duration": 6.06,
+  "text": "Nice to meet you, Omar. Where are you from?",
+  "size": "736x400",
+  "cues": [
+   [
+    0,
+    1.4,
+    "Nice to meet you, Omar."
+   ],
+   [
+    1.4,
+    3.79,
+    "Where are you from?"
+   ]
+  ]
+ },
+ {
+  "id": "o_i_am_from_riyadh_final",
+  "speaker": "Omar",
+  "file": "video/o_i_am_from_riyadh_final.mp4",
+  "captions": "video/o_i_am_from_riyadh_final.vtt",
+  "poster": "video/o_i_am_from_riyadh_final_poster.jpg",
+  "end_frame": "video/o_i_am_from_riyadh_final_end.jpg",
+  "duration": 3.82,
+  "text": "I am from Riyadh.",
+  "size": "736x400",
+  "cues": [
+   [
+    0,
+    2.83,
+    "I am from Riyadh."
+   ]
+  ]
+ },
+ {
+  "id": "s4_and_you",
+  "speaker": "Sarah",
+  "file": "video/s4_and_you.mp4",
+  "captions": "video/s4_and_you.vtt",
+  "poster": "video/s4_and_you_poster.jpg",
+  "end_frame": "video/s4_and_you_end.jpg",
+  "duration": 7.1,
+  "text": "And you? What's your name? Where are you from?",
+  "size": "736x400",
+  "cues": [
+   [
+    0,
+    0.87,
+    "And you?"
+   ],
+   [
+    1.38,
+    2.5900000000000003,
+    "What's your name?"
+   ],
+   [
+    3.14,
+    4.569999999999999,
+    "Where are you from?"
+   ]
+  ]
+ },
+ {
+  "id": "s5_see_you",
+  "speaker": "Sarah",
+  "file": "video/s5_see_you.mp4",
+  "captions": "video/s5_see_you.vtt",
+  "poster": "video/s5_see_you_poster.jpg",
+  "end_frame": "video/s5_see_you_end.jpg",
+  "duration": 4.05,
+  "text": "See you tomorrow!",
+  "size": "736x400",
+  "cues": [
+   [
+    0,
+    1.35,
+    "See you tomorrow!"
+   ]
+  ]
+ }
+]

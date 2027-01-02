@@ -44,7 +44,13 @@
   function cueVisible(e) {
     if (!e || !document.contains(e) || e.disabled || e.getAttribute('aria-disabled') === 'true') return false;
     if (e.closest('.sr-only,[hidden],.gone,.wait')) return false;
-    var r = e.getBoundingClientRect(); return r.width > 0 || r.height > 0 || e.classList.contains('cue-anchor');
+    var r = e.getBoundingClientRect();
+    if (!(r.width > 0 || r.height > 0 || e.classList.contains('cue-anchor'))) return false;
+    if (document.body.classList.contains('portrait')) {
+      var cr = $('content').getBoundingClientRect();
+      if (r.right < cr.left + 12 || r.left > cr.right - 12 || r.bottom < cr.top + 8 || r.top > cr.bottom - 8) return false;
+    }
+    return true;
   }
   function findTarget(msg) {
     var m = (msg || '').toLowerCase();
@@ -94,7 +100,7 @@
     var st = $('stage').getBoundingClientRect(), r = cueTarget.getBoundingClientRect(), k = window.STAGE_SCALE || 1;
     var x = (r.left + r.width / 2 - st.left) / k, top = (r.top - st.top) / k, pos = cueTarget.dataset.cuePos, rgt = (r.right - st.left) / k;
     if (!pos && cueTarget !== $('b-next') && cueTarget.type !== 'range' && !cueTarget.classList.contains('cue-anchor')) pos = freeSide(r, st, k);
-    var side = pos === 'side' && rgt + 190 <= 1275, left = pos === 'left', inn = pos === 'in', below = !side && !left && !inn && (pos === 'below' || (pos !== 'above' && top < 120) || cueTarget.type === 'range');
+    var side = pos === 'side' && rgt + 190 <= 1275, left = pos === 'left', inn = pos === 'in', below = !side && !left && !inn && (pos === 'below' || (pos !== 'above' && top < 120) || (cueTarget.type === 'range' && pos !== 'above'));
     cueEl.querySelector('span').textContent = cueTarget.dataset.cueLabel || (cueTarget === $('b-next') ? 'Click ' + ($('b-next').textContent.replace(/[^A-Za-z ]/g,'').trim() || 'Next') : cueTarget.type === 'range' ? 'Drag the dot' : 'Click here');
     cueEl.classList.toggle('below', below); cueEl.classList.toggle('side', side); cueEl.classList.toggle('left', left); cueEl.classList.toggle('in', inn);
     cueEl.style.left = (side ? rgt : left ? (r.left - st.left) / k : Math.max(70, Math.min(1210, x))) + 'px';
@@ -109,19 +115,119 @@
     t.classList.toggle('go', /^Select (Next|Finish)/.test(msg));
   }
   /* scale the 1280x720 stage to fit the player frame, centred, never scrolling */
+  function portraitContentWidth(scr) {
+    var max = 0;
+    var svg = scr.querySelector('svg');
+    if (svg) {
+      svg.querySelectorAll('rect,image,foreignObject').forEach(function (el) {
+        var w = parseFloat(el.getAttribute('width') || '0');
+        if (!(w > 8)) return;
+        max = Math.max(max, (parseFloat(el.getAttribute('x') || '0') || 0) + w);
+      });
+    }
+    scr.querySelectorAll('.lay .ab,.lay button,.lay input,.lay img,.lay canvas,.lay model-viewer,.scene3').forEach(function (el) {
+      var left = parseFloat(el.style.left) || 0;
+      var w = parseFloat(el.style.width) || el.offsetWidth || 0;
+      if (w > 0) max = Math.max(max, left + w);
+    });
+    if (max < 480) return 1280;
+    return Math.min(1280, Math.ceil(max + 18));
+  }
+  function panStops(content) {
+    var end = Math.max(0, content.scrollWidth - content.clientWidth);
+    var step = Math.max(180, content.clientWidth - 28);
+    var stops = [0], x = 0;
+    while (x + step < end - 16) { x += step; stops.push(Math.round(x)); }
+    if (end > 24 && stops[stops.length - 1] < end - 8) stops.push(end);
+    return stops;
+  }
+  function fitPortraitScr() {
+    var content = $('content'), scr = content && content.querySelector('.screen.in .scr');
+    if (!scr) return;
+    if (!document.body.classList.contains('portrait')) {
+      scr.style.zoom = '';
+      scr.style.transform = '';
+      scr.style.width = '';
+      return;
+    }
+    var welcome = !!scr.querySelector('.welcome-card');
+    var roomW = content.clientWidth || 390;
+    /* Fit the reading panel to the phone. The picture stays large enough to tap, and the learner swipes to it. */
+    var k = welcome ? Math.min(1, roomW / 640) : Math.min(1, Math.max(0.58, (roomW - 12) / 500));
+    scr.style.transform = '';
+    scr.style.zoom = String(k);
+    scr.style.width = welcome ? '' : portraitContentWidth(scr) + 'px';
+    syncPanJump();
+  }
+  function portraitHead() {
+    var content = $('content');
+    var old = content && content.querySelector('.port-head');
+    if (old) old.remove();
+    document.body.classList.remove('port-headed');
+    if (!content || !document.body.classList.contains('portrait')) return;
+    var screen = content.querySelector('.screen.in');
+    var scr = screen && screen.querySelector('.scr');
+    if (!scr || scr.querySelector('.welcome-card')) return;
+    var title = [].slice.call(scr.querySelectorAll('svg text')).filter(function (t) {
+      return t.getAttribute('font-size') === '25' && t.getAttribute('font-weight') === '800';
+    })[0];
+    if (!title || !title.textContent.trim()) return;
+    var head = document.createElement('h2');
+    head.className = 'port-head';
+    head.textContent = title.textContent.trim();
+    content.insertBefore(head, screen || content.firstChild);
+    document.body.classList.add('port-headed');
+  }
+  function syncPanJump() {
+    var btn = $('pan-jump'), content = $('content');
+    if (!btn || !content) return;
+    var portrait = document.body.classList.contains('portrait');
+    var overflow = content.scrollWidth > content.clientWidth + 12;
+    btn.hidden = !portrait || !overflow;
+    var end = Math.max(0, content.scrollWidth - content.clientWidth);
+    var stops = panStops(content);
+    var last = stops[stops.length - 1] || 0;
+    btn.textContent = content.scrollLeft >= last - 8 && last > 40 ? '← Back to the picture' : 'Show the rest →';
+  }
   function fit() {
-    var w = window.innerWidth, h = window.innerHeight, k = Math.min(w / 1280, h / 720), el = $('stage');
-    /* a frame taller than 16:9 grows the stage down, so the header and footer meet the frame edges (no empty bands) */
-    var H = Math.min(Math.max(720, Math.floor(h / k)), 1280);
-    window.STAGE_SCALE = k;
-    el.style.height = H + 'px';
-    $('turn-phone').hidden = !(H >= 1100 && w < 700);
-    el.style.transform = 'scale(' + k + ')';
-    el.style.left = Math.max(0, (w - 1280 * k) / 2) + 'px';
-    el.style.top = Math.max(0, (h - H * k) / 2) + 'px';
+    var vv = window.visualViewport;
+    var w = Math.round((vv && vv.width) || document.documentElement.clientWidth || window.innerWidth);
+    var h = Math.round((vv && vv.height) || document.documentElement.clientHeight || window.innerHeight);
+    var el = $('stage');
+    var portrait = w < 700 && h > w;
+    var prompt = $('turn-phone');
+    document.body.classList.toggle('portrait', portrait);
+    if (prompt) prompt.hidden = !(portrait && !document.body.classList.contains('portrait-ok'));
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    document.body.style.minHeight = '';
+    if (portrait) {
+      /* Keep the lab at a readable size. The phone shows the header and footer, and the learner swipes the lesson. */
+      window.STAGE_SCALE = 1;
+      el.style.width = w + 'px';
+      el.style.height = h + 'px';
+      el.style.transform = 'none';
+      el.style.left = '0px';
+      el.style.top = '0px';
+      fitPortraitScr();
+    } else {
+      var k = Math.min(w / 1280, h / 720);
+      var H = Math.min(Math.max(720, Math.floor(h / k)), 1280);
+      window.STAGE_SCALE = k;
+      el.style.width = '1280px';
+      el.style.height = H + 'px';
+      el.style.transform = 'scale(' + k + ')';
+      el.style.left = Math.max(0, (w - 1280 * k) / 2) + 'px';
+      el.style.top = Math.max(0, (h - H * k) / 2) + 'px';
+      fitPortraitScr();
+    }
     /* inside the LMS, its Athena Ask button sits over the frame's bottom-right corner, so Next moves left to stay clear of it */
     var fr = false; try { fr = window.self !== window.top; } catch (e) { fr = true; }
-    var bt = document.querySelector('.bottom'); if (bt) bt.style.paddingRight = fr ? Math.round(22 + 100 / k) + 'px' : '';
+    var bt = document.querySelector('.bottom');
+    var scale = window.STAGE_SCALE || 1;
+    if (bt) bt.style.paddingRight = fr ? Math.round(22 + 100 / scale) + 'px' : '';
+    portraitHead();
+    syncPanJump();
   }
   /* screens not yet rebuilt: shrink to fit rather than scroll */
   function fitSlide(scr) {
@@ -235,6 +341,14 @@
   /* ---------- slides ---------- */
   function go(i, opts) {
     var S = window.SLIDES; if (i < 0 || i >= S.length) return;
+    var slide = S[i];
+    if (window.HVAC && slide) {
+      var lockGrp = HVAC.groupOf(slide);
+      if (lockGrp !== 'start' && !HVAC.unlocked(lockGrp)) {
+        toast(HVAC.lockMessage(lockGrp) || 'This topic is locked.');
+        return;
+      }
+    }
     var back = cur && i < cur.i;
     if (cur) {
       var old = cur, oldEl = cur.el; old.alive = false;
@@ -260,7 +374,7 @@
       say: function (id, m, r) { return ctx.alive ? say(id, m, r) : Promise.resolve(); },
       hint: function (t) { if (ctx.alive) hint(t); },
       toast: toast, live: live,
-      done: function (msg) { if (!ctx.alive) return; st.done[s.id] = 1; save(); setNext(); renderMenu(); hint(msg || (i < S.length - 1 ? 'Select Next to continue.' : 'Select Finish to complete the module.')); },
+      done: function (msg) { if (!ctx.alive) return; st.done[s.id] = 1; if (window.HVAC) HVAC.syncFromSlides(S, st.done); if (s.id === 'test' && st.quiz && st.quiz.p && window.HVAC) HVAC.mark('m1test'); save(); setNext(); renderMenu(); hint(msg || (i < S.length - 1 ? 'Select Next to continue.' : 'Select Finish to complete the module.')); },
       onLeave: function (f) { ctx.cleanup.push(f); },
       store: st,
       save: save
@@ -270,6 +384,10 @@
     try { s.render(ctx); } catch (e) { console.error(e); el.innerHTML = '<div class="slide card"><p>This screen could not load. Select Next to continue.</p></div>'; st.done[s.id] = 1; setNext(); }
     if (!s.full) { fitSlide(el); setTimeout(function () { if (ctx.alive) fitSlide(el); }, 700); }
     else { el.classList.add('full'); if (s.world) el.classList.add('onworld'); }
+    fit();
+    if (document.body.classList.contains('portrait')) { $('content').scrollLeft = 0; $('content').scrollTop = 0; }
+    portraitHead();
+    syncPanJump();
     if (!opts || !opts.quiet) $('content').focus({ preventScroll: true });
     live('Screen ' + (i + 1) + ' of ' + S.length + ': ' + s.title);
   }
@@ -292,10 +410,12 @@
   function renderMenu() {
     var S = window.SLIDES;
     $('menu-list').innerHTML = S.map(function (s, k) {
-      var open = k <= st.max || (k === st.max + 1 && st.done[S[st.max].id]);
-      return (!k || S[k - 1].g !== s.g ? '<li class="grp">' + s.g + (s.gt ? ' · ' + s.gt : '') + '</li>' : '') + '<li class="' + (st.done[s.id] ? 'done' : '') + '"><button type="button" data-k="' + k + '"' + (k === st.i ? ' aria-current="step"' : '') + (open ? '' : ' disabled') + '><span class="n">' + (st.done[s.id] ? '✓' : k + 1) + '</span><span>' + s.title + (open ? '' : '<span class="sr-only"> (not yet available)</span>') + '</span></button></li>';
+      var grp = window.HVAC ? HVAC.groupOf(s) : 'start';
+      var locked = window.HVAC && grp !== 'start' && !HVAC.unlocked(grp);
+      var open = !locked && (window.HVAC && HVAC.review() || k <= st.max || (k === st.max + 1 && S[st.max] && st.done[S[st.max].id]));
+      return (!k || S[k - 1].g !== s.g ? '<li class="grp">' + s.g + (s.gt ? ' · ' + s.gt : '') + '</li>' : '') + '<li class="' + (st.done[s.id] ? 'done' : '') + '"><button type="button" data-k="' + k + '"' + (k === st.i ? ' aria-current="step"' : '') + (open ? '' : ' disabled') + '><span class="n">' + (st.done[s.id] ? '✓' : k + 1) + '</span><span>' + s.title + (open ? '' : '<span class="sr-only"> (locked)</span>') + '</span></button></li>';
     }).join('');
-    $('menu-note').textContent = 'Screens open as you finish the one before. Your place is saved on this device' + (SCORM.available ? ' and in your LMS.' : '.');
+    $('menu-note').textContent = (window.HVAC && HVAC.review() ? 'Reviewer mode: every screen is open. ' : 'Topics open in order. A later topic stays locked until the one before it is finished. ') + 'Your place is saved on this device' + (SCORM.available ? ' and in your LMS.' : '.');
   }
   function menu(open) {
     $('menu').hidden = !open; $('scrim').hidden = !open; if (cueEl) placeCue();
@@ -306,6 +426,7 @@
   /* ---------- boot ---------- */
   function boot() {
     fit(); window.addEventListener('resize', fit);
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', fit);
     try { SCORM.init(); } catch (e) {}
     $('b-next').addEventListener('click', next);
     $('b-back').addEventListener('click', function () { go(st.i - 1); });
@@ -322,6 +443,16 @@
     audio.addEventListener('timeupdate', updateTime);
     document.addEventListener('pointerdown', function () { unlocked = true; }, { once: true, capture: true });
     $('b-menu').addEventListener('click', function () { menu(true); });
+    if ($('b-map')) $('b-map').addEventListener('click', function () { if (window.HVACMAP) HVACMAP.open(); });
+    if ($('turn-go')) $('turn-go').addEventListener('click', function () { document.body.classList.add('portrait-ok'); $('turn-phone').hidden = true; fit(); });
+    if ($('pan-jump')) $('pan-jump').addEventListener('click', function () {
+      var content = $('content');
+      var stops = panStops(content);
+      var next = stops.find(function (x) { return x > content.scrollLeft + 16; });
+      content.scrollLeft = next == null ? 0 : next;
+      syncPanJump();
+    });
+    $('content').addEventListener('scroll', syncPanJump, { passive: true });
     $('menu-close').addEventListener('click', function () { menu(false); });
     $('scrim').addEventListener('click', function () { menu(false); });
     $('menu-list').addEventListener('click', function (e) { var b = e.target.closest('button[data-k]'); if (!b || b.disabled) return; menu(false); go(+b.dataset.k); });
