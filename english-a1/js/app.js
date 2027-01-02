@@ -479,11 +479,11 @@
         '<div style="margin-top:8px;font-weight:600;color:'+(heard?"var(--ok)":"var(--gold2)")+'">'+(heard?"Heard":"Tap to hear")+'</div></button>';
     }).join("");
     var allHeard = heardN>=state.missed.length && state.missed.length;
-    return '<div class="col" style="height:100%;gap:12px"><div class="card" data-ov="result" style="padding:16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap">'+
+    return '<div class="col review-col"><div class="card" data-ov="result" style="padding:16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap">'+
       '<div class="ring" style="background:conic-gradient(var(--gold) 0 '+(state.checkScore*20)+'%,#EEE9E0 0)"><div>'+state.checkScore+'/5<small style="font-size:12px;color:var(--muted)">'+(state.checkScore*20)+'%</small></div></div>'+
       '<div><h2 style="color:var(--navy)">Almost there!</h2><p>You need 4 of 5 to get your certificate. Let\'s review, then try again.</p></div>'+
       '<div class="path" style="display:flex;gap:8px;margin-left:auto;flex-wrap:wrap"><div class="ps on" data-ov="path-1"><b>1 · Review</b><div>'+state.missed.length+' phrases</div></div><div class="ps'+(allHeard?"":" lk")+'" data-ov="path-2"><b>2 · Practise</b><div>2 quick items</div></div><div class="ps lk" data-ov="path-3"><b>3 · Check again</b><div>new questions</div></div></div></div>'+
-      '<div class="stage-inner" style="flex:1">'+cards+'</div>'+
+      '<div class="stage-inner review-cards">'+cards+'</div>'+
       (allHeard ? '<button class="btn gold" id="btn-retry-check">Try the check again</button>' : '')+'</div>';
   }
   function screen15(){
