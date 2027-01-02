@@ -528,7 +528,7 @@ async function buildRecall(s, t) {
     let e = It(`<div class="h1 sm" style="left:80px;top:76px;width:680px">${an("Remember Our Command Cards?")}</div>`);
     s.append(e), rn(e), await ft("r1", t);
     let cards = [["stand", "Stand up."], ["clap", "Clap your hands."], ["sit", "Sit down."]];
-    let row = It('<div class="picStrip pop" style="left:64px;top:168px"></div>');
+    let row = It('<div class="picStrip recallStrip pop" style="left:48px;top:168px"></div>');
     cards.forEach(([k, cap]) => row.append(pic(k, { cap, alt: cap })));
     s.append(row), Ft(row), Ye("I do one card at a time."), await ft("r2", t), _e();
     await neoDo("stand", t), await ft("r2a", t);
@@ -537,7 +537,7 @@ async function buildRecall(s, t) {
     at.sit(false), at.pose(""), at.neo.position.y = 0;
     let ask = fi(s, 80, 500);
     await ask.set("Do each card with Neo!", t), await ft("r3", t);
-    at.pose("clap", 40);
+    at.pose("clap", 120);
     await ask.set("Neo is clapping. Tap that card.", t), await ft("r4", t);
     let tries = 0, done = false;
     await new Promise((resolve, reject) => {
@@ -574,9 +574,9 @@ async function buildWatch(s, t) {
     let bottle = place(makeBottle(false), 1.35, 1.15);
     let e = It(`<div class="h1 sm" style="left:80px;top:76px;width:640px">${an("Watch: The Bubble Routine")}</div>`);
     let goal = It('<div class="goalChip pop" style="left:80px;top:132px">Goal: blow bubbles!</div>');
-    let row = strip([{ k: "bottle", cap: "Open the bottle." }, "gap", { k: "blow", cap: "Blow bubbles." }], 64, 196);
+    let row = strip([{ k: "bottle", cap: "Open the bottle." }, "gap", { k: "blow", cap: "Blow bubbles." }], 64, 204);
     s.append(e, goal, row), rn(e), await ft("b1", t), Ft(goal), Ye("My goal: blow bubbles!"), await ft("b2", t), _e(), Ft(row), await ft("b3", t);
-    light(row, "bottle"), at.pose("hold", 4), await at.tween(bottle.position, { y: .55 }, .4, "out");
+    light(row, "bottle"), at.pose("hold", 6), await at.tween(bottle.position, { x: 2.55, y: .85 }, .45, "out");
     bottle.userData.cap && (bottle.userData.cap.visible = false);
     await lt(350, t), light(row, "blow"), at.pose(""), at.surprise(2);
     let nob = It('<div class="goalChip pop" style="left:80px;top:470px">No bubbles!</div>');
@@ -594,10 +594,10 @@ async function buildFix(s, t) {
     let row = strip([{ k: "bottle", cap: "Open the bottle." }, { k: "dip", cap: "Dip the wand." }, { k: "blow", cap: "Blow bubbles." }], 40, 168);
     wand.position.y = .2;
     s.append(e, row), rn(e), await ft("f1", t), Ft(row), Ye("The missing step is: dip the wand."), await ft("f2", t), _e();
-    let run = It('<div class="goalChip pop" style="left:80px;top:430px">Run it again from the start.</div>');
+    let run = It('<div class="goalChip pop" style="left:80px;top:478px">Run it again from the start.</div>');
     s.append(run), Ft(run), await ft("f3", t);
     light(row, "bottle"), at.pose("hold", 2), await ft("f4", t);
-    light(row, "dip"), at.pose("hold", 3), await at.tween(wand.position, { y: -.15 }, .45, "inOut"), await at.tween(wand.position, { y: .35 }, .4, "out");
+    light(row, "dip"), at.pose("hold", 4), await at.tween(wand.position, { x: 1.35, y: -.35 }, .45, "inOut"), await at.tween(wand.position, { x: 1.7, y: .45 }, .4, "out");
     light(row, "blow");
     let bubbles = place(makeBubbles(), 2.15, 1.05);
     bubbles.scale.setScalar(.2), await at.tween(bubbles.scale, { x: 1, y: 1, z: 1 }, .6, "back");
@@ -662,7 +662,7 @@ async function buildMissing(s, t) {
     let g12 = Zt.level === "G12";
     let e = It(`<div class="h1 sm" style="left:80px;top:76px;width:640px">${an("Choose the Missing Card")}</div>`);
     let goal = It('<div class="goalChip pop" style="left:80px;top:124px">Goal: feed the cat.</div>');
-    let row = strip([{ k: "bowl", cap: "Get the bowl." }, "gap", { k: "cateat", cap: "The cat eats." }], 48, 188);
+    let row = strip([{ k: "bowl", cap: "Get the bowl." }, "gap", { k: "cateat", cap: "The cat eats." }], 48, 204);
     s.append(e, goal, row), rn(e), await ft("c1", t), Ft(goal), Ye("My goal: feed the cat."), await ft("c2", t), _e(), Ft(row), await ft("c3", t);
     let ask = fi(s, 64, 404);
     await ask.set("Which card fills the gap?", t);
@@ -715,7 +715,7 @@ async function buildOrder(s, t) {
     let order = ["fill", "pat", "turn", "lift"];
     let labels = { fill: "Fill bucket.", pat: "Pat sand.", turn: "Turn over.", lift: "Lift bucket." };
     let shown = ["turn", "fill", "lift", "pat"];
-    let tray = It('<div class="orderTray pop" style="left:36px;top:176px"></div>');
+    let tray = It('<div class="orderTray pop" style="left:36px;top:196px"></div>');
     shown.forEach(k => tray.append(pic(k, { cap: labels[k], alt: labels[k] })));
     let boxes = It('<div class="orderBoxes pop" style="left:36px;top:448px"></div>');
     for (let i = 1; i <= 4; i++) {
@@ -723,7 +723,7 @@ async function buildOrder(s, t) {
         if (i < 4) boxes.append(It('<svg class="arrowR" viewBox="0 0 24 24"><path d="M4 12h14M13 6l6 6-6 6"/></svg>'))
     }
     s.append(tray, boxes), Ft(tray), Ft(boxes);
-    let ask = fi(s, 56, 560);
+    let ask = fi(s, 56, 590);
     await ask.set("Tap a card, then a box: 1, 2, 3, 4.", t), await ft("k4", t);
     let picked = null, placed = {}, locked = false;
     function trayCard(k) { return tray.querySelector(`.pcard[data-k="${k}"]`) }
@@ -807,7 +807,7 @@ async function buildPredict(s, t) {
     s.append(e, rule, card), rn(e), await ft("p1", t), Ft(rule), Ye("Teddy does what the picture card shows."), await ft("p2", t), _e(), Ft(card);
     let opts = g12 ? [["t_wave", "wave", "Wave"], ["t_clap", "clap", "Clap"], ["t_bow", "bow", "Bow"]] : [["t_wave", "wave", "Wave"], ["t_clap", "clap", "Clap"]];
     let cards = opts.map((o, i) => {
-        let btn = choicePic(o[0], o[2], 230 + i * 168, 430);
+        let btn = choicePic(o[0], o[2], 248 + i * 168, 468);
         btn.dataset.act = o[1];
         return btn
     });
@@ -842,11 +842,11 @@ async function buildRepair(s, t) {
     let teddy = place(makeTeddy(), 1.3, 1.1);
     let e = It(`<div class="h1 sm" style="left:80px;top:76px;width:520px">${an("Test the Repair")}</div>`);
     let goal = It('<div class="goalChip pop" style="left:80px;top:124px">Teddy\'s show: wave, clap, bow.</div>');
-    let row = strip([{ k: "i_wave", cap: "Wave." }, "gap", { k: "i_bow", cap: "Bow." }], 40, 168);
+    let row = strip([{ k: "i_wave", cap: "Wave." }, "gap", { k: "i_bow", cap: "Bow." }], 40, 196);
     s.append(e, goal, row), rn(e), await ft("x1", t), Ft(goal), Ye("Teddy's show: wave, clap, bow."), await ft("x2", t), _e(), Ft(row);
-    let gapChip = It('<div class="goalChip pop" style="left:64px;top:422px">One card is missing. Fix it.</div>');
+    let gapChip = It('<div class="goalChip pop" style="left:64px;top:404px">One card is missing. Fix it.</div>');
     s.append(gapChip), Ft(gapChip), await ft("x3", t);
-    let cards = [["i_clap", "Clap."], ["i_wave", "Wave."], ["blow", "Blow bubbles."]].map((c, i) => choicePic(c[0], c[1], 64 + i * 168, 478));
+    let cards = [["i_clap", "Clap."], ["i_wave", "Wave."], ["blow", "Blow bubbles."]].map((c, i) => choicePic(c[0], c[1], 64 + i * 168, 492));
     cards.forEach(c => s.append(c)), cards.forEach(Ft);
     let tries = 0, fixed = false;
     await new Promise((resolve, reject) => {
