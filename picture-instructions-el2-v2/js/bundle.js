@@ -4724,7 +4724,7 @@ function Ig(s, t = {}) {
             side: mh.DoubleSide
         }));
     neoPlane.position.set(0, 1.72, .2), neoPlane.renderOrder = 4, N.add(neoPlane), N.userData.sprite = neoPlane;
-    ["stand", "wave", "happy", "laugh", "thinking", "surprised", "neutral", "wink", "sit", "sitHappy"].forEach(R => {
+    ["stand", "wave", "happy", "laugh", "thinking", "surprised", "neutral", "wink", "sit", "sitHappy", "clap", "hold", "bow"].forEach(R => {
         new ho().load("img/neo/" + R + ".png", H => {
             H.colorSpace = Le, neoTex[R] = H, neoPlane.material.map || (neoPlane.material.map = H, neoPlane.material.needsUpdate = !0)
         })
@@ -4806,7 +4806,9 @@ function Ig(s, t = {}) {
             point: null,
             clap: 0,
             nose: 0,
-            sit: 0
+            sit: 0,
+            pose: "",
+            poseT: 0
         },
         Vt = {
             THREE: mh,
@@ -4838,7 +4840,10 @@ function Ig(s, t = {}) {
                 _t.point = R
             },
             clap(R = 2) {
-                _t.clap = R
+                _t.clap = R, _t.pose = "clap", _t.poseT = R
+            },
+            pose(R, H = 2) {
+                _t.pose = R || "", _t.poseT = R ? H : 0
             },
             nose(R = 2) {
                 _t.nose = R
@@ -4920,7 +4925,9 @@ function Ig(s, t = {}) {
                     point: null,
                     clap: 0,
                     nose: 0,
-                    sit: 0
+                    sit: 0,
+                    pose: "",
+                    poseT: 0
                 }), [U, q, V, ...Object.values(it)].forEach(H => {
                     H.visible = !1, H.parent !== n && n.add(H), H.scale.setScalar(1), H.rotation.set(0, 0, 0), H.userData.follow = !1, H.userData.bob = 0, H.userData.spin = 0
                 });
@@ -4968,10 +4975,14 @@ function Ig(s, t = {}) {
             } = Lt, F = Math.sin(k * 2.2);
             if (K.position.y = Lt.bodyY + F * .03, K.position.x = Math.sin(k * 1.15) * .04, K.rotation.z = Math.sin(k * 1.15) * .05, $.position.y = Lt.headY + F * .04, $.rotation.z = Math.sin(k * 1.1) * .06 + (_t.puzzled ? .18 : 0), $.rotation.x = _t.puzzled ? -.06 : Math.sin(k * .9) * .035, _t.surprised > 0 && (_t.surprised -= H), _t.wink > 0 && (_t.wink -= H), Ag(Lt, _t, k, H), N.userData.sprite && (N.traverse(et => {
                 (() => { if (!et.isMesh || et === N.userData.sprite) return; let p = et, held = !1; while (p) { if (p === U) held = !0; p = p.parent } held || (et.visible = !1) })()
-            }), N.userData.sprite.visible = !0, (() => { let neoQ = new mh.Quaternion, camQ = new mh.Quaternion; N.getWorldQuaternion(neoQ), st.getWorldQuaternion(camQ), N.userData.sprite.quaternion.copy(neoQ.invert().multiply(camQ)), N.userData.sprite.position.x = 0, N.userData.sprite.position.z = 0 })(), N.userData.setSprite(_t.sit ? (_t.talk ? "sitHappy" : "sit") : _t.wave > 0 ? "wave" : _t.cheer > 0 || _t.clap > 0 ? "laugh" : _t.puzzled ? "thinking" : _t.surprised > 0 ? "surprised" : _t.wink > 0 ? "wink" : _t.talk ? "happy" : "stand"), (() => { let R = N.userData.sprite.userData.key || "stand", H = neoTex[R] || neoTex.stand; if (!H) return; let k = H.image ? H.image.width / H.image.height : .48, base = R === "wave" ? 3.22 : 3.62, dist = st.position.distanceTo(N.position), mul = Math.max(1, dist / 10.6); N.userData.sprite.scale.set(base * k * mul, base * mul, 1) })(), N.userData.sprite.position.y = N.userData.sprite.scale.y / 2 + F * .045, U.userData.follow && U.parent === N && (U.position.y = 1.05 + F * .045)), _t.wave > 0 && (_t.wave -= H, tt.R.rotation.z = 2.15 + Math.sin(k * 7.2) * .18, tt.R.rotation.x = -.15, tt.R.rotation.y = .35, tt.R.userData.hand.rotation.x = .12, tt.R.userData.hand.rotation.z = .2 + Math.sin(k * 9) * .28, tt.R.userData.hand.rotation.y = -.15, _t.wave <= 0 && (tt.R.rotation.z = .42, tt.R.rotation.x = -.38, tt.R.rotation.y = 0, tt.R.userData.hand.rotation.x = 0, tt.R.userData.hand.rotation.z = 0, tt.R.userData.hand.rotation.y = 0)), _t.cheer > 0) {
+            }), N.userData.sprite.visible = !0, (() => { let neoQ = new mh.Quaternion, camQ = new mh.Quaternion; N.getWorldQuaternion(neoQ), st.getWorldQuaternion(camQ), N.userData.sprite.quaternion.copy(neoQ.invert().multiply(camQ)), N.userData.sprite.position.x = 0, N.userData.sprite.position.z = 0 })(), N.userData.setSprite(_t.sit ? (_t.talk ? "sitHappy" : "sit") : _t.poseT > 0 && _t.pose ? _t.pose : _t.wave > 0 ? "wave" : _t.cheer > 0 ? "laugh" : _t.puzzled ? "thinking" : _t.surprised > 0 ? "surprised" : _t.wink > 0 ? "wink" : _t.talk ? "happy" : "stand"), (() => { let R = N.userData.sprite.userData.key || "stand", H = neoTex[R] || neoTex.stand; if (!H) return; let k = H.image ? H.image.width / H.image.height : .48, base = R === "wave" ? 3.22 : 3.62, dist = st.position.distanceTo(N.position), mul = Math.max(1, dist / 10.6); N.userData.sprite.scale.set(base * k * mul, base * mul, 1) })(), N.userData.sprite.position.y = N.userData.sprite.scale.y / 2 + F * .045, U.userData.follow && U.parent === N && (U.position.y = 1.05 + F * .045)), _t.wave > 0 && (_t.wave -= H, tt.R.rotation.z = 2.15 + Math.sin(k * 7.2) * .18, tt.R.rotation.x = -.15, tt.R.rotation.y = .35, tt.R.userData.hand.rotation.x = .12, tt.R.userData.hand.rotation.z = .2 + Math.sin(k * 9) * .28, tt.R.userData.hand.rotation.y = -.15, _t.wave <= 0 && (tt.R.rotation.z = .42, tt.R.rotation.x = -.38, tt.R.rotation.y = 0, tt.R.userData.hand.rotation.x = 0, tt.R.userData.hand.rotation.z = 0, tt.R.userData.hand.rotation.y = 0)), _t.cheer > 0) {
                 _t.cheer -= H;
                 let et = 2.6 + Math.sin(k * 10) * .2;
                 _t.wave <= 0 && (tt.R.rotation.z = et, tt.L.rotation.z = -et), N.position.y = Math.abs(Math.sin(k * 6)) * .35, _t.cheer <= 0 && _t.wave <= 0 && (tt.R.rotation.z = .42, tt.L.rotation.z = U.userData.follow ? .5 : -.42, tt.R.rotation.x = -.38, tt.L.rotation.x = -.38, N.position.y = 0)
+            }
+            if (_t.poseT > 0) {
+                _t.poseT -= H;
+                if (_t.poseT <= 0) _t.pose = ""
             }
             if (_t.clap > 0) {
                 _t.clap -= H;
@@ -5574,8 +5585,8 @@ function Lg(s) {
     }
 }
 
-var LINES = {"t1": ["NAR", "Picture algorithms."], "t2": ["NAR", "Picture Instructions: Follow, Find the Gap, Fix!"], "t3": ["NEO", "Pictures can tell me what to do!"], "t4": ["NAR", "Tap Start."], "cgo": ["NEO", "Now click on the Next button."], "w1": ["NAR", "Welcome to Picture Instructions!"], "w2": ["NEO", "Hi! I can follow pictures. One picture, one action!"], "w3": ["NAR", "Adult: choose a level. Nursery or K, or Grades 1 to 2."], "w4": ["NEO", "Today: follow, find the gap, fix!"], "w5": ["NAR", "Tap Let's go!"], "wback": ["NEO", "Welcome back!"], "lvlnk": ["NAR", "Nursery or K."], "lvlg12": ["NAR", "Grades 1 to 2."], "st1": ["NAR", "Recall. Think back."], "st2": ["NAR", "Model. Watch and learn."], "st3": ["NAR", "Practise. Your turn."], "st4": ["NAR", "Apply. Use what you learned."], "st5": ["NAR", "Check. Show what you know."], "r1": ["NAR", "Remember our command cards? You met them in Orientation."], "r2": ["NEO", "I am the robot. I do one card at a time. Stand up. Clap your hands. Sit down."], "r2a": ["NEO", "Stand up."], "r2b": ["NEO", "Clap your hands."], "r2c": ["NEO", "Sit down."], "r3": ["NAR", "Do each card with Neo!"], "r4": ["NAR", "Now Neo is clapping. Tap that card."], "rok": ["NEO", "Yes! The clap card. One picture, one action."], "rtry": ["NEO", "Hmm. Look at Neo's hands."], "rshow": ["NAR", "This card says clap. Neo claps."], "b1": ["NAR", "Watch: the bubble routine."], "b2": ["NEO", "My goal: blow bubbles!"], "b3": ["NAR", "Neo reads the pictures from left to right. Open the bottle. Blow bubbles."], "b3a": ["NAR", "Open the bottle."], "b3b": ["NAR", "Blow bubbles."], "b4": ["NEO", "Huh? No bubbles!"], "b5": ["NAR", "A step is missing. Neo does not guess the missing step."], "b6": ["NAR", "Watch again, or tap Next."], "f1": ["NAR", "Fix it, and run it again."], "f2": ["NEO", "The missing step is: dip the wand."], "f3": ["NAR", "Now run it again from the start."], "f4": ["NAR", "Open the bottle. Dip the wand. Blow bubbles."], "f4a": ["NAR", "Dip the wand."], "f5": ["NEO", "Bubbles! The fix worked."], "f6": ["NAR", "Watch again, or tap Next."], "m1": ["NAR", "Follow, find the gap, fix."], "m2": ["NAR", "One. Follow the pictures, left to right."], "m3": ["NAR", "Two. Find the gap where it stops working."], "m4": ["NAR", "Three. Fix it, then run it again."], "m5": ["NAR", "Neo fixed a strip. What now? Run it again? Or, guess it is fine?"], "mok": ["NEO", "Yes! Running it again shows the fix works."], "mtry": ["NEO", "Hmm. How can Neo be sure?"], "mshow": ["NAR", "Run it again and watch. Did it reach the goal?"], "c1": ["NAR", "Your turn! Choose the missing card."], "c2": ["NEO", "My goal: feed the cat."], "c3": ["NAR", "Get the bowl. Then, the cat eats. Something is missing!"], "c4": ["NAR", "Which card fills the gap? Pour the food? Or, blow bubbles?"], "cg12": ["NAR", "Grades 1 to 2: three choices. Fill the bucket is a choice too."], "cok": ["NEO", "Yes! Food first, then the cat eats. I run it again: bowl, food, eat. It works!"], "ctry": ["NEO", "Hmm. What does the cat need in the bowl?"], "cshow": ["NAR", "Pour the food. Then the cat can eat."], "k1": ["NAR", "Put a four-step strip in order."], "k2": ["NEO", "My goal: make a sandcastle."], "k3": ["NAR", "Turn the bucket over. Fill the bucket. Lift the bucket. Pat the sand flat."], "k4": ["NAR", "Tap a card, then a box: 1, 2, 3, 4."], "k5": ["NAR", "Then tap Run it, and watch Neo follow your strip."], "kfill": ["NAR", "Fill the bucket."], "kpat": ["NAR", "Pat the sand flat."], "kturn": ["NAR", "Turn the bucket over."], "klift": ["NAR", "Lift the bucket."], "kok": ["NEO", "A sandcastle! Your strip works."], "ktry": ["NEO", "Oops, no castle. What must happen before you pat the sand?"], "kshow": ["NAR", "Fill, pat, turn over, lift."], "p1": ["NAR", "Predict the puppet!"], "p2": ["NEO", "Teddy does what the picture card shows."], "p3": ["NAR", "Look at the card. What will Teddy do? Tap your guess."], "p4": ["NAR", "Now watch Teddy!"], "pok": ["NEO", "You predicted it! The card showed what Teddy did."], "ptry": ["NEO", "Hmm. Look at the hands on the card."], "pshow": ["NAR", "The card shows clap, so Teddy claps."], "pg12": ["NAR", "Grades 1 to 2: one more choice, and then a two-card show. Wave, then bow. What will Teddy do?"], "pwave": ["NAR", "Wave."], "pbow": ["NAR", "Bow."], "p5": ["NAR", "Great predicting! Tap Next."], "x1": ["NAR", "Test the repair."], "x2": ["NEO", "Teddy's show: wave, clap, bow."], "x3": ["NAR", "One card is missing. Fix it. Tap the card that fills the gap."], "x4": ["NAR", "Now tap Run it again. Teddy follows your strip."], "x5": ["NAR", "Did the show match the goal? Yes, or no?"], "xok": ["NEO", "Yes! You tested the repair and it worked."], "xtry": ["NEO", "Hmm. Look at the goal: wave, clap, bow."], "xshow": ["NAR", "Clap fills the gap. The show matches."], "x6": ["NAR", "Off-screen: let an adult or a puppet follow it too! Then tap Next."], "q0": ["NAR", "Quiz time! Three picture tasks."], "q1": ["NAR", "One. Follow a two-card picture instruction. What does Teddy do? Wave, then bow? Or, bow, then wave?"], "q2": ["NAR", "Two. Choose the missing step in a new routine. Toothpaste, gap, rinse. Brush your teeth? Or, pat the sand flat?"], "q3": ["NAR", "Three. Show how you know the repair worked. Run it again and watch? Or, just guess it is fine?"], "qok": ["NEO", "Yes! You got it!"], "qtry": ["NEO", "Not yet. Try again!"], "qs1": ["NAR", "Read left to right: wave, then bow."], "qs2": ["NAR", "Brush your teeth comes before you rinse."], "qs3": ["NAR", "Run the whole routine again. Did it reach the goal?"], "q5": ["NAR", "All done! Tap Next."], "e1": ["NEO", "Hooray! Picture fixer!"], "e2": ["NAR", "Your project: My Picture Algorithm. Create a four-step pretend picnic-packing routine; remove one important step, then help a partner identify and repair the gap. 60 min project plus 30 min assessment."], "e3": ["NAR", "No screen? Use the print-and-act cards."], "e4": ["NAR", "Quick try, about 1 minute: say the steps for putting on shoes, but skip one. Can the adult find the gap? This is a warm-up, not the project."], "e5": ["NEO", "Bye-bye, friend! Tap Finish."], "edone": ["NEO", "Well done! See you next time."], "hhint": ["NEO", "Look at the pictures again. What step is missing?"], "hsimple": ["NEO", "Follow the pictures. Find the gap. Fix it, then run it again."], "hex": ["NEO", "Brushing teeth: put paste on, brush, then rinse. If rinse comes too soon, a step is missing."], "hadult": ["NEO", "Ask an adult to help you."], "h2": ["NEO", "Look at Neo's hands. Which card matches?"], "h5": ["NEO", "How can Neo be sure the fix worked?"], "h6": ["NEO", "What does the cat need in the bowl?"], "h7": ["NEO", "What must happen before you pat the sand?"], "h8": ["NEO", "Look at the hands on the card."], "h9": ["NEO", "Look at the goal: wave, clap, bow."], "h11": ["NEO", "Read the pictures from left to right."]};
-var DURS = {"t1": 1.25, "t2": 3.17, "t3": 2.86, "t4": 0.82, "cgo": 2.45, "w1": 1.68, "w2": 3.7, "w3": 4.46, "w4": 2.47, "w5": 0.98, "wback": 0.77, "lvlnk": 1.22, "lvlg12": 1.58, "st1": 1.75, "st2": 1.99, "st3": 1.68, "st4": 2.16, "st5": 2.04, "r1": 3.7, "r2": 7.27, "r2a": 0.58, "r2b": 1.03, "r2c": 0.67, "r3": 2.04, "r4": 2.88, "rok": 3.14, "rtry": 2.09, "rshow": 3.0, "b1": 1.8, "b2": 1.7, "b3": 5.35, "b3a": 0.94, "b3b": 0.91, "b4": 1.51, "b5": 4.54, "b6": 2.04, "f1": 2.47, "f2": 2.71, "f3": 2.86, "f4": 3.55, "f4a": 0.82, "f5": 1.87, "f6": 2.04, "m1": 1.87, "m2": 2.71, "m3": 3.26, "m4": 2.74, "m5": 5.59, "mok": 3.29, "mtry": 2.42, "mshow": 4.08, "c1": 2.28, "c2": 2.04, "c3": 4.01, "c4": 4.25, "cg12": 5.35, "cok": 6.02, "ctry": 3.67, "cshow": 3.29, "k1": 2.26, "k2": 1.9, "k3": 5.38, "k4": 4.1, "k5": 3.65, "kfill": 0.84, "kpat": 1.51, "kturn": 1.54, "klift": 0.79, "kok": 2.3, "ktry": 4.49, "kshow": 2.33, "p1": 0.98, "p2": 2.88, "p3": 4.51, "p4": 1.06, "pok": 3.7, "ptry": 3.26, "pshow": 2.88, "pg12": 8.5, "pwave": 0.5, "pbow": 0.46, "p5": 1.8, "x1": 0.89, "x2": 2.42, "x3": 5.35, "x4": 3.7, "x5": 3.67, "xok": 3.26, "xtry": 3.14, "xshow": 3.0, "x6": 5.09, "q0": 2.04, "q1": 7.56, "q2": 8.28, "q3": 7.82, "qok": 1.56, "qtry": 1.51, "qs1": 2.93, "qs2": 2.74, "qs3": 4.1, "q5": 1.56, "e1": 1.63, "e2": 13.39, "e3": 2.42, "e4": 11.02, "e5": 1.8, "edone": 2.47, "hhint": 3.48, "hsimple": 4.94, "hex": 7.01, "hadult": 2.45, "h2": 2.86, "h5": 3.26, "h6": 2.71, "h7": 3.29, "h8": 2.52, "h9": 2.86, "h11": 2.88};
+var LINES = {"t1": ["NAR", "Picture algorithms."], "t2": ["NAR", "Picture Instructions: Follow, Find the Gap, Fix!"], "t3": ["NEO", "Pictures can tell me what to do!"], "t4": ["NAR", "Tap Start."], "cgo": ["NEO", "Now tap Continue."], "w1": ["NAR", "Welcome to Picture Instructions!"], "w2": ["NEO", "Hi! I can follow pictures. One picture, one action!"], "w3": ["NAR", "Adult: choose a level. Nursery or K, or Grades 1 to 2."], "w4": ["NEO", "Today: follow, find the gap, fix!"], "w5": ["NAR", "Tap Let's go!"], "wback": ["NEO", "Welcome back!"], "lvlnk": ["NAR", "Nursery or K."], "lvlg12": ["NAR", "Grades 1 to 2."], "st1": ["NAR", "Recall. Think back."], "st2": ["NAR", "Model. Watch and learn."], "st3": ["NAR", "Practise. Your turn."], "st4": ["NAR", "Apply. Use what you learned."], "st5": ["NAR", "Check. Show what you know."], "r1": ["NAR", "Remember our command cards? You met them in Orientation."], "r2": ["NEO", "I am the robot. I do one card at a time."], "r2a": ["NEO", "Stand up."], "r2b": ["NEO", "Clap your hands."], "r2c": ["NEO", "Sit down."], "r3": ["NAR", "Do each card with Neo!"], "r4": ["NAR", "Now Neo is clapping. Tap that card."], "rok": ["NEO", "Yes! The clap card. One picture, one action."], "rtry": ["NEO", "Hmm. Look at Neo's hands."], "rshow": ["NAR", "This card says clap. Neo claps."], "b1": ["NAR", "Watch: the bubble routine."], "b2": ["NEO", "My goal: blow bubbles!"], "b3": ["NAR", "Neo reads the pictures from left to right. Open the bottle. Blow bubbles."], "b3a": ["NAR", "Open the bottle."], "b3b": ["NAR", "Blow bubbles."], "b4": ["NEO", "Huh? No bubbles!"], "b5": ["NAR", "A step is missing. Neo does not guess the missing step."], "b6": ["NAR", "Watch again, or tap Next."], "f1": ["NAR", "Fix it, and run it again."], "f2": ["NEO", "The missing step is: dip the wand."], "f3": ["NAR", "Now run it again from the start."], "f4": ["NAR", "Open the bottle. Dip the wand. Blow bubbles."], "f4a": ["NAR", "Dip the wand."], "f5": ["NEO", "Bubbles! The fix worked."], "f6": ["NAR", "Watch again, or tap Next."], "m1": ["NAR", "Follow, find the gap, fix."], "m2": ["NAR", "One. Follow the pictures, left to right."], "m3": ["NAR", "Two. Find the gap where it stops working."], "m4": ["NAR", "Three. Fix it, then run it again."], "m5": ["NAR", "Neo fixed a strip. What now? Run it again? Or, guess it is fine?"], "mok": ["NEO", "Yes! Running it again shows the fix works."], "mtry": ["NEO", "Hmm. How can Neo be sure?"], "mshow": ["NAR", "Run it again and watch. Did it reach the goal?"], "c1": ["NAR", "Your turn! Choose the missing card."], "c2": ["NEO", "My goal: feed the cat."], "c3": ["NAR", "Get the bowl. Then, the cat eats. Something is missing!"], "c4": ["NAR", "Which card fills the gap? Pour the food? Or, blow bubbles?"], "cg12": ["NAR", "Grades 1 to 2: three choices. Fill the bucket is a choice too."], "cok": ["NEO", "Yes! Food first, then the cat eats. I run it again: bowl, food, eat. It works!"], "ctry": ["NEO", "Hmm. What does the cat need in the bowl?"], "cshow": ["NAR", "Pour the food. Then the cat can eat."], "k1": ["NAR", "Put a four-step strip in order."], "k2": ["NEO", "My goal: make a sandcastle."], "k3": ["NAR", "Turn the bucket over. Fill the bucket. Lift the bucket. Pat the sand flat."], "k4": ["NAR", "Tap a card, then a box: 1, 2, 3, 4."], "k5": ["NAR", "Then tap Run it, and watch Neo follow your strip."], "kfill": ["NAR", "Fill the bucket."], "kpat": ["NAR", "Pat the sand flat."], "kturn": ["NAR", "Turn the bucket over."], "klift": ["NAR", "Lift the bucket."], "kok": ["NEO", "A sandcastle! Your strip works."], "ktry": ["NEO", "Oops, no castle. What must happen before you pat the sand?"], "kshow": ["NAR", "Fill, pat, turn over, lift."], "p1": ["NAR", "Predict the puppet!"], "p2": ["NEO", "Teddy does what the picture card shows."], "p3": ["NAR", "Look at the card. What will Teddy do? Tap your guess."], "p4": ["NAR", "Now watch Teddy!"], "pok": ["NEO", "You predicted it! The card showed what Teddy did."], "ptry": ["NEO", "Hmm. Look at the hands on the card."], "pshow": ["NAR", "The card shows clap, so Teddy claps."], "pg12": ["NAR", "Grades 1 to 2: one more choice, and then a two-card show. Wave, then bow. What will Teddy do?"], "pwave": ["NAR", "Wave."], "pbow": ["NAR", "Bow."], "p5": ["NAR", "Great predicting! Tap Next."], "x1": ["NAR", "Test the repair."], "x2": ["NEO", "Teddy's show: wave, clap, bow."], "x3": ["NAR", "One card is missing. Fix it. Tap the card that fills the gap."], "x4": ["NAR", "Now tap Run it again. Teddy follows your strip."], "x5": ["NAR", "Did the show match the goal? Yes, or no?"], "xok": ["NEO", "Yes! You tested the repair and it worked."], "xtry": ["NEO", "Hmm. Look at the goal: wave, clap, bow."], "xshow": ["NAR", "Clap fills the gap. The show matches."], "x6": ["NAR", "Off-screen: let an adult or a puppet follow it too! Then tap Continue."], "q0": ["NAR", "Quiz time! Three picture tasks."], "q1": ["NAR", "One. Follow a two-card picture instruction. What does Teddy do? Wave, then bow? Or, bow, then wave?"], "q2": ["NAR", "Two. Choose the missing step in a new routine. Toothpaste, gap, rinse. Brush your teeth? Or, pat the sand flat?"], "q3": ["NAR", "Three. Show how you know the repair worked. Run it again and watch? Or, just guess it is fine?"], "qok": ["NEO", "Yes! You got it!"], "qtry": ["NEO", "Not yet. Try again!"], "qs1": ["NAR", "Read left to right: wave, then bow."], "qs2": ["NAR", "Brush your teeth comes before you rinse."], "qs3": ["NAR", "Run the whole routine again. Did it reach the goal?"], "q5": ["NAR", "All done! Tap Next."], "e1": ["NEO", "Hooray! Picture fixer!"], "e2": ["NAR", "Your project: My Picture Algorithm. Create a four-step pretend picnic-packing routine; remove one important step, then help a partner identify and repair the gap. 60 min project plus 30 min assessment."], "e3": ["NAR", "No screen? Use the print-and-act cards."], "e4": ["NAR", "Quick try, about 1 minute: say the steps for putting on shoes, but skip one. Can the adult find the gap? This is a warm-up, not the project."], "e5": ["NEO", "Bye-bye, friend! Tap Finish."], "edone": ["NEO", "Well done! See you next time."], "hhint": ["NEO", "Look at the pictures again. What step is missing?"], "hsimple": ["NEO", "Follow the pictures. Find the gap. Fix it, then run it again."], "hex": ["NEO", "Brushing teeth: put paste on, brush, then rinse. If rinse comes too soon, a step is missing."], "hadult": ["NEO", "Ask an adult to help you."], "h2": ["NEO", "Look at Neo's hands. Which card matches?"], "h5": ["NEO", "How can Neo be sure the fix worked?"], "h6": ["NEO", "What does the cat need in the bowl?"], "h7": ["NEO", "What must happen before you pat the sand?"], "h8": ["NEO", "Look at the hands on the card."], "h9": ["NEO", "Look at the goal: wave, clap, bow."], "h11": ["NEO", "Read the pictures from left to right."]};
+var DURS = {"t1": 1.25, "t2": 3.17, "t3": 2.86, "t4": 0.82, "cgo": 1.13, "w1": 1.68, "w2": 3.7, "w3": 4.46, "w4": 2.47, "w5": 0.98, "wback": 0.77, "lvlnk": 1.22, "lvlg12": 1.58, "st1": 1.75, "st2": 1.99, "st3": 1.68, "st4": 2.16, "st5": 2.04, "r1": 3.7, "r2": 7.27, "r2a": 0.58, "r2b": 1.03, "r2c": 0.67, "r3": 2.04, "r4": 2.88, "rok": 3.14, "rtry": 2.09, "rshow": 3.0, "b1": 1.8, "b2": 1.7, "b3": 5.35, "b3a": 0.94, "b3b": 0.91, "b4": 1.51, "b5": 4.54, "b6": 2.04, "f1": 2.47, "f2": 2.71, "f3": 2.86, "f4": 3.55, "f4a": 0.82, "f5": 1.87, "f6": 2.04, "m1": 1.87, "m2": 2.71, "m3": 3.26, "m4": 2.74, "m5": 5.59, "mok": 3.29, "mtry": 2.42, "mshow": 4.08, "c1": 2.28, "c2": 2.04, "c3": 4.01, "c4": 4.25, "cg12": 5.35, "cok": 6.02, "ctry": 3.67, "cshow": 3.29, "k1": 2.26, "k2": 1.9, "k3": 5.38, "k4": 4.1, "k5": 3.65, "kfill": 0.84, "kpat": 1.51, "kturn": 1.54, "klift": 0.79, "kok": 2.3, "ktry": 4.49, "kshow": 2.33, "p1": 0.98, "p2": 2.88, "p3": 4.51, "p4": 1.06, "pok": 3.7, "ptry": 3.26, "pshow": 2.88, "pg12": 8.5, "pwave": 0.5, "pbow": 0.46, "p5": 1.8, "x1": 0.89, "x2": 2.42, "x3": 5.35, "x4": 3.7, "x5": 3.67, "xok": 3.26, "xtry": 3.14, "xshow": 3.0, "x6": 5.14, "q0": 2.04, "q1": 7.56, "q2": 8.28, "q3": 7.82, "qok": 1.56, "qtry": 1.51, "qs1": 2.93, "qs2": 2.74, "qs3": 4.1, "q5": 1.56, "e1": 1.63, "e2": 13.39, "e3": 2.42, "e4": 11.02, "e5": 1.8, "edone": 2.47, "hhint": 3.48, "hsimple": 4.94, "hex": 7.01, "hadult": 2.45, "h2": 2.86, "h5": 3.26, "h6": 2.71, "h7": 3.29, "h8": 2.52, "h9": 2.86, "h11": 2.88};
 var de = (s, t = document) => t.querySelector(s),
     Bn = de("#stage"),
     Ng = de("#screens"),
@@ -5608,6 +5619,7 @@ function Mf() {
 }
 addEventListener("resize", Mf);
 Mf();
+de("#rotateOk").onclick = () => { Fg = !0, Mf() };
 var at = Ig(de("#gl"), { maxDpr: 1.6 });
 at.resize(1280, 720);
 var us = (s, t, e) => new at.THREE.Vector3(s, t, e),
@@ -5759,7 +5771,7 @@ function bf(s, t) {
     let c = ge.offsetWidth, l = ge.offsetHeight,
         { body: h, head: u } = Ah(),
         f = (u.top + u.bottom) / 2,
-        g = 18,
+        g = 40,
         { heads: x, boxes: m, soon: p } = kg();
     let hit = v => x.some(N => nn(v, N, 6)) || m.some(N => nn(v, N, 6)) || p.some(N => nn(v, N, 4)) || nn(v, h, 4) || v.right > h.left - 8 || v.bottom > 640 || v.right > 1268 || v.top < 64;
     let place = () => {
@@ -5905,6 +5917,7 @@ async function waitContinue(t, y = 500) {
     document.querySelectorAll("#screens .instr.in").forEach(el => { el.classList.remove("in"); el.style.display = "none" });
     let s = document.querySelector("#screens .scr") || document.getElementById("screens");
     let a = ds(s, 96, y, "Continue");
+    a.dataset.label = "Continue";
     a.id = "continueBtn", a.onclick = null;
     Ft(a), await lt(220, t), Re(a, .58, -.18);
     await ft("cgo", t);
@@ -5949,17 +5962,21 @@ function makeBottle(open) {
 }
 function makeWand() {
     let g = new at.THREE.Group, T = at.THREE;
-    let stick = new T.Mesh(new T.CylinderGeometry(.03, .03, .9, 10), mat(0x475569));
-    stick.rotation.z = .7, stick.position.set(.2, .45, 0), g.add(stick);
-    let ring = new T.Mesh(new T.TorusGeometry(.16, .025, 10, 24), mat(0x3ED5E4));
-    ring.position.set(.48, .78, 0), g.add(ring);
+    let stick = new T.Mesh(new T.CylinderGeometry(.045, .045, 1.05, 12), mat(0x7C5CC4));
+    stick.position.y = .52, g.add(stick);
+    let ring = new T.Mesh(new T.TorusGeometry(.2, .035, 12, 28), mat(0x3ED5E4, { r: .2 }));
+    ring.position.y = 1.08, g.add(ring);
+    let rim = new T.Mesh(new T.TorusGeometry(.2, .012, 8, 28), mat(0xffffff, { r: .3 }));
+    rim.position.y = 1.08, rim.position.z = .02, g.add(rim);
     return g
 }
 function makeBubbles() {
     let g = new at.THREE.Group, T = at.THREE;
-    [[0, 1.3, 0, .16], [.28, 1.55, .1, .22], [-.22, 1.7, -.05, .12], [.1, 1.95, .05, .18]].forEach(([x, y, z, r]) => {
-        let b = new T.Mesh(new T.SphereGeometry(r, 16, 12), new T.MeshPhysicalMaterial({ color: 0x3ED5E4, transparent: true, opacity: .45, roughness: .1 }));
-        b.position.set(x, y, z), g.add(b)
+    [[0, 1.35, 0, .2], [.32, 1.62, .1, .28], [-.26, 1.78, -.05, .16], [.12, 2.05, .05, .22], [-.08, 2.28, 0, .14]].forEach(([x, y, z, r]) => {
+        let b = new T.Mesh(new T.SphereGeometry(r, 18, 14), new T.MeshPhysicalMaterial({ color: 0x3ED5E4, transparent: true, opacity: .82, roughness: .08, clearcoat: 1 }));
+        b.position.set(x, y, z), g.add(b);
+        let shine = new T.Mesh(new T.SphereGeometry(r * .28, 10, 8), new T.MeshBasicMaterial({ color: 0xffffff }));
+        shine.position.set(x - r * .3, y + r * .3, z + r * .4), g.add(shine)
     });
     return g
 }
@@ -5976,55 +5993,94 @@ function makeBowl(food) {
 }
 function makeCat() {
     let g = new at.THREE.Group, T = at.THREE;
-    let body = new T.Mesh(new T.SphereGeometry(.38, 18, 14), mat(0x475569));
-    body.scale.set(1.15, .8, .8), body.position.y = .32, g.add(body);
-    let head = new T.Mesh(new T.SphereGeometry(.26, 16, 12), mat(0x475569));
-    head.position.set(.32, .58, 0), g.add(head);
+    let fur = mat(0x8A7BBB), dark = mat(0x5E4E9A);
+    let body = new T.Mesh(new T.SphereGeometry(.36, 18, 14), fur);
+    body.scale.set(1.25, .85, .9), body.position.set(0, .34, 0), g.add(body);
+    let head = new T.Mesh(new T.SphereGeometry(.28, 16, 12), fur);
+    head.position.set(.34, .62, .08), g.add(head);
     [-1, 1].forEach(s => {
-        let ear = new T.Mesh(new T.ConeGeometry(.08, .16, 8), mat(0x475569));
-        ear.position.set(.32, .82, s * .12), g.add(ear)
+        let ear = new T.Mesh(new T.ConeGeometry(.09, .2, 8), dark);
+        ear.position.set(.34, .9, .08 + s * .14), g.add(ear);
+        let eye = new T.Mesh(new T.SphereGeometry(.045, 10, 8), mat(0x3ED5E4));
+        eye.position.set(.56, .66, .08 + s * .1), g.add(eye);
+        let leg = new T.Mesh(new T.CylinderGeometry(.07, .08, .28, 10), fur);
+        leg.position.set(s * .16, .14, .16), g.add(leg)
     });
+    let nose = new T.Mesh(new T.SphereGeometry(.035, 8, 8), mat(0xF6C344));
+    nose.position.set(.6, .58, .08), g.add(nose);
+    let tail = new T.Mesh(new T.TorusGeometry(.22, .045, 8, 16, Math.PI), fur);
+    tail.position.set(-.38, .42, 0), tail.rotation.z = .8, g.add(tail);
+    g.userData.head = head;
     return g
 }
 function makeBucket() {
     let g = new at.THREE.Group, T = at.THREE;
-    let b = new T.Mesh(new T.CylinderGeometry(.32, .26, .5, 20), mat(0x3ED5E4));
-    b.position.y = .25, g.add(b);
+    let b = new T.Mesh(new T.CylinderGeometry(.34, .26, .52, 20), mat(0x3ED5E4));
+    b.position.y = .26, g.add(b);
+    let sand = new T.Mesh(new T.SphereGeometry(.22, 12, 10), mat(0xF6C344));
+    sand.scale.y = .45, sand.position.y = .42, g.add(sand), g.userData.sand = sand;
+    let handle = new T.Mesh(new T.TorusGeometry(.22, .025, 8, 18, Math.PI), mat(0x7C5CC4));
+    handle.position.y = .52, g.add(handle);
     return g
 }
 function makeCastle() {
     let g = new at.THREE.Group, T = at.THREE;
-    let base = new T.Mesh(new T.CylinderGeometry(.42, .5, .36, 8), mat(0xF6C344));
-    base.position.y = .18, g.add(base);
-    let top = new T.Mesh(new T.ConeGeometry(.28, .32, 8), mat(0x7C5CC4));
-    top.position.y = .5, g.add(top);
+    let sand = mat(0xF6C344);
+    [[-.28, .22], [.28, .22], [0, .22]].forEach(([x, y], i) => {
+        let tower = new T.Mesh(new T.CylinderGeometry(.16, .2, i === 2 ? .7 : .48, 8), sand);
+        tower.position.set(x, i === 2 ? .35 : .24, i === 2 ? -.05 : .12), g.add(tower);
+        let cap = new T.Mesh(new T.ConeGeometry(.2, .22, 8), mat(0x7C5CC4));
+        cap.position.set(x, i === 2 ? .8 : .58, i === 2 ? -.05 : .12), g.add(cap)
+    });
+    let wall = new T.Mesh(new T.BoxGeometry(.7, .28, .42), sand);
+    wall.position.y = .16, g.add(wall);
     return g
 }
 function makeTeddy() {
     let g = new at.THREE.Group, T = at.THREE;
-    let body = new T.Mesh(new T.SphereGeometry(.42, 18, 14), mat(0xC49A6C));
-    body.position.y = .5, g.add(body);
-    let head = new T.Mesh(new T.SphereGeometry(.3, 16, 12), mat(0xC49A6C));
-    head.position.y = 1.05, g.add(head);
+    let fur = mat(0xC49A6C), dark = mat(0x8A6238);
+    let body = new T.Mesh(new T.SphereGeometry(.4, 18, 14), fur);
+    body.scale.set(1, 1.05, .85), body.position.y = .48, g.add(body);
+    let head = new T.Mesh(new T.SphereGeometry(.3, 16, 12), fur);
+    head.position.y = 1.08, g.add(head);
     [-1, 1].forEach(s => {
-        let ear = new T.Mesh(new T.SphereGeometry(.12, 12, 10), mat(0xC49A6C));
-        ear.position.set(s * .22, 1.28, 0), g.add(ear);
-        let arm = new T.Mesh(new T.SphereGeometry(.12, 12, 10), mat(0xC49A6C));
-        arm.position.set(s * .46, .62, .1), g.add(arm), g.userData[s < 0 ? "armL" : "armR"] = arm
+        let ear = new T.Mesh(new T.SphereGeometry(.12, 12, 10), fur);
+        ear.position.set(s * .24, 1.32, 0), g.add(ear);
+        let eye = new T.Mesh(new T.SphereGeometry(.04, 8, 8), mat(0x0F172A));
+        eye.position.set(s * .1, 1.12, .26), g.add(eye);
+        let arm = new T.Group;
+        arm.position.set(s * .38, .72, .05);
+        let limb = new T.Mesh(new T.CylinderGeometry(.09, .1, .36, 10), fur);
+        limb.position.y = -.18, arm.add(limb);
+        let paw = new T.Mesh(new T.SphereGeometry(.11, 10, 8), fur);
+        paw.position.y = -.38, arm.add(paw);
+        g.add(arm), g.userData[s < 0 ? "armL" : "armR"] = arm
     });
+    let nose = new T.Mesh(new T.SphereGeometry(.05, 8, 8), dark);
+    nose.position.set(0, 1.02, .28), g.add(nose);
+    let belly = new T.Mesh(new T.SphereGeometry(.2, 12, 10), mat(0xE4E3EE));
+    belly.scale.z = .4, belly.position.set(0, .46, .28), g.add(belly);
     return g
 }
 function place(obj, x, z) {
     obj.position.set(x, 0, z), addProp(obj);
     return obj
 }
-async function neoDo(kind, t) {
-    if (kind === "stand") { at.sit(false), at.neo.position.y = 0, at.hop() }
-    if (kind === "clap") at.clap(1.6);
+async function neoDo(kind, t, hold = 1.4) {
+    at.sit(false), at.neo.position.y = 0;
+    if (kind === "stand") { at.pose("stand", hold), at.hop() }
+    if (kind === "clap") at.pose("clap", hold);
     if (kind === "sit") { at.sit(true), at.neo.position.y = 0 }
-    if (kind === "wave") at.wave(1.6);
-    if (kind === "bow") { at.neo.rotation.x = .35, await lt(500, t), at.neo.rotation.x = 0 }
-    await lt(700, t)
+    if (kind === "wave") { at.pose(""), at.wave(hold) }
+    if (kind === "bow") at.pose("bow", hold);
+    if (kind === "hold") at.pose("hold", hold);
+    await lt(Math.min(900, hold * 500), t)
+}
+function light(row, key) {
+    row.querySelectorAll(".pcard").forEach(c => c.classList.toggle("lit", c.dataset.k === key))
+}
+function choicePic(key, cap, x, y) {
+    return It(`<button class="choiceCard" data-k="${key}" style="left:${x}px;top:${y}px">${pic(key, { cap, alt: cap }).outerHTML}</button>`)
 }
 
 async function buildTitle(s, t) {
@@ -6054,23 +6110,23 @@ async function buildWelcome(s, t) {
     }), r.onclick = () => { r.classList.contains("in") && (mt("tap"), we(), Rh("s02")) };
     rn(e), await ft("w1", t);
     let a = at.flyIn(us(3.7, 0, .4), us(4.15, 0, .4));
-    at.neo.rotation.y = -.35, await Promise.race([a, lt(900, t)]), at.wave(4), Ye("Hi! I can follow pictures."), await ft("w2", t), _e(), Ft(n), await ft("w3", t), de("#lvlHead").textContent = "Level", Ft(i), Ye("Today: follow, find the gap, fix!"), await ft("w4", t), _e(), Ft(r), Re(r), await ft("w5", t)
+    at.neo.rotation.y = -.35, await Promise.race([a, lt(900, t)]), at.wave(4), Ye("Hi! I can follow pictures."), await ft("w2", t), _e(), Ft(n), await ft("w3", t), Ft(i), Ye("Today: follow, find the gap, fix!"), await ft("w4", t), _e(), Ft(r), Re(r), await ft("w5", t)
 }
 async function buildRecall(s, t) {
     await Pn(), Cn(3.95);
     let e = It(`<div class="h1 sm" style="left:80px;top:76px;width:680px">${an("Remember Our Command Cards?")}</div>`);
     s.append(e), rn(e), await ft("r1", t);
     let cards = [["stand", "Stand up."], ["clap", "Clap your hands."], ["sit", "Sit down."]];
-    let row = It('<div class="picStrip pop" style="left:72px;top:168px"></div>');
+    let row = It('<div class="picStrip pop" style="left:64px;top:168px"></div>');
     cards.forEach(([k, cap]) => row.append(pic(k, { cap, alt: cap })));
     s.append(row), Ft(row), Ye("I do one card at a time."), await ft("r2", t), _e();
     await neoDo("stand", t), await ft("r2a", t);
-    await neoDo("clap", t), await ft("r2b", t);
+    await neoDo("clap", t, 2.2), await ft("r2b", t);
     await neoDo("sit", t), await ft("r2c", t);
-    at.sit(false), at.neo.position.y = 0;
-    let ask = fi(s, 80, 470);
+    at.sit(false), at.pose(""), at.neo.position.y = 0;
+    let ask = fi(s, 80, 500);
     await ask.set("Do each card with Neo!", t), await ft("r3", t);
-    await neoDo("clap", t);
+    at.pose("clap", 40);
     await ask.set("Neo is clapping. Tap that card.", t), await ft("r4", t);
     let tries = 0, done = false;
     await new Promise((resolve, reject) => {
@@ -6085,7 +6141,7 @@ async function buildRecall(s, t) {
                     tries++, card.classList.add("shake");
                     if (tries < 2) await sayTry(t, "rtry", "Look at Neo's hands.");
                     else {
-                        done = true, clearInterval(stop), ask.hide(), row.querySelector('[data-k="clap"]').classList.add("glow"), await ft("rshow", t), at.clap(1.4), resolve()
+                        done = true, clearInterval(stop), ask.hide(), row.querySelector('[data-k="clap"]').classList.add("glow"), at.pose("clap", 4), await ft("rshow", t), resolve()
                     }
                 }
             }
@@ -6095,7 +6151,8 @@ async function buildRecall(s, t) {
 }
 function strip(items, left, top) {
     let row = It(`<div class="picStrip pop" style="left:${left}px;top:${top}px"></div>`);
-    items.forEach(it => {
+    items.forEach((it, i) => {
+        if (i) row.append(It('<svg class="arrowR" viewBox="0 0 24 24" style="align-self:center;margin-top:40px"><path d="M4 12h14M13 6l6 6-6 6"/></svg>'));
         if (it === "gap") row.append(It('<div class="gap">?</div>'));
         else row.append(pic(it.k, { cap: it.cap, alt: it.cap }))
     });
@@ -6106,13 +6163,16 @@ async function buildWatch(s, t) {
     let bottle = place(makeBottle(false), 1.35, 1.15);
     let e = It(`<div class="h1 sm" style="left:80px;top:76px;width:640px">${an("Watch: The Bubble Routine")}</div>`);
     let goal = It('<div class="goalChip pop" style="left:80px;top:132px">Goal: blow bubbles!</div>');
-    let row = strip([{ k: "bottle", cap: "Open the bottle." }, "gap", { k: "blow", cap: "Blow bubbles." }], 72, 210);
+    let row = strip([{ k: "bottle", cap: "Open the bottle." }, "gap", { k: "blow", cap: "Blow bubbles." }], 64, 196);
     s.append(e, goal, row), rn(e), await ft("b1", t), Ft(goal), Ye("My goal: blow bubbles!"), await ft("b2", t), _e(), Ft(row), await ft("b3", t);
-    bottle.userData.cap && (bottle.userData.cap.visible = false), await ft("b3a", t);
-    at.surprise(2), Ye("Huh? No bubbles!"), await ft("b4", t), _e();
-    let note = It('<div class="goalChip pop" style="left:80px;top:470px">A step is missing.</div>');
+    light(row, "bottle"), at.pose("hold", 4), await at.tween(bottle.position, { y: .55 }, .4, "out");
+    bottle.userData.cap && (bottle.userData.cap.visible = false);
+    await lt(350, t), light(row, "blow"), at.pose(""), at.surprise(2);
+    let nob = It('<div class="goalChip pop" style="left:80px;top:470px">No bubbles!</div>');
+    s.append(nob), Ft(nob), Ye("Huh? No bubbles!"), await ft("b4", t), _e();
+    let note = It('<div class="goalChip pop" style="left:80px;top:400px">A step is missing.</div>');
     s.append(note), Ft(note), await ft("b5", t);
-    sn(note), await lt(280, t), note.remove();
+    sn(note), sn(nob), await lt(280, t), note.remove(), nob.remove();
     await Co(s, t, { key: "b6", y: 500 })
 }
 async function buildFix(s, t) {
@@ -6120,11 +6180,17 @@ async function buildFix(s, t) {
     place(makeBottle(true), 1.2, 1.2);
     let wand = place(makeWand(), 1.85, 1.35);
     let e = It(`<div class="h1 sm" style="left:80px;top:76px;width:640px">${an("Fix It and Run It Again")}</div>`);
-    let row = strip([{ k: "bottle", cap: "Open the bottle." }, { k: "dip", cap: "Dip the wand." }, { k: "blow", cap: "Blow bubbles." }], 72, 180);
+    let row = strip([{ k: "bottle", cap: "Open the bottle." }, { k: "dip", cap: "Dip the wand." }, { k: "blow", cap: "Blow bubbles." }], 40, 168);
+    wand.position.y = .2;
     s.append(e, row), rn(e), await ft("f1", t), Ft(row), Ye("The missing step is: dip the wand."), await ft("f2", t), _e();
     let run = It('<div class="goalChip pop" style="left:80px;top:430px">Run it again from the start.</div>');
-    s.append(run), Ft(run), await ft("f3", t), await ft("f4", t);
-    wand.rotation.z = -.4, place(makeBubbles(), 2.3, 1.1), Ye("Bubbles! The fix worked."), at.cheer(2), await ft("f5", t), _e();
+    s.append(run), Ft(run), await ft("f3", t);
+    light(row, "bottle"), at.pose("hold", 2), await ft("f4", t);
+    light(row, "dip"), at.pose("hold", 3), await at.tween(wand.position, { y: -.15 }, .45, "inOut"), await at.tween(wand.position, { y: .35 }, .4, "out");
+    light(row, "blow");
+    let bubbles = place(makeBubbles(), 2.15, 1.05);
+    bubbles.scale.setScalar(.2), await at.tween(bubbles.scale, { x: 1, y: 1, z: 1 }, .6, "back");
+    Ye("Bubbles! The fix worked."), at.cheer(2), await ft("f5", t), _e();
     sn(run), await lt(240, t), run.remove();
     await Co(s, t, { key: "f6", y: 500 })
 }
@@ -6141,12 +6207,12 @@ async function buildMethod(s, t) {
         let row = It(`<div class="stepRow pop" style="top:${150 + i * 78}px"><span class="n">${steps[i][0]}</span>${steps[i][1]}</div>`);
         s.append(row), Ft(row), await ft(steps[i][2], t)
     }
-    let panel = It('<div class="panelL quiz pop" style="left:72px;top:148px;width:600px;height:300px"></div>');
-    s.querySelectorAll(".stepRow").forEach(r => r.remove());
+    s.querySelectorAll(".stepRow").forEach((r, i) => { r.classList.add("mini"), r.style.top = 128 + i * 56 + "px" });
+    let panel = It('<div class="panelL quiz pop" style="left:72px;top:300px;width:600px;height:210px"></div>');
     s.append(panel);
-    let q = It('<div class="qtxt" style="position:absolute;left:20px;right:20px;top:18px;text-align:center">Neo fixed a strip. What now?</div>');
-    let a = It('<button class="choice" style="left:24px;top:110px;width:260px;min-height:120px">Run it again.</button>');
-    let b = It('<button class="choice" style="left:316px;top:110px;width:260px;min-height:120px">Guess it is fine.</button>');
+    let q = It('<div class="qtxt" style="position:absolute;left:20px;right:20px;top:12px;text-align:center">Neo fixed a strip. What now?</div>');
+    let a = It('<button class="choice" style="left:24px;top:78px;width:260px;min-height:108px">Run it again.</button>');
+    let b = It('<button class="choice" style="left:316px;top:78px;width:260px;min-height:108px">Guess it is fine.</button>');
     panel.append(q, a, b), Ft(panel), await ft("m5", t);
     a.classList.add("tapme"), b.classList.add("tapme");
     let tries = 0;
@@ -6165,172 +6231,232 @@ async function buildMethod(s, t) {
             else finish(false)
         }
     });
-    sn(panel), await lt(300, t), panel.remove(), await waitContinue(t)
+    sn(panel), await lt(300, t), panel.remove(), s.querySelectorAll(".stepRow").forEach(r => r.remove()), await waitContinue(t)
+}
+async function pourInto(bowl, t) {
+    let T = at.THREE;
+    let bag = new T.Mesh(new T.BoxGeometry(.26, .34, .16), mat(0xF6C344));
+    bag.position.set(bowl.position.x - .05, 1.25, bowl.position.z + .05), addProp(bag);
+    await at.tween(bag.rotation, { z: 1.15 }, .4, "inOut");
+    [[-.08, .3, .04], [.1, .32, -.03], [0, .28, .08]].forEach(([x, y, z]) => {
+        let bit = new T.Mesh(new T.SphereGeometry(.09, 10, 8), mat(0xF6C344));
+        bit.position.set(x, y, z), bowl.add(bit)
+    });
+    await at.tween(bag.position, { y: 1.6 }, .25, "out"), bag.visible = false;
+    await lt(120, t)
 }
 async function buildMissing(s, t) {
     await Pn(), Cn(3.9);
-    place(makeBowl(false), 0.85, 1.35), place(makeCat(), 2.05, 1.15);
+    let bowl = place(makeBowl(false), 0.85, 1.35), cat = place(makeCat(), 2.05, 1.15);
     let g12 = Zt.level === "G12";
     let e = It(`<div class="h1 sm" style="left:80px;top:76px;width:640px">${an("Choose the Missing Card")}</div>`);
-    let goal = It('<div class="goalChip pop" style="left:80px;top:128px">Goal: feed the cat.</div>');
-    let row = strip([{ k: "bowl", cap: "Get the bowl." }, "gap", { k: "cateat", cap: "The cat eats." }], 72, 176);
+    let goal = It('<div class="goalChip pop" style="left:80px;top:124px">Goal: feed the cat.</div>');
+    let row = strip([{ k: "bowl", cap: "Get the bowl." }, "gap", { k: "cateat", cap: "The cat eats." }], 48, 188);
     s.append(e, goal, row), rn(e), await ft("c1", t), Ft(goal), Ye("My goal: feed the cat."), await ft("c2", t), _e(), Ft(row), await ft("c3", t);
-    let panel = It(`<div class="panelL quiz pop" style="left:64px;top:430px;width:${g12 ? 640 : 560}px;height:132px"></div>`);
+    let ask = fi(s, 64, 404);
+    await ask.set("Which card fills the gap?", t);
     let choices = g12 ? [["pour", "Pour the food."], ["blow", "Blow bubbles."], ["fill", "Fill the bucket."]] : [["pour", "Pour the food."], ["blow", "Blow bubbles."]];
-    let w = g12 ? 190 : 250;
-    choices.forEach((c, i) => panel.append(It(`<button class="choice" data-k="${c[0]}" style="left:${16 + i * (w + 12)}px;top:28px;width:${w}px;min-height:96px;font-size:22px">${c[1]}</button>`)));
-    s.append(panel), Ft(panel), await ft("c4", t), g12 && await ft("cg12", t);
+    let cards = choices.map((c, i) => choicePic(c[0], c[1], 64 + i * 168, 456));
+    cards.forEach(c => s.append(c)), cards.forEach(Ft), await ft("c4", t), g12 && await ft("cg12", t);
     let tries = 0;
     await new Promise((resolve, reject) => {
         let stop = setInterval(() => { if (!t.alive()) { clearInterval(stop), reject(new ls) } }, 80);
-        panel.querySelectorAll(".choice").forEach(btn => {
+        cards.forEach(btn => {
             btn.classList.add("tapme");
             btn.onclick = async () => {
                 if (!t.alive()) return;
                 mt("tap");
                 if (btn.dataset.k === "pour") {
-                    clearInterval(stop), btn.classList.add("ok"), panel.querySelectorAll(".choice").forEach(x => x.onclick = null);
-                    place(makeBowl(true), 1.15, 1.2), await sayOk(t, "cok"), resolve()
+                    clearInterval(stop), btn.classList.add("ok"), cards.forEach(x => x.onclick = null), ask.hide();
+                    row.querySelector(".gap").replaceWith(pic("pour", { cap: "Pour the food." }));
+                    await pourInto(bowl, t);
+                    if (cat.userData.head) await at.tween(cat.userData.head.position, { y: .42 }, .35, "inOut");
+                    await sayOk(t, "cok"), resolve()
                 } else {
                     tries++, btn.classList.add("shake");
                     if (tries < 2) await sayTry(t, "ctry");
                     else {
-                        clearInterval(stop), panel.querySelector('[data-k="pour"]').classList.add("ok"), await ft("cshow", t), resolve()
+                        clearInterval(stop), cards.find(x => x.dataset.k === "pour").classList.add("ok"), ask.hide();
+                        row.querySelector(".gap") && row.querySelector(".gap").replaceWith(pic("pour", { cap: "Pour the food." }));
+                        await pourInto(bowl, t), await ft("cshow", t), resolve()
                     }
                 }
             }
         })
     });
-    sn(panel), await lt(250, t), panel.remove(), row.remove(), goal.remove();
-    await waitContinue(t)
+    cards.forEach(c => { sn(c), c.remove() });
+    await waitContinue(t, 520)
+}
+async function neoCastle(bucket, t) {
+    at.pose("hold", 2), bucket.userData.sand && (bucket.userData.sand.visible = true), await lt(450, t);
+    at.pose("clap", 1.2), await lt(450, t);
+    await at.tween(bucket.rotation, { z: Math.PI }, .45, "inOut"), await lt(200, t);
+    await at.tween(bucket.position, { y: .7 }, .4, "out");
+    place(makeCastle(), 1.45, 1.15), at.pose(""), at.cheer(1.6)
 }
 async function buildOrder(s, t) {
-    await Pn(), Cn(4.0);
-    place(makeBucket(), 1.4, 1.25);
-    let e = It(`<div class="h1 sm" style="left:72px;top:72px;width:700px">${an("Put a Four-Step Strip in Order")}</div>`);
-    let goal = It('<div class="goalChip pop" style="left:72px;top:124px">Goal: make a sandcastle.</div>');
+    await Pn(), Cn(4.05);
+    let bucket = place(makeBucket(), 1.35, 1.2);
+    bucket.userData.sand.visible = false;
+    let e = It(`<div class="h1 sm" style="left:72px;top:70px;width:700px">${an("Put a Four-Step Strip in Order")}</div>`);
+    let goal = It('<div class="goalChip pop" style="left:72px;top:118px">Goal: make a sandcastle.</div>');
     s.append(e, goal), rn(e), await ft("k1", t), Ft(goal), Ye("My goal: make a sandcastle."), await ft("k2", t), _e(), await ft("k3", t);
     let order = ["fill", "pat", "turn", "lift"];
-    let labels = { fill: "Fill the bucket.", pat: "Pat the sand flat.", turn: "Turn the bucket over.", lift: "Lift the bucket." };
+    let labels = { fill: "Fill bucket.", pat: "Pat sand.", turn: "Turn over.", lift: "Lift bucket." };
     let shown = ["turn", "fill", "lift", "pat"];
-    let tray = It('<div class="orderTray pop" style="left:64px;top:176px"></div>');
+    let tray = It('<div class="orderTray pop" style="left:36px;top:176px"></div>');
     shown.forEach(k => tray.append(pic(k, { cap: labels[k], alt: labels[k] })));
-    let boxes = It('<div class="orderBoxes pop" style="left:64px;top:360px"></div>');
-    for (let i = 1; i <= 4; i++) boxes.append(It(`<div class="box" data-i="${i}"><span class="num">${i}</span></div>`));
+    let boxes = It('<div class="orderBoxes pop" style="left:36px;top:448px"></div>');
+    for (let i = 1; i <= 4; i++) {
+        boxes.append(It(`<div class="box" data-i="${i}"><span class="num">${i}</span></div>`));
+        if (i < 4) boxes.append(It('<svg class="arrowR" viewBox="0 0 24 24"><path d="M4 12h14M13 6l6 6-6 6"/></svg>'))
+    }
     s.append(tray, boxes), Ft(tray), Ft(boxes);
-    let ask = fi(s, 72, 500);
+    let ask = fi(s, 56, 560);
     await ask.set("Tap a card, then a box: 1, 2, 3, 4.", t), await ft("k4", t);
-    let picked = null, placed = {};
+    let picked = null, placed = {}, locked = false;
+    function trayCard(k) { return tray.querySelector(`.pcard[data-k="${k}"]`) }
     tray.querySelectorAll(".pcard").forEach(card => {
         card.onclick = () => {
-            if (card.classList.contains("used")) return;
+            if (locked || card.classList.contains("used")) return;
             mt("tap"), tray.querySelectorAll(".pcard").forEach(c => c.classList.remove("sel")), card.classList.add("sel"), picked = card
         }
     });
     boxes.querySelectorAll(".box").forEach(box => {
         box.onclick = () => {
-            if (!picked || box.querySelector(".pcard")) return;
+            if (locked) return;
+            let filled = box.querySelector(".pcard");
+            if (filled) {
+                mt("tap");
+                let k = filled.dataset.k;
+                filled.remove(), delete placed[box.dataset.i];
+                let card = trayCard(k);
+                card && card.classList.remove("used");
+                return
+            }
+            if (!picked) return;
             mt("tap");
             let k = picked.dataset.k;
             placed[box.dataset.i] = k, picked.classList.add("used"), picked.classList.remove("sel");
-            let copy = pic(k, { alt: labels[k] });
-            box.append(copy), picked = null
+            box.append(pic(k, { alt: labels[k] })), picked = null
         }
     });
-    ask.hide();
-    let run = It(`<button class="btn mid pop" style="position:absolute;left:80px;top:500px">Run it ${Vg}</button>`);
-    s.append(run), Ft(run), await ft("k5", t), Re(run);
+    let run = It(`<button class="btn mid pop" style="position:absolute;left:80px;top:556px">Run it ${Vg}</button>`);
+    s.append(run);
+    let showRun = () => {
+        let full = Object.keys(placed).length === 4;
+        if (full) { ask.hide(), Ft(run), Re(run) }
+        else { sn(run), ask.e.classList.contains("in") || Ft(ask.e) }
+    };
+    let watch = setInterval(showRun, 200);
+    await ft("k5", t);
     let tries = 0;
     await new Promise((resolve, reject) => {
-        let stop = setInterval(() => { if (!t.alive()) { clearInterval(stop), reject(new ls) } }, 80);
+        let stop = setInterval(() => { if (!t.alive()) { clearInterval(stop), clearInterval(watch), reject(new ls) } }, 80);
         run.onclick = async () => {
-            if (!run.classList.contains("in") || Object.keys(placed).length < 4) return;
-            we(), mt("tap");
+            if (!run.classList.contains("in")) return;
+            if (Object.keys(placed).length < 4) { await ask.set("Fill all 4 boxes first.", t); return }
+            we(), mt("tap"), locked = true;
             let ok = order.every((k, i) => placed[i + 1] === k);
             if (ok) {
-                clearInterval(stop), ask.hide(), place(makeCastle(), 1.45, 1.2), await sayOk(t, "kok"), resolve()
+                clearInterval(stop), clearInterval(watch), ask.hide();
+                await neoCastle(bucket, t), await sayOk(t, "kok"), resolve()
             } else {
-                tries++, run.classList.add("shake");
-                if (tries < 2) await sayTry(t, "ktry");
-                else {
-                    clearInterval(stop), ask.hide();
-                    boxes.querySelectorAll(".box").forEach((box, i) => { box.innerHTML = `<span class="num">${i + 1}</span>`; box.append(pic(order[i], { alt: labels[order[i]] })) });
-                    place(makeCastle(), 1.45, 1.2), await ft("kshow", t), resolve()
+                tries++, run.classList.add("shake"), locked = false;
+                if (tries < 2) {
+                    await sayTry(t, "ktry"), await ask.set("Tap a card in a box to move it. Then try again.", t)
+                } else {
+                    clearInterval(stop), clearInterval(watch), ask.hide(), locked = true;
+                    boxes.querySelectorAll(".box").forEach((box, i) => { box.querySelector(".pcard") && box.querySelector(".pcard").remove(); box.append(pic(order[i], { alt: labels[order[i]] })) });
+                    await neoCastle(bucket, t), await ft("kshow", t), resolve()
                 }
             }
         }
     });
-    run.remove(), tray.remove(), boxes.remove(), goal.remove(), await waitContinue(t)
+    sn(run), run.remove(), tray.remove();
+    await waitContinue(t, 556)
 }
 async function teddyAct(teddy, kind, t) {
-    if (kind === "wave" && teddy.userData.armR) teddy.userData.armR.position.y = .95;
-    if (kind === "clap") { teddy.userData.armL.position.x = -.2, teddy.userData.armR.position.x = .2 }
-    if (kind === "bow") teddy.rotation.x = .4;
-    await lt(700, t);
+    let L = teddy.userData.armL, R = teddy.userData.armR;
+    if (kind === "wave" && R) R.rotation.z = -1.3;
+    if (kind === "clap") { if (L) L.rotation.z = .95; if (R) R.rotation.z = -.95 }
+    if (kind === "bow") teddy.rotation.x = .42;
+    await lt(800, t);
     teddy.rotation.x = 0;
-    if (teddy.userData.armL) teddy.userData.armL.position.set(-.46, .62, .1);
-    if (teddy.userData.armR) teddy.userData.armR.position.set(.46, .62, .1)
+    if (L) L.rotation.z = 0;
+    if (R) R.rotation.z = 0
 }
 async function buildPredict(s, t) {
     await Pn(), Cn(4.05);
     let teddy = place(makeTeddy(), 1.35, 1.15);
     let g12 = Zt.level === "G12";
     let e = It(`<div class="h1 sm" style="left:80px;top:76px;width:560px">${an("Predict the Puppet")}</div>`);
-    let rule = It('<div class="goalChip pop" style="left:80px;top:128px">Teddy does what the picture card shows.</div>');
-    let card = pic("i_clap", { w: 150, pos: 1, x: 80, y: 210, cap: "Clap" });
+    let rule = It('<div class="goalChip pop" style="left:80px;top:124px">Teddy does what the picture card shows.</div>');
+    let card = pic("i_clap", { w: 140, pos: 1, x: 64, y: 188, cap: "Clap" });
     s.append(e, rule, card), rn(e), await ft("p1", t), Ft(rule), Ye("Teddy does what the picture card shows."), await ft("p2", t), _e(), Ft(card);
-    let panel = It(`<div class="panelL quiz pop" style="left:260px;top:200px;width:${g12 ? 430 : 400}px;height:250px"></div>`);
-    let opts = g12 ? [["wave", "Wave"], ["clap", "Clap"], ["bow", "Bow"]] : [["wave", "Wave"], ["clap", "Clap"]];
-    opts.forEach((o, i) => panel.append(It(`<button class="choice" data-k="${o[0]}" style="left:16px;top:${16 + i * 74}px;width:${g12 ? 396 : 366}px;min-height:64px">${o[1]}</button>`)));
-    s.append(panel), Ft(panel), await ft("p3", t);
-    let guess = await new Promise((resolve, reject) => {
+    let opts = g12 ? [["t_wave", "wave", "Wave"], ["t_clap", "clap", "Clap"], ["t_bow", "bow", "Bow"]] : [["t_wave", "wave", "Wave"], ["t_clap", "clap", "Clap"]];
+    let cards = opts.map((o, i) => {
+        let btn = choicePic(o[0], o[2], 230 + i * 168, 430);
+        btn.dataset.act = o[1];
+        return btn
+    });
+    cards.forEach(c => s.append(c)), cards.forEach(Ft), await ft("p3", t);
+    let tries = 0, guess = "";
+    await new Promise((resolve, reject) => {
         let stop = setInterval(() => { if (!t.alive()) { clearInterval(stop), reject(new ls) } }, 80);
-        panel.querySelectorAll(".choice").forEach(btn => {
+        cards.forEach(btn => {
             btn.classList.add("tapme");
-            btn.onclick = () => { clearInterval(stop), mt("tap"), resolve(btn.dataset.k) }
+            btn.onclick = async () => {
+                if (!t.alive()) return;
+                mt("tap"), guess = btn.dataset.act;
+                if (guess === "clap" || tries >= 1) { clearInterval(stop), cards.forEach(x => x.onclick = null), resolve() }
+                else { tries++, btn.classList.add("shake"), await sayTry(t, "ptry") }
+            }
         })
     });
     await ft("p4", t), await teddyAct(teddy, "clap", t);
     if (guess === "clap") await sayOk(t, "pok", "You predicted it!");
-    else { await sayTry(t, "ptry"), panel.querySelector('[data-k="clap"]').classList.add("ok"), await ft("pshow", t) }
+    else { cards.find(x => x.dataset.act === "clap").classList.add("ok"), await ft("pshow", t) }
     if (g12) {
-        await ft("pg12", t);
-        card.querySelector("img").src = Qn("i_wave"), await ft("pwave", t), await teddyAct(teddy, "wave", t);
-        card.querySelector("img").src = Qn("i_bow"), await ft("pbow", t), await teddyAct(teddy, "bow", t)
+        card.remove(), cards.forEach(c => c.style.display = "none");
+        let show = strip([{ k: "i_wave", cap: "Wave." }, { k: "i_bow", cap: "Bow." }], 64, 196);
+        s.append(show), Ft(show), await ft("pg12", t);
+        light(show, "i_wave"), await ft("pwave", t), await teddyAct(teddy, "wave", t);
+        light(show, "i_bow"), await ft("pbow", t), await teddyAct(teddy, "bow", t)
     }
-    sn(panel), panel.remove(), await Co(s, t, { replay: false, key: "p5", y: 500 })
+    cards.forEach(c => { sn(c), c.remove() }), await Co(s, t, { replay: false, key: "p5", y: 560 })
 }
 async function buildRepair(s, t) {
     await Pn(), Cn(4.05);
     let teddy = place(makeTeddy(), 1.3, 1.1);
     let e = It(`<div class="h1 sm" style="left:80px;top:76px;width:520px">${an("Test the Repair")}</div>`);
-    let goal = It('<div class="goalChip pop" style="left:80px;top:128px">Teddy\'s show: wave, clap, bow.</div>');
-    let row = strip([{ k: "i_wave", cap: "Wave." }, "gap", { k: "i_bow", cap: "Bow." }], 64, 196);
-    s.append(e, goal, row), rn(e), await ft("x1", t), Ft(goal), Ye("Teddy's show: wave, clap, bow."), await ft("x2", t), _e(), Ft(row), await ft("x3", t);
-    let panel = It('<div class="panelL quiz pop" style="left:64px;top:430px;width:560px;height:120px"></div>');
-    [["i_clap", "Clap"], ["i_wave", "Wave"], ["blow", "Blow bubbles."]].forEach((c, i) => {
-        panel.append(It(`<button class="choice" data-k="${c[0]}" style="left:${14 + i * 180}px;top:22px;width:168px;min-height:76px;font-size:20px">${c[1]}</button>`))
-    });
-    s.append(panel), Ft(panel);
+    let goal = It('<div class="goalChip pop" style="left:80px;top:124px">Teddy\'s show: wave, clap, bow.</div>');
+    let row = strip([{ k: "i_wave", cap: "Wave." }, "gap", { k: "i_bow", cap: "Bow." }], 40, 168);
+    s.append(e, goal, row), rn(e), await ft("x1", t), Ft(goal), Ye("Teddy's show: wave, clap, bow."), await ft("x2", t), _e(), Ft(row);
+    let gapChip = It('<div class="goalChip pop" style="left:64px;top:422px">One card is missing. Fix it.</div>');
+    s.append(gapChip), Ft(gapChip), await ft("x3", t);
+    let cards = [["i_clap", "Clap."], ["i_wave", "Wave."], ["blow", "Blow bubbles."]].map((c, i) => choicePic(c[0], c[1], 64 + i * 168, 478));
+    cards.forEach(c => s.append(c)), cards.forEach(Ft);
     let tries = 0, fixed = false;
     await new Promise((resolve, reject) => {
         let stop = setInterval(() => { if (!t.alive()) { clearInterval(stop), reject(new ls) } }, 80);
-        panel.querySelectorAll(".choice").forEach(btn => {
+        cards.forEach(btn => {
             btn.classList.add("tapme");
             btn.onclick = async () => {
                 if (fixed || !t.alive()) return;
                 mt("tap");
-                if (btn.dataset.k === "i_clap") { fixed = true, clearInterval(stop), btn.classList.add("ok"), resolve() }
-                else {
+                if (btn.dataset.k === "i_clap") {
+                    fixed = true, clearInterval(stop), btn.classList.add("ok"), Ye("Clap!"), mt("chime"), await lt(500, t), _e(), resolve()
+                } else {
                     tries++, btn.classList.add("shake");
                     if (tries < 2) await sayTry(t, "xtry");
-                    else { fixed = true, clearInterval(stop), panel.querySelector('[data-k="i_clap"]').classList.add("ok"), await ft("xshow", t), resolve() }
+                    else { fixed = true, clearInterval(stop), cards.find(x => x.dataset.k === "i_clap").classList.add("ok"), await ft("xshow", t), resolve() }
                 }
             }
         })
     });
     row.querySelector(".gap").replaceWith(pic("i_clap", { cap: "Clap." }));
-    sn(panel), await lt(250, t), panel.remove();
+    cards.forEach(c => { sn(c), c.remove() }), sn(gapChip), gapChip.remove();
     let run = It(`<button class="btn mid pop" style="position:absolute;left:80px;top:470px">Run it again ${Vg}</button>`);
     s.append(run), Ft(run), await ft("x4", t), Re(run);
     await new Promise((resolve, reject) => {
@@ -6338,15 +6464,23 @@ async function buildRepair(s, t) {
         run.onclick = () => { if (!run.classList.contains("in")) return; clearInterval(stop), mt("tap"), we(), resolve() }
     });
     run.remove();
-    await teddyAct(teddy, "wave", t), await teddyAct(teddy, "clap", t), await teddyAct(teddy, "bow", t);
+    light(row, "i_wave"), await teddyAct(teddy, "wave", t);
+    light(row, "i_clap"), await teddyAct(teddy, "clap", t);
+    light(row, "i_bow"), await teddyAct(teddy, "bow", t);
     let q = It('<div class="goalChip pop" style="left:72px;top:430px">Did the show match the goal?</div>');
     let yes = It('<button class="choice pop" style="left:72px;top:500px;width:150px;min-height:64px">Yes</button>');
     let no = It('<button class="choice pop" style="left:240px;top:500px;width:150px;min-height:64px">No</button>');
     s.append(q, yes, no), Ft(q), Ft(yes), Ft(no), await ft("x5", t);
+    let noTries = 0;
     await new Promise((resolve, reject) => {
         let stop = setInterval(() => { if (!t.alive()) { clearInterval(stop), reject(new ls) } }, 80);
-        yes.onclick = async () => { clearInterval(stop), mt("tap"), yes.classList.add("ok"), await sayOk(t, "xok"), resolve() };
-        no.onclick = async () => { mt("tap"), no.classList.add("shake"), await sayTry(t, "xtry") }
+        yes.onclick = async () => { clearInterval(stop), mt("tap"), yes.classList.add("ok"), no.onclick = null, await sayOk(t, "xok"), resolve() };
+        no.onclick = async () => {
+            if (noTries >= 2) return;
+            mt("tap"), no.classList.add("shake"), noTries++;
+            if (noTries < 2) await sayTry(t, "xtry");
+            else { yes.classList.add("glow", "ok"), no.onclick = null, await ft("xshow", t) }
+        }
     });
     q.remove(), yes.remove(), no.remove();
     let off = It('<div class="goalChip pop" style="left:72px;top:430px;width:560px;font-size:20px">Off-screen: let an adult or a puppet follow it too!</div>');
@@ -6355,21 +6489,27 @@ async function buildRepair(s, t) {
 }
 async function buildQuiz(s, t) {
     await Pn(), Cn(4.0);
-    let e = It(`<div class="h1 sm" style="left:80px;top:76px;width:420px">${an("Quiz Time!")}</div>`);
-    let stars = It('<div class="stars pop" style="left:500px;top:82px"><i></i><i></i><i></i></div>');
+    let e = It(`<div class="h1 sm" style="left:56px;top:70px;width:640px;font-size:30px;white-space:nowrap">${an("Quiz Time: Three Picture Tasks")}</div>`);
+    let stars = It('<div class="stars pop" style="left:56px;top:118px"><i></i><i></i><i></i></div>');
     s.append(e, stars), rn(e), Ft(stars), await ft("q0", t);
     let qs = [
-        { key: "q1", ask: "Follow a two-card picture instruction.", a: "Wave, then bow.", b: "Bow, then wave.", ok: 0, show: "qs1" },
-        { key: "q2", ask: "Choose the missing step.", a: "Brush your teeth.", b: "Pat the sand flat.", ok: 0, show: "qs2" },
+        { key: "q1", ask: "Follow a two-card picture instruction.", a: "Wave, then bow.", b: "Bow, then wave.", ok: 0, show: "qs1", pics: [{ k: "i_wave", cap: "Wave." }, { k: "i_bow", cap: "Bow." }] },
+        { key: "q2", ask: "Choose the missing step in a new routine.", a: "Brush your teeth.", b: "Pat the sand flat.", ok: 0, show: "qs2", pics: [{ k: "paste", cap: "Toothpaste." }, "gap", { k: "rinse", cap: "Rinse." }] },
         { key: "q3", ask: "Show how you know the repair worked.", a: "Run it again and watch.", b: "Just guess it is fine.", ok: 0, show: "qs3" }
     ];
     let score = 0;
     for (let i = 0; i < qs.length; i++) {
         let q = qs[i];
-        let panel = It('<div class="panelL quiz pop" style="left:64px;top:150px;width:600px;height:320px"></div>');
-        panel.append(It(`<div class="qtxt" style="position:absolute;left:18px;right:18px;top:16px;text-align:center">${i + 1}. ${q.ask}</div>`));
-        let a = It(`<button class="choice" style="left:24px;top:120px;width:264px;min-height:140px">${q.a}</button>`);
-        let b = It(`<button class="choice" style="left:312px;top:120px;width:264px;min-height:140px">${q.b}</button>`);
+        let panel = It(`<div class="panelL quiz pop" style="left:48px;top:176px;width:640px;height:${q.pics ? 400 : 300}px"></div>`);
+        panel.append(It(`<div class="qtxt" style="position:absolute;left:18px;right:18px;top:12px;text-align:center;font-size:24px">${i + 1}. ${q.ask}</div>`));
+        if (q.pics) {
+            let row = It('<div class="quizStrip"></div>');
+            q.pics.forEach(it => row.append(it === "gap" ? It('<div class="gap">?</div>') : pic(it.k, { cap: it.cap, alt: it.cap })));
+            panel.append(row)
+        }
+        let top = q.pics ? 230 : 90;
+        let a = It(`<button class="choice wide" style="left:24px;top:${top}px;width:286px;min-height:120px">${q.a}</button>`);
+        let b = It(`<button class="choice wide" style="left:326px;top:${top}px;width:286px;min-height:120px">${q.b}</button>`);
         panel.append(a, b), s.append(panel), Ft(panel), await ft(q.key, t);
         a.classList.add("tapme"), b.classList.add("tapme");
         let tries = 0;
@@ -6386,8 +6526,9 @@ async function buildQuiz(s, t) {
             a.onclick = () => pick(0, a);
             b.onclick = () => pick(1, b)
         });
-        if (result) { score++, stars.children[i].classList.add("full"), await sayOk(t, "qok") }
+        if (result) stars.children[i].classList.add("full"), score++;
         else stars.children[i].classList.add("half");
+        if (result || tries === 1) await sayOk(t, "qok");
         Zt["q" + i] = result ? 1 : 0;
         sn(panel), await lt(280, t), panel.remove()
     }
@@ -6419,7 +6560,7 @@ async function finishCourse(s) {
     let t = Kn, e = needVisit.every(i => Zt.visited[i]);
     e && (Zt.complete = !0, jn.save({ loc: 0, data: Zt }), jn.complete());
     s.querySelectorAll(".pop").forEach(i => sn(i)), await lt(400, t).catch(() => {});
-    let n = It(`<div class="glass endCard pop" style="left:140px;top:170px;width:640px;height:330px"><b>${e ? "Well done, Picture Fixer!" : "Almost there!"}</b><span>${e ? "You finished Picture Instructions. You can close this window now." : "Some screens are not visited yet. Use Back to see them."}</span><button class="btn mid alt" id="again">${Gg} Play again</button></div>`);
+    let n = It(`<div class="glass endCard pop" style="left:140px;top:170px;width:640px;height:330px"><b>${e ? "Well done, Picture Fixer!" : "Almost there!"}</b><span>${e ? "You finished Picture Instructions. You can close this lesson now." : "Some screens are not visited yet. Use Back to see them."}</span><button class="btn mid alt" id="again">${Gg} Play again</button></div>`);
     s.append(n), Ft(n), n.querySelector("#again").onclick = () => { mt("tap"), Bi(0) }, at.confetti.burst(us(-1, 4, 1)), at.cheer(2), e && ft("edone", t).then(() => { _e(), jn.finish() }).catch(() => {})
 }
 de("#prevBtn").onclick = () => { Rn > 0 && (mt("tap"), Bi(Rn - 1)) };
