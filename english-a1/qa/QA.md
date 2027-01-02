@@ -40,6 +40,8 @@ The 1366 walk used drag to build Omar's sentence. Phrasebook and certificate PDF
 ## Follow-up, 2 January 2027
 Screen 14 at 360×740 clipped the review cards below the stage, and the stage did not scroll. The stage now scrolls on short viewports, and the three review steps stay inside the card. The same scroll check covers 320×640, including the match screen. In the phrasebook PDF, a Latin name inside an Arabic line now uses Inter/Poppins with the Arabic font. On a 360 px phone the phrasebook panel stacks, so the download card stays inside the screen.
 
+Live `walk.py` after merge `4c9fcd4`: fail path at 360×740 and 390×844, and pass path at 1366×768. Each walk finished with no page errors, max one sound, no media overlaps, and no layout findings. The 360×740 review card was reachable by scrolling the stage, and step 3 stayed inside the card. The downloaded phrasebook, rendered with `pdftoppm`, shows `Abdullah` in a sans-serif face beside the Arabic.
+
 ## Deviations
 - Phone title photo stays hidden so Start remains tappable.
 - Below 1024 px the path side card stays hidden.
