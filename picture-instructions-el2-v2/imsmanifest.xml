@@ -19,6 +19,7 @@
   <resources>
     <resource identifier="RES-1" type="webcontent" adlcp:scormtype="sco" href="index.html">
       <file href="CREDITS.txt"/>
+      <file href="adlcp_rootv1p2.xsd"/>
       <file href="audio/b1.mp3"/>
       <file href="audio/b2.mp3"/>
       <file href="audio/b3.mp3"/>
@@ -155,7 +156,10 @@
       <file href="fonts/poppins-latin-700-normal.woff2"/>
       <file href="fonts/poppins-latin-800-normal.woff2"/>
       <file href="img/frame.png"/>
+      <file href="img/neo/bow.png"/>
+      <file href="img/neo/clap.png"/>
       <file href="img/neo/happy.png"/>
+      <file href="img/neo/hold.png"/>
       <file href="img/neo/laugh.png"/>
       <file href="img/neo/neutral.png"/>
       <file href="img/neo/sit.png"/>
@@ -197,6 +201,9 @@
       <file href="img/pics/teddy.webp"/>
       <file href="img/pics/turn.webp"/>
       <file href="img/pics/wave.webp"/>
+      <file href="ims_xml.xsd"/>
+      <file href="imscp_rootv1p1p2.xsd"/>
+      <file href="imsmd_rootv1p2p1.xsd"/>
       <file href="index.html"/>
       <file href="js/bundle.js"/>
       <file href="mobile.html"/>

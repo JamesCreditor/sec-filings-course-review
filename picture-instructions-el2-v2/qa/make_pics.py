@@ -138,16 +138,11 @@ neo_card("sit.png", "sit")
 
 def clap_card():
     im, d = card()
-    neo = Image.open(NEO / "stand.png").convert("RGBA")
+    neo = Image.open(NEO / "clap.png").convert("RGBA")
     neo.thumbnail((230, 280))
     x = (W - neo.width) // 2
     y = H - neo.height - 18
     im.paste(neo, (x, y), neo)
-    # Clap marks in front of the chest so the card reads as "clap", not a still stand.
-    d.rounded_rectangle((118, 168, 168, 214), 14, fill=VIOLET)
-    d.rounded_rectangle((192, 168, 242, 214), 14, fill=CYAN)
-    for dx in (-18, 18):
-        d.line((180 + dx, 150, 180 + dx * 1.6, 128), fill=VIOLET, width=5)
     save(im, "clap")
 
 clap_card()

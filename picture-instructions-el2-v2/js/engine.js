@@ -4724,7 +4724,7 @@ function Ig(s, t = {}) {
             side: mh.DoubleSide
         }));
     neoPlane.position.set(0, 1.72, .2), neoPlane.renderOrder = 4, N.add(neoPlane), N.userData.sprite = neoPlane;
-    ["stand", "wave", "happy", "laugh", "thinking", "surprised", "neutral", "wink", "sit", "sitHappy"].forEach(R => {
+    ["stand", "wave", "happy", "laugh", "thinking", "surprised", "neutral", "wink", "sit", "sitHappy", "clap", "hold", "bow"].forEach(R => {
         new ho().load("img/neo/" + R + ".png", H => {
             H.colorSpace = Le, neoTex[R] = H, neoPlane.material.map || (neoPlane.material.map = H, neoPlane.material.needsUpdate = !0)
         })
@@ -4806,7 +4806,9 @@ function Ig(s, t = {}) {
             point: null,
             clap: 0,
             nose: 0,
-            sit: 0
+            sit: 0,
+            pose: "",
+            poseT: 0
         },
         Vt = {
             THREE: mh,
@@ -4838,7 +4840,10 @@ function Ig(s, t = {}) {
                 _t.point = R
             },
             clap(R = 2) {
-                _t.clap = R
+                _t.clap = R, _t.pose = "clap", _t.poseT = R
+            },
+            pose(R, H = 2) {
+                _t.pose = R || "", _t.poseT = R ? H : 0
             },
             nose(R = 2) {
                 _t.nose = R
@@ -4920,7 +4925,9 @@ function Ig(s, t = {}) {
                     point: null,
                     clap: 0,
                     nose: 0,
-                    sit: 0
+                    sit: 0,
+                    pose: "",
+                    poseT: 0
                 }), [U, q, V, ...Object.values(it)].forEach(H => {
                     H.visible = !1, H.parent !== n && n.add(H), H.scale.setScalar(1), H.rotation.set(0, 0, 0), H.userData.follow = !1, H.userData.bob = 0, H.userData.spin = 0
                 });
@@ -4968,10 +4975,14 @@ function Ig(s, t = {}) {
             } = Lt, F = Math.sin(k * 2.2);
             if (K.position.y = Lt.bodyY + F * .03, K.position.x = Math.sin(k * 1.15) * .04, K.rotation.z = Math.sin(k * 1.15) * .05, $.position.y = Lt.headY + F * .04, $.rotation.z = Math.sin(k * 1.1) * .06 + (_t.puzzled ? .18 : 0), $.rotation.x = _t.puzzled ? -.06 : Math.sin(k * .9) * .035, _t.surprised > 0 && (_t.surprised -= H), _t.wink > 0 && (_t.wink -= H), Ag(Lt, _t, k, H), N.userData.sprite && (N.traverse(et => {
                 (() => { if (!et.isMesh || et === N.userData.sprite) return; let p = et, held = !1; while (p) { if (p === U) held = !0; p = p.parent } held || (et.visible = !1) })()
-            }), N.userData.sprite.visible = !0, (() => { let neoQ = new mh.Quaternion, camQ = new mh.Quaternion; N.getWorldQuaternion(neoQ), st.getWorldQuaternion(camQ), N.userData.sprite.quaternion.copy(neoQ.invert().multiply(camQ)), N.userData.sprite.position.x = 0, N.userData.sprite.position.z = 0 })(), N.userData.setSprite(_t.sit ? (_t.talk ? "sitHappy" : "sit") : _t.wave > 0 ? "wave" : _t.cheer > 0 || _t.clap > 0 ? "laugh" : _t.puzzled ? "thinking" : _t.surprised > 0 ? "surprised" : _t.wink > 0 ? "wink" : _t.talk ? "happy" : "stand"), (() => { let R = N.userData.sprite.userData.key || "stand", H = neoTex[R] || neoTex.stand; if (!H) return; let k = H.image ? H.image.width / H.image.height : .48, base = R === "wave" ? 3.22 : 3.62, dist = st.position.distanceTo(N.position), mul = Math.max(1, dist / 10.6); N.userData.sprite.scale.set(base * k * mul, base * mul, 1) })(), N.userData.sprite.position.y = N.userData.sprite.scale.y / 2 + F * .045, U.userData.follow && U.parent === N && (U.position.y = 1.05 + F * .045)), _t.wave > 0 && (_t.wave -= H, tt.R.rotation.z = 2.15 + Math.sin(k * 7.2) * .18, tt.R.rotation.x = -.15, tt.R.rotation.y = .35, tt.R.userData.hand.rotation.x = .12, tt.R.userData.hand.rotation.z = .2 + Math.sin(k * 9) * .28, tt.R.userData.hand.rotation.y = -.15, _t.wave <= 0 && (tt.R.rotation.z = .42, tt.R.rotation.x = -.38, tt.R.rotation.y = 0, tt.R.userData.hand.rotation.x = 0, tt.R.userData.hand.rotation.z = 0, tt.R.userData.hand.rotation.y = 0)), _t.cheer > 0) {
+            }), N.userData.sprite.visible = !0, (() => { let neoQ = new mh.Quaternion, camQ = new mh.Quaternion; N.getWorldQuaternion(neoQ), st.getWorldQuaternion(camQ), N.userData.sprite.quaternion.copy(neoQ.invert().multiply(camQ)), N.userData.sprite.position.x = 0, N.userData.sprite.position.z = 0 })(), N.userData.setSprite(_t.sit ? (_t.talk ? "sitHappy" : "sit") : _t.poseT > 0 && _t.pose ? _t.pose : _t.wave > 0 ? "wave" : _t.cheer > 0 ? "laugh" : _t.puzzled ? "thinking" : _t.surprised > 0 ? "surprised" : _t.wink > 0 ? "wink" : _t.talk ? "happy" : "stand"), (() => { let R = N.userData.sprite.userData.key || "stand", H = neoTex[R] || neoTex.stand; if (!H) return; let k = H.image ? H.image.width / H.image.height : .48, base = R === "wave" ? 3.22 : 3.62, dist = st.position.distanceTo(N.position), mul = Math.max(1, dist / 10.6); N.userData.sprite.scale.set(base * k * mul, base * mul, 1) })(), N.userData.sprite.position.y = N.userData.sprite.scale.y / 2 + F * .045, U.userData.follow && U.parent === N && (U.position.y = 1.05 + F * .045)), _t.wave > 0 && (_t.wave -= H, tt.R.rotation.z = 2.15 + Math.sin(k * 7.2) * .18, tt.R.rotation.x = -.15, tt.R.rotation.y = .35, tt.R.userData.hand.rotation.x = .12, tt.R.userData.hand.rotation.z = .2 + Math.sin(k * 9) * .28, tt.R.userData.hand.rotation.y = -.15, _t.wave <= 0 && (tt.R.rotation.z = .42, tt.R.rotation.x = -.38, tt.R.rotation.y = 0, tt.R.userData.hand.rotation.x = 0, tt.R.userData.hand.rotation.z = 0, tt.R.userData.hand.rotation.y = 0)), _t.cheer > 0) {
                 _t.cheer -= H;
                 let et = 2.6 + Math.sin(k * 10) * .2;
                 _t.wave <= 0 && (tt.R.rotation.z = et, tt.L.rotation.z = -et), N.position.y = Math.abs(Math.sin(k * 6)) * .35, _t.cheer <= 0 && _t.wave <= 0 && (tt.R.rotation.z = .42, tt.L.rotation.z = U.userData.follow ? .5 : -.42, tt.R.rotation.x = -.38, tt.L.rotation.x = -.38, N.position.y = 0)
+            }
+            if (_t.poseT > 0) {
+                _t.poseT -= H;
+                if (_t.poseT <= 0) _t.pose = ""
             }
             if (_t.clap > 0) {
                 _t.clap -= H;
