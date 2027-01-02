@@ -130,7 +130,7 @@ button{font-family:inherit;border:0;cursor:pointer;color:inherit;background:none
 .endCard span{font-size:22px;font-weight:600;color:#4b3f86}
 
 /* ===== full course additions ===== */
-.h1.sm{font-size:46px}
+.h1.sm{font-size:38px;white-space:nowrap}
 .btn.mid{height:76px;font-size:27px;padding:0 34px}
 .btn.alt{background:#fff;color:var(--purple);border:4px solid #d7cdf5;box-shadow:0 7px 0 #c6b8ef,0 12px 24px rgba(94,78,154,.2)}
 .btn.alt svg{fill:none;stroke:var(--purple);stroke-width:3;stroke-linecap:round}
@@ -177,7 +177,7 @@ button{font-family:inherit;border:0;cursor:pointer;color:inherit;background:none
 .chip.locked{filter:saturate(.6);cursor:default}
 /* panels (S08-S11) */
 .panelL{position:absolute;border-radius:28px;border:4px solid #fff;box-shadow:0 10px 26px rgba(94,78,154,.22);padding:18px}
-.panelL.lav{background:rgba(238,232,255,.9)}.panelL.cy{background:rgba(226,250,253,.9)}.panelL.see{background:rgba(226,250,253,.1);border-color:#37D3E6}
+.panelL.lav{background:rgba(238,232,255,.9)}.panelL.cy{background:rgba(226,250,253,.9)}.panelL.see{background:rgba(226,250,253,.1);border-color:#37D3E6}.panelL.quiz{background:rgba(255,255,255,.96);border-color:#37D3E6}
 .sent{display:inline-block;background:#fff;font-weight:800;font-size:26px;color:var(--ink);padding:10px 20px;border-radius:18px;box-shadow:0 4px 10px rgba(94,78,154,.18)}
 .panelL .sent{position:absolute;left:14px;right:14px;top:12px;text-align:center;font-size:22px;padding:8px 12px}
 .sent span{border-radius:8px;transition:background .3s,color .3s}
